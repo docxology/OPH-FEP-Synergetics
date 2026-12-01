@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import json
+import re
 import subprocess
+from pathlib import Path
 
 import pytest
 
@@ -67,6 +69,41 @@ def test_identifier_lookup_returns_the_named_entry():
     assert entry.lines == "45-52"
     with pytest.raises(KeyError):
         oph.identifier("not-a-symbol")
+
+
+def test_fep_formal_topics_are_pinned_exactly_where_they_are_used():
+    """FEP_Formal asks for the exact topic identifiers used, so both directions are checked.
+
+    A topic named in a registry source or an ontology pointer must be a cited
+    identifier of the ``fep_formal`` pin, inside the sealed roster, and every
+    pinned topic must be named by at least one of them.  Each pinned topic points
+    at its semantic review record and states that record's disposition, because a
+    conditional proxy does not support a claim the way a formalized row does.
+    """
+    from oph_fep_synergetics.analysis import CORRESPONDENCES
+    from oph_fep_synergetics.manuscript_variables import MANUSCRIPT_VALUES
+
+    pin = {pin.id: pin for pin in load_sources()}["fep_formal"]
+    topics = {cited.symbol: cited for cited in pin.cited if re.fullmatch(r"fep-\d{3}", cited.symbol)}
+    used = {topic for entry in CORRESPONDENCES for topic in re.findall(r"\bfep-\d{3}\b", entry.source)}
+    concordance = Path(__file__).resolve().parents[1] / "data" / "ontology_concordance.json"
+    ontology = json.loads(concordance.read_text(encoding="utf-8"))
+    for group in ontology["groups"]:
+        for entry in group["entries"]:
+            used.update(
+                pointer["symbol"] for pointer in entry.get("pinned_sources", []) if pointer["id"] == "fep_formal"
+            )
+    assert used == set(topics)
+    assert sorted(topics) == [
+        "fep-001", "fep-010", "fep-058", "fep-063", "fep-086",
+        "fep-106", "fep-139", "fep-141", "fep-160", "fep-163",
+    ]
+    roster = next(value.value for value in MANUSCRIPT_VALUES if value.key == "fep_formal.topics")
+    assert all(1 <= int(topic[4:]) <= roster for topic in topics)
+    for cited in topics.values():
+        assert cited.path == "config/theorem_maturity.yaml"
+        assert re.fullmatch(r"\d+-\d+", cited.lines)
+        assert re.search(r"\b(formalized|conditional_proxy|structural_proxy)\b", cited.role)
 
 
 def test_opts_out_of_a_missing_pin_file():

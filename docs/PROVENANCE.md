@@ -79,6 +79,15 @@ and what role it plays here. Examples from all three sources:
   must be exactly those faces).
 - `fep_formal` / `config/catalogue_metadata.yaml:3-6` / `schema_version, roster`
   — the metadata schema and topic range of the FEP reference catalogue.
+- `fep_formal` / `config/theorem_maturity.yaml:11-27` / `fep-001` — the reviewed
+  record of the variational bound and its equality case, cited for the FEP
+  reading of the free-energy probes. A topic is cited by its semantic review
+  record, which names the Lean theorem, its assumptions and its disposition;
+  the role says how far the record reaches. Most rows are finite-carrier or
+  scalar statements, so they ground the FEP reading of a Gaussian probe without
+  proving it, and a `conditional_proxy` row is named as one. A test keeps the
+  topics named by registry sources and ontology pointers equal to the pinned
+  topics.
 - `quadmath` / `src/quadmath/core/quadray.py:175` / `IVM_NEIGHBOR_MOVES` — the
   twelve neighbour moves, reconstructed as the sorted distinct permutations of
   `(2, 1, 1, 0)` and asserted to have squared distance eight.
@@ -103,6 +112,21 @@ that reading every OPH file the package cites was unchanged except
 `model/PREMISES.md`, whose PR-01 row was byte-identical, and the Lean citation
 was corrected from three comment lines to the theorem itself
 (`Primitives.lean:1198`).
+
+The FEP_Formal and QuadMath pins were re-read the same way on 2026-12-01. In
+FEP_Formal the catalogue metadata and the semantic review file were unchanged,
+the cited `AGENTS.md` sections were unchanged because every edit to that file
+falls below them, and the licence and its concept DOI were unchanged. Ten topics that ground FEP readings
+were added, each by its review record. In QuadMath the cited Python was
+unchanged, and running it at the new commit reproduced the package's moves,
+embedding, unit determinant, shell and cumulative counts and the six volumes.
+The polyhedra table is now cited from the canonical chapter
+`docs/chapters/03_quadray_methods.md`, because QuadMath declares
+`docs/manuscript/` a generated projection, and the table now includes the
+truncated octahedron row. Two QuadMath identifiers were added:
+`cumulative_count`, which a manuscript value already named, and the Lean shell
+enumeration `shellSites_card_target`, which checks the shell count through
+shell eight and proves no general count.
 
 ## What this package does not take
 

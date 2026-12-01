@@ -127,7 +127,7 @@
       "name": "FEP_Formal",
       "url": "https://github.com/ActiveInferenceInstitute/fep_formal",
       "checkout": "Username/ActiveInferenceInstitute/Public/fep_formal",
-      "commit": "9cf1fae7df34c367262fbb8068711e90f22e7ec8",
+      "commit": "3d3880b9a23ceabc6938a2cdf7d6a755fb246b23",
       "branch": "main",
       "license": {
         "spdx": "CC-BY-4.0",
@@ -150,7 +150,7 @@
           "path": "config/theorem_maturity.yaml",
           "lines": "27",
           "symbol": "disposition",
-          "role": "the semantic review record; dispositions live here and NOT in catalogue_metadata.yaml"
+          "role": "the semantic review record; dispositions live here and NOT in catalogue_metadata.yaml. At this reading 149 topics are formalized, 13 are conditional_proxy and 6 are structural_proxy"
         },
         {
           "kind": "markdown",
@@ -165,6 +165,76 @@
           "symbol": "Source of truth",
           "role": "catalogue metadata defines the reviewed roster; the topic-list files are generated views of that roster",
           "lines": "51-76"
+        },
+        {
+          "kind": "yaml",
+          "path": "config/theorem_maturity.yaml",
+          "lines": "11-27",
+          "symbol": "fep-001",
+          "role": "Variational Free Energy Bound, formalized (fep001_variationalUpperBound_eq_iff): surprisal plus measure KL bounds surprisal from above, and for finite measures and finite surprisal the bound is attained exactly when the approximate law is the posterior. free-energy-dictionary, free-energy-name-collision, variational-equivalence and repair-is-conditioning check this identity numerically on the package's Gaussian and binary-shell models"
+        },
+        {
+          "kind": "yaml",
+          "path": "config/theorem_maturity.yaml",
+          "lines": "1186-1206",
+          "symbol": "fep-058",
+          "role": "Finite Gibbs Variational Principle, formalized (fep058_gibbsVariational_lower_bound): on a finite carrier the Gibbs free energy is at least minus the log partition, and the normalised Gibbs law attains it. In repair-is-conditioning the fibre free energy has this energy-minus-entropy form; the attaining law is uniform on the fibre and minus the log partition is the surprisal of the datum"
+        },
+        {
+          "kind": "yaml",
+          "path": "config/theorem_maturity.yaml",
+          "lines": "181-198",
+          "symbol": "fep-010",
+          "role": "Detailed Balance Implies Invariance, formalized (fep010_reversible_invariant): a Markov kernel in detailed balance with a measure leaves that measure invariant. It states stationarity, not convergence. It grounds the uniform stationary law in the FEP reading of pr01-obstruction, whose probe checks that the binary attempt chain is symmetric"
+        },
+        {
+          "kind": "yaml",
+          "path": "config/theorem_maturity.yaml",
+          "lines": "1285-1329",
+          "symbol": "fep-063",
+          "role": "Finite-Channel KL Data-Processing Inequality, conditional_proxy (fep063_finiteChannel_klDataProcessing_of_relativeSupport): one finite channel applied to an actual and a reference law cannot raise their finite KL when the reference charges every atom the actual law charges. With the uniform binary reference fixed by the attempt kernel this is the nonincreasing ensemble divergence of pr01-obstruction; the row is a conditional proxy, so the package's exact check carries the claim"
+        },
+        {
+          "kind": "yaml",
+          "path": "config/theorem_maturity.yaml",
+          "lines": "2909-2932",
+          "symbol": "fep-139",
+          "role": "Native Markov-Blanket Conditional Independence, formalized (fep139_staticJoint_condIndepFun): on finite discrete carriers a static blanket factorisation gives Mathlib's conditional independence of the internal and external coordinates given the blanket. This is the finite-carrier form of the blanket reading; gmrf-independence instead reads blankets from zeros of a continuous Gaussian precision"
+        },
+        {
+          "kind": "yaml",
+          "path": "config/theorem_maturity.yaml",
+          "lines": "2952-2973",
+          "symbol": "fep-141",
+          "role": "Native Blanket-Transition Closure, formalized (fep141_prediction_preserves_nativeBlanket): a factorised finite transition row carries blanket conditional independence to the next state. stationary-blanket shows that the converse fails for a linear Gaussian diffusion: independence at stationarity coexists with a drift that couples interior and exterior"
+        },
+        {
+          "kind": "yaml",
+          "path": "config/theorem_maturity.yaml",
+          "lines": "3377-3416",
+          "symbol": "fep-160",
+          "role": "Helmholtz-Ao Decomposition of Nonequilibrium Steady Currents, formalized (fep160_aoDecomposition): on a finite state space with a full-support stationary law every rate field splits into a detailed-balanced part and a law-weighted circulation part, and a directed three-cycle with uniform law circulates. It is the finite-state counterpart of solenoidal-freedom; the linear Gaussian diffusion that probe checks is not formalised there"
+        },
+        {
+          "kind": "yaml",
+          "path": "config/theorem_maturity.yaml",
+          "lines": "3459-3485",
+          "symbol": "fep-163",
+          "role": "The Three-Term Solenoidal Expansion and Its Conditional Drop, formalized (fep163_solenoidal_expansion, fep163_solenoidal_drop_of_constantQ): with skew Q and symmetric H the trace and quadratic terms of the weighted divergence vanish, and a spatially constant Q removes the remainder. The constant skew Q of solenoidal-freedom and stationary-blanket meets this condition, so their stationary law does not depend on q"
+        },
+        {
+          "kind": "yaml",
+          "path": "config/theorem_maturity.yaml",
+          "lines": "2242-2265",
+          "symbol": "fep-106",
+          "role": "Replicator-Natural-Gradient Equivalence, conditional_proxy (fep106_replicator_naturalGradient_equivalence): on a certified full-support categorical Fisher carrier the replicator vector is the natural gradient of centred fitness and conserves total mass. replicator-potential checks the same field as M(x) grad F with M = diag(x) - x x^T for a symmetric payoff"
+        },
+        {
+          "kind": "yaml",
+          "path": "config/theorem_maturity.yaml",
+          "lines": "1820-1840",
+          "symbol": "fep-086",
+          "role": "Precision-Weighted Prediction-Error Energy, formalized (fep086_precisionWeighted_zero_iff_exactPrediction): a scalar precision-weighted squared error is nonnegative and, at positive precision, zero exactly at exact prediction. Each seam term of the scalar sheaf energy in sheaf-agreement has this form, so zero energy means agreement on every seam"
         }
       ]
     },
@@ -173,7 +243,7 @@
       "name": "QuadMath (Synergetics)",
       "url": "https://github.com/docxology/QuadMath",
       "checkout": "Username/docxology/Public/QuadMath",
-      "commit": "5d2e5e9d63a2668f0e6d7df1791ea6df4434a8a3",
+      "commit": "6d2175b747a159e9fba529be0b0d2b4e9f4a0f74",
       "branch": "main",
       "license": {
         "spdx": "Apache-2.0",
@@ -208,14 +278,28 @@
           "path": "src/quadmath/lattice/omni_numbering.py",
           "lines": "51, 86",
           "symbol": "MAX_SHELL, shell_count",
-          "role": "shell_count(k) = 10k^2 + 2 for k >= 1 with one center at k = 0; MAX_SHELL = 32"
+          "role": "shell_count(k) = 10k^2 + 2 for k >= 1 with one center at k = 0; MAX_SHELL = 32. shell_count returns the closed form itself; generate_shell is the enumeration and agrees with it"
         },
         {
           "kind": "markdown",
-          "path": "docs/manuscript/03_quadray_methods.md",
+          "path": "docs/chapters/03_quadray_methods.md",
           "symbol": "volume ratios",
-          "role": "the cuboctahedron (vector equilibrium) is the shell of the twelve nearest IVM neighbours, tetravolume 20; the rhombic dodecahedron has tetravolume 6",
-          "lines": "131-143"
+          "role": "the polyhedra table of the canonical chapter (docs/manuscript/ holds a generated projection with the same rows): tetravolume 1 for the regular tetrahedron, 3 for the cube, 4 for the octahedron, 6 for the rhombic dodecahedron (the FCC Voronoi cell), 20 for the cuboctahedron (vector equilibrium), the shell of the twelve nearest IVM neighbours, and 96 for the truncated octahedron",
+          "lines": "131-144"
+        },
+        {
+          "kind": "python",
+          "path": "src/quadmath/lattice/omni_numbering.py",
+          "lines": "111-133",
+          "symbol": "cumulative_count",
+          "role": "the closed form 1 + 2k + 10k(k+1)(2k+1)/6 for the number of IVM sites through shell k: 1, 13, 55, 147, 309 for k = 0..4"
+        },
+        {
+          "kind": "lean",
+          "path": "lean/QuadMath/IVM.lean",
+          "lines": "248-269",
+          "symbol": "shellSites_card_target",
+          "role": "the Lean shell enumeration (centred L1 norm 8k) has 10k^2 + 2 sites for k = 1..4 by kernel reduction and for k = 5..8 by native evaluation; QuadMath proves no count for every k, so the general formula is the FCC coordination sequence, which this package checks by its own enumeration"
         }
       ]
     }

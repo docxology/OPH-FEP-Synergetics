@@ -546,7 +546,7 @@ MANUSCRIPT_VALUES: tuple[BoundValue, ...] = (
     BoundValue(
         "ivm.neighbor_squared_distance",
         8,
-        "QuadMath src/quadmath/lattice/omni_numbering.py",
+        "QuadMath src/quadmath/core/quadray.py: IVM_NEIGHBOR_MOVES under DEFAULT_EMBEDDING",
         None,
         note="center-to-neighbor distance 2*sqrt(2) in the scale-one embedding",
     ),
@@ -559,13 +559,13 @@ MANUSCRIPT_VALUES: tuple[BoundValue, ...] = (
     BoundValue(
         "ivm.cumulative_counts",
         (1, 13, 55, 147, 309),
-        "QuadMath cumulative_count",
+        "QuadMath src/quadmath/lattice/omni_numbering.py: cumulative_count",
         None,
     ),
     BoundValue(
         "ivm.volume_ratios",
         {"tetrahedron": 1, "cube": 3, "octahedron": 4, "rhombic_dodecahedron": 6, "cuboctahedron": 20, "truncated_octahedron": 96},
-        "QuadMath docs/manuscript/03_quadray_methods.md",
+        "QuadMath docs/chapters/03_quadray_methods.md, polyhedra table",
         None,
         note="unit IVM tetrahedron = 1",
     ),
