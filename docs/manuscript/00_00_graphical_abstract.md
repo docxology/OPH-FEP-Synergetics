@@ -109,8 +109,8 @@ The carrier's tetravolume is $\sqrt{2}$ times an element of
 $\mathbb{Q}(\sqrt{5})$, with square $175 + 75\sqrt{5} \approx
 {{ICOSAHEDRON_TETRAVOLUME_SQUARED}}$. Together with the integer
 {{KL_ONE_STEP}} nats for a lattice step and the quadratic surd
-{{CARRIER_SHELL_GAP}} for the normalised repair gap, it illustrates distinct
-units and number systems in the three comparisons.
+$(5-\sqrt{5})/60 \approx {{CARRIER_SHELL_GAP}}$ for the normalised repair gap,
+it shows the distinct number systems of the three comparisons.
 
 \clearpage
 

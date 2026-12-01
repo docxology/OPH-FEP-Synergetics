@@ -68,7 +68,7 @@ def test_the_section_files_are_the_ones_the_renderer_discovers():
         "05_disagreements.md",
         "06_complementarities.md",
         "06_finite_extensions.md",
-        "07_scope.md",
+        "08_00_scope.md",
         "07_jitterbug.md",
         "07_three_way_limits.md",
         "07_transfer_criteria.md",
