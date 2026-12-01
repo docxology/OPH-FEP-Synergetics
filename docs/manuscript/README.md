@@ -13,5 +13,10 @@ The numbered Markdown sections are the source. Keep the
 project’s terminology data by `scripts/render_docs.py`. Figures come from the
 local mathematical probes and are written to `output/figures/`.
 
+The metadata block at the top of
+[the graphical abstract](00_00_graphical_abstract.md) sets the
+pandoc-crossref reference prefixes, so references print as “Figure”,
+“Table”, “Section” and “Eq.” rather than as lowercase abbreviations.
+
 See [verification](../VERIFICATION.md#render-the-manuscript) for the pinned
 Template PDF and HTML build and output checks.

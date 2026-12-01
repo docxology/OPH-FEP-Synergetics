@@ -1,3 +1,10 @@
+---
+figPrefix: [Figure, Figures]
+tblPrefix: [Table, Tables]
+secPrefix: [Section, Sections]
+eqnPrefix: [Eq., Eqs.]
+---
+
 # Graphical abstract: claim scope and model evidence {#sec:graphical-abstract}
 
 \setcounter{page}{2}
