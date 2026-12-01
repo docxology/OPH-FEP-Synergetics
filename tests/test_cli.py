@@ -181,3 +181,76 @@ def test_the_console_script_is_declared():
         if entry.group == "console_scripts"
     }
     assert scripts == {"oph-fep-synergetics"}
+
+
+def _strict_json(text: str) -> object:
+    def refuse(constant: str) -> object:
+        raise ValueError(f"non-standard JSON constant {constant}")
+
+    return json.loads(text, parse_constant=refuse)
+
+
+def test_verify_json_is_strict_json(capsys):
+    assert main(["verify", "--json", "--key", "existence-without-reachability"]) == 0
+    payload = _strict_json(capsys.readouterr().out)
+    (result,) = payload["results"]
+    assert result["values"]["cycle_period"] == pytest.approx(7.575910999568, abs=1e-11)
+    assert set(result) == {"key", "kind", "pair", "status", "passed", "values"}
+
+
+def _fake_registry(monkeypatch, probe):
+    from oph_fep_synergetics.analysis import Correspondence, registry
+
+    entry = Correspondence(
+        key="fake", kind=registry.ISOMORPHISM, pair=registry.OPH_FEP, claim="", oph="",
+        fep="", synergetics="", status="exact", source="", probe=probe,
+    )
+    monkeypatch.setattr(registry, "CORRESPONDENCES", (entry,))
+
+
+def test_verify_json_names_non_finite_values(capsys, monkeypatch):
+    import math
+
+    import numpy as np
+
+    from fractions import Fraction
+
+    from oph_fep_synergetics.geometry import Surd5
+
+    _fake_registry(monkeypatch, lambda: (
+        True, {
+            "nan": math.nan, "inf": -math.inf, "array": np.array([1.0, np.inf]), "ok": 0.5,
+            "set": frozenset({3, 1}), "exact": (Fraction(7, 36), Surd5(5, -1)),
+            "flag": np.bool_(True), "count": np.int64(4),
+        },
+    ))
+    assert main(["verify", "--json"]) == 0
+    values = _strict_json(capsys.readouterr().out)["results"][0]["values"]
+    assert values == {
+        "nan": "nan", "inf": "-inf", "array": [1.0, "inf"], "ok": 0.5,
+        "set": [1, 3], "exact": ["7/36", "5 - 1 sqrt 5"], "flag": True, "count": 4,
+    }
+
+
+def test_verify_reports_a_raising_probe_as_failed(capsys, monkeypatch):
+    def raising() -> tuple[bool, dict]:
+        raise AssertionError("the carrier Laplacian must satisfy its spectral polynomial")
+
+    _fake_registry(monkeypatch, raising)
+    assert main(["verify"]) == 1
+    out = capsys.readouterr().out
+    assert "[FAIL]" in out and "0/1 probes passed" in out and "failed: fake" in out
+    assert main(["verify", "--json"]) == 1
+    payload = _strict_json(capsys.readouterr().out)
+    assert payload["summary"]["failures"] == ["fake"]
+    assert payload["results"][0]["values"] == {
+        "error": "AssertionError: the carrier Laplacian must satisfy its spectral polynomial",
+    }
+
+
+def test_values_json_is_strict_json(capsys):
+    assert main(["values", "--json"]) == 0
+    payload = _strict_json(capsys.readouterr().out)
+    assert payload["two_node.relaxation_period_measured"]["value"] == pytest.approx(
+        7.575911, abs=1e-6
+    )

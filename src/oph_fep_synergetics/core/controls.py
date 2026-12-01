@@ -40,7 +40,7 @@ import itertools
 import math
 from fractions import Fraction
 from numbers import Integral
-from typing import Sequence
+from typing import Iterator, Sequence
 
 import numpy as np
 
@@ -216,14 +216,70 @@ def d_stability_expected_charpoly(k: float) -> tuple[float, ...]:
     return (1.0, k + 2.0, 10.0 - 2.0 * k, 6.0 * k)
 
 
-def routh_first_column(k: float) -> tuple[float, float, float, float]:
-    """The first column of the Routh array for the cubic characteristic polynomial."""
-    a2 = k + 2.0
-    a1 = 10.0 - 2.0 * k
-    a0 = 6.0 * k
+def routh_first_column(k: float | Fraction) -> tuple:
+    """The first column of the Routh array for the cubic characteristic polynomial.
+
+    A float ``k`` gives floats; an ``int`` or ``Fraction`` gives exact rationals.
+    """
+    exact = isinstance(k, (int, Fraction)) and not isinstance(k, bool)
+    coefficients = (1, k + 2, 10 - 2 * k, 6 * k)
+    column = routh_column_from_coefficients(
+        tuple(Fraction(value) for value in coefficients) if exact else coefficients
+    )
+    return column if exact else tuple(float(value) for value in column)
+
+
+def routh_column_from_coefficients(coefficients: Sequence) -> tuple:
+    """The Routh first column ``(1, a2, (a2 a1 - a0) / a2, a0)`` of a monic cubic."""
+    if len(coefficients) != 4 or coefficients[0] != 1:
+        raise ValueError("expected the coefficients of a monic cubic, highest power first")
+    _, a2, a1, a0 = coefficients
     if a2 == 0:
         raise ValueError("Routh array is singular at this k")
-    return (1.0, a2, (a2 * a1 - a0) / a2, a0)
+    return (coefficients[0], a2, (a2 * a1 - a0) / a2, a0)
+
+
+def exact_charpoly_3x3(matrix: Sequence[Sequence[Fraction | int]]) -> tuple[Fraction, ...]:
+    """Coefficients of ``det(z I - M)`` for a 3 x 3 rational matrix, exactly.
+
+    ``z^3 - tr(M) z^2 + E_2(M) z - det(M)``, with ``E_2`` the sum of the
+    principal 2 x 2 minors and the determinant by cofactor expansion; no
+    eigenvalue is computed.
+    """
+    m = [[Fraction(value) for value in row] for row in matrix]
+    if len(m) != 3 or any(len(row) != 3 for row in m):
+        raise ValueError("expected a 3 x 3 matrix")
+    trace = m[0][0] + m[1][1] + m[2][2]
+    minors = sum(
+        (m[i][i] * m[j][j] - m[i][j] * m[j][i] for i, j in ((0, 1), (0, 2), (1, 2))), Fraction(0)
+    )
+    return (Fraction(1), -trace, minors, -_exact_determinant(m))
+
+
+def _exact_determinant(matrix: Sequence[Sequence[Fraction]]) -> Fraction:
+    """The determinant of a small rational matrix by Laplace expansion."""
+    size = len(matrix)
+    if size == 1:
+        return Fraction(matrix[0][0])
+    total = Fraction(0)
+    for column in range(size):
+        if matrix[0][column] == 0:
+            continue
+        minor = [row[:column] + row[column + 1 :] for row in matrix[1:]]
+        total += (-1) ** column * matrix[0][column] * _exact_determinant(minor)
+    return total
+
+
+def d_stability_exact_matrix(k: Fraction | int) -> ExactMatrix:
+    """``D_k A`` over the rationals, from the integer entries of ``A``."""
+    k = Fraction(k)
+    if k <= 0:
+        raise ValueError("local gain k must be positive")
+    scale = (k, Fraction(1), Fraction(1))
+    return tuple(
+        tuple(scale[i] * Fraction(int(value)) for value in row)
+        for i, row in enumerate(D_STABILITY_A.tolist())
+    )
 
 
 #: The couplings the eigenvalue-locus figure samples: one probe value, the
@@ -314,15 +370,47 @@ def blanket_dynamics_check(q: float) -> dict[str, float | bool]:
     gamma = np.eye(3)
     drift = -(gamma - q_matrix) @ h
     row = drift[2]
-    conditional = abs(h[0, 2]) <= 1e-12
-    difference = 2.0 * abs(q)
+    # The stationary law is read from the dynamics, not from the declared H:
+    # the stationary covariance solves A S + S A^T = -2 Gamma, exactly, and the
+    # zero (mu, eta) entry is looked for in its exact inverse.
+    exact_q = Fraction(q)
+    exact_h = [[Fraction(int(value)) for value in line] for line in h.tolist()]
+    exact_skew = [[Fraction(0)] * 3 for _ in range(3)]
+    exact_skew[0][2], exact_skew[2][0] = -exact_q, exact_q
+    exact_drift = [
+        [-sum(((i == m) - exact_skew[i][m]) * exact_h[m][j] for m in range(3)) for j in range(3)]
+        for i in range(3)
+    ]
+    stationary_precision = _exact_inverse(lyapunov_form_exact(exact_drift)["P"])
+    # Two states with equal blanket and internal values and external values one apart.
+    first, second = np.array([1.0, 0.0, 0.0]), np.zeros(3)
     return {
-        "conditional_independence": bool(conditional),
+        "conditional_independence": stationary_precision[0][2] == 0,
+        "stationary_precision_is_h": stationary_precision == exact_h,
         "mu_drift_external": float(row[0]),
         "mu_drift_blanket": float(row[1]),
         "mu_drift_internal": float(row[2]),
-        "cross_drift_difference": float(difference),
+        "cross_drift_difference": float(abs(row @ (first - second))),
     }
+
+
+def _exact_inverse(matrix: Sequence[Sequence[Fraction]]) -> list[list[Fraction]]:
+    """Gauss-Jordan inverse over the rationals."""
+    size = len(matrix)
+    work = [[Fraction(value) for value in row] + [Fraction(int(i == j)) for j in range(size)]
+            for i, row in enumerate(matrix)]
+    for column in range(size):
+        pivot = next((r for r in range(column, size) if work[r][column] != 0), None)
+        if pivot is None:
+            raise ValueError("the matrix is singular")
+        work[column], work[pivot] = work[pivot], work[column]
+        lead = work[column][column]
+        work[column] = [value / lead for value in work[column]]
+        for r in range(size):
+            if r != column and work[r][column] != 0:
+                factor = work[r][column]
+                work[r] = [x - factor * y for x, y in zip(work[r], work[column])]
+    return [row[size:] for row in work]
 
 
 # ---------------------------------------------------------------------------
@@ -350,12 +438,23 @@ def reduction_control() -> dict[str, float]:
         transition(second, 1)[0],
     )
     distance = abs(observed_after[0] - observed_after[1])
+
+    def minimax_error(summary: object) -> float:
+        # The best predictor of the response from a summary is the midpoint of
+        # the responses sharing that summary; its worst error is half their range.
+        groups: dict[object, list[float]] = {}
+        for history in (first, second):
+            groups.setdefault(summary(history), []).append(transition(history, 1)[0])  # type: ignore[operator]
+        return max((max(group) - min(group)) / 2.0 for group in groups.values())
+
     return {
         "same_observation": 1.0 if same_observation else 0.0,
         "first_after": observed_after[0],
         "second_after": observed_after[1],
         "response_distance": distance,
         "worst_case_error_lower_bound": distance / 2.0,
+        "dropped_record_minimax_error": minimax_error(lambda history: history[0]),
+        "retained_record_minimax_error": minimax_error(lambda history: history),
     }
 
 
@@ -427,6 +526,118 @@ def mediator_pairwise_margin(epsilon: float) -> float:
     ``epsilon >= 1/3``, where this slack vanishes.
     """
     return 3.0 * epsilon - 1.0
+
+
+#: The mediator's three seam terms over ``(w1, w2, x, y, z)``: ``x - w1``,
+#: ``y - w2`` and ``z - w1 - w2``.  The records are the last three coordinates.
+MEDIATOR_SEAMS: tuple[tuple[int, ...], ...] = (
+    (-1, 0, 1, 0, 0),
+    (0, -1, 0, 1, 0),
+    (-1, -1, 0, 0, 1),
+)
+
+ExactMatrix = tuple[tuple[Fraction, ...], ...]
+
+
+def mediator_schur_exact(epsilon: Fraction | int) -> ExactMatrix:
+    """The reduced record precision in exact rationals, by elimination.
+
+    The joint precision is assembled from the seam incidence vectors of
+    :data:`MEDIATOR_SEAMS` plus ``epsilon`` on each record, and the two
+    mediator coordinates are eliminated by exact Gaussian pivoting.  Neither
+    the closed form of :func:`mediator_expected` nor the block solve of
+    :func:`mediator_schur` is used.
+    """
+    epsilon = Fraction(epsilon)
+    if epsilon < 0:
+        raise ValueError("epsilon must be nonnegative")
+    size = len(MEDIATOR_SEAMS[0])
+    matrix = [[Fraction(0)] * size for _ in range(size)]
+    for seam in MEDIATOR_SEAMS:
+        for i in range(size):
+            for j in range(size):
+                matrix[i][j] += seam[i] * seam[j]
+    for record in range(2, size):
+        matrix[record][record] += epsilon
+    for pivot in range(2):
+        lead = matrix[pivot][pivot]
+        if lead == 0:  # pragma: no cover - the mediator block is positive definite
+            raise AssertionError("the mediator block must be invertible")
+        for row in range(pivot + 1, size):
+            factor = matrix[row][pivot] / lead
+            matrix[row] = [a - factor * b for a, b in zip(matrix[row], matrix[pivot])]
+    return tuple(tuple(matrix[i][2:]) for i in range(2, size))
+
+
+def mediator_pairwise_certificate(epsilon: Fraction | int) -> dict[str, object]:
+    """A separating functional that rules out a pairwise representation.
+
+    ``Y = 2 I - v v^T`` with ``v = (1, 1, -1)`` has nonnegative diagonal and
+    every 2 x 2 principal block positive semidefinite, so ``<Y, B> >= 0`` for
+    every positive semidefinite term on a pair of records and every
+    nonnegative term on one record.  A pairwise representation of the reduced
+    precision ``M`` would therefore force ``<Y, M> >= 0``; the pairing is
+    computed here from :func:`mediator_schur_exact`, so a negative value is an
+    exact certificate that no such representation exists.
+    """
+    vector = (1, 1, -1)
+    certificate = tuple(
+        tuple(Fraction(2 * (i == j) - vector[i] * vector[j]) for j in range(3)) for i in range(3)
+    )
+    blocks_psd = all(
+        certificate[i][i] >= 0
+        and certificate[i][i] * certificate[j][j] - certificate[i][j] ** 2 >= 0
+        for i, j in itertools.combinations(range(3), 2)
+    )
+    reduced = mediator_schur_exact(epsilon)
+    pairing = sum(
+        (certificate[i][j] * reduced[i][j] for i in range(3) for j in range(3)), Fraction(0)
+    )
+    return {"certificate_blocks_psd": blocks_psd, "pairing": pairing}
+
+
+def mediator_threshold_from_certificate() -> Fraction:
+    """The ``epsilon`` at which the certificate's pairing vanishes.
+
+    The pairing is affine in ``epsilon`` because the reduced precision is, so
+    two exact evaluations give its slope and root.  The root is the threshold
+    below which no pairwise representation exists.
+    """
+    at_zero = mediator_pairwise_certificate(0)["pairing"]
+    slope = mediator_pairwise_certificate(1)["pairing"] - at_zero  # type: ignore[operator]
+    if slope <= 0:  # pragma: no cover - the prior raises the pairing
+        raise AssertionError("the pairing must increase with the record prior")
+    return -at_zero / slope  # type: ignore[operator]
+
+
+def mediator_pairwise_decomposition_exact(epsilon: Fraction | int) -> dict[str, object] | None:
+    """An exact pairwise decomposition of the reduced precision, if one exists.
+
+    Each pair of records receives the rank-one block carrying that pair's
+    off-diagonal entry of :func:`mediator_schur_exact` with diagonal equal to its
+    magnitude, and each record the remaining diagonal.  The construction is
+    valid exactly when every remaining diagonal is nonnegative; the blocks'
+    semidefiniteness and the reconstruction are checked entry by entry.
+    """
+    reduced = mediator_schur_exact(epsilon)
+    total = [[Fraction(0)] * 3 for _ in range(3)]
+    blocks_psd = True
+    for i, j in itertools.combinations(range(3), 2):
+        coupling = reduced[i][j]
+        block = ((abs(coupling), coupling), (coupling, abs(coupling)))
+        blocks_psd &= block[0][0] >= 0 and block[0][0] * block[1][1] - block[0][1] ** 2 >= 0
+        for (a, b), value in (((i, i), block[0][0]), ((i, j), coupling), ((j, i), coupling), ((j, j), block[1][1])):
+            total[a][b] += value
+    unary = tuple(reduced[i][i] - total[i][i] for i in range(3))
+    if min(unary) < 0:
+        return None
+    for i in range(3):
+        total[i][i] += unary[i]
+    return {
+        "unary": unary,
+        "blocks_psd": blocks_psd,
+        "reconstructs": tuple(tuple(row) for row in total) == reduced,
+    }
 
 
 def mediator_pairwise_decomposition(epsilon: float) -> np.ndarray | None:
@@ -536,12 +747,47 @@ def two_node_orbit_min_radius(*, steps: int = 500, skip: int = 100) -> float:
     return float(np.min(np.linalg.norm(orbit[skip:], axis=1)))
 
 
+def _relaxation_field(x: float, y: float) -> tuple[float, float]:
+    """``R(x, y) - (x, y)`` for the clipped two-node map, in scalar arithmetic."""
+    first = min(1.0, max(-1.0, 2.0 * x - 2.0 * y))
+    second = min(1.0, max(-1.0, 2.0 * x + 2.0 * y))
+    return first - x, second - y
+
+
+def _validate_relaxation(dt: float, steps: int, skip: int) -> None:
+    if not (math.isfinite(dt) and dt > 0.0) or steps <= 1 or skip < 0 or skip >= steps:
+        raise ValueError("invalid integration parameters")
+
+
+def _relaxation_states(
+    start: tuple[float, float], dt: float, steps: int
+) -> Iterator[tuple[float, float]]:
+    """Classical RK4 for ``xdot = R(x) - x``: the state at ``0, dt, ..., steps dt``."""
+    x, y = float(start[0]), float(start[1])
+    yield x, y
+    for _ in range(steps):
+        k1 = _relaxation_field(x, y)
+        k2 = _relaxation_field(x + 0.5 * dt * k1[0], y + 0.5 * dt * k1[1])
+        k3 = _relaxation_field(x + 0.5 * dt * k2[0], y + 0.5 * dt * k2[1])
+        k4 = _relaxation_field(x + dt * k3[0], y + dt * k3[1])
+        x += (dt / 6.0) * (k1[0] + 2.0 * k2[0] + 2.0 * k3[0] + k4[0])
+        y += (dt / 6.0) * (k1[1] + 2.0 * k2[1] + 2.0 * k3[1] + k4[1])
+        yield x, y
+
+
+#: The default relaxation measurement: RK4 at ``dt = 5e-4`` over 100 time units,
+#: of which the first 40 (about five periods) are discarded as transient.
+RELAXATION_DT = 5e-4
+RELAXATION_STEPS = 200_000
+RELAXATION_SKIP = 80_000
+
+
 def two_node_relaxation_trajectory(
     *,
     start: tuple[float, float] = (0.1, 0.2),
-    dt: float = 1e-3,
-    steps: int = 100_000,
-    skip: int = 20_000,
+    dt: float = RELAXATION_DT,
+    steps: int = RELAXATION_STEPS,
+    skip: int = RELAXATION_SKIP,
 ) -> tuple[np.ndarray, float]:
     """Sample the relaxation orbit as an ``(n, 2)`` array plus the sample step.
 
@@ -549,63 +795,309 @@ def two_node_relaxation_trajectory(
     figure drawn from it and the radii that function reports cannot disagree.  The
     synchronous clipped map is a different object and is not sampled here.
     """
-    if dt <= 0.0 or steps <= 1 or skip < 0 or skip >= steps:
-        raise ValueError("invalid integration parameters")
-
-    def field(a: float, b: float) -> tuple[float, float]:
-        first, second = two_node_map((a, b))
-        return float(first) - a, float(second) - b
-
-    x, y = float(start[0]), float(start[1])
+    _validate_relaxation(dt, steps, skip)
     stride = max(1, steps // 20_000)
-    samples: list[tuple[float, float]] = []
-    for index in range(steps):
-        k1 = field(x, y)
-        k2 = field(x + 0.5 * dt * k1[0], y + 0.5 * dt * k1[1])
-        k3 = field(x + 0.5 * dt * k2[0], y + 0.5 * dt * k2[1])
-        k4 = field(x + dt * k3[0], y + dt * k3[1])
-        x += (dt / 6.0) * (k1[0] + 2.0 * k2[0] + 2.0 * k3[0] + k4[0])
-        y += (dt / 6.0) * (k1[1] + 2.0 * k2[1] + 2.0 * k3[1] + k4[1])
-        if index >= skip and index % stride == 0:
-            samples.append((x, y))
+    first = -(-skip // stride) * stride
+    samples = [
+        state
+        for index, state in enumerate(_relaxation_states(start, dt, steps))
+        if index > first and (index - 1 - first) % stride == 0
+    ]
     return np.asarray(samples, dtype=float), stride * dt
+
+
+def _hermite_root(
+    t0: float, t1: float, v0: float, v1: float, d0: float, d1: float
+) -> float:
+    """The zero of the cubic Hermite interpolant of ``v`` on ``[t0, t1]``.
+
+    ``v0 < 0 <= v1`` brackets the zero, and ``d0``, ``d1`` are the derivatives
+    at the ends, so the interpolant matches the step to third order.
+    """
+    h = t1 - t0
+
+    def value(s: float) -> float:
+        s2, s3 = s * s, s * s * s
+        return (
+            (2 * s3 - 3 * s2 + 1) * v0
+            + (s3 - 2 * s2 + s) * h * d0
+            + (-2 * s3 + 3 * s2) * v1
+            + (s3 - s2) * h * d1
+        )
+
+    low, high = 0.0, 1.0
+    for _ in range(60):
+        middle = 0.5 * (low + high)
+        if value(middle) < 0.0:
+            low = middle
+        else:
+            high = middle
+    return t0 + 0.5 * (low + high) * h
 
 
 def two_node_relaxation_orbit(
     *,
     start: tuple[float, float] = (0.1, 0.2),
-    dt: float = 1e-3,
-    steps: int = 100_000,
-    skip: int = 20_000,
+    dt: float = RELAXATION_DT,
+    steps: int = RELAXATION_STEPS,
+    skip: int = RELAXATION_SKIP,
 ) -> dict[str, float]:
-    """The periodic orbit of the two-node relaxation ``xdot = R(x) - x``.
+    """The periodic orbit of the two-node relaxation ``xdot = R(x) - x``, measured.
 
     Proposition 15's clipped map has the origin as its only equilibrium, and the
     relaxation Jacobian there has eigenvalues ``1 +/- 2i``, so the origin is a
-    source and every nonconstant trajectory approaches a periodic orbit.  This
-    measures that orbit: the source reports a minimum radius of at least ``0.84``
-    and a period of ``7.58`` relaxation time units for this control.  The values
-    are numerical, not proved.
+    source and every nonconstant trajectory approaches a periodic orbit.  The
+    source reports a minimum radius of at least ``0.84`` and a period of
+    ``7.58`` relaxation time units for this control.  This function measures
+    the orbit with classical RK4 and is a measurement, not a proof.
+
+    After discarding ``skip`` steps, the least and greatest radius are read at
+    every integration step.  The period is the mean interval between
+    successive upward crossings of the positive ``x`` axis, each located at the
+    root of the cubic Hermite interpolant of ``y`` over the step that brackets
+    it, so the estimate is not quantised to the step or to a sample stride.
+    ``period_spread`` is the range of the individual intervals, which exposes an
+    unconverged transient.  :func:`two_node_relaxation_cycle` computes the same
+    orbit by a route that shares no integration code, and the registry compares
+    the two.  The field is only piecewise smooth, so RK4 loses its fourth order
+    at the switching lines; the defaults put the measured period and radii
+    within about ``1e-8`` of that route.
 
     The synchronous clipped map is a different object; :func:`two_node_sync_orbit`
     and :func:`two_node_orbit_min_radius` measure that one.
     """
-    samples, sample_dt = two_node_relaxation_trajectory(start=start, dt=dt, steps=steps, skip=skip)
-    radii = [math.hypot(a, b) for a, b in samples]
-    anchor = samples[0]
-    # Skip one relaxation time unit before looking for the first return, so the
-    # search reports the fundamental period rather than a later multiple of it.
-    warmup = min(max(1, int(1.0 / sample_dt)), len(samples) - 1)
-    period = float("nan")
-    for index in range(warmup, len(samples)):
-        a, b = samples[index]
-        if math.hypot(a - anchor[0], b - anchor[1]) < 1e-3:
-            period = float(index * sample_dt)
-            break
+    _validate_relaxation(dt, steps, skip)
+    least, greatest = math.inf, 0.0
+    crossings: list[float] = []
+    previous: tuple[float, float] | None = None
+    for index, state in enumerate(_relaxation_states(start, dt, steps)):
+        if index < skip:
+            continue
+        radius = math.hypot(*state)
+        least, greatest = min(least, radius), max(greatest, radius)
+        if previous is not None and previous[1] < 0.0 <= state[1] and previous[0] > 0.0 < state[0]:
+            crossings.append(
+                _hermite_root(
+                    (index - 1) * dt, index * dt, previous[1], state[1],
+                    _relaxation_field(*previous)[1], _relaxation_field(*state)[1],
+                )
+            )
+        previous = state
+    intervals = [later - earlier for earlier, later in zip(crossings, crossings[1:])]
+    if not intervals:
+        raise ValueError("the integration window holds fewer than two section crossings")
     return {
-        "min_radius": min(radii),
-        "max_radius": max(radii),
-        "period": period,
+        "min_radius": least,
+        "max_radius": greatest,
+        "period": sum(intervals) / len(intervals),
+        "period_spread": max(intervals) - min(intervals),
+        "section_crossings": len(crossings),
+    }
+
+
+# The closed-form route.  Each clipping regime of the relaxation is an affine
+# system z' = M z + c whose flow has a closed form, so the orbit can be followed
+# from switching line to switching line without a time-stepping integrator.
+
+
+def _relaxation_regime(x: float, y: float) -> tuple[int, int]:
+    """The clipping state of each coordinate: ``-1`` or ``1`` if clipped, else ``0``."""
+
+    def side(value: float) -> int:
+        return 1 if value > 1.0 else (-1 if value < -1.0 else 0)
+
+    return side(2.0 * x - 2.0 * y), side(2.0 * x + 2.0 * y)
+
+
+def _regime_constraints(regime: tuple[int, int], x: float, y: float) -> tuple[float, ...]:
+    """Slacks that are nonnegative exactly while ``(x, y)`` stays in ``regime``."""
+    slacks: list[float] = []
+    for sign, linear in zip(regime, (2.0 * x - 2.0 * y, 2.0 * x + 2.0 * y)):
+        if sign == 0:
+            slacks.extend((1.0 - linear, 1.0 + linear))
+        else:
+            slacks.append(sign * linear - 1.0)
+    return tuple(slacks)
+
+
+def _regime_flow(
+    regime: tuple[int, int], start: tuple[float, float], time: float
+) -> tuple[float, float]:
+    """The exact flow of the affine system of one clipping regime.
+
+    A free first coordinate contributes the row ``(1, -2)`` and a free second
+    one the row ``(2, 1)``; a clipped coordinate contributes ``-e_i`` and the
+    constant ``sign_i``.  For a 2 x 2 matrix with half-trace ``tau`` and
+    ``w^2 = tau^2 - det``, ``exp(M t) = e^{tau t} (C(t) I + S(t) (M - tau I))``
+    with ``C, S = cosh(w t), sinh(w t) / w``, their trigonometric forms when
+    ``w^2 < 0`` and ``1, t`` when ``w = 0``.
+    """
+    s1, s2 = regime
+    a, b = (-1.0, 0.0) if s1 else (1.0, -2.0)
+    c, d = (0.0, -1.0) if s2 else (2.0, 1.0)
+    shift = (float(s1), float(s2))
+    determinant = a * d - b * c
+    rest = (
+        -(d * shift[0] - b * shift[1]) / determinant,
+        -(a * shift[1] - c * shift[0]) / determinant,
+    )
+    u = (start[0] - rest[0], start[1] - rest[1])
+    tau = 0.5 * (a + d)
+    w_squared = tau * tau - determinant
+    if w_squared > 0.0:
+        w = math.sqrt(w_squared)
+        cosine, sine = math.cosh(w * time), math.sinh(w * time) / w
+    elif w_squared < 0.0:
+        w = math.sqrt(-w_squared)
+        cosine, sine = math.cos(w * time), math.sin(w * time) / w
+    else:
+        cosine, sine = 1.0, time
+    growth = math.exp(tau * time)
+    return (
+        rest[0] + growth * (cosine * u[0] + sine * ((a - tau) * u[0] + b * u[1])),
+        rest[1] + growth * (cosine * u[1] + sine * (c * u[0] + (d - tau) * u[1])),
+    )
+
+
+#: The four half-axes in counter-clockwise order, each as the coordinate that
+#: changes sign on arrival and the sign of the other coordinate there.
+_RELAXATION_HALF_AXES: tuple[tuple[int, int, int], ...] = (
+    (0, 1, -1),  # positive y axis: x falls through zero with y > 0
+    (1, -1, -1),  # negative x axis: y falls through zero with x < 0
+    (0, -1, 1),  # negative y axis: x rises through zero with y < 0
+    (1, 1, 1),  # positive x axis: y rises through zero with x > 0
+)
+
+
+def _relaxation_quarter(
+    start: tuple[float, float], target: tuple[int, int, int], *, scan: float
+) -> tuple[tuple[float, float], float, float, float]:
+    """Follow the exact flow from ``start`` to the next half-axis ``target``.
+
+    Returns the arrival point, the elapsed time and the least and greatest
+    radius on the way.  Within a regime the flow is sampled every ``scan``
+    time units for a sign change of a slack or of the section coordinate, the
+    event is bisected to machine precision on the closed form, and the next
+    regime is read a short step along the field from the switching point.
+    """
+    crossing, other_sign, direction = target
+    point = start
+    elapsed = 0.0
+    least = greatest = math.hypot(*start)
+    for _ in range(64):
+        field = _relaxation_field(*point)
+        regime = _relaxation_regime(point[0] + 1e-9 * field[0], point[1] + 1e-9 * field[1])
+
+        def arrived(p: tuple[float, float]) -> bool:
+            return direction * p[crossing] >= 0.0 and other_sign * p[1 - crossing] > 0.0
+
+        def left(p: tuple[float, float]) -> bool:
+            return min(_regime_constraints(regime, *p)) < 0.0
+
+        time = 0.0
+        while True:
+            later = _regime_flow(regime, point, time + scan)
+            if arrived(later) or left(later):
+                break
+            time += scan
+            if time > 50.0:  # pragma: no cover - the orbit switches within one period
+                raise AssertionError("the closed-form flow left no regime")
+        low, high = time, time + scan
+        for _ in range(200):
+            middle = 0.5 * (low + high)
+            probe = _regime_flow(regime, point, middle)
+            if arrived(probe) or left(probe):
+                high = middle
+            else:
+                low = middle
+            if high - low <= 1e-15 * max(1.0, high):
+                break
+        # The radius is smooth on the arc, so a golden-section search on a
+        # bracket from a dense grid locates its least and greatest values.
+        for sign in (1.0, -1.0):
+            grid = [high * k / 64 for k in range(65)]
+            best = min(range(65), key=lambda k: sign * math.hypot(*_regime_flow(regime, point, grid[k])))
+            a, b = grid[max(0, best - 1)], grid[min(64, best + 1)]
+            ratio = (math.sqrt(5.0) - 1.0) / 2.0
+            for _ in range(120):
+                inner_a, inner_b = b - ratio * (b - a), a + ratio * (b - a)
+                if sign * math.hypot(*_regime_flow(regime, point, inner_a)) < sign * math.hypot(
+                    *_regime_flow(regime, point, inner_b)
+                ):
+                    b = inner_b
+                else:
+                    a = inner_a
+            radius = math.hypot(*_regime_flow(regime, point, 0.5 * (a + b)))
+            least, greatest = (min(least, radius), greatest) if sign > 0 else (least, max(greatest, radius))
+        point = _regime_flow(regime, point, high)
+        elapsed += high
+        if arrived(point):
+            snapped = list(point)
+            snapped[crossing] = 0.0
+            return (snapped[0], snapped[1]), elapsed, least, greatest
+    raise AssertionError("the closed-form flow switched regimes too often")  # pragma: no cover
+
+
+def _relaxation_turn(radius: float, *, scan: float) -> dict[str, object]:
+    """One counter-clockwise turn of the exact flow from ``(radius, 0)``."""
+    point = (radius, 0.0)
+    times: list[float] = []
+    least, greatest = math.inf, 0.0
+    for target in _RELAXATION_HALF_AXES:
+        point, time, low, high = _relaxation_quarter(point, target, scan=scan)
+        times.append(time)
+        least, greatest = min(least, low), max(greatest, high)
+    return {"radius": point[0], "times": tuple(times), "min_radius": least, "max_radius": greatest}
+
+
+def two_node_relaxation_cycle(*, scan: float = 1e-3) -> dict[str, object]:
+    """The relaxation limit cycle by exact piecewise-affine flow, without RK4.
+
+    Each clipping regime of ``xdot = R(x) - x`` is affine, so its flow is a
+    closed-form matrix exponential and the orbit can be followed from one
+    switching line to the next, with each switching time bisected on the closed
+    form.  The full-turn return map of the positive ``x`` axis is solved for
+    its fixed point by the secant method; the period is the return time there,
+    and the least and greatest radii are refined by golden-section search on
+    each arc.  The field commutes with the quarter turn ``(x, y) -> (-y, x)``,
+    so the four quarter times of the cycle agree; ``quarter_time_spread``
+    reports how closely, as a check rather than an assumption.  The slope of
+    the return map at the fixed point is its Floquet multiplier, which sets how
+    fast a measured transient decays.
+
+    Nothing here shares code with :func:`two_node_relaxation_orbit` except the
+    clipped field, which picks the regime entered at a switching point.
+    """
+    if not (math.isfinite(scan) and 0.0 < scan <= 0.01):
+        raise ValueError("the event scan step must lie in (0, 0.01]")
+
+    def residual(radius: float) -> float:
+        return float(_relaxation_turn(radius, scan=scan)["radius"]) - radius
+
+    previous, current = 0.8, 0.9
+    f_previous, f_current = residual(previous), residual(current)
+    for _ in range(60):
+        if f_current == f_previous:
+            break
+        previous, current = current, current - f_current * (current - previous) / (f_current - f_previous)
+        f_previous, f_current = f_current, residual(current)
+        if abs(f_current) < 1e-14:
+            break
+    turn = _relaxation_turn(current, scan=scan)
+    times = turn["times"]
+    step = 1e-6
+    slope = (
+        float(_relaxation_turn(current + step, scan=scan)["radius"])
+        - float(_relaxation_turn(current - step, scan=scan)["radius"])
+    ) / (2.0 * step)
+    return {
+        "section_radius": current,
+        "closure_residual": abs(float(turn["radius"]) - current),
+        "period": sum(times),  # type: ignore[arg-type]
+        "quarter_time_spread": max(times) - min(times),  # type: ignore[arg-type]
+        "min_radius": turn["min_radius"],
+        "max_radius": turn["max_radius"],
+        "return_map_slope": slope,
     }
 
 
@@ -819,6 +1311,68 @@ def lyapunov_form(
     return {"P": p, "Q": q, "H": np.linalg.inv(p)}
 
 
+def lyapunov_form_exact(
+    matrix: Sequence[Sequence[Fraction | int]],
+    *,
+    gamma: Sequence[Sequence[Fraction | int]] | None = None,
+) -> dict[str, ExactMatrix]:
+    """Solve ``A P + P A^T = -2 Gamma`` over the rationals; return ``P`` and ``Q``.
+
+    The unknowns are the entries ``p_ij``, ``i <= j``, of the symmetric ``P``,
+    one linear equation per entry ``i <= j`` of the matrix identity, and the
+    system is solved by exact Gauss-Jordan elimination.  ``Q`` is
+    ``(A P - P A^T) / 2``.  This shares no code with :func:`lyapunov_form`,
+    which solves the Kronecker system in floating point.
+    """
+    a = [[Fraction(value) for value in row] for row in matrix]
+    size = len(a)
+    if size == 0 or any(len(row) != size for row in a):
+        raise ValueError("A must be square")
+    g = (
+        [[Fraction(int(i == j)) for j in range(size)] for i in range(size)]
+        if gamma is None
+        else [[Fraction(value) for value in row] for row in gamma]
+    )
+    if len(g) != size or any(len(row) != size for row in g):
+        raise ValueError("Gamma must match A")
+    unknowns = [(i, j) for i in range(size) for j in range(i, size)]
+    column = {pair: index for index, pair in enumerate(unknowns)}
+
+    def slot(i: int, j: int) -> int:
+        return column[(i, j) if i <= j else (j, i)]
+
+    rows: list[list[Fraction]] = []
+    for i, j in unknowns:
+        row = [Fraction(0)] * (len(unknowns) + 1)
+        for m in range(size):
+            row[slot(m, j)] += a[i][m]  # (A P)_ij
+            row[slot(i, m)] += a[j][m]  # (P A^T)_ij
+        row[-1] = -2 * g[i][j]
+        rows.append(row)
+    for pivot_column in range(len(unknowns)):
+        pivot = next(
+            (r for r in range(pivot_column, len(rows)) if rows[r][pivot_column] != 0), None
+        )
+        if pivot is None:
+            raise ValueError("the Lyapunov equation has no unique solution for this A")
+        rows[pivot_column], rows[pivot] = rows[pivot], rows[pivot_column]
+        lead = rows[pivot_column][pivot_column]
+        rows[pivot_column] = [value / lead for value in rows[pivot_column]]
+        for r in range(len(rows)):
+            if r != pivot_column and rows[r][pivot_column] != 0:
+                factor = rows[r][pivot_column]
+                rows[r] = [x - factor * y for x, y in zip(rows[r], rows[pivot_column])]
+    p = [[rows[slot(i, j)][-1] for j in range(size)] for i in range(size)]
+    ap = [[sum((a[i][m] * p[m][j] for m in range(size)), Fraction(0)) for j in range(size)] for i in range(size)]
+    q = tuple(tuple((ap[i][j] - ap[j][i]) / 2 for j in range(size)) for i in range(size))
+    return {"P": tuple(tuple(row) for row in p), "Q": q}
+
+
+#: Proposition 10's displayed ``3 P`` and ``3 Q`` for the three-node control.
+D_STABILITY_SOURCE_P = ((11, 4, -8), (4, 5, -2), (-8, -2, 9))
+D_STABILITY_SOURCE_Q = ((0, 6, 4), (-6, 0, 13), (-4, -13, 0))
+
+
 def d_stability_free_energy_form() -> dict[str, object]:
     """Proposition 10's displayed ``P`` and ``Q`` for the three-node control.
 
@@ -827,13 +1381,22 @@ def d_stability_free_energy_form() -> dict[str, object]:
     ``11/3``, ``13/3`` and ``115/27``, and
     ``Q = (1/3)[[0, 6, 4], [-6, 0, 13], [-4, -13, 0]]``.  The scaled matrix
     ``D_4 A`` is unstable and admits no such form at all.
+
+    ``P``, ``Q``, the minors and the determinant are computed twice: in
+    floating point from the Kronecker solve, and exactly by
+    :func:`lyapunov_form_exact` with minors by cofactor expansion.
     """
     form = lyapunov_form(D_STABILITY_A)
     residual = float(
         np.linalg.norm(D_STABILITY_A @ form["P"] + form["P"] @ D_STABILITY_A.T + 2.0 * np.eye(3))
     )
-    expected_p = np.array([[11.0, 4.0, -8.0], [4.0, 5.0, -2.0], [-8.0, -2.0, 9.0]]) / 3.0
-    expected_q = np.array([[0.0, 6.0, 4.0], [-6.0, 0.0, 13.0], [-4.0, -13.0, 0.0]]) / 3.0
+    expected_p = np.array(D_STABILITY_SOURCE_P, dtype=float) / 3.0
+    expected_q = np.array(D_STABILITY_SOURCE_Q, dtype=float) / 3.0
+    exact = lyapunov_form_exact(d_stability_exact_matrix(1))
+    exact_p, exact_q = exact["P"], exact["Q"]
+    exact_minors = tuple(
+        _exact_determinant([row[:size] for row in exact_p[:size]]) for size in range(1, 4)
+    )
     return {
         "P": form["P"],
         "Q": form["Q"],
@@ -846,6 +1409,14 @@ def d_stability_free_energy_form() -> dict[str, object]:
         "determinant": float(np.linalg.det(form["P"])),
         "Q_is_antisymmetric": bool(np.allclose(form["Q"], -form["Q"].T, atol=1e-12)),
         "scaled_is_unstable": d_stability_unstable(4.0),
+        "exact_P": exact_p,
+        "exact_Q": exact_q,
+        "exact_P_matches_source": exact_p
+        == tuple(tuple(Fraction(value, 3) for value in row) for row in D_STABILITY_SOURCE_P),
+        "exact_Q_matches_source": exact_q
+        == tuple(tuple(Fraction(value, 3) for value in row) for row in D_STABILITY_SOURCE_Q),
+        "exact_leading_minors": exact_minors,
+        "exact_determinant": exact_minors[-1],
     }
 
 
@@ -911,6 +1482,19 @@ def equilibrium_propagation_identity(
     exact = theta - target
     closed_form = exact / (1.0 + nudge)
     relaxed = (energy_derivative(settle(nudge)) - energy_derivative(settle(0.0))) / nudge
+
+    # The same contrast in exact rationals, with each settled state found by a
+    # Newton step on the stationarity condition, which is exact for this
+    # quadratic total energy, rather than read off the stationary branch.
+    def newton_settle(beta: Fraction) -> Fraction:
+        theta_q, target_q = Fraction(theta), Fraction(target)
+        slope = (0 - theta_q) + beta * (0 - target_q)  # dF/dx at x = 0
+        return -slope / (1 + beta)  # d2F/dx2 = 1 + beta
+
+    rational_nudge = Fraction(nudge)
+    exact_contrast = (
+        -(newton_settle(rational_nudge) - Fraction(theta)) + (newton_settle(Fraction(0)) - Fraction(theta))
+    ) / rational_nudge
     return {
         "closed_form_contrast": closed_form,
         "relaxed_contrast": relaxed,
@@ -918,6 +1502,8 @@ def equilibrium_propagation_identity(
         "closed_form_error": abs(closed_form - relaxed),
         "distance_to_gradient": abs(exact - closed_form),
         "expected_distance_to_gradient": abs(exact) * nudge / (1.0 + nudge),
+        "exact_contrast_matches_closed_form": exact_contrast
+        == (Fraction(theta) - Fraction(target)) / (1 + rational_nudge),
     }
 
 
@@ -988,10 +1574,37 @@ def replicator_asymmetric_control(points: int = 25, seed: int = 7) -> dict[str, 
         gradient = 0.5 * (payoff + payoff.T) @ state
         return bool(np.allclose(field, mobility @ gradient, atol=1e-12))
 
+    def is_gradient_exact(payoff: np.ndarray, state: tuple[Fraction, ...]) -> bool:
+        a = [[Fraction(int(value)) for value in row] for row in payoff.tolist()]
+        image = [sum((a[i][j] * state[j] for j in range(3)), Fraction(0)) for i in range(3)]
+        mean = sum((state[i] * image[i] for i in range(3)), Fraction(0))
+        field = [state[i] * (image[i] - mean) for i in range(3)]
+        gradient = [
+            sum(((a[i][j] + a[j][i]) / 2 * state[j] for j in range(3)), Fraction(0)) for i in range(3)
+        ]
+        flow = [
+            state[i] * gradient[i] - state[i] * sum((state[j] * gradient[j] for j in range(3)), Fraction(0))
+            for i in range(3)
+        ]
+        return field == flow
+
+    # Exact interior points, in rationals: the identity and its failure are
+    # decided without a tolerance.
+    rational = (
+        (Fraction(1, 3), Fraction(1, 3), Fraction(1, 3)),
+        (Fraction(1, 2), Fraction(3, 10), Fraction(1, 5)),
+        (Fraction(1, 7), Fraction(2, 7), Fraction(4, 7)),
+        (Fraction(5, 8), Fraction(1, 4), Fraction(1, 8)),
+    )
     return {
         "symmetric_points": points,
         "symmetric_all_gradient": all(is_gradient(symmetric, state) for state in states),
         "asymmetric_not_gradient": not any(is_gradient(asymmetric, state) for state in states),
+        "exact_points": len(rational),
+        "exact_symmetric_all_gradient": all(is_gradient_exact(symmetric, state) for state in rational),
+        "exact_asymmetric_not_gradient": not any(
+            is_gradient_exact(asymmetric, state) for state in rational
+        ),
     }
 
 
