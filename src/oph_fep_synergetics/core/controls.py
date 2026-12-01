@@ -9,9 +9,9 @@ bridge that cannot survive them is not a bridge.
 
 The controls fall into nine groups:
 
-1. **Descent versus drift** -- the native repair law strictly lowers the
+1. **Descent versus drift** -- native repair strictly lowers the
    quadratic energy on broken seams, but admits zero-descent moves at
-   mismatch one.  This is OPH's PR-01 obstruction, not a defect of this code.
+   mismatch one.  This bears on OPH's premise PR-01, not on this code.
 2. **Law under-determination** -- compatible states do not select a law;
    D-stability and the solenoidal family exhibit the freedom.
 3. **State sufficiency** -- a projection that drops a record fails the
@@ -22,7 +22,7 @@ The controls fall into nine groups:
 5. **Existence without reachability** -- the clipped two-node map has exactly one
    equilibrium and a periodic orbit; the relaxation orbit's minimum radius and
    period are reported numerically, not proved.
-6. **Carrier invariants of the native law** -- the transition multiplicities of
+6. **Carrier invariants of native repair** -- the transition multiplicities of
    the seventy-eight-state shell.
 7. **Four-cycle local minimum** -- the local minimum of an independently defined
    discrepancy is not a shell object, but it is a control.
@@ -100,9 +100,9 @@ def mismatch_one_moves(
     a: int,
     b: int,
 ) -> tuple[RepairStep, RepairStep]:
-    """The two outcomes of the native law at mismatch one, for coins ``0`` and ``1``.
+    """The two outcomes of the native seam event at mismatch one, for coins ``0`` and ``1``.
 
-    At ``|d| = 1`` the law either moves the odd unit (``|j| = 1``) or waits
+    At ``|d| = 1`` the event either moves the odd unit (``|j| = 1``) or waits
     (``j = 0``), and the fair coin decides which.  Neither outcome changes the
     quadratic energy, because ``(d^2 - (|d| mod 2)) / 4`` vanishes at
     ``|d| = 1``.  This pair is the executable content of the "waits or swaps at
@@ -1102,7 +1102,7 @@ def two_node_relaxation_cycle(*, scan: float = 1e-3) -> dict[str, object]:
 
 
 # ---------------------------------------------------------------------------
-# 6. Carrier invariants of the native law
+# 6. Carrier invariants of native repair
 # ---------------------------------------------------------------------------
 
 
@@ -1155,9 +1155,10 @@ def native_transition_probabilities(
     One attempt draws one of the thirty seams uniformly and a fair coin: sixty
     equally likely draws, so a target reached by ``m`` of them has probability
     ``m / 60``.  The probability space is the set of draws and the only
-    conditioning is on the start configuration.  This is the state kernel
-    stated in OPH's ``model/common_source/NATIVE_FIELDS.md`` at the pinned
-    revision.
+    conditioning is on the start configuration.  On the binary shell this is
+    the kernel of OPH's Mamenas-Visser native flight at transposition rate one
+    half (``exact_law``, cited in ``data/sources.json``), whose test keeps two
+    adjacent markers in place with probability ``13/15``.
 
     From ``(1, 1, 0, ..., 0)``, whose two units share a seam, the law stays put
     with probability ``52/60 = 13/15`` and reaches each of eight neighbouring
@@ -1174,8 +1175,8 @@ def native_transition_probabilities(
     return {target: Fraction(count, draws) for target, count in counts.items()}
 
 
-#: The two seams of OPH's two-event observer, ``E`` and ``F`` in
-#: ``model/observer/native.py`` at the pinned revision.
+#: The two seams of OPH's two-event observer, as the OPH book describes it
+#: (chapter 19, cited in ``data/sources.json``).
 FEEDBACK_FIRST_SEAM: tuple[int, int] = (0, 1)
 FEEDBACK_SECOND_SEAM: tuple[int, int] = (0, 5)
 
@@ -1183,8 +1184,9 @@ FEEDBACK_SECOND_SEAM: tuple[int, int] = (0, 5)
 def record_feedback_occupation() -> dict[str, object]:
     """Port-zero occupation of OPH's two-event record-controlled observer.
 
-    The protocol is the one in OPH's ``model/observer/native.py`` at the pinned
-    revision.  The source is uniform over the 66 binary configurations.  Event one repairs the seam
+    The protocol is the one the OPH book and 'Agreement and Surprise' state;
+    this function enumerates it under native repair.  The source is uniform
+    over the 66 binary configurations.  Event one repairs the seam
     ``(0, 1)`` with a fair coin and records the signed current.  The selector
     reads that record and nothing else: event two repairs ``(0, 5)`` when the
     first current is positive and ``(0, 1)`` otherwise, again with a fair coin.
@@ -1716,7 +1718,7 @@ def repair_conditioning_census() -> dict[str, object]:
     """Every native repair on the binary shell against exact conditioning.
 
     For each of the 66 binary configurations and each oriented seam, the law of
-    the repair (route one, from the integer rule) is compared with the uniform
+    the repair (route one, from the native seam event) is compared with the uniform
     binary reference conditioned on the repair's datum (route two, from the
     reference and the datum alone).  They agree in all 3960 cases.  A seam that
     holds one unit has a fibre of two configurations and the repair resamples

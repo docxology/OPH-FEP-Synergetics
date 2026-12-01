@@ -51,8 +51,9 @@ or manuscript sources and regenerate them with `scripts/render_docs.py`.
    identifier (file, line, symbol), reimplement the behaviour, and do not paste
    text or data.
 6. **Derive, do not transcribe, where a derivation is possible.** The carrier
-   adjacency is derived from OPH's `ORIENTED_BASE_FACES` and the derivation is
-   asserted: the 20 triangles of the derived graph must be exactly those faces.
+   adjacency is derived from OPH's `ORIENTED_FACES` and the derivation is
+   asserted: the 20 triangles of the derived graph must be exactly those faces,
+   and its seams must be exactly OPH's `CELL_SEAMS`.
    Prefer this pattern whenever a source table can be checked against its own
    consequences.
 7. **Report a moved pin as moved, not as a failure.** A pin is a point-in-time
@@ -92,7 +93,9 @@ or manuscript sources and regenerate them with `scripts/render_docs.py`.
     A literal such as `"integral": False` is not evidence.
 15. **Say which object a word names.** OPH's load shell fixes total load. The
     lattice coordination shell fixes the cuboctahedral gauge. The carrier
-    Laplacian determines the mean repair update. The native repair energy is
+    Laplacian determines the mean repair update. OPH's native seam event is the
+    integer update of one seam; native repair applies it at a uniformly chosen
+    seam with a fair coin. The native repair energy is
     half the sum of squared port loads. The proper Gaussian model places its
     conditional dependencies on the seams. Use the relevant term in every
     claim and caption.

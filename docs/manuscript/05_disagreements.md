@@ -7,17 +7,21 @@ and shared counts from geometric identity.
 
 ## The ungated native relation admits cycles {#sec:pr01}
 
-At the pinned revision, OPH's PR-01 distinguishes its native seam rule from the
-integer and transactional contracts that carry its consensus theorems [@oph]. In the Lean
-library, `demoCarrier_not_confluent` and `demoCarrier_terminates` concern a
-separate Boolean copy-repair example. The native rule instead fails termination
+OPH's premise PR-01 asks for a confluent terminating repair contract, and OPH
+scores it separately for each candidate law. For the contrast-memory reference
+law, whose classical event is the native seam event, strict writes lower the
+squared load while overlaps and the termination of accepted transactions remain
+open [@oph]. In the Lean library, `confluence_of_commuting_enabled_moves` derives
+confluence from site updates that commute whenever both fire, and
+`demoCarrier_not_confluent` and `demoCarrier_terminates` concern a separate
+Boolean copy-repair example. Native repair instead fails termination
 on the carrier's total-load-two shell. At mismatch one a native attempt waits or
 swaps the odd unit; the swap changes the state at constant load energy
 [@mueller2026agreement, sec. 6.2]. Registered as `pr01-obstruction`.
 
 ::: {#prop:census .proposition}
 Over the {{SHELL_TOTAL_TWO}} configurations of $\Sigma_2$, the
-{{CARRIER_SEAMS}} seams and the two coins, the native rule has
+{{CARRIER_SEAMS}} seams and the two coins, native repair has
 {{SHELL_TRANSITIONS}} transitions. Of these, {{SHELL_STRICT_DESCENT}} strictly
 lower [@eq:energy], {{SHELL_ZERO_DESCENT}} leave it unchanged, and
 {{SHELL_NOOP}} leave the configuration unchanged. The state-changing
@@ -41,10 +45,13 @@ is a uniform seam and a fair coin. The configuration stays where it is with
 probability {{PR01_STAY_PROBABILITY}} and moves to each of {{PR01_HOP_TARGETS}}
 neighbouring configurations with probability {{PR01_HOP_PROBABILITY}}, and every
 draw leaves [@eq:energy] unchanged. Two transitions with the same energy decrease
-differ in surprisal, so no coefficient converts the path surprisal of the native
-law into its energy decrease. OPH's model at the pinned revision states the
-kernel and both values [@oph]; the probe enumerates the draws and checks the result against a count of
-the seams that meet exactly one of the two occupied ports.
+differ in surprisal, so no coefficient converts the path surprisal of native
+repair into its energy decrease. OPH runs the same binary kernel as its
+Mamenas–Visser native flight, which holds the marker word or transposes the
+endpoints of a uniformly chosen seam with equal probability, and its test
+asserts the stay probability from two adjacent markers [@oph]. The probe enumerates the draws and checks the
+result against a count of the seams that meet exactly one of the two occupied
+ports.
 
 ![The descent census and a mismatch-one excursion. Left: the
 {{SHELL_TRANSITIONS}} transitions of the shell, partitioned into
@@ -297,8 +304,10 @@ schedule path has to name the schedule [@mueller2026agreement].
 [@fig:schedule] shows how the trajectories separate before converging. Registered as
 `mediator-obstruction`, with `reduction-criterion` and `schedule-path` beside it.
 
-At the pinned revision, OPH's executable observer runs the reduction test on
-the native law itself [@oph; @mueller2026agreement]. The source is uniform over the binary
+The same reduction test applies to native repair itself, through the two-event
+observer that the OPH book and *Agreement and Surprise* describe
+[@oph, book chapter 19; @mueller2026agreement]. No OPH code runs this observer;
+the probe's enumeration is the evidence. The source is uniform over the binary
 configurations. The observer repairs one seam, records the signed current, and
 chooses its second seam from that record alone. Over {{FEEDBACK_PATHS}} equally
 weighted paths the final occupation of port zero is

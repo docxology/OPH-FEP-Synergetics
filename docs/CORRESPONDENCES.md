@@ -15,22 +15,22 @@ diagnostics below `1e-9` in magnitude are reported as such.
 
 | pair | kind | status | entry | claim |
 | --- | --- | --- | --- | --- |
-| synergetics-oph | isomorphism | exact | `carrier-port-chart` | OPH's twelve-port carrier has twelve ports, thirty seams and twenty faces, is five-regular, and its port chart is the one OPH declares. |
+| synergetics-oph | isomorphism | exact | `carrier-port-chart` | OPH's twelve-port carrier has twelve ports, thirty seams and twenty faces and is five-regular. The port chart derived from OPH's oriented faces has exactly the seams of OPH's own seam table, and its graph triangles are exactly those faces. |
 | oph-fep | isomorphism | exact | `spectral-gap` | The carrier Laplacian L = 5I - A defines the seam-disagreement energy and the mean port-load operator I - L / 60. In the Gaussian reading, L is an intrinsic precision and is positive definite on the zero-sum subspace. Its first positive eigenvalue is 5 - sqrt(5). The mean port-load operator has gap (5 - sqrt(5)) / 60 under uniform seam sampling and a fair coin. |
-| oph-fep | isomorphism | exact | `shell-counts` | The total-two load shell contains 78 configurations, of which 66 are binary. Enumeration agrees with C(13, 2) = 78 by stars and bars and C(12, 2) = 66 by choice of occupied ports. These states define the native-rule transition census and its binary conditioning subset. |
-| oph-fep | isomorphism | exact | `native-repair-law` | The native seam law conserves total load on every transition and lowers the quadratic energy by exactly (d^2 - (|d| mod 2)) / 4. |
+| oph-fep | isomorphism | exact | `shell-counts` | The total-two load shell contains 78 configurations, of which 66 are binary. Enumeration agrees with C(13, 2) = 78 by stars and bars and C(12, 2) = 66 by choice of occupied ports. These states define the native-repair transition census and its binary conditioning subset. |
+| oph-fep | isomorphism | exact | `native-repair-law` | The native seam event conserves total load on every transition and lowers the quadratic energy by exactly (d^2 - (|d| mod 2)) / 4. Moving the integer current across the mismatch and splitting the seam total as OPH writes the event give the same loads on all transitions. |
 | oph-fep | isomorphism | exact-on-domain | `variational-equivalence` | On the carrier with a proper Gaussian record prior, harmonic extension, a separate KKT constrained solve and predictive-coding flow agree with the posterior interior mean. The variational free energy computed from the normalised joint density equals record surprisal at the posterior. With a nonquadratic asymmetric seam the energy minimiser and posterior mean separate. |
 | oph-fep | isomorphism | exact-on-domain | `free-energy-dictionary` | On the carrier with a Gaussian record prior, the update residual bounds Bayesian surprise through the extreme interior eigenvalues. The energy drop at fixed new records and the divergence between successive Gaussian posteriors both equal the residual quadratic. The normalised variation of record surprisal uses the Schur complement plus the record prior precision. |
 | oph-fep | isomorphism | exact | `sheaf-agreement` | Patch agreement is the global-section condition of a cellular sheaf over the carrier complex, and the sheaf Laplacian is the carrier Laplacian. |
-| oph-fep | isomorphism | exact | `certificate-species` | The native law's sharp certificate is a spectral gap: the mean repair operator is symmetric, nonnegative and doubly stochastic by construction from the five-regular Laplacian, with second eigenvalue 1 - (5 - sqrt(5)) / 60, and its induced infinity norm is exactly one, so no sup-norm contraction certifies it. |
+| oph-fep | isomorphism | exact | `certificate-species` | Native repair's sharp certificate is a spectral gap: the mean repair operator is symmetric, nonnegative and doubly stochastic by construction from the five-regular Laplacian, with second eigenvalue 1 - (5 - sqrt(5)) / 60, and its induced infinity norm is exactly one, so no sup-norm contraction certifies it. |
 | oph-fep | isomorphism | exact | `tree-number` | The grounded carrier Laplacian has determinant 5184000, the number of spanning trees by Kirchhoff's matrix-tree theorem. The product of the nonzero Laplacian eigenvalues divided by 12 gives the same count. The grounded Gaussian integral is proportional to the inverse square root of this determinant. |
 | oph-fep | isomorphism | exact | `gmrf-independence` | The proper Gaussian with precision L + I/n has the carrier's seam graph as its conditional-dependence graph. Each port's blanket has five neighbours and each seam's precision entry is minus one. Separately, the variance of a port's deviation from the mean in the centered intrinsic field is 7/36, the diagonal of L^+. |
 | oph-fep | isomorphism | exact | `sheaf-cohomology` | For the carrier's scalar sheaf, dim H^0 = 1 counts the constant global sections and dim H^1 = 19 gives the dimension of the space of seam assignments modulo coboundaries. The alternating sum is 12 - 30. The twenty face boundaries span the cycle space, so the triangulated surface has Betti numbers (1, 0, 1) and Euler characteristic 2. OPH's oriented faces sum to a fundamental cycle. |
 | synergetics-oph | isomorphism | exact | `icosahedral-symmetry` | The carrier's automorphism group has order 120 and acts transitively on the twelve ports, thirty seams and twenty faces. Its action on the oriented source faces distinguishes sixty rotations from sixty orientation-reversing symmetries. |
 | synergetics-oph | isomorphism | exact | `eigenspace-irreducibility` | The carrier Laplacian has four eigenspaces of dimensions 1, 3, 5 and 3, corresponding to the eigenvalues 0, 5 - sqrt(5), 6 and 5 + sqrt(5). These spaces are the irreducible components of the carrier's multiplicity-free permutation representation. Any symmetric operator invariant under the group acts as a scalar on each component. Those scalars can coincide, in which case the corresponding eigenspaces combine. |
-| synergetics-oph | isomorphism | exact | `law-equivariance` | The native repair law is equivariant transition by transition: for all 120 automorphisms, all 78 total-two configurations, both orientations of all thirty seams and both coins, repairing the relabelled configuration on the relabelled seam gives the relabelled result, so the multiset of strict, zero and no-op outcomes is a group invariant, with four configuration orbits and three distinct outcome multisets. |
+| synergetics-oph | isomorphism | exact | `law-equivariance` | The native seam event is equivariant transition by transition: for all 120 automorphisms, all 78 total-two configurations, both orientations of all thirty seams and both coins, repairing the relabelled configuration on the relabelled seam gives the relabelled result, so the multiset of strict, zero and no-op outcomes is a group invariant, with four configuration orbits and three distinct outcome multisets. |
 | fep-synergetics | isomorphism | exact | `kl-lattice-metric` | Equal-covariance Gaussian KL is half the squared Mahalanobis distance. At unit covariance in the integer quadray embedding, the IVM's first shell is at squared distance eight, giving four nats of divergence. Displacements k m along a neighbour direction have squared norm 8 k^2 and divergence 4 k^2. The calculation compares endpoints under the chosen covariance. |
-| oph-fep | disagreement | obstructed | `pr01-obstruction` | On the total-load-two shell the ungated native rule is confluent but does not terminate: mismatch-one moves preserve load energy. Gating at broken seams terminates but does not give unique normal forms. |
+| oph-fep | disagreement | obstructed | `pr01-obstruction` | On the total-load-two shell the ungated native-repair relation is confluent but does not terminate: mismatch-one moves preserve load energy. Gating at broken seams terminates but does not give unique normal forms. |
 | oph-fep | disagreement | obstructed | `free-energy-name-collision` | Minimum interface energy, the negative log of the unnormalised interior integral, and normalised record surprisal are distinct. The second includes the interior determinant; in the third it cancels against the joint normaliser. Two chains with equal Schur complements and the same record prior have the same normalised record density, yet their interior posterior divergences differ under the same contrast change. |
 | oph-fep | disagreement | obstructed | `mediator-obstruction` | Eliminating an interior mediator leaves a genuinely three-way boundary term: the reduced precision is (1/3) v v^T + epsilon I with v = (1, 1, -1), and a sum of pairwise semidefinite terms reproduces it if and only if epsilon >= 1/3: necessity is the trace inequality (each pairwise block with off-diagonal 1/3 has diagonal sum at least 2/3, against a total trace of 1 + 3 epsilon), and sufficiency is an explicit decomposition with rank-one blocks at the threshold. |
 | oph-fep | disagreement | obstructed | `stationary-blanket` | A blanket visible in the stationary statistics need not bound the dynamics: with zero (mu, eta) precision entry the internal drift is 2q eta + (q - 1) b - 2 mu, so two states with equal blanket and internal values differ in internal motion by 2|q| |eta - eta'|. |
@@ -124,12 +124,12 @@ By pairwise scope:
 
 **isomorphism** / **exact** / **synergetics-oph** / probe PASS
 
-OPH's twelve-port carrier has twelve ports, thirty seams and twenty faces, is five-regular, and its port chart is the one OPH declares.
+OPH's twelve-port carrier has twelve ports, thirty seams and twenty faces and is five-regular. The port chart derived from OPH's oriented faces has exactly the seams of OPH's own seam table, and its graph triangles are exactly those faces.
 
-- OPH: The executable observer's twelve-port carrier.
+- OPH: One cell of the executable model, the fixed carrier on which OPH's candidate laws run.
 - FEP: No fixed carrier; the FEP leaves the graph to the model.
 - Synergetics: Icosahedron: twelve vertices, thirty edges, twenty faces.
-- Source: OPH evidence/observer_dynamics_20260925/oph-physics-sim (ORIENTED_BASE_FACES, seams, laplacian)
+- Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py
 
 Probe values:
 
@@ -138,7 +138,7 @@ Probe values:
 - `faces` = 20
 - `degrees` = (5)
 - `faces_equal_graph_triangles` = True
-- `derived_equals_declared` = True
+- `derived_seams_equal_cell_seams` = True
 
 ## `spectral-gap`
 
@@ -146,10 +146,10 @@ Probe values:
 
 The carrier Laplacian L = 5I - A defines the seam-disagreement energy and the mean port-load operator I - L / 60. In the Gaussian reading, L is an intrinsic precision and is positive definite on the zero-sum subspace. Its first positive eigenvalue is 5 - sqrt(5). The mean port-load operator has gap (5 - sqrt(5)) / 60 under uniform seam sampling and a fair coin.
 
-- OPH: The Laplacian gives the rate of relaxation of mean port loads under the uniform attempt protocol.
+- OPH: The Laplacian gives the rate of relaxation of mean port loads under the uniform attempt protocol; OPH proves the mean update I - L / 60 for pair averaging selected uniformly over the thirty seams.
 - FEP: The scalar sheaf Laplacian gives the Gaussian quadratic form. The centred intrinsic model restricts that form to the zero-sum subspace.
 - Synergetics: The icosahedron's graph: a twelve-vertex kissing arrangement, but not the A3 coordination shell, which is the cuboctahedron.
-- Source: OPH evidence/observer_dynamics_20260925/oph-physics-sim (ORIENTED_BASE_FACES, seams, laplacian)
+- Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py; OPH Lean/ObserverPatchHolography/EqualSeamSelection.lean:362-372 (selected_thirty_seam_repair)
 
 Probe values:
 
@@ -167,12 +167,12 @@ Probe values:
 
 **isomorphism** / **exact** / **oph-fep** / probe PASS
 
-The total-two load shell contains 78 configurations, of which 66 are binary. Enumeration agrees with C(13, 2) = 78 by stars and bars and C(12, 2) = 66 by choice of occupied ports. These states define the native-rule transition census and its binary conditioning subset.
+The total-two load shell contains 78 configurations, of which 66 are binary. Enumeration agrees with C(13, 2) = 78 by stars and bars and C(12, 2) = 66 by choice of occupied ports. These states define the native-repair transition census and its binary conditioning subset.
 
-- OPH: The finite shell the executable observer runs on.
+- OPH: The total-two sector of one cell, which OPH's contrast-memory replay enumerates with its twelve double occupancies.
 - FEP: No independent FEP count is claimed: the entry fixes the finite domain on which the oph-fep comparisons run, and its second reading is that domain, not a number.
 - Synergetics: No counterpart: a load shell, a level set of total load, is not a coordination shell of the lattice.
-- Source: OPH model/observer/native.py (states) and the paper, Section 6.2
+- Source: OPH model/candidate_laws/contrast_memory_spherical_v1/replay.py:48-53 (cell) and the paper, Section 6.2
 
 Probe values:
 
@@ -187,18 +187,19 @@ Probe values:
 
 **isomorphism** / **exact** / **oph-fep** / probe PASS
 
-The native seam law conserves total load on every transition and lowers the quadratic energy by exactly (d^2 - (|d| mod 2)) / 4.
+The native seam event conserves total load on every transition and lowers the quadratic energy by exactly (d^2 - (|d| mod 2)) / 4. Moving the integer current across the mismatch and splitting the seam total as OPH writes the event give the same loads on all transitions.
 
-- OPH: The native repair law.
+- OPH: The native seam event, the classical event that OPH's contrast-memory reference law writes coherently; native repair applies it at a uniformly chosen seam with a fair coin.
 - FEP: A local update on a bounded interface.
 - Synergetics: A minimal-energy local readjustment of the honeycomb.
-- Source: OPH model/observer/native.py:45-52 and the 'Agreement and Surprise' paper, Section 6.2
+- Source: OPH model/candidate_laws/contrast_memory_spherical_v1/law.py:29-33 (native_event) and the 'Agreement and Surprise' paper, Section 6.2
 
 Probe values:
 
 - `transitions` = 4680
 - `states` = 78
 - `closed_form` = (d^2 - (|d| mod 2)) / 4
+- `event_form_agreements` = 4680
 
 ## `variational-equivalence`
 
@@ -295,12 +296,12 @@ Probe values:
 
 **isomorphism** / **exact** / **oph-fep** / probe PASS
 
-The native law's sharp certificate is a spectral gap: the mean repair operator is symmetric, nonnegative and doubly stochastic by construction from the five-regular Laplacian, with second eigenvalue 1 - (5 - sqrt(5)) / 60, and its induced infinity norm is exactly one, so no sup-norm contraction certifies it.
+Native repair's sharp certificate is a spectral gap: the mean repair operator is symmetric, nonnegative and doubly stochastic by construction from the five-regular Laplacian, with second eigenvalue 1 - (5 - sqrt(5)) / 60, and its induced infinity norm is exactly one, so no sup-norm contraction certifies it.
 
 - OPH: The capacity-weighted two-norm spectral certificate.
 - FEP: Precision-weighted quadratic norms for the linearised update.
 - Synergetics: No counterpart.
-- Source: Mueller, 'Agreement and Surprise: Local Repair, Dynamics and the Limits of Equilibrium', preprint of 22 October 2026 (PhilPapers MUEAAS-2), Section 6.2 ('which certificate a law admits')
+- Source: Mueller, 'Agreement and Surprise: Local Repair, Dynamics and the Limits of Equilibrium', preprint of 22 October 2026 (PhilPapers MUEAAS-2), Section 6.2 ('which certificate a law admits'); OPH Lean/ObserverPatchHolography/EqualSeamSelection.lean:362-372 (selected_thirty_seam_repair)
 
 Probe values:
 
@@ -322,7 +323,7 @@ The grounded carrier Laplacian has determinant 5184000, the number of spanning t
 - OPH: The seam structure of the twelve-port carrier, whose Laplacian generates mean repair.
 - FEP: As a grounded Gaussian precision, the matrix contributes the inverse square root of its determinant to the interface integral.
 - Synergetics: The icosahedron's own graph, counted by its seam structure.
-- Source: OPH evidence/observer_dynamics_20260925/oph-physics-sim (ORIENTED_BASE_FACES, seams, laplacian)
+- Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py
 
 Probe values:
 
@@ -344,7 +345,7 @@ The proper Gaussian with precision L + I/n has the carrier's seam graph as its c
 - OPH: Each seam touched by a local repair is one conditional-dependence edge in the proper Gaussian.
 - FEP: For this proper Gaussian, a port's Markov blanket is its graph neighbourhood. Its precision comes from the scalar interface energy and the diagonal regularisation.
 - Synergetics: Every vertex of the icosahedron is five-coordinated.
-- Source: OPH evidence/observer_dynamics_20260925/oph-physics-sim (ORIENTED_BASE_FACES, seams, laplacian); Mueller, 'Agreement and Surprise: Local Repair, Dynamics and the Limits of Equilibrium', preprint of 22 October 2026 (PhilPapers MUEAAS-2), Section 7.2
+- Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py; Mueller, 'Agreement and Surprise: Local Repair, Dynamics and the Limits of Equilibrium', preprint of 22 October 2026 (PhilPapers MUEAAS-2), Section 7.2
 
 Probe values:
 
@@ -406,7 +407,7 @@ The carrier's automorphism group has order 120 and acts transitively on the twel
 - OPH: The port chart's oriented faces decide which automorphisms preserve orientation.
 - FEP: The group is a property of the chosen interface, not of any free-energy functional.
 - Synergetics: The full icosahedral group of the icosahedron.
-- Source: OPH evidence/observer_dynamics_20260925/oph-physics-sim (ORIENTED_BASE_FACES, seams, laplacian)
+- Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py
 
 Probe values:
 
@@ -429,7 +430,7 @@ The carrier Laplacian has four eigenspaces of dimensions 1, 3, 5 and 3, correspo
 - OPH: The dimensions of the irreducible components determine the multiplicities of the distinct Laplacian eigenvalues used in the mean repair certificate.
 - FEP: A precision spectrum that no relabelling of the interface can change.
 - Synergetics: The icosahedral group's real irreducible representations of dimensions 1, 3, 3 and 5 appear as the eigenspaces.
-- Source: OPH evidence/observer_dynamics_20260925/oph-physics-sim (ORIENTED_BASE_FACES, seams, laplacian)
+- Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py
 
 Probe values:
 
@@ -448,12 +449,12 @@ Probe values:
 
 **isomorphism** / **exact** / **synergetics-oph** / probe PASS
 
-The native repair law is equivariant transition by transition: for all 120 automorphisms, all 78 total-two configurations, both orientations of all thirty seams and both coins, repairing the relabelled configuration on the relabelled seam gives the relabelled result, so the multiset of strict, zero and no-op outcomes is a group invariant, with four configuration orbits and three distinct outcome multisets.
+The native seam event is equivariant transition by transition: for all 120 automorphisms, all 78 total-two configurations, both orientations of all thirty seams and both coins, repairing the relabelled configuration on the relabelled seam gives the relabelled result, so the multiset of strict, zero and no-op outcomes is a group invariant, with four configuration orbits and three distinct outcome multisets.
 
-- OPH: The repair law commutes with any relabelling of the carrier's ports.
+- OPH: Native repair commutes with any relabelling of the carrier's ports.
 - FEP: A local update whose outcome statistics a relabelling cannot change.
 - Synergetics: The icosahedral group acting on the coordination structure.
-- Source: OPH model/observer/native.py:45-52 and the 'Agreement and Surprise' paper, Section 6.2
+- Source: OPH model/candidate_laws/contrast_memory_spherical_v1/law.py:29-33 (native_event) and the 'Agreement and Surprise' paper, Section 6.2
 
 Probe values:
 
@@ -475,7 +476,7 @@ Probe values:
 
 Equal-covariance Gaussian KL is half the squared Mahalanobis distance. At unit covariance in the integer quadray embedding, the IVM's first shell is at squared distance eight, giving four nats of divergence. Displacements k m along a neighbour direction have squared norm 8 k^2 and divergence 4 k^2. The calculation compares endpoints under the chosen covariance.
 
-- OPH: The native law evaluates a different quantity, the change in quadratic load energy.
+- OPH: The native seam event changes a different quantity, the quadratic load energy.
 - FEP: The linear-Gaussian KL of a mean shift at fixed covariance.
 - Synergetics: The IVM's squared distance in quadray coordinates.
 - Source: Mueller, 'Agreement and Surprise: Local Repair, Dynamics and the Limits of Equilibrium', preprint of 22 October 2026 (PhilPapers MUEAAS-2), Theorem 7 item 5; QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/chapters/03_quadray_methods.md
@@ -493,12 +494,12 @@ Probe values:
 
 **disagreement** / **obstructed** / **oph-fep** / probe PASS
 
-On the total-load-two shell the ungated native rule is confluent but does not terminate: mismatch-one moves preserve load energy. Gating at broken seams terminates but does not give unique normal forms.
+On the total-load-two shell the ungated native-repair relation is confluent but does not terminate: mismatch-one moves preserve load energy. Gating at broken seams terminates but does not give unique normal forms.
 
-- OPH: The native law has no normal form on this shell. The terminating, nonconfluent Lean demonstration is a separate rule. OPH's consensus theorems apply to the integer and transactional contracts.
+- OPH: PR-01 asks for a confluent terminating repair contract and is scored per candidate law; for the contrast-memory reference law, whose classical event is the native seam event, termination of accepted transactions is open. Native repair has no normal form on this shell. The Lean library's commuting-moves confluence theorem and its nonconfluent Boolean demonstration concern other rules.
 - FEP: A load-energy plateau along a path is compatible with exact conditioning on the binary shell and with decreasing ensemble relative entropy. Under the uniform attempt schedule, the binary chain has a unique uniform stationary law and the port relaxation gap.
 - Synergetics: No counterpart.
-- Source: OPH model/PREMISES.md:95 (PR-01) and Lean/ObserverPatchHolography/Primitives.lean:1198 (demoCarrier_not_confluent)
+- Source: OPH model/evaluation/EVIDENCE.md:183 and :1808 (PR-01); Lean/ObserverPatchHolography/Primitives.lean:1045-1050 (confluence_of_commuting_enabled_moves) and :1193-1194 (demoCarrier_not_confluent); model/candidate_laws/mamenas_visser/openwave/row_02/native_flight/test_native_flight.py:52-77 (the one-step stay from an adjacent pair)
 
 Probe values:
 
@@ -712,10 +713,10 @@ Probe values:
 
 Two histories can share the present observation and need different futures, so a summary that drops the record must err by at least half the response distance on one of them: here the worst-case error floor is exactly one.
 
-- OPH: In the two-event native observer, the first signed seam current selects the second seam.
+- OPH: In the two-event observer under native repair, the first signed seam current selects the second seam.
 - FEP: An observation-only state can fail the response criterion while every solve converges.
 - Synergetics: No counterpart.
-- Source: Mueller, 'Agreement and Surprise: Local Repair, Dynamics and the Limits of Equilibrium', preprint of 22 October 2026 (PhilPapers MUEAAS-2), Proposition 4 and Section 4.2; OPH model/observer/native.py (record-controlled selector)
+- Source: Mueller, 'Agreement and Surprise: Local Repair, Dynamics and the Limits of Equilibrium', preprint of 22 October 2026 (PhilPapers MUEAAS-2), Proposition 4 and Section 4.2; OPH book/20-chapter-19.md:157-163 (the two-event observer)
 
 Probe values:
 
@@ -816,10 +817,10 @@ Probe values:
 
 The twelve-around-one shell and the carrier are not the same solid although each has twelve vertices: the cuboctahedron is four-regular with eight triangles and six squares and tetravolume 20, while the carrier is the icosahedron, five-regular with twenty triangles and tetravolume 18.512295868219..., so a count coincidence of twelve is not an identification.
 
-- OPH: The carrier is the icosahedron; its twenty faces are the faces the repair law uses.
+- OPH: The carrier is OPH's icosahedral cell, with twenty triangular faces.
 - FEP: No counterpart.
 - Synergetics: The vector equilibrium is the twelve-around-one cuboctahedron; the icosahedron is a different twelve-vertex solid.
-- Source: OPH evidence/observer_dynamics_20260925/oph-physics-sim (ORIENTED_BASE_FACES, seams, laplacian); QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/chapters/03_quadray_methods.md
+- Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py; QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/chapters/03_quadray_methods.md
 
 Probe values:
 
@@ -897,7 +898,7 @@ Probe values:
 
 For the scalar energy in the probe, the contrast between parameter derivatives at the free and nudged equilibria equals (theta - target) / (1 + beta). It converges to the loss gradient as the nudge vanishes. The contrast illustrates how an energy-based learning method can obtain a parameter gradient from equilibria.
 
-- OPH: The native law repairs; it does not learn its law.
+- OPH: Native repair settles seams; nothing in it learns the law it applies.
 - FEP: Learning is a descent of free energy in parameters, which needs a gradient the settling rule alone does not give.
 - Synergetics: No counterpart.
 - Source: Mueller, 'Agreement and Surprise: Local Repair, Dynamics and the Limits of Equilibrium', preprint of 22 October 2026 (PhilPapers MUEAAS-2), Theorem 21 (Scellier and Bengio)
@@ -1044,7 +1045,7 @@ Under their stated conventions, the three calculations give distinct kinds of ex
 - OPH: Integer loads; spectral data in the quadratic field Q(sqrt 5).
 - FEP: Real-valued information costs in nats.
 - Synergetics: Tetravolumes of the prime vector: integral on the IVM, algebraic irrational on the icosahedron.
-- Source: OPH evidence/observer_dynamics_20260925/oph-physics-sim (ORIENTED_BASE_FACES, seams, laplacian); QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/chapters/03_quadray_methods.md; Mueller, 'Agreement and Surprise: Local Repair, Dynamics and the Limits of Equilibrium', preprint of 22 October 2026 (PhilPapers MUEAAS-2), Section 6.2 (mean gap only); arithmetic comparison derived here
+- Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py; QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/chapters/03_quadray_methods.md; Mueller, 'Agreement and Surprise: Local Repair, Dynamics and the Limits of Equilibrium', preprint of 22 October 2026 (PhilPapers MUEAAS-2), Section 6.2 (mean gap only); arithmetic comparison derived here
 
 Probe values:
 
@@ -1076,7 +1077,7 @@ The precision carries a metric neither programme computes: the effective resista
 - OPH: A Laplacian whose generalized inverse defines a resistance distance.
 - FEP: In the Gaussian reading the same number is the variance of a port's potential difference.
 - Synergetics: A lattice metric on the same twelve sites, counted in whole steps rather than in resistances.
-- Source: OPH evidence/observer_dynamics_20260925/oph-physics-sim (ORIENTED_BASE_FACES, seams, laplacian); resistance ladder derived here from the carrier Laplacian
+- Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py; resistance ladder derived here from the carrier Laplacian
 
 Probe values:
 
@@ -1098,7 +1099,7 @@ On every pair of carrier ports the two-record Schur complement is the difference
 - OPH: The carrier seam network seen from a fixed pair of records.
 - FEP: The Schur term that sets the contrast dependence of the record marginal.
 - Synergetics: The graph distance classes select the three resistance values.
-- Source: OPH evidence/observer_dynamics_20260925/oph-physics-sim (ORIENTED_BASE_FACES, seams, laplacian); Schur complement of the interface precision and the grounded Laplacian definition of resistance
+- Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py; Schur complement of the interface precision and the grounded Laplacian definition of resistance
 
 Probe values:
 
@@ -1116,7 +1117,7 @@ The shells of ports around a port are 5, 5 and 1, not the lattice's 12, 42 and 9
 - OPH: Neighbourhood shells of the port adjacency.
 - FEP: The same shells as conditional-independence distance in the precision.
 - Synergetics: IVM shells 10k^2 + 2 around a lattice site.
-- Source: OPH evidence/observer_dynamics_20260925/oph-physics-sim (ORIENTED_BASE_FACES, seams, laplacian); QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/chapters/03_quadray_methods.md
+- Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py; QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/chapters/03_quadray_methods.md
 
 Probe values:
 
@@ -1137,7 +1138,7 @@ The carrier's subgraph census, computed from the derived graph alone, is asserte
 - OPH: The 20 triangles of the derived face set.
 - FEP: A census of the precision's underlying graph; the FEP reading inherits the counts and asserts nothing about them.
 - Synergetics: The icosahedron's twenty faces and the dodecahedron's twelve pentagonal faces.
-- Source: OPH evidence/observer_dynamics_20260925/oph-physics-sim (ORIENTED_BASE_FACES, seams, laplacian); QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/chapters/03_quadray_methods.md
+- Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py; QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/chapters/03_quadray_methods.md
 
 Probe values:
 
@@ -1157,7 +1158,7 @@ OPH's derived chart is the icosahedron's triangulation, so Synergetics' angular-
 - OPH: The derived patch complex: five faces at every port, the very vertex figure the defect accounting measures.
 - FEP: Curvature of the shared complex; the FEP vocabulary adds no reading of a geometric defect, and none is claimed.
 - Synergetics: The icosahedron's five-fold vertex figures, whose angular accounting is the classical one.
-- Source: OPH evidence/observer_dynamics_20260925/oph-physics-sim (ORIENTED_BASE_FACES, seams, laplacian); QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/chapters/03_quadray_methods.md
+- Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py; QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/chapters/03_quadray_methods.md
 
 Probe values:
 
@@ -1177,7 +1178,7 @@ Probe values:
 - OPH: The carrier is the icosahedron, so its count is 5184000.
 - FEP: Nothing: both graphs support the same Gaussian reading, and the count is what distinguishes them.
 - Synergetics: The vector equilibrium is the cuboctahedron, and its count is 576 squared.
-- Source: QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/chapters/03_quadray_methods.md; OPH evidence/observer_dynamics_20260925/oph-physics-sim (ORIENTED_BASE_FACES, seams, laplacian)
+- Source: QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/chapters/03_quadray_methods.md; OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py
 
 Probe values:
 
@@ -1199,7 +1200,7 @@ The twelve-around-one cell and the cuboctahedron are duals edge for edge: 14 ver
 - OPH: No counterpart: the cell is the IVM's, built from the cuboctahedral neighbours; the carrier is the icosahedron, whose twelve sites would bound a different cell.
 - FEP: The cell's volume is not a free-energy quantity; the dual pair is geometry.
 - Synergetics: The rhombic dodecahedron's six and the cuboctahedron's twenty tetravolumes.
-- Source: QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/chapters/03_quadray_methods.md; OPH evidence/observer_dynamics_20260925/oph-physics-sim (ORIENTED_BASE_FACES, seams, laplacian)
+- Source: QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/chapters/03_quadray_methods.md; OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py
 
 Probe values:
 
@@ -1226,7 +1227,7 @@ Conjugation of sqrt 5 (fixing sqrt 2) fixes the counting invariants and moves th
 - OPH: A count over the carrier, which is an integer and therefore conjugation-invariant.
 - FEP: A determinant over the same matrix, likewise rational.
 - Synergetics: Tetravolumes in sqrt 2 Q(sqrt 5), whose squares lie in Q(sqrt 5); the volume moves under the conjugation, which fixes sqrt 2.
-- Source: OPH evidence/observer_dynamics_20260925/oph-physics-sim (ORIENTED_BASE_FACES, seams, laplacian); QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/chapters/03_quadray_methods.md; conjugation and norm derived here
+- Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py; QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/chapters/03_quadray_methods.md; conjugation and norm derived here
 
 Probe values:
 
@@ -1248,10 +1249,10 @@ Probe values:
 
 On the binary shell each native repair, under its fair coin, is exact Bayesian conditioning: its law is the uniform reference conditioned on the datum the repair leaves visible (the seam's total load and every load off the seam), in all 3960 cases over the 66 configurations and both orientations of the thirty seams. That law is the unique minimiser of the variational free energy F[q] = E_q[ln q(s) - ln pi(s, o)] over the fibre of the datum, and the minimum is the surprisal -ln pi(o): log 33 on a seam that holds one unit, log 66 otherwise. A biased coin pays exactly its divergence from the fair one and a rule that always waits or always swaps pays log 2. Under a repair K the relative entropy to the reference falls by exactly D(p || pK). The identity belongs to the shell: with the uniform law on all 78 configurations as reference it fails in sixty state-and-seam cases, one for each doubled port and incident seam. The repair then moves one unit across with certainty.
 
-- OPH: On the binary shell each native repair resamples the seam within the fibre of its repaired visible datum for the uniform reference, and each seam preserves that reference (PR-07).
+- OPH: OPH proves that a fair hold-or-exchange coin on a binary carrier of fixed particle number is conditional resampling from counting measure on its orbits and does not raise relative entropy, and PR-07 asks that transitions resample among the states agreeing with the repaired visible record. On the binary shell the native seam event at a seam holding one unit is that coin.
 - FEP: A variational step with the uniform reference as prior and the repaired datum as observation: the recognition density is the exact posterior, so the bound is tight and its value is the surprisal of the datum.
 - Synergetics: No counterpart.
-- Source: Mueller, 'Agreement and Surprise: Local Repair, Dynamics and the Limits of Equilibrium', preprint of 22 October 2026 (PhilPapers MUEAAS-2), Sections 6.2 and 7.3; OPH model/PREMISES.md:100 (PR-07) and the synthesis paper's section on entropy and thermodynamic laws from repair
+- Source: Mueller, 'Agreement and Surprise: Local Repair, Dynamics and the Limits of Equilibrium', preprint of 22 October 2026 (PhilPapers MUEAAS-2), Sections 6.2 and 7.3; OPH Lean/Thermodynamics/NativeBinaryThermodynamics.lean:104-111 (fairSwap_eq_heatBath), Lean/ObserverPatchHolography/Bridges/FiniteConditionalRepair.lean:44-65 (heatBathKernel_eq_conditionalResamplingKernel) and docs/registers/OBSERVABLES.json:8841-8875 (PR-07); the synthesis paper's section on entropy and thermodynamic laws from repair
 
 Probe values:
 
@@ -1289,7 +1290,7 @@ For uniform seam choice and fair repair on the binary shell, the Dirichlet form 
 - OPH: The random-seam native repair kernel on the shell of two occupied ports.
 - FEP: The mean residual variance after conditioning the uniform reference on a seam record.
 - Synergetics: The carrier's icosahedral seams index the resampling steps.
-- Source: OPH evidence/observer_dynamics_20260925/oph-physics-sim (ORIENTED_BASE_FACES, seams, laplacian); Chlebicka, Łatuszyński and Miasojedow (2025), §2.2, for Gibbs projections; finite-shell comparison derived here
+- Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py; Chlebicka, Łatuszyński and Miasojedow (2025), §2.2, for Gibbs projections; finite-shell comparison derived here
 
 Probe values:
 
@@ -1308,7 +1309,7 @@ On the edge-length-two regular icosahedron, each squared chord equals 40 times t
 - OPH: The labelled carrier graph supplies the seam Laplacian and its slowest nonconstant mean-load modes.
 - FEP: Projection of the intrinsic Gaussian onto the first positive Laplacian eigenspace.
 - Synergetics: Euclidean chords of the regular icosahedron at the stated edge scale.
-- Source: OPH evidence/observer_dynamics_20260925/oph-physics-sim (ORIENTED_BASE_FACES, seams, laplacian); Osting (2023) for the regular-polyhedron eigenspace; Klein and Randić (1993) for resistance; exact comparison derived here
+- Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py; Osting (2023) for the regular-polyhedron eigenspace; Klein and Randić (1993) for resistance; exact comparison derived here
 
 Probe values:
 
@@ -1330,7 +1331,7 @@ Under uniform fair attempts on the load-two shell, the exit time from a doubled 
 - OPH: A doubled load splits deterministically when an incident seam is selected.
 - FEP: First-entry and stationary ensembles give different joint distributions with identical single-port marginals.
 - Synergetics: The icosahedral graph determines how many seams meet the initial port.
-- Source: OPH evidence/observer_dynamics_20260925/oph-physics-sim (ORIENTED_BASE_FACES, seams, laplacian); Kemeny and Snell (1976), §3.2 for first passage; exact transient and entrance blocks derived here
+- Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py; Kemeny and Snell (1976), §3.2 for first passage; exact transient and entrance blocks derived here
 
 Probe values:
 
@@ -1361,7 +1362,7 @@ Occupied-port graph distance, with zero for a double, is a strong four-state lum
 - OPH: Distance between the two token positions is a record of the microstate.
 - FEP: Exact Markov reduction for arbitrary initial laws. The class-uniform lift preserves relative entropy to binary stationarity.
 - Synergetics: The carrier intersection array supplies the interclass attempt counts.
-- Source: OPH evidence/observer_dynamics_20260925/oph-physics-sim (ORIENTED_BASE_FACES, seams, laplacian); Kemeny and Snell (1976), theorem 6.3.2 for strong lumpability; exact quotient derived here
+- Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py; Kemeny and Snell (1976), theorem 6.3.2 for strong lumpability; exact quotient derived here
 
 Probe values:
 
@@ -1385,7 +1386,7 @@ With a nonempty set of clamped records in the unit Gaussian carrier, the determi
 - OPH: Record placement grounds a chosen set of carrier ports.
 - FEP: The grounded determinant fixes conditional Gaussian entropy for a fixed number of records.
 - Synergetics: Distances between the selected ports classify the tested layouts.
-- Source: OPH evidence/observer_dynamics_20260925/oph-physics-sim (ORIENTED_BASE_FACES, seams, laplacian); Chaiken (1982) for the all-minors matrix-tree theorem; exact layout census derived here
+- Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py; Chaiken (1982) for the all-minors matrix-tree theorem; exact layout census derived here
 
 Probe values:
 
@@ -1404,7 +1405,7 @@ On the unit Gaussian carrier, extending any optimal pair of clamped records by a
 - OPH: Antipodal pairs maximise the pair score. Optimal triples have pair distances (2, 2, 2).
 - FEP: Greedy minimisation of conditional entropy by adding records can miss every optimum at the next budget.
 - Synergetics: The optimal pair and triple layouts have distinct carrier geometries.
-- Source: OPH evidence/observer_dynamics_20260925/oph-physics-sim (ORIENTED_BASE_FACES, seams, laplacian); exhaustive grounded determinant census here
+- Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py; exhaustive grounded determinant census here
 
 Probe values:
 
@@ -1428,7 +1429,7 @@ With corresponding edge orientations and unit precision, the primal and dual int
 - OPH: The oriented carrier faces induce a dodecahedral dual with one matched edge per seam.
 - FEP: Gradient covariances are orthogonal projectors onto complementary subspaces in the common edge space.
 - Synergetics: The same identity holds for the cuboctahedral shell and its rhombic dodecahedral dual.
-- Source: OPH evidence/observer_dynamics_20260925/oph-physics-sim (ORIENTED_BASE_FACES, seams, laplacian); QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/chapters/03_quadray_methods.md; Furrer, Hungerbühler and Jantschgi (2020) for dual resistance; exact full matrices derived here
+- Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py; QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/chapters/03_quadray_methods.md; Furrer, Hungerbühler and Jantschgi (2020) for dual resistance; exact full matrices derived here
 
 Probe values:
 
@@ -1482,7 +1483,7 @@ The intrinsic Gaussian contrast variance of the loaded pair is a strongly lumpab
 - OPH: Fair binary repair is run with a uniform edge and a fair coin.
 - FEP: Unit intrinsic contrast variance gives a Markov record with an exact stationary measure.
 - Synergetics: The same local rule on the first IVM shell has four geometric pair classes.
-- Source: OPH evidence/observer_dynamics_20260925/oph-physics-sim (ORIENTED_BASE_FACES, seams, laplacian); QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/chapters/03_quadray_methods.md; Kemeny and Snell (1976) for strong lumpability; native enumeration and hop comparison derived here
+- Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py; QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/chapters/03_quadray_methods.md; Kemeny and Snell (1976) for strong lumpability; native enumeration and hop comparison derived here
 
 Probe values:
 
@@ -1501,7 +1502,7 @@ Graph distance is a Markov record for fair binary repair on the OPH carrier. On 
 - OPH: The native one-attempt moves follow the same fair edge protocol on both graphs.
 - FEP: The two distinguishable contrast variances repair the failed distance-only reduction.
 - Synergetics: Two kinds of cuboctahedral pairs are two steps apart and have different common-neighbour counts.
-- Source: OPH evidence/observer_dynamics_20260925/oph-physics-sim (ORIENTED_BASE_FACES, seams, laplacian); QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/chapters/03_quadray_methods.md; exact hop and variance enumeration derived here
+- Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py; QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/chapters/03_quadray_methods.md; exact hop and variance enumeration derived here
 
 Probe values:
 
@@ -1523,7 +1524,7 @@ For both matched spherical graph pairs, the conductance-normalised intrinsic edg
 - OPH: Opposite boundary incidences give signed edge coordinates for the carrier and its face dual.
 - FEP: Weighting edge differences by the square root of conductance makes their Gaussian covariance an orthogonal projector.
 - Synergetics: The first FCC shell and the rhombic dodecahedral Voronoi cell form the second matched graph pair.
-- Source: OPH evidence/observer_dynamics_20260925/oph-physics-sim (ORIENTED_BASE_FACES, seams, laplacian); QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/chapters/03_quadray_methods.md; Furrer, Hungerbühler and Jantschgi (2020), weighted diagonal identity; full projector criterion and checks derived here
+- Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py; QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/chapters/03_quadray_methods.md; Furrer, Hungerbühler and Jantschgi (2020), weighted diagonal identity; full projector criterion and checks derived here
 
 Probe values:
 
@@ -1539,7 +1540,7 @@ Copying a nonuniform positive conductance pattern to the dual destroys Gaussian 
 - OPH: A single carrier seam has increased conductance in the test.
 - FEP: Copying that conductance onto its dual edge makes the sum of normalized diagonal variances exceed one.
 - Synergetics: The same obstruction occurs for the cuboctahedral shell and its Voronoi dual.
-- Source: OPH evidence/observer_dynamics_20260925/oph-physics-sim (ORIENTED_BASE_FACES, seams, laplacian); QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/chapters/03_quadray_methods.md; nonuniform weight obstruction and exact witnesses derived here
+- Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py; QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/chapters/03_quadray_methods.md; nonuniform weight obstruction and exact witnesses derived here
 
 Probe values:
 
@@ -1557,7 +1558,7 @@ Evaluating trace-free quadratic forms at unit vertex directions identifies their
 - OPH: The antipodal pairs of the native icosahedral carrier define the even port fields.
 - FEP: The Laplacian quadratic pulls back to the Gaussian precision of the trace-free coefficients.
 - Synergetics: Quadratic evaluations at the unit directions of the first IVM shell provide the comparison.
-- Source: OPH evidence/observer_dynamics_20260925/oph-physics-sim (ORIENTED_BASE_FACES, seams, laplacian); QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/chapters/03_quadray_methods.md; Delsarte, Goethals and Seidel (1977) for spherical designs; exact frames and precisions derived here
+- Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py; QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/chapters/03_quadray_methods.md; Delsarte, Goethals and Seidel (1977) for spherical designs; exact frames and precisions derived here
 
 Probe values:
 
@@ -1578,7 +1579,7 @@ The carrier and FCC shell both have isotropic linear evaluation frames. Quadrati
 - OPH: The carrier retains equal variance across all normalized trace-free forms.
 - FEP: An isotropic linear frame does not fix rotational invariance for the covariance of quadratic coefficients.
 - Synergetics: The fourth moments of the cuboctahedral directions distinguish Frobenius-unit forms related by a rotation.
-- Source: OPH evidence/observer_dynamics_20260925/oph-physics-sim (ORIENTED_BASE_FACES, seams, laplacian); QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/chapters/03_quadray_methods.md; exact quadratic covariance comparison derived here
+- Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py; QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/chapters/03_quadray_methods.md; exact quadratic covariance comparison derived here
 
 Probe values:
 
@@ -1597,7 +1598,7 @@ No plane through the centre of the OPH carrier screens its strict halves in the 
 - OPH: The carrier's seam dependencies cross every vertex-spanned equator even when its ports are clamped.
 - FEP: A plane screens exactly when the conditional precision has no cross-block entries. An exact determinant ratio measures residual dependence.
 - Synergetics: Both coordinate and body-diagonal equators of the FCC first shell remove all cross-plane seams.
-- Source: OPH evidence/observer_dynamics_20260925/oph-physics-sim (ORIENTED_BASE_FACES, seams, laplacian); QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/chapters/03_quadray_methods.md; Dempster (1972) for Gaussian precision zeros; plane and determinant censuses derived here
+- Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py; QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/chapters/03_quadray_methods.md; Dempster (1972) for Gaussian precision zeros; plane and determinant censuses derived here
 
 Probe values:
 
@@ -1618,7 +1619,7 @@ On both twelve-vertex shells, the stationary binary repair centroid has the same
 - OPH: The native transition counts give exact conditional mean retention and three-time event probabilities.
 - FEP: The matching linear Gaussian process reproduces equilibrium second-order statistics while missing memory in the observed process.
 - Synergetics: The geometric coordinate fields supply the slow modes on the carrier and the FCC shell. Opposite loaded pairs collapse to the same centroid.
-- Source: OPH evidence/observer_dynamics_20260925/oph-physics-sim (ORIENTED_BASE_FACES, seams, laplacian); QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/chapters/03_quadray_methods.md; Uhlenbeck and Ornstein (1930) for the Gaussian process; exact centroid comparison derived here
+- Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py; QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/chapters/03_quadray_methods.md; Uhlenbeck and Ornstein (1930) for the Gaussian process; exact centroid comparison derived here
 
 Probe values:
 
@@ -1636,7 +1637,7 @@ For a connected simple regular graph, fair binary repair has an exact graph-dist
 - OPH: Uniform fair seam attempts give the two-token move counts.
 - FEP: Exact resistance from the intrinsic scalar field gives an equivalent Markov record.
 - Synergetics: Distance-regular geometry supplies the intersection counts, checked on the four-dimensional cube beyond the original shells.
-- Source: OPH evidence/observer_dynamics_20260925/oph-physics-sim (ORIENTED_BASE_FACES, seams, laplacian); Biggs (1993) for monotone resistance on distance-regular graphs; equivalence and cube witness derived here
+- Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py; Biggs (1993) for monotone resistance on distance-regular graphs; equivalence and cube witness derived here
 
 Probe values:
 
@@ -1662,7 +1663,7 @@ In the family K_(m,m+1) for m at least two, small-part pairs and cross-part pair
 - OPH: Replaying the fair seam operation gives different escape rates from a merged observation.
 - FEP: Equal effective resistance can merge states whose reduced dynamics has memory.
 - Synergetics: The explicit two-part incidence geometry gives a family outside the nearest-neighbour shells.
-- Source: OPH evidence/observer_dynamics_20260925/oph-physics-sim (ORIENTED_BASE_FACES, seams, laplacian); QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/chapters/03_quadray_methods.md for the baseline shell comparison; bipartite proof and exact checks derived here
+- Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py; QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/chapters/03_quadray_methods.md for the baseline shell comparison; bipartite proof and exact checks derived here
 
 Probe values:
 
@@ -1677,7 +1678,7 @@ On the periodic FCC graph modulo four, equal contrast variance, graph distance, 
 - OPH: Fair binary repair distinguishes the two layouts by its rate into a specified class.
 - FEP: The enlarged variance and distance record fails to give a Markov quotient.
 - Synergetics: The nearest-neighbour steps act on the even-parity periodic FCC lattice.
-- Source: OPH evidence/observer_dynamics_20260925/oph-physics-sim (ORIENTED_BASE_FACES, seams, laplacian); QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/chapters/03_quadray_methods.md; periodic Fourier and move witnesses derived here
+- Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py; QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/chapters/03_quadray_methods.md; periodic Fourier and move witnesses derived here
 
 Probe values:
 
@@ -1709,7 +1710,7 @@ For weighted fair repair at a fixed binary load, the stationary covariance of a 
 - OPH: The binary update is a random seam transposition with probability one half.
 - FEP: The lag-two semigroup defect is a positive semidefinite Gram matrix and detects failure of Gaussian covariance closure.
 - Synergetics: The coordinate columns of the unit-weight 24-cell furnish an invariant space beyond the first FCC shell.
-- Source: OPH evidence/observer_dynamics_20260925/oph-physics-sim (ORIENTED_BASE_FACES, seams, laplacian); Caputo, Liggett and Richthammer (2010) for symmetric exclusion; Cohn et al. (2007) for the D4 root shell; closure criterion derived here
+- Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py; Caputo, Liggett and Richthammer (2010) for symmetric exclusion; Cohn et al. (2007) for the D4 root shell; closure criterion derived here
 
 Probe values:
 
@@ -1728,10 +1729,10 @@ Probe values:
 
 Strengthening one seam of the 24-cell leaves its geometric coordinate frame unchanged but creates a rank-one covariance semigroup defect of trace 11/576 under weighted fair binary repair.
 
-- OPH: The native rule remains fair on the chosen seam, with changes only to seam sampling.
+- OPH: The native seam event remains fair on the chosen seam, with changes only to seam sampling.
 - FEP: The observed lag-two covariance cannot equal the square of the lag-one covariance in a Gaussian Markov readout of that dimension.
 - Synergetics: A single weighted chord breaks the coordinate-space invariance of the original root-shell geometry.
-- Source: OPH evidence/observer_dynamics_20260925/oph-physics-sim (ORIENTED_BASE_FACES, seams, laplacian); Cohn et al. (2007) for the 24-cell graph geometry; weighted defect derived here
+- Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py; Cohn et al. (2007) for the 24-cell graph geometry; weighted defect derived here
 
 Probe values:
 
@@ -1755,7 +1756,7 @@ With reciprocal conductances up to global scale on a closed orientable cellulati
 - OPH: The signed face boundaries generalise the carrier's oriented seam incidence.
 - FEP: Conductance-normalised primal and dual Gaussian edge contrasts fill the complement of the harmonic space.
 - Synergetics: A periodic square lattice supplies two independent winding directions beyond the spherical solids.
-- Source: OPH evidence/observer_dynamics_20260925/oph-physics-sim (ORIENTED_BASE_FACES, seams, laplacian); de Goes et al. (2016) for discrete harmonic forms; weighted covariance and square torus witness derived here
+- Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py; de Goes et al. (2016) for discrete harmonic forms; weighted covariance and square torus witness derived here
 
 Probe values:
 
@@ -1781,7 +1782,7 @@ On the square torus, copying a strengthened conductance from the primal to the d
 - OPH: A nonreciprocal primal and dual weighting violates the cancellation around an oriented face.
 - FEP: The trace is fixed by Euler characteristic even when the remainder has a negative direction.
 - Synergetics: The periodic cellulation separates the true winding modes from the extra directions created by nonreciprocal weights.
-- Source: OPH evidence/observer_dynamics_20260925/oph-physics-sim (ORIENTED_BASE_FACES, seams, laplacian); de Goes et al. (2016); exact nonreciprocal torus witness and rank formula derived here
+- Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py; de Goes et al. (2016); exact nonreciprocal torus witness and rank formula derived here
 
 Probe values:
 
@@ -1800,7 +1801,7 @@ On nearest-neighbour D_d root shells for d at least three, the quadratic observa
 - OPH: The scalar seam Laplacian is applied to antipodally even vertex fields.
 - FEP: The pulled-back Gaussian precisions distinguish trace-free diagonal from off-diagonal coefficients.
 - Synergetics: The D3 cuboctahedral IVM shell starts the family, and the 24-cell is the unique isotropic case within it.
-- Source: OPH evidence/observer_dynamics_20260925/oph-physics-sim (ORIENTED_BASE_FACES, seams, laplacian); QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/chapters/03_quadray_methods.md; Cohn et al. (2007) for the 24-cell; exact shell formulas derived here
+- Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py; QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/chapters/03_quadray_methods.md; Cohn et al. (2007) for the 24-cell; exact shell formulas derived here
 
 Probe values:
 
@@ -1817,7 +1818,7 @@ Coordinate and signed body-diagonal central planes separate the strict sides of 
 - OPH: Clamping the sites on a plane fixes a seam-supported interface record.
 - FEP: No cross block remains in the grounded scalar precision.
 - Synergetics: Even lattice parity rules out a seam crossing without touching one of these planes at every shell frequency.
-- Source: OPH evidence/observer_dynamics_20260925/oph-physics-sim (ORIENTED_BASE_FACES, seams, laplacian); QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/chapters/03_quadray_methods.md; parity and plane-count argument derived here
+- Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py; QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/chapters/03_quadray_methods.md; parity and plane-count argument derived here
 
 Probe values:
 
@@ -1834,7 +1835,7 @@ Under a global zero-sum condition, a geometric seam separator still leaves a ran
 - OPH: The observed separator still isolates seams, while the separate total-field record constrains both interiors.
 - FEP: Linear Gaussian conditioning creates a cross block even when the grounded precision is block diagonal.
 - Synergetics: Frequency-one and frequency-two FCC boundaries supply exact coordinate and body-diagonal witnesses.
-- Source: OPH evidence/observer_dynamics_20260925/oph-physics-sim (ORIENTED_BASE_FACES, seams, laplacian); QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/chapters/03_quadray_methods.md; Bolin and Wallin (2021) for Gaussian linear constraints; rank-one and FCC witnesses derived here
+- Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py; QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/chapters/03_quadray_methods.md; Bolin and Wallin (2021) for Gaussian linear constraints; rank-one and FCC witnesses derived here
 
 Probe values:
 
@@ -1853,7 +1854,7 @@ A fixed-bar Jitterbug branch carries the cuboctahedral joints through a regular 
 - OPH: The regular icosahedral hull matches the native carrier graph up to relabelling.
 - FEP: A scalar seam Gaussian can be specified on any of the chosen joint graphs.
 - Synergetics: Eight rigid triangles deform the vector equilibrium through the regular icosahedron.
-- Source: OPH evidence/observer_dynamics_20260925/oph-physics-sim (ORIENTED_BASE_FACES, seams, laplacian); Fuller (1975), §460 and fig. 460.08; Verheyen (1989); Stachel (1994), motion M_O; exact landmark census here
+- Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py; Fuller (1975), §460 and fig. 460.08; Verheyen (1989); Stachel (1994), motion M_O; exact landmark census here
 
 Probe values:
 
@@ -1876,7 +1877,7 @@ On the open contraction branch the convex hull includes six short diagonals in a
 - OPH: Hull incidence realises the 30 carrier seams, while the linkage has 24 bars with unchanged joint labels.
 - FEP: Precision based on bars and precision based on hull edges are different models.
 - Synergetics: The former square regions are skew and the hull uses the short diagonal before its length equals the bar length.
-- Source: OPH evidence/observer_dynamics_20260925/oph-physics-sim (ORIENTED_BASE_FACES, seams, laplacian); Fuller (1975), fig. 460.08; Fuller (1979), §938.13; supporting-plane and chord tests here
+- Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py; Fuller (1975), fig. 460.08; Fuller (1979), §938.13; supporting-plane and chord tests here
 
 Probe values:
 
@@ -1897,7 +1898,7 @@ Adding a common conductance on the Jitterbug short matching yields an exact Gaus
 - OPH: Including the additional matching with unit precision gives the carrier seam model at the regular pose.
 - FEP: A sign-character decomposition and an independent network solve give the Gaussian contrasts and determinant.
 - Synergetics: The rigid bars supply the fixed base graph and the hull supplies the candidate extra seams.
-- Source: OPH evidence/observer_dynamics_20260925/oph-physics-sim (ORIENTED_BASE_FACES, seams, laplacian); Fuller (1979), §938.13 for the extra edges; exact weighted precision and resistance derived here
+- Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py; Fuller (1979), §938.13 for the extra edges; exact weighted precision and resistance derived here
 
 Probe values:
 
@@ -1915,7 +1916,7 @@ At every pose with distinct joints on the contraction branch, the moving coordin
 - OPH: Seam sampling is proportional to the specified weights and uses the same fair binary update.
 - FEP: The unique invariant coordinate space gives the Gaussian lag match and a lowest-mode chord factor.
 - Synergetics: The joint coordinate ratio runs from the vector equilibrium through the golden-ratio landmark and approaches the coalesced limit.
-- Source: OPH evidence/observer_dynamics_20260925/oph-physics-sim (ORIENTED_BASE_FACES, seams, laplacian); Stachel (1994) for geometric motion; exact covariance closure and matrix witnesses derived here
+- Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py; Stachel (1994) for geometric motion; exact covariance closure and matrix witnesses derived here
 
 Probe values:
 
@@ -1931,7 +1932,7 @@ Past the icosahedron the hull stays connected but nearest-only seams give six is
 - OPH: Nearest-only binary repair preserves each dimer load independently.
 - FEP: A single global centering condition leaves five precision null directions.
 - Synergetics: The short matching coalesces, while new nearest pairs on the distinct octahedral sites are the doubled-bar positions.
-- Source: OPH evidence/observer_dynamics_20260925/oph-physics-sim (ORIENTED_BASE_FACES, seams, laplacian); Fuller (1975), fig. 460.08; Kusner et al. (2018), §5.5 for the sphere protocol; exact threshold and graph witnesses derived here
+- Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py; Fuller (1975), fig. 460.08; Kusner et al. (2018), §5.5 for the sphere protocol; exact threshold and graph witnesses derived here
 
 Probe values:
 
@@ -1953,7 +1954,7 @@ Unit hull conductances lose coordinate lag closure past the icosahedron. Inverse
 - OPH: The edge selection rule changes the covariance of weighted fair repair.
 - FEP: A nonzero normalised lag-two defect rejects a same-readout Gaussian Markov description.
 - Synergetics: The closing diagonal length shrinks at a different rate from the inverse of the unique tuned conductance.
-- Source: OPH evidence/observer_dynamics_20260925/oph-physics-sim (ORIENTED_BASE_FACES, seams, laplacian); Stachel (1994) for the branch; exact matrix counterexamples derived here
+- Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py; Stachel (1994) for the branch; exact matrix counterexamples derived here
 
 Probe values:
 
@@ -1972,7 +1973,7 @@ Infinite tuned matching conductance forces equality within each coalescing pair.
 - OPH: The two bars between adjacent pairs add as parallel conductances.
 - FEP: Hard equality gives an octahedral Gaussian with computable adjacent and opposite contrasts.
 - Synergetics: Each of the twelve octahedral edges is the location of two physical bars at the limit.
-- Source: OPH evidence/observer_dynamics_20260925/oph-physics-sim (ORIENTED_BASE_FACES, seams, laplacian); Fuller (1975), fig. 460.08; Bolin and Wallin (2021) for Gaussian constraints; limit calculated here
+- Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py; Fuller (1975), fig. 460.08; Bolin and Wallin (2021) for Gaussian constraints; limit calculated here
 
 Probe values:
 
@@ -1992,7 +1993,7 @@ Identifying coincident geometry and Gaussian field values does not yield a Marko
 - OPH: Conditional seam moves depend on the occupied labelled joint within a pair.
 - FEP: A static hard-equality Gaussian reduction cannot justify finite-rate lumping of a separate repair kernel.
 - Synergetics: Coalescence identifies positions while persistent bars retain their labelled endpoints.
-- Source: OPH evidence/observer_dynamics_20260925/oph-physics-sim (ORIENTED_BASE_FACES, seams, laplacian); Fuller (1975), fig. 460.08 for geometry; stationary two-step witness derived here
+- Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py; Fuller (1975), fig. 460.08 for geometry; stationary two-step witness derived here
 
 Probe values:
 
@@ -2009,7 +2010,7 @@ On the accelerated clock proportional to total attempt weight, infinitely fast m
 - OPH: Fast fair repair mixes uniformly within each pair-count fibre while bars transfer tokens across pairs.
 - FEP: The limiting linear autocovariances match those of a Gaussian Markov process on the same modes.
 - Synergetics: Coalescing joint pairs become the six octahedral sites, with two bar attempts per quotient edge.
-- Source: OPH evidence/observer_dynamics_20260925/oph-physics-sim (ORIENTED_BASE_FACES, seams, laplacian); Stachel (1994) for the limit geometry; Giardinà et al. (2009), §3.2 for partial exclusion; averaging and lag laws derived here
+- Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py; Stachel (1994) for the limit geometry; Giardinà et al. (2009), §3.2 for partial exclusion; averaging and lag laws derived here
 
 Probe values:
 
@@ -2028,7 +2029,7 @@ Instantaneous conductance tuning leaves a nonzero covariance residual when the g
 - OPH: Each departure-pose fair repair preserves the uniform two-token law.
 - FEP: The endpoint covariances fail Gaussian Markov closure conditioned on the middle observed coordinate.
 - Synergetics: Moving labelled joints changes the linear readout even with the same bars and matching.
-- Source: OPH evidence/observer_dynamics_20260925/oph-physics-sim (ORIENTED_BASE_FACES, seams, laplacian); Stachel (1994) for the linkage; moving protocol and witness derived here
+- Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py; Stachel (1994) for the linkage; moving protocol and witness derived here
 
 Probe values:
 
@@ -2050,7 +2051,7 @@ The six fixed sign-supported slots realise all linear lag covariances as a time-
 - OPH: The bar and matching mean operators both preserve the six-slot subspace.
 - FEP: Independent Gaussian innovations realise the stationary marginal covariances and the repair cross-covariances.
 - Synergetics: The three spatial coordinates are pose-dependent combinations within this fixed six-dimensional space.
-- Source: OPH evidence/observer_dynamics_20260925/oph-physics-sim (ORIENTED_BASE_FACES, seams, laplacian); Stachel (1994) for geometry; Kalman (1960) for state-space representation; invariant readout derived here
+- Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py; Stachel (1994) for geometry; Kalman (1960) for state-space representation; invariant readout derived here
 
 Probe values:
 
@@ -2066,7 +2067,7 @@ Finite elimination of pair differences gives a positive opposite-site Gaussian p
 - OPH: Fair binary repair couples the pair totals to the differences between their labelled loads.
 - FEP: The marginal pair-mean precision has a sign incompatible with a nonnegative site conductance Laplacian.
 - Synergetics: Two bars per quotient edge still connect persistent label pairs before hard equality.
-- Source: OPH evidence/observer_dynamics_20260925/oph-physics-sim (ORIENTED_BASE_FACES, seams, laplacian); Fuller (1975), fig. 460.08 for geometry; Dörfler and Bullo (2013) for Kron reduction; rotated projection derived here
+- Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py; Fuller (1975), fig. 460.08 for geometry; Dörfler and Bullo (2013) for Kron reduction; rotated projection derived here
 
 Probe values:
 
@@ -2085,7 +2086,7 @@ A prescribed moving linear readout has a Gaussian Markov covariance match exactl
 - OPH: Prescribed symmetric seam-sampling steps keep the uniform fixed-load law and transport the mean vertex field.
 - FEP: Gaussian conditioning removes the observed block and tests the conditional covariance of the hidden components.
 - Synergetics: Alternating edge weights on a square distinguish the coordinate modes and the alternating-sign mode.
-- Source: OPH evidence/observer_dynamics_20260925/oph-physics-sim (ORIENTED_BASE_FACES, seams, laplacian). Caputo et al. (2010) for exclusion and Kalman (1960) for state space. split criterion and witnesses derived here
+- Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py. Caputo et al. (2010) for exclusion and Kalman (1960) for state space. split criterion and witnesses derived here
 
 Probe values:
 
@@ -2103,7 +2104,7 @@ Testing only consecutive triples can miss a nonzero covariance residual over a l
 - OPH: The uniform two-token law on a weighted square transports an unobserved mode through both intermediate observations.
 - FEP: The two local Gaussian conditional covariance tests pass while both endpoint splits fail.
 - Synergetics: The initial and final readouts include both square coordinate modes, and the middle readouts include one.
-- Source: OPH evidence/observer_dynamics_20260925/oph-physics-sim (ORIENTED_BASE_FACES, seams, laplacian). weighted square control derived here
+- Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py. weighted square control derived here
 
 Probe values:
 
@@ -2121,7 +2122,7 @@ External equitability of a fixed pair partition is equivalent to equality of Gau
 - OPH: Equal external degrees make pair sums an invariant space of the linear mean repair law.
 - FEP: The same zero cross-block condition removes the hidden correction to Gaussian marginal precision.
 - Synergetics: Pairs define retained common site values and internal differences. the weight balance is tested pair by pair.
-- Source: OPH evidence/observer_dynamics_20260925/oph-physics-sim (ORIENTED_BASE_FACES, seams, laplacian). Schaub et al. (2016), §II for Laplacian equitability. Gaussian and repair criterion derived here
+- Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py. Schaub et al. (2016), §II for Laplacian equitability. Gaussian and repair criterion derived here
 
 Probe values:
 
@@ -2139,7 +2140,7 @@ A conventional site Laplacian for the marginal pair means can coexist with a non
 - OPH: Exact binary transitions retain a lag defect on both paths.
 - FEP: Schur marginal precision has distinct sign tests on the two paths.
 - Synergetics: Consecutive pairs along a chain isolate how the geometry of site assignment affects the sign.
-- Source: OPH evidence/observer_dynamics_20260925/oph-physics-sim (ORIENTED_BASE_FACES, seams, laplacian). Dörfler and Bullo (2013) for vertex elimination. rotated pair averages on paths calculated here
+- Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py. Dörfler and Bullo (2013) for vertex elimination. rotated pair averages on paths calculated here
 
 Probe values:
 
@@ -2158,7 +2159,7 @@ External equitability can preserve every linear lag while stationary pair counts
 - OPH: With one occupied joint in each pair, a count-changing update can sample just one seam weight.
 - FEP: The linear Gaussian covariance match does not encode the count process's return probabilities.
 - Synergetics: Adjacent pairs on a square have equal external degrees despite incomplete cross-pair connections.
-- Source: OPH evidence/observer_dynamics_20260925/oph-physics-sim (ORIENTED_BASE_FACES, seams, laplacian). Kemeny and Snell (1976), Theorem 6.3.2 for lumpability. weighted pair condition and square witness derived here
+- Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py. Kemeny and Snell (1976), Theorem 6.3.2 for lumpability. weighted pair condition and square witness derived here
 
 Probe values:
 
@@ -2177,7 +2178,7 @@ A moving pair partition can break Gaussian covariance closure and stationary-ini
 - OPH: The same fair repair kernel acts throughout, while the pair-count record changes between attempts.
 - FEP: Orthogonal middle coordinates give zero adjacent covariances and a positive endpoint residual.
 - Synergetics: The regular tetrahedral seam graph admits different opposite-edge pairings of its four vertices.
-- Source: OPH evidence/observer_dynamics_20260925/oph-physics-sim (ORIENTED_BASE_FACES, seams, laplacian). Kemeny and Snell (1976) for fixed-partition lumpability. switching control derived here
+- Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py. Kemeny and Snell (1976) for fixed-partition lumpability. switching control derived here
 
 Probe values:
 

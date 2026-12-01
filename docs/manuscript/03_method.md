@@ -58,10 +58,10 @@ other. By scope, {{REGISTRY_OPH_FEP}} claims relate OPH to the FEP,
 
 | Key | Kind | Status | Pair | What it tests |
 |:-----------------------------------|:----------------|:-------------------|:-----------------|:-------------------------------|
-| `carrier-port-chart` | isomorphism | `exact` | `synergetics-oph` | the triangles of the derived graph reproduce the vertex sets of the oriented faces |
+| `carrier-port-chart` | isomorphism | `exact` | `synergetics-oph` | the triangles of the derived graph reproduce the vertex sets of the oriented faces, and its seams reproduce OPH's seam list |
 | `spectral-gap` | isomorphism | `exact` | `oph-fep` | one matrix read two ways (mean-repair generator and precision): $\lambda_1 = 5-\sqrt{5}$, normalised gap $(5-\sqrt{5})/60$ |
 | `shell-counts` | isomorphism | `exact` | `oph-fep` | the total-two load shell and its binary sub-shell, enumerated and checked against closed forms — the finite domain both oph-fep readings evaluate on |
-| `native-repair-law` | isomorphism | `exact` | `oph-fep` | OPH's integer rule reimplemented, with its closed-form energy drop |
+| `native-repair-law` | isomorphism | `exact` | `oph-fep` | OPH's native seam event reimplemented by two routes, with its closed-form energy drop |
 | `variational-equivalence` | isomorphism | `exact-on-domain` | `oph-fep` | harmonic extension, constrained (KKT) minimiser and perception flow coincide; free energy at the posterior equals the surprisal |
 | `free-energy-dictionary` | isomorphism | `exact-on-domain` | `oph-fep` | Gaussian carrier prior gives normalised surprisal, and the residual quadratic equals the KL between posteriors |
 | `sheaf-agreement` | isomorphism | `exact` | `oph-fep` | the cellular sheaf Laplacian is the carrier Laplacian |
@@ -181,7 +181,8 @@ the Lean development and model code, is Apache-2.0. Its papers, book,
 documentation, figures, data and ledgers are CC BY-NC-SA 4.0 [@oph]. This
 package reimplements the software behaviour with attribution. It derives the
 carrier adjacency from the vertex triples in OPH's software and checks the
-resulting triangles against those triples. The computations use the package's
+resulting triangles against those triples and the resulting seams against OPH's
+own seam list. The computations use the package's
 own code and inputs.
 
 FEP_Formal is CC BY 4.0 and is cited by DOI and by topic identifier

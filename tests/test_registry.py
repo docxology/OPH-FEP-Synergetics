@@ -181,7 +181,7 @@ def test_carrier_port_chart_values():
     values = by_key()["carrier-port-chart"].run().values
     assert (values["ports"], values["seams"], values["faces"]) == (12, 30, 20)
     assert set(values["degrees"]) == {5}
-    assert values["derived_equals_declared"] is True
+    assert values["derived_seams_equal_cell_seams"] is True
     assert values["faces_equal_graph_triangles"] is True
 
 
@@ -213,6 +213,7 @@ def test_native_repair_law_values():
     assert values["states"] == 78
     assert values["transitions"] == 4680
     assert "d^2" in values["closed_form"]
+    assert values["event_form_agreements"] == 4680
 
 
 def test_variational_equivalence_values():

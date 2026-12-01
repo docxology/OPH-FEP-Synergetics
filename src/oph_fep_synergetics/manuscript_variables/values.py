@@ -240,7 +240,7 @@ def _chart_values() -> tuple[BoundValue, ...]:
         BoundValue(
             f"carrier.chart_{index}",
             ", ".join(str(port) for port in row),
-            "core/carrier.py OPH_NEIGHBOURS: the port chart derived from OPH_ORIENTED_BASE_FACES",
+            "core/carrier.py OPH_NEIGHBOURS: the port chart derived from OPH's ORIENTED_FACES",
             None,
             note=f"the five neighbours of port {index}",
         )
@@ -442,7 +442,7 @@ def _source_pin_values() -> tuple["BoundValue", ...]:
             f"sources.{pin.id}.cited_identifiers",
             len(pin.cited),
             f"data/sources.json, cited_identifiers of the {pin.name} pin",
-            note="each identifier names a file, a line range and a symbol at the pinned revision",
+            note="each identifier names a file, a line range and a symbol at the pinned commit",
         )
         for pin in load_sources()
     )
@@ -473,10 +473,12 @@ MANUSCRIPT_VALUES: tuple[BoundValue, ...] = (
     BoundValue(
         "shell.total_two",
         78,
-        "OPH model/observer/native.py (states) and the paper Section 6.2",
+        "OPH model/candidate_laws/contrast_memory_spherical_v1/replay.py:48-53 (cell) and the paper Section 6.2",
         "C(13, 11)",
     ),
-    BoundValue("shell.binary", 66, "OPH model/observer/native.py (states)", None),
+    BoundValue(
+        "shell.binary", 66, "OPH model/candidate_laws/contrast_memory_spherical_v1/replay.py:48-53 (cell)", None
+    ),
     BoundValue(
         "shell.transitions",
         4680,
@@ -1473,7 +1475,7 @@ MANUSCRIPT_VALUES: tuple[BoundValue, ...] = (
         str(_PR01["stay_probability"]),
         "probe:pr01-obstruction:stay_probability",
         None,
-        note="one attempt (uniform seam, fair coin) from (1, 1, 0, ..., 0); 'Agreement and Surprise' Section 6.2 and OPH model/common_source/NATIVE_FIELDS.md",
+        note="one attempt (uniform seam, fair coin) from (1, 1, 0, ..., 0); 'Agreement and Surprise' Section 6.2 and OPH test_native_flight.py:52-77, the Mamenas-Visser native flight",
     ),
     BoundValue(
         "pr01.hop_probability",
@@ -1511,7 +1513,7 @@ MANUSCRIPT_VALUES: tuple[BoundValue, ...] = (
         str(_REDUCTION["record_feedback_occupation"]),
         "probe:reduction-criterion:record_feedback_occupation",
         None,
-        note="OPH's two-event record-controlled observer, model/observer/native.py; 'Agreement and Surprise' Section 6.2",
+        note="OPH's two-event record-controlled observer, book/20-chapter-19.md:157-163; 'Agreement and Surprise' Section 6.2",
     ),
     BoundValue(
         "feedback.control_occupation",

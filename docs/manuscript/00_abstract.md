@@ -8,7 +8,8 @@ identifications, {{REGISTRY_DISAGREEMENTS}} obstructions and
 reports the values behind its verdict.
 
 OPH's twelve-port icosahedral carrier is recovered from its oriented faces.
-Its Laplacian determines the mean update of OPH's integer seam repair and
+Its Laplacian determines the mean update of native repair, which applies OPH's
+integer seam event at a uniformly chosen seam, and
 supplies the precision of a Gaussian model. In that linear-Gaussian model
 with a proper record prior, harmonic extension, a constrained solve and
 predictive-coding perception agree with the posterior mean, and minimised
