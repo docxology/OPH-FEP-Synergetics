@@ -31,7 +31,7 @@ binds numerical results to computations or cited sources.
 ## What runs
 
 ```
-oph-fep-synergetics verify                 # all 89 correspondence probes
+oph-fep-synergetics verify                 # all 103 correspondence probes
 oph-fep-synergetics verify --json          # the same, as a machine-readable report
 oph-fep-synergetics verify --key pr01-obstruction
 oph-fep-synergetics verify --key jitterbug-octahedral-gaussian-limit --key jitterbug-averaged-repair-limit
@@ -93,20 +93,22 @@ python3 -m venv .venv
 | | `core/jitterbug_motion.py` | moving-coordinate covariance and the invariant six-slot readout |
 | | `core/jitterbug_projection.py` | finite pair-mean precision and pair-total lag defects |
 | | `core/jitterbug_repair.py` | stationary pair-load memory and the accelerated octahedral repair limit |
+| | `core/candidate_laws.py` | one-cell readings of OPH's candidate laws: the SWAP comparison, the contrast write, the free exchange, commuting moves, the Mamenas–Visser service, the bare-hopping first read, the scalar cage and the comparison Green numbers |
+| | `core/federation.py` | OPH's federations rebuilt from the subdivided icosahedron: Goldberg cell graphs, OPH's counted hypotheses, cell blankets, tree numbers, gateway rules and seam orbits |
 | `geometry` | `geometry/quadray.py` | quadray coordinates, the A3/IVM embedding and exact tetravolumes |
 | | `geometry/lattice.py` | IVM shells, quadray classes of FCC sites and interstices, the cuboctahedral shell, Voronoi cell and packing density |
 | | `geometry/subdivision.py` | icosahedral subdivision and the dual count identities |
 | | `geometry/solids.py` | oriented faces, polyhedron volume, and the icosahedron's tetravolume against its closed form |
 | | `geometry/jitterbug.py` | fixed-bar Jitterbug coordinates and exact hull, bar and nearest-pair comparisons |
-| `analysis` | `analysis/registry.py` | the 89 registered correspondences, each with a pairwise or three-way scope and an executable probe |
+| `analysis` | `analysis/registry.py` | the 103 registered correspondences, each with a pairwise or three-way scope and an executable probe |
 | | `analysis/provenance.py` | source pins, licence terms and reuse policy |
 | `manuscript_variables` | `manuscript_variables/values.py` | every number the prose may quote, derived from the package where a derivation exists |
 
 ## The registry
 
-89 entries: **42 isomorphisms**, **37 disagreements**, **10 complementarities**,
-scoped to the pairs `oph-fep` (31), `synergetics-oph` (16), `fep-synergetics` (5)
-and `three-way` (37). All 89 probes pass. `verify --kind` narrows a run to one of
+103 entries: **50 isomorphisms**, **42 disagreements**, **11 complementarities**,
+scoped to the pairs `oph-fep` (37), `synergetics-oph` (19), `fep-synergetics` (5)
+and `three-way` (42). All 103 probes pass. `verify --kind` narrows a run to one of
 the three kinds and `--pair` to one of the four scopes. The full table, with the OPH / FEP /
 Synergetics reading of each entry and the values its probe asserts, is generated
 into [docs/CORRESPONDENCES.md](docs/CORRESPONDENCES.md).
@@ -124,6 +126,15 @@ and plane screening under global constraints. A weighted square separates
 consecutive covariance checks from full history. Paired paths and a
 square separate Gaussian precision, linear lag, and count criteria.
 Switching tetrahedral pairings tests all three on a common graph.
+
+The [candidate-law chapter](docs/manuscript/07_03_candidate_laws.md) reads
+OPH's current executable model. On one cell, native repair is the averaged
+SWAP comparison and the classical shadow of the contrast write, while the
+free exchange and the Mamenas–Visser service conserve what repair lowers.
+The bare-hopping first read and the scalar cage clock are derived and
+match OPH's printed values. The federations are Goldberg duals of geodesic
+spheres with nested cell blankets, and their labelled gateways change the
+Gaussian normaliser.
 
 The [Jitterbug supplement](docs/manuscript/91_supplement_jitterbug.md), placed
 after the main text, reconstructs Fuller's fixed-bar path from the
@@ -299,7 +310,7 @@ The manuscript checks cover four contracts.
 
 ```
 data/sources.json                    pinned sources, licences, cited identifiers
-docs/CORRESPONDENCES.md              generated: the 89 entries and their probe values
+docs/CORRESPONDENCES.md              generated: the 103 entries and their probe values
 docs/MANUSCRIPT_VALUES.md            generated: every bound value
 docs/CONCORDANCE.md                  generated: claims, references and bound values quoted in figure captions
 docs/PROVENANCE.md                   the pins and the reuse rules
@@ -313,7 +324,7 @@ scripts/make_figures.py              renders the 32 figures, standalone vector p
 scripts/build.py                     runs the four manuscript steps, ending in the render contract
 scripts/z_generate_manuscript_variables.py   resolves every token into output/manuscript/
 src/oph_fep_synergetics/             the package
-tests/                               the suite (535 tests)
+tests/                               the suite (589 tests)
 ```
 
 ## Tests and local CI
@@ -334,7 +345,7 @@ checks. During development you can run the suite directly.
 .venv/bin/python -m pytest tests/ -q --cov --cov-report=term-missing
 ```
 
-535 tests. The suite checks exact values rather than
+589 tests. The suite checks exact values rather than
 smoke behaviour: the 78-state shell and all 4680 transitions, the exact
 rational contrast, the closed-form Routh column, the Lyapunov determinant
 `115/27`, the mediator threshold at `epsilon = 1/3`, the IVM round-trip over

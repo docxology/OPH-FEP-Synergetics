@@ -41,14 +41,14 @@ gives one; `Note` records what is measured rather than quoted.
 | `two_node.relaxation_min_radius_measured` | 0.840070778 |  | two_node_relaxation_orbit, measured in this package | minimum over the finite post-transient relaxation sample |
 | `two_node.relaxation_max_radius` | 1.05339124 |  | two_node_relaxation_orbit, measured in this package | maximum over the finite post-transient relaxation sample |
 | `two_node.relaxation_period_measured` | 7.575911 |  | two_node_relaxation_orbit, measured in this package by RK4 at dt = 5e-4 | mean interval between interpolated upward crossings of the positive x axis after 40 time units of transient; within 1e-7 of the closed-form cycle of two_node_relaxation_cycle |
-| `registry.entries` | 89 | `89` | analysis/registry.py CORRESPONDENCES |  |
-| `registry.isomorphisms` | 42 | `42` | analysis/registry.py CORRESPONDENCES |  |
-| `registry.disagreements` | 37 | `37` | analysis/registry.py CORRESPONDENCES |  |
-| `registry.complementarities` | 10 | `10` | analysis/registry.py CORRESPONDENCES |  |
-| `registry.oph_fep` | 31 |  | analysis/registry.py CORRESPONDENCES, pairwise scope oph-fep |  |
+| `registry.entries` | 103 | `103` | analysis/registry.py CORRESPONDENCES |  |
+| `registry.isomorphisms` | 50 | `50` | analysis/registry.py CORRESPONDENCES |  |
+| `registry.disagreements` | 42 | `42` | analysis/registry.py CORRESPONDENCES |  |
+| `registry.complementarities` | 11 | `11` | analysis/registry.py CORRESPONDENCES |  |
+| `registry.oph_fep` | 37 |  | analysis/registry.py CORRESPONDENCES, pairwise scope oph-fep |  |
 | `registry.fep_synergetics` | 5 |  | analysis/registry.py CORRESPONDENCES, pairwise scope fep-synergetics |  |
-| `registry.synergetics_oph` | 16 |  | analysis/registry.py CORRESPONDENCES, pairwise scope synergetics-oph |  |
-| `registry.three_way` | 37 |  | analysis/registry.py CORRESPONDENCES, pairwise scope three-way |  |
+| `registry.synergetics_oph` | 19 |  | analysis/registry.py CORRESPONDENCES, pairwise scope synergetics-oph |  |
+| `registry.three_way` | 42 |  | analysis/registry.py CORRESPONDENCES, pairwise scope three-way |  |
 | `carrier.tree_number` | 5184000 | `5184000` | core/invariants.py, Kirchhoff: the exact reduced-Laplacian determinant |  |
 | `gmrf.marginal_variance` | 0.194444444 | `7/36` | core/invariants.py, the reciprocal spectrum summed exactly in the rationals |  |
 | `gmrf.blanket_size` | 5 | `five` | core/invariants.py: the Markov blanket of a port is its neighbours |  |
@@ -324,6 +324,63 @@ gives one; `Note` records what is measured rather than quoted.
 | `readout.cycle4_history` | (1/8, 1/16) |  | probe:pair-count-lumpability-obstruction:cycle4_history |  |
 | `readout.switch_lag_defect` | 4/9 |  | probe:switching-pair-obstruction:switch_lag_defect |  |
 | `readout.switch_history` | (11/20, 5/24) |  | probe:switching-pair-obstruction:switch_history |  |
+| `candidate.kernel_entries` | 4356 |  | probe:comparison-native-kernel:kernel_entries |  |
+| `candidate.stay_adjacent` | 13/15 |  | probe:comparison-native-kernel:stay_adjacent:0 |  |
+| `candidate.stay_separated` | 5/6 |  | probe:comparison-native-kernel:stay_separated:0 |  |
+| `candidate.move_probability` | 1/60 |  | probe:comparison-native-kernel:move_probabilities:0 |  |
+| `candidate.doubled_rows` | 12 |  | probe:comparison-native-kernel:full_shell_rows_differing |  |
+| `candidate.one_load_multiplicities` | (1, 3, 5, 3) |  | probe:comparison-native-kernel:one_load_multiplicity_sequence |  |
+| `candidate.kraus_nonzero` | 10 |  | probe:contrast-write-classical-reduction:nonzero_kraus_operators |  |
+| `candidate.write_basis_matches` | 9 |  | probe:contrast-write-classical-reduction:basis_inputs_matching_native |  |
+| `candidate.write_state_seam_pairs` | 2340 |  | probe:contrast-write-classical-reduction:state_seam_pairs_matching_native |  |
+| `candidate.input_coherences` | 36 |  | probe:contrast-write-classical-reduction:input_coherences |  |
+| `candidate.surviving_coherences` | 5 |  | probe:contrast-write-classical-reduction:surviving_coherences |  |
+| `candidate.exchange_swaps` | 2340 |  | probe:free-exchange-load-energy:swaps_preserving_sum_of_squares |  |
+| `candidate.native_branches` | 4680 |  | probe:free-exchange-load-energy:native_branches |  |
+| `candidate.strict_branches` | 120 |  | probe:free-exchange-load-energy:strict_branches |  |
+| `candidate.agreement_values` | (8, 10, 20) |  | probe:free-exchange-load-energy:agreement_values |  |
+| `candidate.agreement_counts` | (30, 36, 12) |  | probe:free-exchange-load-energy:agreement_counts |  |
+| `candidate.hamiltonian_multiplicities` | (1, 3, 5, 3) |  | probe:exchange-laplacian-roles:hamiltonian_multiplicity_sequence |  |
+| `candidate.one_load_agreement` | 6 |  | probe:exchange-laplacian-roles:one_load_agreement_values:0 |  |
+| `candidate.gated_pairs` | 540 |  | probe:commuting-moves-obstruction:gated_enabled_pairs |  |
+| `candidate.gated_noncommuting` | 480 |  | probe:commuting-moves-obstruction:gated_noncommuting_pairs |  |
+| `candidate.ungated_pairs` | 3000 |  | probe:commuting-moves-obstruction:ungated_enabled_pairs |  |
+| `candidate.ungated_noncommuting` | 1560 |  | probe:commuting-moves-obstruction:ungated_noncommuting_pairs |  |
+| `candidate.service_seams` | 30 |  | probe:sector-service-freeze:seams_with_block_diagonal_terms |  |
+| `candidate.service_runs` | 120 |  | probe:sector-service-freeze:service_runs |  |
+| `candidate.green_values` | (7/36, 1/90, -7/180, -1/18) |  | probe:comparison-green-coulomb:green_sequence |  |
+| `candidate.distance_shells` | (1, 5, 5, 1) |  | probe:comparison-green-coulomb:distance_shells |  |
+| `candidate.cut_multiplicities` | (5, 10, 5) |  | probe:comparison-green-coulomb:cut_multiplicities |  |
+| `candidate.pair_states` | 66 |  | probe:bare-hopping-first-read:pair_states |  |
+| `candidate.bare_hopping_read` | 0.459486341793 |  | probe:bare-hopping-first-read:separated_read |  |
+| `candidate.bare_hopping_radius` | 2.73091019e-31 |  | probe:bare-hopping-first-read:enclosure_radius |  |
+| `candidate.reference_read` | 0.007388114538 |  | probe:bare-hopping-first-read:reference_read |  |
+| `candidate.pair_discriminants` | (20, 48, 40, 8) |  | probe:bare-hopping-first-read:quadratic_discriminants |  |
+| `candidate.cage_wedges` | 120 |  | probe:cage-flat-band-clock:wedges |  |
+| `candidate.cage_rings` | 30 |  | probe:cage-flat-band-clock:rings |  |
+| `candidate.cage_flat_dimension` | 18 |  | probe:cage-flat-band-clock:ring_profile_rank |  |
+| `candidate.cage_flat_level` | 6 |  | probe:cage-flat-band-clock:flat_level_squared |  |
+| `candidate.cage_clock_squared` | 24 |  | probe:cage-flat-band-clock:clock_frequency_squared |  |
+| `candidate.cage_clock` | 4.89897949 |  | probe:cage-flat-band-clock:clock_frequency |  |
+| `candidate.bare_hopping_published` | 0.459486341793 |  | OPH model/candidate_laws/null_hopping/README.md (two-load discriminator table) | quoted for comparison only; the probe never computes with it |
+| `candidate.reference_published` | 0.007388114538 |  | OPH model/candidate_laws/null_hopping/README.md (two-load discriminator table) | quoted for comparison only; the probe never computes with it |
+| `candidate.cage_published` | 4.89898 |  | OPH model/candidate_laws/CANDIDATE.md (scalar channel example) | the register's printed mean of a sampled clock; the law value is derived by the probe |
+| `federation.cells` | (20, 80, 320) |  | probe:federation-geodesic-dual:cells |  |
+| `federation.links` | (30, 120, 480) |  | probe:federation-geodesic-dual:cell_links |  |
+| `federation.faces` | (12, 42, 162) |  | probe:federation-geodesic-dual:goldberg_faces |  |
+| `federation.hexagons` | (0, 30, 150) |  | probe:federation-geodesic-dual:hexagons |  |
+| `federation.pentagons` | 12 |  | probe:federation-geodesic-dual:pentagons:0 |  |
+| `federation.automorphisms` | 120 |  | probe:federation-geodesic-dual:cell_graph_automorphisms:0 |  |
+| `federation.ports` | (240, 960, 3840) |  | probe:federation-geodesic-dual:ports |  |
+| `federation.seams` | (630, 2520, 10080) |  | probe:federation-geodesic-dual:seams |  |
+| `federation.port_faces` | (400, 1600, 6400) |  | probe:federation-geodesic-dual:faces |  |
+| `federation.blanket_size` | 3 |  | probe:federation-cell-blanket:blanket_sizes_seen:0 |  |
+| `federation.blanket_cells` | (20, 20, 80) |  | probe:federation-cell-blanket:cells |  |
+| `federation.tree_numbers` | (5184000, 3497104100935210106880000000) |  | probe:federation-dual-tree-number:cell_graph_tree_numbers |  |
+| `federation.tree_ratio` | 1196683881290399744/550329031716248441 |  | probe:gateway-labelling-obstruction:tree_ratio |  |
+| `federation.tree_digits` | 143 |  | probe:gateway-labelling-obstruction:tree_number_digits:0 |  |
+| `federation.kron_conductances` | (10/7, 20/11) |  | probe:gateway-labelling-obstruction:kron_conductances |  |
+| `federation.link_orbits` | ((30), (60, 60), (60, 60, 60, 60, 120, 120)) |  | probe:federation-seam-orbits:cell_link_orbit_sizes |  |
 | `carrier.chart_0` | 1, 5, 7, 10, 11 |  | core/carrier.py OPH_NEIGHBOURS: the port chart derived from OPH's ORIENTED_FACES | the five neighbours of port 0 |
 | `carrier.chart_1` | 0, 5, 7, 8, 9 |  | core/carrier.py OPH_NEIGHBOURS: the port chart derived from OPH's ORIENTED_FACES | the five neighbours of port 1 |
 | `carrier.chart_2` | 3, 4, 6, 10, 11 |  | core/carrier.py OPH_NEIGHBOURS: the port chart derived from OPH's ORIENTED_FACES | the five neighbours of port 2 |
@@ -336,6 +393,6 @@ gives one; `Note` records what is measured rather than quoted.
 | `carrier.chart_9` | 1, 3, 4, 5, 8 |  | core/carrier.py OPH_NEIGHBOURS: the port chart derived from OPH's ORIENTED_FACES | the five neighbours of port 9 |
 | `carrier.chart_10` | 0, 2, 6, 7, 11 |  | core/carrier.py OPH_NEIGHBOURS: the port chart derived from OPH's ORIENTED_FACES | the five neighbours of port 10 |
 | `carrier.chart_11` | 0, 2, 4, 5, 10 |  | core/carrier.py OPH_NEIGHBOURS: the port chart derived from OPH's ORIENTED_FACES | the five neighbours of port 11 |
-| `sources.oph.cited_identifiers` | 21 |  | data/sources.json, cited_identifiers of the Observer Patch Holography pin | each identifier names a file, a line range and a symbol at the pinned commit |
+| `sources.oph.cited_identifiers` | 43 |  | data/sources.json, cited_identifiers of the Observer Patch Holography pin | each identifier names a file, a line range and a symbol at the pinned commit |
 | `sources.fep_formal.cited_identifiers` | 14 |  | data/sources.json, cited_identifiers of the FEP_Formal pin | each identifier names a file, a line range and a symbol at the pinned commit |
 | `sources.quadmath.cited_identifiers` | 7 |  | data/sources.json, cited_identifiers of the QuadMath (Synergetics) pin | each identifier names a file, a line range and a symbol at the pinned commit |

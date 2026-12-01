@@ -83,7 +83,10 @@ complementarities on the carrier and the first lattice shell.
 [@sec:finite-extensions] derives exact consequences for first passage,
 coarse-graining, record placement and dual geometry. [@sec:three-way-limits]
 and [@sec:transfer-criteria] compare the carrier with the FCC first shell and
-with larger graphs and cellulations. [@sec:scope] states the limits of the
+with larger graphs and cellulations. [@sec:candidate-laws] reads OPH's
+current candidate laws on one cell, derives two published example numbers
+and identifies the federations with Goldberg duals of geodesic spheres.
+[@sec:scope] states the limits of the
 comparison, and [@sec:reproducibility] describes how to rerun it. Two
 supplements follow the main text. [@sec:ontology-concordance] compares what
 shared terms name in each model, and [@sec:jitterbug] follows Fuller's

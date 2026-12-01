@@ -2,6 +2,20 @@
 
 ## Unreleased
 
+- Register fourteen correspondences on OPH's current executable model in
+  `core/candidate_laws.py` and `core/federation.py`, with a new chapter on
+  candidate laws and federations. On one cell, native repair is the averaged
+  SWAP comparison on the binary shell and the classical shadow of the
+  contrast write; the free exchange and the Mamenas–Visser service conserve
+  what repair lowers; the commuting-moves hypothesis of OPH's Lean confluence
+  theorem fails; the bare-hopping first read and the scalar cage clock are
+  derived and match OPH's printed values; and the comparison Green numbers
+  are the centred Gaussian covariance. The federations are rebuilt from the
+  subdivided icosahedron without reading OPH's arrays: their cell graphs are
+  Goldberg duals with nested cell blankets and dual tree numbers, two gateway
+  rules with identical counted hypotheses give different Gaussian
+  normalisers, and no federation's seams form one symmetry orbit. The OPH
+  pin cites 43 identifiers.
 - Pin OPH at the current upstream `main` and read every claim against it. The
   carrier is one cell of OPH's executable model: the port chart is derived
   from `ORIENTED_FACES` and checked against `CELL_SEAMS`, and OPH's sixty
