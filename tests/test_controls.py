@@ -14,6 +14,7 @@ from fractions import Fraction
 import numpy as np
 import pytest
 
+from oph_fep_synergetics.core import controls as control_module
 from oph_fep_synergetics.core import (
     D_STABILITY_A,
     affine_path_contrast_exact,
@@ -58,8 +59,10 @@ from oph_fep_synergetics.core import (
     surprise_sandwich,
     two_node_map,
     two_node_orbit_min_radius,
+    two_node_relaxation_cycle,
     two_node_relaxation_jacobian,
     two_node_relaxation_orbit,
+    two_node_relaxation_trajectory,
     two_node_sync_orbit,
 )
 
@@ -175,6 +178,11 @@ def test_solenoidal_field_is_stationary_and_produces_entropy(q, entropy):
 def test_stationary_blanket_rows_are_the_declared_drifts():
     values = blanket_dynamics_check(0.75)
     assert values["conditional_independence"] is True
+    # Read from the dynamics: the exact stationary precision of the drift is H
+    # for every solenoidal strength, including none.
+    assert values["stationary_precision_is_h"] is True
+    assert blanket_dynamics_check(0.0)["stationary_precision_is_h"] is True
+    assert blanket_dynamics_check(-2.5)["cross_drift_difference"] == 5.0
     assert abs(values["mu_drift_external"] - 1.5) < 1e-12
     assert abs(values["mu_drift_blanket"] + 0.25) < 1e-12
     assert abs(values["mu_drift_internal"] + 2.0) < 1e-12
@@ -193,6 +201,10 @@ def test_reduction_control_reports_the_observation_split():
     assert values["second_after"] == -1.0
     assert values["response_distance"] == 2.0
     assert values["worst_case_error_lower_bound"] == 1.0
+    # The minimax route reproduces the half-distance floor for the dropped
+    # record, and retaining the record removes the error entirely.
+    assert values["dropped_record_minimax_error"] == 1.0
+    assert values["retained_record_minimax_error"] == 0.0
 
 
 def test_affine_path_contrast_matches_the_source_rational():
@@ -220,6 +232,35 @@ def test_mediator_exists_exactly_at_a_third():
     assert mediator_pairwise_decomposition(0.2) is None
 
 
+def test_mediator_schur_complement_is_exact_by_elimination():
+    for epsilon in (Fraction(0), Fraction(1, 5), Fraction(1, 3), Fraction(1, 2)):
+        reduced = control_module.mediator_schur_exact(epsilon)
+        signs = (1, 1, -1)
+        assert reduced == tuple(
+            tuple(Fraction(signs[i] * signs[j], 3) + epsilon * (i == j) for j in range(3))
+            for i in range(3)
+        )
+        assert np.allclose(np.array(reduced, dtype=float), mediator_schur(float(epsilon)), atol=1e-15)
+    with pytest.raises(ValueError, match="nonnegative"):
+        control_module.mediator_schur_exact(Fraction(-1, 10))
+
+
+def test_mediator_certificate_separates_below_the_threshold():
+    below = control_module.mediator_pairwise_certificate(Fraction(1, 5))
+    assert below == {"certificate_blocks_psd": True, "pairing": Fraction(-2, 5)}
+    assert control_module.mediator_pairwise_certificate(Fraction(1, 3))["pairing"] == 0
+    assert control_module.mediator_pairwise_certificate(1)["pairing"] == 2
+    assert control_module.mediator_threshold_from_certificate() == Fraction(1, 3)
+
+
+def test_mediator_exact_decomposition_exists_exactly_from_the_threshold():
+    assert control_module.mediator_pairwise_decomposition_exact(Fraction(1, 5)) is None
+    at = control_module.mediator_pairwise_decomposition_exact(Fraction(1, 3))
+    assert at == {"unary": (0, 0, 0), "blocks_psd": True, "reconstructs": True}
+    above = control_module.mediator_pairwise_decomposition_exact(Fraction(1, 2))
+    assert above == {"unary": (Fraction(1, 6),) * 3, "blocks_psd": True, "reconstructs": True}
+
+
 # ---------------------------------------------------------------------------
 # 5. The two-node orbit: existence without reachability
 # ---------------------------------------------------------------------------
@@ -245,16 +286,114 @@ def test_relaxation_jacobian_has_the_stated_eigenvalues():
     assert sorted(round(abs(value.imag), 9) for value in eigenvalues) == [2.0, 2.0]
 
 
-def test_relaxation_orbit_has_the_reported_radius_and_period():
-    values = two_node_relaxation_orbit(steps=60_000, skip=20_000)
+#: The closed-form cycle, to the precision its scan-step check supports.
+CYCLE_PERIOD = 7.575910999568
+CYCLE_MIN_RADIUS = 0.840070779091
+CYCLE_MAX_RADIUS = 1.053391228589
+
+
+def test_relaxation_cycle_by_closed_form_flow():
+    cycle = two_node_relaxation_cycle()
+    assert cycle["period"] == pytest.approx(CYCLE_PERIOD, abs=1e-11)
+    assert cycle["min_radius"] == pytest.approx(CYCLE_MIN_RADIUS, abs=1e-11)
+    assert cycle["max_radius"] == pytest.approx(CYCLE_MAX_RADIUS, abs=1e-11)
+    assert cycle["section_radius"] == pytest.approx(0.849527923452, abs=1e-11)
+    assert cycle["closure_residual"] < 1e-13
+    assert cycle["quarter_time_spread"] < 1e-12
+    # The return map contracts by about 1/580 per turn, so the cycle attracts
+    # and a measured transient decays by that factor every period.
+    assert 0.0015 < cycle["return_map_slope"] < 0.0020
+    # The source's two quantities, to the digits it states.
+    assert cycle["min_radius"] >= 0.84
+    assert round(cycle["period"], 2) == 7.58
+
+
+def test_relaxation_cycle_does_not_depend_on_the_event_scan():
+    coarse, fine = two_node_relaxation_cycle(scan=2e-3), two_node_relaxation_cycle(scan=2.5e-4)
+    for key in ("period", "min_radius", "max_radius", "section_radius"):
+        assert abs(coarse[key] - fine[key]) < 1e-12
+
+
+@pytest.mark.parametrize("scan", (0.0, -1e-3, 0.05, math.nan))
+def test_relaxation_cycle_rejects_an_invalid_scan(scan):
+    with pytest.raises(ValueError, match="scan"):
+        two_node_relaxation_cycle(scan=scan)
+
+
+def test_relaxation_orbit_matches_the_closed_form_cycle():
+    values = two_node_relaxation_orbit()
     assert values["min_radius"] > 0.84
     assert values["max_radius"] > values["min_radius"]
-    assert abs(values["period"] - 7.58) < 0.1
+    assert values["section_crossings"] == 8
+    assert abs(values["period"] - CYCLE_PERIOD) < 1e-8
+    assert abs(values["min_radius"] - CYCLE_MIN_RADIUS) < 1e-8
+    assert abs(values["max_radius"] - CYCLE_MAX_RADIUS) < 1e-8
+    assert values["period_spread"] < 1e-6
+    # The printed seven significant digits are those of the closed form.
+    for key, exact in (("period", CYCLE_PERIOD), ("min_radius", CYCLE_MIN_RADIUS),
+                       ("max_radius", CYCLE_MAX_RADIUS)):
+        assert f"{values[key]:.7g}" == f"{exact:.7g}"
 
 
-def test_relaxation_orbit_rejects_invalid_integration_parameters():
-    with pytest.raises(ValueError):
-        two_node_relaxation_orbit(steps=10, skip=20)
+@pytest.mark.parametrize(
+    ("dt", "period_bound", "radius_bound"),
+    ((2e-3, 2e-6, 2e-8), (1e-3, 2e-7, 3e-8), (5e-4, 1e-8, 1e-8)),
+)
+def test_relaxation_measurement_converges_under_step_halving(dt, period_bound, radius_bound):
+    values = two_node_relaxation_orbit(
+        dt=dt, steps=round(100.0 / dt), skip=round(40.0 / dt)
+    )
+    assert abs(values["period"] - CYCLE_PERIOD) < period_bound
+    assert abs(values["min_radius"] - CYCLE_MIN_RADIUS) < radius_bound
+    assert abs(values["max_radius"] - CYCLE_MAX_RADIUS) < radius_bound
+
+
+def test_relaxation_period_is_not_quantised_to_a_sample_stride():
+    # A return-to-anchor search on samples every 0.005 time units reported 7.575;
+    # the interpolated section crossing resolves the period below the step.
+    values = two_node_relaxation_orbit(dt=2e-3, steps=50_000, skip=20_000)
+    assert abs(values["period"] - CYCLE_PERIOD) < 2e-6
+    assert round(values["period"], 3) == 7.576
+
+
+def test_relaxation_transient_cut_controls_the_measured_minimum():
+    short = two_node_relaxation_orbit(skip=round(10.0 / control_module.RELAXATION_DT))
+    default = two_node_relaxation_orbit()
+    assert abs(short["min_radius"] - CYCLE_MIN_RADIUS) > 1e-5
+    assert abs(default["min_radius"] - CYCLE_MIN_RADIUS) < 1e-8
+
+
+def test_relaxation_trajectory_samples_the_measured_window():
+    samples, sample_dt = two_node_relaxation_trajectory()
+    assert samples.shape == (12_000, 2)
+    assert sample_dt == pytest.approx(0.005)
+    radii = np.linalg.norm(samples, axis=1)
+    measured = two_node_relaxation_orbit()
+    assert measured["min_radius"] <= radii.min() < measured["min_radius"] + 1e-5
+    assert measured["max_radius"] - 1e-5 < radii.max() <= measured["max_radius"]
+
+
+@pytest.mark.parametrize(
+    "parameters",
+    (
+        {"steps": 10, "skip": 20},
+        {"dt": 0.0},
+        {"dt": -1e-3},
+        {"dt": math.inf},
+        {"skip": -1},
+        {"steps": 1, "skip": 0},
+    ),
+)
+def test_relaxation_orbit_rejects_invalid_integration_parameters(parameters):
+    with pytest.raises(ValueError, match="invalid integration parameters"):
+        two_node_relaxation_orbit(**parameters)
+    with pytest.raises(ValueError, match="invalid integration parameters"):
+        two_node_relaxation_trajectory(**parameters)
+
+
+def test_relaxation_orbit_needs_two_section_crossings():
+    with pytest.raises(ValueError, match="fewer than two section crossings"):
+        two_node_relaxation_orbit(dt=1e-3, steps=6_000, skip=0)
 
 
 # ---------------------------------------------------------------------------
@@ -344,6 +483,77 @@ def test_d_stability_free_energy_form_checks_out():
     assert values["residual"] < 1e-12
     assert all(minor > 0.0 for minor in values["leading_minors"])
     assert abs(values["leading_minors"][-1] - values["determinant"]) < 1e-12
+    assert values["exact_P_matches_source"] is True
+    assert values["exact_Q_matches_source"] is True
+    assert values["exact_leading_minors"] == (Fraction(11, 3), Fraction(13, 3), Fraction(115, 27))
+    assert values["exact_determinant"] == Fraction(115, 27)
+    assert np.allclose(np.array(values["exact_P"], dtype=float), values["P"], atol=1e-14)
+    assert np.allclose(np.array(values["exact_Q"], dtype=float), values["Q"], atol=1e-14)
+
+
+def test_exact_lyapunov_form_solves_the_equation():
+    a = ((-1, 0), (1, -2))
+    gamma = ((2, 0), (0, 1))
+    p = control_module.lyapunov_form_exact(a, gamma=gamma)["P"]
+    for i in range(2):
+        for j in range(2):
+            ap = sum(a[i][m] * p[m][j] for m in range(2))
+            pa = sum(p[i][m] * a[j][m] for m in range(2))
+            assert ap + pa == -2 * gamma[i][j]
+    assert all(isinstance(value, Fraction) for row in p for value in row)
+
+
+@pytest.mark.parametrize(
+    ("matrix", "gamma", "message"),
+    (
+        (((1, 2),), None, "square"),
+        (((-1, 0), (0, -1)), ((1, 0, 0), (0, 1, 0), (0, 0, 1)), "Gamma"),
+        (((0, 1), (-1, 0)), None, "no unique solution"),
+    ),
+)
+def test_exact_lyapunov_form_rejects_bad_input(matrix, gamma, message):
+    with pytest.raises(ValueError, match=message):
+        control_module.lyapunov_form_exact(matrix, gamma=gamma)
+
+
+def test_exact_characteristic_polynomial_matches_the_closed_form():
+    for k in (Fraction(1, 2), Fraction(1), Fraction(3), Fraction(4), Fraction(7)):
+        coefficients = control_module.exact_charpoly_3x3(control_module.d_stability_exact_matrix(k))
+        assert coefficients == (1, k + 2, 10 - 2 * k, 6 * k)
+        assert control_module.routh_column_from_coefficients(coefficients) == routh_first_column(k)
+    assert routh_first_column(Fraction(4)) == (1, 6, -2, 24)
+    assert all(isinstance(value, Fraction) for value in routh_first_column(4))
+    assert routh_first_column(4.0) == (1.0, 6.0, -2.0, 24.0)
+    # The third Routh entry changes sign exactly at k^2 = 10.
+    assert routh_first_column(Fraction(3))[2] > 0 > routh_first_column(Fraction(16, 5))[2]
+
+
+def test_exact_inverse_inverts_and_refuses_a_singular_matrix():
+    matrix = [[Fraction(2), Fraction(1)], [Fraction(1), Fraction(1)]]
+    assert control_module._exact_inverse(matrix) == [[1, -1], [-1, 2]]
+    with pytest.raises(ValueError, match="singular"):
+        control_module._exact_inverse([[Fraction(1), Fraction(2)], [Fraction(2), Fraction(4)]])
+
+
+def test_the_native_law_probe_cannot_pass_on_an_empty_shell(monkeypatch):
+    from oph_fep_synergetics.analysis import by_key
+    from oph_fep_synergetics.core.carrier import IcosahedralCarrier
+
+    monkeypatch.setattr(IcosahedralCarrier, "shell_configurations", lambda self, total: ())
+    result = by_key()["native-repair-law"].run()
+    assert result.passed is False
+    assert result.values["transitions"] == 0
+
+
+def test_exact_d_stability_helpers_reject_bad_input():
+    with pytest.raises(ValueError, match="3 x 3"):
+        control_module.exact_charpoly_3x3(((1, 2), (3, 4)))
+    with pytest.raises(ValueError, match="monic cubic"):
+        control_module.routh_column_from_coefficients((2, 1, 1, 1))
+    with pytest.raises(ValueError, match="singular"):
+        routh_first_column(Fraction(-2))
+    with pytest.raises(ValueError, match="positive"):
+        control_module.d_stability_exact_matrix(0)
 
 
 def test_directed_gradient_is_not_the_forward_response():
@@ -360,6 +570,9 @@ def test_equilibrium_propagation_recovers_the_gradient_in_the_limit():
     assert values["closed_form_error"] < 1e-9
     assert abs(values["distance_to_gradient"] - values["expected_distance_to_gradient"]) < 1e-12
     assert 0.0 < values["distance_to_gradient"] < 1e-5
+    assert values["exact_contrast_matches_closed_form"] is True
+    # The exact route holds at any rational nudge, not only a small one.
+    assert equilibrium_propagation_identity(nudge=0.5)["exact_contrast_matches_closed_form"] is True
 
 
 def test_surprise_sandwich_brackets_the_bayesian_surprise(chain_model):
@@ -472,3 +685,48 @@ def test_relative_entropy_to_the_reference_falls_by_the_divergence_from_the_imag
     assert values["max_residual"] < 1e-12
     assert 0.0 <= values["smallest_drop"] <= values["largest_drop"]
 
+
+
+# ---------------------------------------------------------------------------
+# Guards: each control refuses input outside the domain it is defined on.
+# ---------------------------------------------------------------------------
+
+
+def test_mismatch_one_controls_refuse_other_mismatches():
+    loads = (2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+    with pytest.raises(ValueError, match="mismatch one"):
+        mismatch_one_moves(loads, 0, 1)
+    with pytest.raises(ValueError, match="mismatch one"):
+        mismatch_one_coin(loads, 0, 1)
+
+
+def test_d_stability_and_routh_guards():
+    with pytest.raises(ValueError, match="positive"):
+        d_stability_matrix(0.0)
+    with pytest.raises(ValueError, match="singular"):
+        routh_first_column(-2.0)
+
+
+def test_small_control_guards():
+    with pytest.raises(ValueError, match="two-dimensional"):
+        solenoidal_check(0.5, dimension=3)
+    with pytest.raises(ValueError, match="positive"):
+        affine_path_contrast_exact(steps=0)
+    with pytest.raises(ValueError, match="nonnegative"):
+        mediator_schur(-0.1)
+    with pytest.raises(ValueError, match="square"):
+        lyapunov_form(np.ones((2, 3)))
+    with pytest.raises(ValueError, match="Gamma"):
+        lyapunov_form(D_STABILITY_A, gamma=np.eye(2))
+    with pytest.raises(ValueError, match="nudge"):
+        equilibrium_propagation_identity(nudge=0.0)
+    with pytest.raises(ValueError, match="steps"):
+        equilibrium_propagation_identity(steps=0)
+    with pytest.raises(ValueError, match="contraction rate"):
+        contraction_displacement_bounds(1.0, 0.5)
+    with pytest.raises(ValueError, match="disagreement"):
+        contraction_displacement_bounds(0.5, -0.1)
+    with pytest.raises(ValueError, match="symmetric"):
+        replicator_potential_check(np.array([[0.0, 1.0, 0.0], [0.0, 0.0, 0.0], [0.0, 0.0, 0.0]]))
+    with pytest.raises(ValueError, match="probability vector"):
+        replicator_potential_check(frequencies=(0.5, 0.5, 0.5))
