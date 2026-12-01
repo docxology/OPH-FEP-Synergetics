@@ -551,7 +551,7 @@ Minimum interface energy, the negative log of the unnormalised interior integral
 - OPH: Minimum of the quadratic seam disagreement at fixed records.
 - FEP: Variational free energy bounds normalised record surprisal, with equality at the posterior.
 - Synergetics: No counterpart.
-- Source: Mueller, 'Agreement and Surprise: Local Repair, Dynamics and the Limits of Equilibrium', preprint of 22 October 2026 (PhilPapers MUEAAS-2), Section 7.1 and Theorem 7 item 3; review caution 1 on disambiguating 'free energy'; FEP_Formal fep-001 for the variational bound and its equality at the posterior
+- Source: Mueller, 'Agreement and Surprise: Local Repair, Dynamics and the Limits of Equilibrium', preprint of 22 October 2026 (PhilPapers MUEAAS-2), Section 7.1 and Theorem 7 item 3; the three free-energy quantities distinguished here; FEP_Formal fep-001 for the variational bound and its equality at the posterior
 
 Probe values:
 

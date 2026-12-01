@@ -410,8 +410,9 @@ where the confusion starts. They attain the kissing number with different
 contact graphs ([@sec:quadray]): in the cuboctahedral arrangement of the
 densest packing every outer sphere touches four others as well as the centre,
 while in the icosahedral arrangement the outer spheres touch only the centre.
-[@sec:jitterbug] follows Fuller's fixed-bar motion between the two vertex
-configurations and distinguishes its bars, hull edges and nearest pairs.
+The supplement in [@sec:jitterbug] follows Fuller's fixed-bar motion between
+the two vertex configurations and distinguishes its bars, hull edges and
+nearest pairs.
 
 A third solid confirms that the count cannot identify the object: the
 neighbour *cell* of [@sec:packing] is the rhombic dodecahedron, of tetravolume

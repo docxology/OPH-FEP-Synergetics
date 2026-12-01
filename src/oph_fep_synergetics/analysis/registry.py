@@ -3184,7 +3184,7 @@ CORRESPONDENCES: tuple[Correspondence, ...] = (
         fep="Variational free energy bounds normalised record surprisal, with equality at the posterior.",
         synergetics="No counterpart.",
         status="obstructed",
-        source=f"{_PAPER_SOURCE}, Section 7.1 and Theorem 7 item 3; review caution 1 on disambiguating 'free energy'; {_FEP_BOUND}",
+        source=f"{_PAPER_SOURCE}, Section 7.1 and Theorem 7 item 3; the three free-energy quantities distinguished here; {_FEP_BOUND}",
         probe=_probe_energy_name_collision,
     ),
     Correspondence(

@@ -297,6 +297,23 @@ gives one; `Note` records what is measured rather than quoted.
 | `jitterbug.pair_mean_opposite_precision` | 4/7 |  | probe:jitterbug-pair-projection-defect:pair_mean_opposite_precision |  |
 | `jitterbug.pair_mean_contrast_variances` | (11/48, 7/24) |  | probe:jitterbug-pair-projection-defect:pair_mean_contrast_variances |  |
 | `jitterbug.pair_odd_lag_defect` | 1/1089 |  | probe:jitterbug-pair-projection-defect:pair_odd_lag_defect |  |
+| `jitterbug.incidences_cuboctahedron` | (24, 24, 24, 24) |  | probe:jitterbug-graph-obstruction:incidence_counts:0 | bars, hull edges, nearest pairs and outer sphere contacts |
+| `jitterbug.incidences_intermediate` | (24, 30, 24, 0) |  | probe:jitterbug-graph-obstruction:incidence_counts:1 | bars, hull edges, nearest pairs and outer sphere contacts |
+| `jitterbug.incidences_icosahedron` | (24, 30, 30, 0) |  | probe:jitterbug-graph-obstruction:incidence_counts:2 | bars, hull edges, nearest pairs and outer sphere contacts |
+| `jitterbug.incidences_contracted` | (24, 30, 6, 0) |  | probe:jitterbug-graph-obstruction:incidence_counts:3 | bars, hull edges, nearest pairs and outer sphere contacts |
+| `jitterbug.threshold_contact_count` | 6 |  | probe:jitterbug-nearest-only-obstruction:threshold_contact_count |  |
+| `jitterbug.sphere_overlap_counts` | (0, 6) |  | probe:jitterbug-nearest-only-obstruction:sphere_overlap_counts |  |
+| `jitterbug.inverse_square_third_weight` | 7/2 |  | probe:jitterbug-weight-policy-obstruction:inverse_square_third_weight |  |
+| `jitterbug.octahedral_limit_spectrum` | ((0, 1), (8, 3), (12, 2)) |  | probe:jitterbug-octahedral-gaussian-limit:pair_mean_spectrum |  |
+| `jitterbug.witness_probabilities_half_pose` | (0, 1/33) |  | probe:jitterbug-pair-load-memory:witness_probabilities_half_pose |  |
+| `jitterbug.stationary_return_bias_factor` | 2 |  | probe:jitterbug-pair-load-memory:stationary_return_bias_factor |  |
+| `jitterbug.positive_rates` | (1/4, 1/2, 1) |  | probe:jitterbug-averaged-repair-limit:positive_rates |  |
+| `jitterbug.expanding_defect` | -667/59400 |  | probe:jitterbug-moving-closure-obstruction:expanding_defect |  |
+| `jitterbug.pair_projection_weights` | (0, 3/2, 15/4) |  | probe:jitterbug-pair-projection-defect:sample_weights |  |
+| `jitterbug.lag_defect_rank` | 3 |  | probe:jitterbug-pair-projection-defect:lag_defect_rank |  |
+| `jitterbug.registry_entries` | 12 |  | analysis/registry.py: the entries whose keys begin with jitterbug- |  |
+| `jitterbug.registry_identifications` | 6 |  | analysis/registry.py: the entries whose keys begin with jitterbug- |  |
+| `jitterbug.registry_obstructions` | 6 |  | analysis/registry.py: the entries whose keys begin with jitterbug- |  |
 | `readout.triple_defects` | (5/9, -5/9, 0) |  | probe:moving-readout-history:triple_defects |  |
 | `readout.augmentation_dimensions` | (2, 3) |  | probe:moving-readout-history:augmentation_dimensions |  |
 | `readout.endpoint_defect` | 25/54 |  | probe:consecutive-readout-obstruction:endpoint_defect |  |
