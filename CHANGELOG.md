@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+- Give every body figure the same panel lettering: a bold "A  Title" flush
+  with its axes, from one `_panel_title` helper, with captions that name the
+  panels by letter. The registry figure flows its longest status block into
+  a third column so that the 103 keys fit 44% of the page, the scope matrix
+  gains a row of registry totals, counts print without commas and group in
+  thin spaces from five digits, two-digit port numbers sit inside their
+  marks, the federation legend draws faces as the spheres do, and the
+  readout-transfer figure uses the paper's palette and numbers its pairings
+  apart from the panel letters. The README overview moves to a light card
+  layout with each example's claim kind and two results on current OPH.
 - Draw the candidate-law chapter in two figures. `fig_federations` shows the
   first two cell graphs as Goldberg spheres with their pentagonal faces, one
   cell's gateways and Markov blanket at the port level, and the exact counts
