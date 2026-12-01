@@ -141,7 +141,7 @@ scientific code paths.
 | `test_public_api.py` | that every exported name resolves, and that no prefix of a pinned commit appears anywhere in the package |
 | `test_pre_push.py` | exact commit and Python receipt checks, destination filtering and safe hook installation |
 | `test_docs.py` | current generated documents and ontology supplement, registry mentions in the main prose, and working relative links in the guides |
-| `test_manuscript.py` | the authored and generated sections the renderer discovers, token and citation coverage, an explicit label on each top-level heading, registry table order, and correspondence between figure links and the accessibility registry when artefacts exist |
+| `test_manuscript.py` | the authored and generated sections the renderer discovers and the placement of the two supplements before the references, token and citation coverage, an explicit label on each top-level heading, registry table order, and correspondence between figure links and the accessibility registry when artefacts exist |
 | `test_figures.py` | that every figure builder exists and is orchestrated, and that a sample renders non-trivial PNGs plus a well-formed registry (skipped without the `figures` extra) |
 | `test_render_contract.py` | render diagnostics and the front matter, author attribution and ontology supplement in the tracked PDF |
 
@@ -176,7 +176,10 @@ and reports the exact bound sources of values quoted in authored figure
 captions. Consult `scripts/make_figures.py` for the plot data and encodings.
 The ontology supplement is generated from `data/ontology_concordance.json`.
 Its probe and source references are checked against the registry and source
-register. `test_docs.py` checks that generated content is current.
+register. `test_docs.py` checks that generated content is current. The
+Jitterbug supplement, `docs/manuscript/91_supplement_jitterbug.md`, is
+authored like the main chapters and is held to the same token, citation and
+cross-reference checks.
 
 The registry document rounds measured values for stable rendering across
 numerical runtimes. The JSON verifier keeps the raw values and the probes keep

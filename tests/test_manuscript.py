@@ -69,14 +69,21 @@ def test_the_section_files_are_the_ones_the_renderer_discovers():
         "06_complementarities.md",
         "06_finite_extensions.md",
         "08_00_scope.md",
-        "07_02_jitterbug.md",
         "07_00_three_way_limits.md",
         "07_01_transfer_criteria.md",
         "08_reproducibility.md",
         "90_ontology_concordance.md",
+        "91_supplement_jitterbug.md",
         "99_references.md",
     }
     assert {path.name for path in SECTIONS} == expected
+    # The supplements follow every main-text chapter and the references close
+    # the document, in the renderer's lexicographic order of numbered stems.
+    names = [path.name for path in SECTIONS]
+    supplement = names.index("91_supplement_jitterbug.md")
+    assert all(name < "90" for name in names[: names.index("90_ontology_concordance.md")])
+    assert names.index("90_ontology_concordance.md") < supplement < names.index("99_references.md")
+    assert names[-1] == "99_references.md"
 
 
 def test_every_token_resolves_to_a_bound_value():
