@@ -26,14 +26,14 @@ argue by key.
 | `eigenspace-irreducibility` | isomorphism | exact | synergetics-oph | `04_correspondences.md` | yes |
 | `law-equivariance` | isomorphism | exact | synergetics-oph | `04_correspondences.md` | yes |
 | `kl-lattice-metric` | isomorphism | exact | fep-synergetics | `02_framework.md` | yes |
-| `pr01-obstruction` | disagreement | obstructed | oph-fep | `05_disagreements.md`, `07_scope.md` | yes |
+| `pr01-obstruction` | disagreement | obstructed | oph-fep | `05_disagreements.md`, `08_00_scope.md` | yes |
 | `free-energy-name-collision` | disagreement | obstructed | oph-fep | `05_disagreements.md` | yes |
 | `mediator-obstruction` | disagreement | obstructed | oph-fep | `05_disagreements.md` | yes |
 | `stationary-blanket` | disagreement | obstructed | oph-fep | `05_disagreements.md` | yes |
 | `solenoidal-freedom` | disagreement | obstructed | oph-fep | `05_disagreements.md` | yes |
 | `d-stability` | disagreement | obstructed | oph-fep | `05_disagreements.md` | yes |
 | `schedule-path` | disagreement | obstructed | oph-fep | `05_disagreements.md` | yes |
-| `reduction-criterion` | disagreement | obstructed | oph-fep | `05_disagreements.md`, `07_scope.md` | yes |
+| `reduction-criterion` | disagreement | obstructed | oph-fep | `05_disagreements.md`, `08_00_scope.md` | yes |
 | `existence-without-reachability` | disagreement | obstructed | oph-fep | `05_disagreements.md` | yes |
 | `directed-gradient` | disagreement | obstructed | oph-fep | `05_disagreements.md` | yes |
 | `four-cycle-local-minimum` | disagreement | obstructed | oph-fep | `05_disagreements.md` | yes |
@@ -117,9 +117,9 @@ argue by key.
 | `06_complementarities.md` | `quadray-ivm`, `equilibrium-propagation`, `replicator-potential`, `kissing-twelve`, `effective-resistance`, `two-record-resistance`, `dual-cells`, `conjugation-norm` |
 | `06_finite_extensions.md` | `repair-first-entry`, `repair-distance-lumping`, `grounded-forest-precision`, `greedy-record-placement`, `planar-dual-covariance`, `cuboctahedral-spectral-chords`, `cuboctahedral-distance-split` |
 | `07_jitterbug.md` | `jitterbug-rigid-motion`, `jitterbug-graph-obstruction`, `jitterbug-weighted-precision`, `jitterbug-coordinate-closure`, `jitterbug-nearest-only-obstruction`, `jitterbug-weight-policy-obstruction`, `jitterbug-octahedral-gaussian-limit`, `jitterbug-pair-load-memory`, `jitterbug-averaged-repair-limit`, `jitterbug-moving-closure-obstruction`, `jitterbug-augmented-lag-realization`, `jitterbug-pair-projection-defect` |
-| `07_scope.md` | `pr01-obstruction`, `reduction-criterion` |
 | `07_three_way_limits.md` | `repair-contrast-quotient`, `repair-distance-counterexample`, `reciprocal-dual-weights`, `copied-dual-weight-obstruction`, `quadratic-even-field`, `quadratic-isotropy-obstruction`, `central-plane-screening`, `repair-centroid-memory` |
 | `07_transfer_criteria.md` | `distance-regular-repair`, `bipartite-contrast-collision`, `periodic-fcc-contrast-collision`, `linear-lag-closure`, `single-seam-lag-obstruction`, `surface-harmonic-covariance`, `copied-surface-weight-obstruction`, `root-shell-quadratic-precision`, `fcc-plane-screen-transfer`, `centered-gaussian-screen-obstruction`, `moving-readout-history`, `consecutive-readout-obstruction`, `balanced-pair-transfer`, `pair-precision-sign-obstruction`, `pair-count-lumpability-obstruction`, `switching-pair-obstruction` |
+| `08_00_scope.md` | `pr01-obstruction`, `reduction-criterion` |
 | `08_reproducibility.md` | *none* |
 | `99_references.md` | *none* |
 
@@ -168,7 +168,7 @@ argue by key.
 | `tbl:status` | [`03_method.md`](manuscript/03_method.md) | [`03_method.md`](manuscript/03_method.md) |
 | `tbl:registry` | [`03_method.md`](manuscript/03_method.md) | [`00_00_graphical_abstract.md`](manuscript/00_00_graphical_abstract.md), [`03_method.md`](manuscript/03_method.md) |
 | `tbl:surprises` | [`04_correspondences.md`](manuscript/04_correspondences.md) | [`04_correspondences.md`](manuscript/04_correspondences.md) |
-| `tbl:reproduced` | [`07_scope.md`](manuscript/07_scope.md) | [`07_scope.md`](manuscript/07_scope.md) |
+| `tbl:reproduced` | [`08_00_scope.md`](manuscript/08_00_scope.md) | [`08_00_scope.md`](manuscript/08_00_scope.md) |
 | `tbl:surfaces` | [`08_reproducibility.md`](manuscript/08_reproducibility.md) | [`08_reproducibility.md`](manuscript/08_reproducibility.md) |
 | `tbl:pins` | [`08_reproducibility.md`](manuscript/08_reproducibility.md) | [`08_reproducibility.md`](manuscript/08_reproducibility.md) |
 | `tbl:commands` | [`08_reproducibility.md`](manuscript/08_reproducibility.md) | [`08_reproducibility.md`](manuscript/08_reproducibility.md) |
@@ -185,31 +185,31 @@ argue by key.
 | label | kind | stated in | cited by |
 | --- | --- | --- | --- |
 | `def:carrier` | def | [`02_framework.md`](manuscript/02_framework.md) | [`06_complementarities.md`](manuscript/06_complementarities.md) |
-| `def:shell` | def | [`02_framework.md`](manuscript/02_framework.md) | [`04_correspondences.md`](manuscript/04_correspondences.md) |
-| `def:coordination` | def | [`02_framework.md`](manuscript/02_framework.md) | [`02_framework.md`](manuscript/02_framework.md), [`05_disagreements.md`](manuscript/05_disagreements.md), [`07_scope.md`](manuscript/07_scope.md) |
+| `def:shell` | def | [`02_framework.md`](manuscript/02_framework.md) | [`04_correspondences.md`](manuscript/04_correspondences.md), [`07_three_way_limits.md`](manuscript/07_three_way_limits.md) |
+| `def:coordination` | def | [`02_framework.md`](manuscript/02_framework.md) | [`02_framework.md`](manuscript/02_framework.md), [`05_disagreements.md`](manuscript/05_disagreements.md), [`08_00_scope.md`](manuscript/08_00_scope.md) |
 | `def:correspondence` | def | [`03_method.md`](manuscript/03_method.md) | [`01_introduction.md`](manuscript/01_introduction.md) |
 | `def:dstability` | def | [`05_disagreements.md`](manuscript/05_disagreements.md) | [`05_disagreements.md`](manuscript/05_disagreements.md) |
 | `prop:carrier` | prop | [`02_framework.md`](manuscript/02_framework.md) | [`01_introduction.md`](manuscript/01_introduction.md), [`04_correspondences.md`](manuscript/04_correspondences.md) |
 | `prop:spectrum` | prop | [`02_framework.md`](manuscript/02_framework.md) | [`01_introduction.md`](manuscript/01_introduction.md), [`04_correspondences.md`](manuscript/04_correspondences.md), [`05_disagreements.md`](manuscript/05_disagreements.md) |
 | `prop:descent` | prop | [`02_framework.md`](manuscript/02_framework.md) | [`05_disagreements.md`](manuscript/05_disagreements.md) |
 | `prop:ivm` | prop | [`02_framework.md`](manuscript/02_framework.md) | [`01_introduction.md`](manuscript/01_introduction.md) |
-| `prop:ve` | prop | [`04_correspondences.md`](manuscript/04_correspondences.md) | [`01_introduction.md`](manuscript/01_introduction.md), [`04_correspondences.md`](manuscript/04_correspondences.md), [`07_scope.md`](manuscript/07_scope.md) |
-| `prop:conditioning` | prop | [`04_correspondences.md`](manuscript/04_correspondences.md) | [`01_introduction.md`](manuscript/01_introduction.md), [`04_correspondences.md`](manuscript/04_correspondences.md), [`07_scope.md`](manuscript/07_scope.md) |
+| `prop:ve` | prop | [`04_correspondences.md`](manuscript/04_correspondences.md) | [`01_introduction.md`](manuscript/01_introduction.md), [`04_correspondences.md`](manuscript/04_correspondences.md), [`08_00_scope.md`](manuscript/08_00_scope.md) |
+| `prop:conditioning` | prop | [`04_correspondences.md`](manuscript/04_correspondences.md) | [`01_introduction.md`](manuscript/01_introduction.md), [`04_correspondences.md`](manuscript/04_correspondences.md), [`08_00_scope.md`](manuscript/08_00_scope.md) |
 | `prop:binary-conditional-variance` | prop | [`04_correspondences.md`](manuscript/04_correspondences.md) | [`01_introduction.md`](manuscript/01_introduction.md), [`04_correspondences.md`](manuscript/04_correspondences.md) |
 | `prop:sheaf` | prop | [`04_correspondences.md`](manuscript/04_correspondences.md) | [`00_00_graphical_abstract.md`](manuscript/00_00_graphical_abstract.md) |
 | `prop:tree` | prop | [`04_correspondences.md`](manuscript/04_correspondences.md) | [`01_introduction.md`](manuscript/01_introduction.md), [`05_disagreements.md`](manuscript/05_disagreements.md) |
 | `prop:cohomology` | prop | [`04_correspondences.md`](manuscript/04_correspondences.md) | [`00_00_graphical_abstract.md`](manuscript/00_00_graphical_abstract.md), [`01_introduction.md`](manuscript/01_introduction.md), [`04_correspondences.md`](manuscript/04_correspondences.md) |
-| `prop:symmetry` | prop | [`04_correspondences.md`](manuscript/04_correspondences.md) | [`01_introduction.md`](manuscript/01_introduction.md), [`02_framework.md`](manuscript/02_framework.md), [`04_correspondences.md`](manuscript/04_correspondences.md), [`07_scope.md`](manuscript/07_scope.md) |
+| `prop:symmetry` | prop | [`04_correspondences.md`](manuscript/04_correspondences.md) | [`01_introduction.md`](manuscript/01_introduction.md), [`02_framework.md`](manuscript/02_framework.md), [`04_correspondences.md`](manuscript/04_correspondences.md), [`08_00_scope.md`](manuscript/08_00_scope.md) |
 | `prop:kl` | prop | [`04_correspondences.md`](manuscript/04_correspondences.md) | [`01_introduction.md`](manuscript/01_introduction.md), [`04_correspondences.md`](manuscript/04_correspondences.md), [`05_disagreements.md`](manuscript/05_disagreements.md) |
 | `prop:subgraph-census` | prop | [`04_correspondences.md`](manuscript/04_correspondences.md) | [`01_introduction.md`](manuscript/01_introduction.md), [`04_correspondences.md`](manuscript/04_correspondences.md) |
 | `prop:defect` | prop | [`04_correspondences.md`](manuscript/04_correspondences.md) | [`01_introduction.md`](manuscript/01_introduction.md), [`04_correspondences.md`](manuscript/04_correspondences.md) |
 | `prop:carrier-spectral-chords` | prop | [`04_correspondences.md`](manuscript/04_correspondences.md) | [`01_introduction.md`](manuscript/01_introduction.md), [`04_correspondences.md`](manuscript/04_correspondences.md), [`06_finite_extensions.md`](manuscript/06_finite_extensions.md) |
-| `prop:census` | prop | [`05_disagreements.md`](manuscript/05_disagreements.md) | [`01_introduction.md`](manuscript/01_introduction.md), [`07_scope.md`](manuscript/07_scope.md) |
-| `prop:native-rewrite` | prop | [`05_disagreements.md`](manuscript/05_disagreements.md) | [`01_introduction.md`](manuscript/01_introduction.md), [`05_disagreements.md`](manuscript/05_disagreements.md), [`07_scope.md`](manuscript/07_scope.md) |
+| `prop:census` | prop | [`05_disagreements.md`](manuscript/05_disagreements.md) | [`01_introduction.md`](manuscript/01_introduction.md), [`08_00_scope.md`](manuscript/08_00_scope.md) |
+| `prop:native-rewrite` | prop | [`05_disagreements.md`](manuscript/05_disagreements.md) | [`01_introduction.md`](manuscript/01_introduction.md), [`05_disagreements.md`](manuscript/05_disagreements.md), [`08_00_scope.md`](manuscript/08_00_scope.md) |
 | `prop:stationary` | prop | [`05_disagreements.md`](manuscript/05_disagreements.md) | [`02_framework.md`](manuscript/02_framework.md) |
-| `prop:solenoid` | prop | [`05_disagreements.md`](manuscript/05_disagreements.md) | [`01_introduction.md`](manuscript/01_introduction.md), [`07_scope.md`](manuscript/07_scope.md) |
-| `prop:dstability` | prop | [`05_disagreements.md`](manuscript/05_disagreements.md) | [`01_introduction.md`](manuscript/01_introduction.md), [`07_scope.md`](manuscript/07_scope.md) |
-| `prop:mediator` | prop | [`05_disagreements.md`](manuscript/05_disagreements.md) | [`01_introduction.md`](manuscript/01_introduction.md), [`07_scope.md`](manuscript/07_scope.md) |
+| `prop:solenoid` | prop | [`05_disagreements.md`](manuscript/05_disagreements.md) | [`01_introduction.md`](manuscript/01_introduction.md), [`08_00_scope.md`](manuscript/08_00_scope.md) |
+| `prop:dstability` | prop | [`05_disagreements.md`](manuscript/05_disagreements.md) | [`01_introduction.md`](manuscript/01_introduction.md), [`08_00_scope.md`](manuscript/08_00_scope.md) |
+| `prop:mediator` | prop | [`05_disagreements.md`](manuscript/05_disagreements.md) | [`01_introduction.md`](manuscript/01_introduction.md), [`08_00_scope.md`](manuscript/08_00_scope.md) |
 | `prop:existence` | prop | [`05_disagreements.md`](manuscript/05_disagreements.md) | [`01_introduction.md`](manuscript/01_introduction.md), [`03_method.md`](manuscript/03_method.md) |
 | `prop:cuboctahedron` | prop | [`05_disagreements.md`](manuscript/05_disagreements.md) | [`05_disagreements.md`](manuscript/05_disagreements.md) |
 | `prop:shell-energy` | prop | [`05_disagreements.md`](manuscript/05_disagreements.md) | [`02_framework.md`](manuscript/02_framework.md), [`05_disagreements.md`](manuscript/05_disagreements.md) |
@@ -262,7 +262,7 @@ argue by key.
 | `prop:sum-constraint-transfer` | prop | [`07_transfer_criteria.md`](manuscript/07_transfer_criteria.md) | [`07_transfer_criteria.md`](manuscript/07_transfer_criteria.md) |
 | `eq:repair` | eq | [`02_framework.md`](manuscript/02_framework.md) | [`02_framework.md`](manuscript/02_framework.md), [`04_correspondences.md`](manuscript/04_correspondences.md), [`05_disagreements.md`](manuscript/05_disagreements.md) |
 | `eq:energy` | eq | [`02_framework.md`](manuscript/02_framework.md) | [`02_framework.md`](manuscript/02_framework.md), [`04_correspondences.md`](manuscript/04_correspondences.md), [`05_disagreements.md`](manuscript/05_disagreements.md) |
-| `eq:vfe` | eq | [`02_framework.md`](manuscript/02_framework.md) | [`02_framework.md`](manuscript/02_framework.md), [`04_correspondences.md`](manuscript/04_correspondences.md), [`07_scope.md`](manuscript/07_scope.md) |
+| `eq:vfe` | eq | [`02_framework.md`](manuscript/02_framework.md) | [`02_framework.md`](manuscript/02_framework.md), [`04_correspondences.md`](manuscript/04_correspondences.md), [`08_00_scope.md`](manuscript/08_00_scope.md) |
 | `eq:gaussian` | eq | [`02_framework.md`](manuscript/02_framework.md) | [`02_framework.md`](manuscript/02_framework.md), [`04_correspondences.md`](manuscript/04_correspondences.md), [`05_disagreements.md`](manuscript/05_disagreements.md), [`06_complementarities.md`](manuscript/06_complementarities.md) |
 | `eq:blanket` | eq | [`02_framework.md`](manuscript/02_framework.md) | [`02_framework.md`](manuscript/02_framework.md), [`05_disagreements.md`](manuscript/05_disagreements.md) |
 | `eq:quadray` | eq | [`02_framework.md`](manuscript/02_framework.md) | [`02_framework.md`](manuscript/02_framework.md) |
@@ -304,7 +304,7 @@ argue by key.
 | `{{CARRIER_LAMBDA1}}` | `00_00_graphical_abstract.md`, `02_framework.md`, `04_correspondences.md` |
 | `{{CARRIER_PENTAGONS}}` | `03_method.md`, `04_correspondences.md` |
 | `{{CARRIER_PERFECT_MATCHINGS}}` | `03_method.md`, `04_correspondences.md` |
-| `{{CARRIER_PORTS}}` | `02_framework.md`, `04_correspondences.md`, `06_complementarities.md`, `07_scope.md` |
+| `{{CARRIER_PORTS}}` | `02_framework.md`, `04_correspondences.md`, `06_complementarities.md`, `08_00_scope.md` |
 | `{{CARRIER_SEAMS}}` | `02_framework.md`, `04_correspondences.md`, `05_disagreements.md` |
 | `{{CARRIER_SHELL_GAP}}` | `00_00_graphical_abstract.md`, `02_framework.md`, `04_correspondences.md`, `06_complementarities.md` |
 | `{{CARRIER_SHELL_SIZES}}` | `03_method.md`, `05_disagreements.md` |
@@ -369,7 +369,7 @@ argue by key.
 | `{{FCC_KIRCHHOFF_INDEX}}` | `06_finite_extensions.md` |
 | `{{FEEDBACK_CONTROL_OCCUPATION}}` | `05_disagreements.md` |
 | `{{FEEDBACK_PATHS}}` | `05_disagreements.md` |
-| `{{FEEDBACK_PORT_ZERO_OCCUPATION}}` | `05_disagreements.md`, `07_scope.md` |
+| `{{FEEDBACK_PORT_ZERO_OCCUPATION}}` | `05_disagreements.md`, `08_00_scope.md` |
 | `{{FEP_FORMAL_TOPICS}}` | `03_method.md` |
 | `{{FE_BAYESIAN}}` | `04_correspondences.md` |
 | `{{FE_CHAIN_CONTRAST_RECORDS}}` | `05_disagreements.md` |
@@ -445,8 +445,8 @@ argue by key.
 | `{{JITTERBUG_SPHERE_CONTACT_THRESHOLD_SQUARED}}` | `07_jitterbug.md` |
 | `{{JITTERBUG_STATIONARY_RETURN_PROBABILITIES_HALF_POSE}}` | `07_jitterbug.md` |
 | `{{JITTERBUG_UNIT_HULL_HALF_DEFECT}}` | `07_jitterbug.md` |
-| `{{KISSING_CUBOCTAHEDRON_EDGE_RATIO_SQUARED}}` | `05_disagreements.md`, `06_complementarities.md` |
-| `{{KISSING_ICOSAHEDRON_EDGE_RATIO_SQUARED}}` | `05_disagreements.md`, `06_complementarities.md` |
+| `{{KISSING_CUBOCTAHEDRON_EDGE_RATIO_SQUARED}}` | `06_complementarities.md` |
+| `{{KISSING_ICOSAHEDRON_EDGE_RATIO_SQUARED}}` | `06_complementarities.md` |
 | `{{KL_NORM_SPHERE_1}}` | `04_correspondences.md` |
 | `{{KL_NORM_SPHERE_2}}` | `04_correspondences.md` |
 | `{{KL_NORM_SPHERE_3}}` | `04_correspondences.md` |
@@ -457,7 +457,7 @@ argue by key.
 | `{{MEDIATOR_EPSILON_BELOW}}` | `05_disagreements.md` |
 | `{{MEDIATOR_MARGIN_AT}}` | `05_disagreements.md` |
 | `{{MEDIATOR_MARGIN_BELOW}}` | `05_disagreements.md` |
-| `{{MEDIATOR_THRESHOLD}}` | `05_disagreements.md`, `07_scope.md` |
+| `{{MEDIATOR_THRESHOLD}}` | `05_disagreements.md`, `08_00_scope.md` |
 | `{{PACKING_BALL_TETRAVOLUME}}` | `00_00_graphical_abstract.md`, `06_complementarities.md` |
 | `{{PACKING_CELL_TETRAVOLUME}}` | `00_00_graphical_abstract.md`, `03_method.md`, `06_complementarities.md` |
 | `{{PACKING_DENSITY}}` | `00_00_graphical_abstract.md`, `06_complementarities.md` |
@@ -468,9 +468,9 @@ argue by key.
 | `{{PR01_COIN_ZERO_DECREASE}}` | `05_disagreements.md` |
 | `{{PR01_GATED_NORMAL_FORMS}}` | `05_disagreements.md` |
 | `{{PR01_GATED_NORMAL_FORMS_PER_DOUBLED_STATE}}` | `05_disagreements.md` |
-| `{{PR01_HOP_PROBABILITY}}` | `05_disagreements.md`, `07_scope.md` |
+| `{{PR01_HOP_PROBABILITY}}` | `05_disagreements.md`, `08_00_scope.md` |
 | `{{PR01_HOP_TARGETS}}` | `05_disagreements.md` |
-| `{{PR01_STAY_PROBABILITY}}` | `05_disagreements.md`, `07_scope.md` |
+| `{{PR01_STAY_PROBABILITY}}` | `05_disagreements.md`, `08_00_scope.md` |
 | `{{PR01_UNGATED_NORMAL_FORMS}}` | `05_disagreements.md` |
 | `{{PR01_WALK_ENERGY}}` | `05_disagreements.md` |
 | `{{READOUT_ADJACENT_COVARIANCES}}` | `07_transfer_criteria.md` |
@@ -490,7 +490,7 @@ argue by key.
 | `{{REDUCTION_WORST_CASE}}` | `05_disagreements.md` |
 | `{{REGISTRY_COMPLEMENTARITIES}}` | `00_00_graphical_abstract.md`, `00_abstract.md`, `03_method.md`, `06_complementarities.md` |
 | `{{REGISTRY_DISAGREEMENTS}}` | `00_00_graphical_abstract.md`, `00_abstract.md`, `03_method.md`, `05_disagreements.md` |
-| `{{REGISTRY_ENTRIES}}` | `00_00_graphical_abstract.md`, `00_abstract.md`, `03_method.md`, `07_scope.md` |
+| `{{REGISTRY_ENTRIES}}` | `00_00_graphical_abstract.md`, `00_abstract.md`, `03_method.md`, `08_00_scope.md` |
 | `{{REGISTRY_FEP_SYNERGETICS}}` | `00_00_graphical_abstract.md`, `03_method.md` |
 | `{{REGISTRY_ISOMORPHISMS}}` | `00_00_graphical_abstract.md`, `00_abstract.md`, `03_method.md`, `04_correspondences.md` |
 | `{{REGISTRY_OPH_FEP}}` | `00_00_graphical_abstract.md`, `03_method.md` |
@@ -520,7 +520,7 @@ argue by key.
 | `{{SHELL_NOOP}}` | `00_00_graphical_abstract.md`, `05_disagreements.md` |
 | `{{SHELL_SHARED_FREE_ENERGY_LEVELS}}` | `00_00_graphical_abstract.md`, `03_method.md`, `05_disagreements.md` |
 | `{{SHELL_STRICT_DESCENT}}` | `00_00_graphical_abstract.md`, `05_disagreements.md` |
-| `{{SHELL_TOTAL_TWO}}` | `00_00_graphical_abstract.md`, `02_framework.md`, `04_correspondences.md`, `05_disagreements.md`, `07_scope.md` |
+| `{{SHELL_TOTAL_TWO}}` | `00_00_graphical_abstract.md`, `02_framework.md`, `04_correspondences.md`, `05_disagreements.md`, `08_00_scope.md` |
 | `{{SHELL_TRANSITIONS}}` | `00_00_graphical_abstract.md`, `04_correspondences.md`, `05_disagreements.md` |
 | `{{SHELL_ZERO_DESCENT}}` | `00_00_graphical_abstract.md`, `05_disagreements.md` |
 | `{{SOLENOIDAL_ENTROPY_PRODUCTION}}` | `05_disagreements.md` |

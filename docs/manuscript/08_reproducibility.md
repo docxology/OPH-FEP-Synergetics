@@ -3,8 +3,9 @@
 ## What this manuscript is made of
 
 The manuscript uses the `docxology/template` rendering pipeline [@template].
-Pandoc produces LaTeX, and BibTeX processes
-[`references.bib`](https://github.com/docxology/OPH-FEP-Synergetics/blob/9cf3cd59fdcdc848fb4cfe19ba1604ff3bcb06ba/manuscript/references.bib). The `pandoc-crossref` and `formalism.lua`
+Pandoc produces LaTeX, and BibTeX processes `docs/manuscript/references.bib`
+in the [project repository](https://github.com/docxology/OPH-FEP-Synergetics).
+The `pandoc-crossref` and `formalism.lua`
 filters use stable labels to generate numbering and cross-references.
 Numbers can change when statements move between editions.
 
