@@ -493,7 +493,7 @@
           "citations": [
             "oph",
             "cohn2007d4",
-            "caputo2010aldous"
+            "caputo2010proof"
           ]
         },
         {
@@ -568,7 +568,7 @@
             "moving-readout-history"
           ],
           "citations": [
-            "caputo2010aldous",
+            "caputo2010proof",
             "kalman1960filtering"
           ]
         },
@@ -586,7 +586,7 @@
             "consecutive-readout-obstruction"
           ],
           "citations": [
-            "caputo2010aldous",
+            "caputo2010proof",
             "kalman1960filtering"
           ]
         },

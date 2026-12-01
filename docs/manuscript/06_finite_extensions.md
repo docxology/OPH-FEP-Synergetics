@@ -23,7 +23,7 @@ is a scalar multiple of the identity and each attempt succeeds with
 probability $\deg(i)/\lvert E\rvert$. At a successful attempt all its
 incident seams have equal probability, for every value of $T$. The
 first-entry construction applies by stopping the chain at the first binary
-configuration [@kemeny1976finite, §3.2]. The `repair-first-entry`
+configuration [@kemeny1976finite, ch. 3]. The `repair-first-entry`
 probe compares the complete transient and entry blocks from native attempts
 with the incidence formula in [@prop:repair-first-entry].
 

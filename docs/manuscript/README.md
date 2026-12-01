@@ -4,7 +4,7 @@ Daniel Ari Friedman and Bernhard Mueller compare finite, executable
 correspondences across Observer Patch Holography, the Free Energy Principle
 and Fuller’s Synergetics. Start with the [abstract](00_abstract.md),
 [method](03_method.md), [correspondence ledger](04_correspondences.md)
-and [scope](07_scope.md).
+and [scope](08_00_scope.md).
 
 The numbered Markdown sections are the source. Keep the
 [configuration](config.yaml), [preamble](preamble.md) and

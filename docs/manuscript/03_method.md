@@ -15,6 +15,12 @@ domain or outcome. The executable probe $\pi$ computes named values and a
 pass verdict from the checks specified for that entry.
 :::
 
+The registry records the kind of each claim as `isomorphism`, `disagreement`
+or `complementarity`. The prose calls the first two kinds identifications and
+obstructions, because a registered isomorphism is an identity between two
+readings of one finite object and need not be a structure-preserving
+bijection.
+
 The same carrier supports comparisons in different scopes. Its icosahedral
 symmetry connects OPH and Synergetics, while the conditional independence of
 its Gaussian precision connects OPH and the FEP. Use
@@ -44,7 +50,7 @@ counterexample to an identification. [@tbl:status] defines the four statuses.
 argument in miniature: {{REGISTRY_ISOMORPHISMS}} claims survive as
 identifications, {{REGISTRY_DISAGREEMENTS}} fail as identifications while
 remaining informative, and {{REGISTRY_COMPLEMENTARITIES}} are complements in
-which one program supplies what another lacks without either reducing to the
+which one programme supplies what another lacks without either reducing to the
 other. By scope, {{REGISTRY_OPH_FEP}} claims relate OPH to the FEP,
 {{REGISTRY_SYNERGETICS_OPH}} relate Synergetics to OPH,
 {{REGISTRY_FEP_SYNERGETICS}} relate the FEP to Synergetics, and
@@ -60,7 +66,7 @@ other. By scope, {{REGISTRY_OPH_FEP}} claims relate OPH to the FEP,
 | `free-energy-dictionary` | isomorphism | `exact-on-domain` | `oph-fep` | Gaussian carrier prior gives normalised surprisal, and the residual quadratic equals the KL between posteriors |
 | `sheaf-agreement` | isomorphism | `exact` | `oph-fep` | the cellular sheaf Laplacian is the carrier Laplacian |
 | `certificate-species` | isomorphism | `exact` | `oph-fep` | the certificate species of the shell and its spectral gap |
-| `tree-number` | isomorphism | `exact` | `oph-fep` | one determinant, two readings: {{CARRIER_TREE_NUMBER}} counts spanning trees and normalises the FEP's Gaussian interface integral |
+| `tree-number` | isomorphism | `exact` | `oph-fep` | one determinant, two readings: {{CARRIER_TREE_NUMBER}} counts spanning trees and normalises the grounded Gaussian interface integral |
 | `gmrf-independence` | isomorphism | `exact` | `oph-fep` | off-diagonal entries of the proper precision give dependence on seams and blanket size {{GMRF_BLANKET_SIZE}}; centred intrinsic variance {{GMRF_MARGINAL_VARIANCE}} |
 | `sheaf-cohomology` | isomorphism | `exact` | `oph-fep` | patch agreement is the global-section condition: $\dim H^0 = {{SHEAF_H0}}$, $\dim H^1 = {{SHEAF_H1}}$ on the graph; with the faces, Betti numbers {{SHEAF_SURFACE_BETTI}} |
 | `icosahedral-symmetry` | isomorphism | `exact` | `synergetics-oph` | order {{SYMMETRY_GROUP_ORDER}}, transitive on ports, seams and faces, with {{SYMMETRY_ROTATIONS}} rotations and {{SYMMETRY_REFLECTIONS}} orientation-reversing symmetries |
@@ -81,7 +87,7 @@ other. By scope, {{REGISTRY_OPH_FEP}} claims relate OPH to the FEP,
 | `cuboctahedron-vs-icosahedron` | disagreement | `obstructed` | `synergetics-oph` | twelve vertices is not one solid: tetravolume {{CUBOCTAHEDRON_TETRAVOLUME}} against ${{ICOSAHEDRON_TETRAVOLUME}}\ldots$ |
 | `shell-vs-free-energy` | disagreement | `obstructed` | `fep-synergetics` | the coordination shell (a polyhedral norm) and the divergence (a Euclidean one) determine neither each other; levels {{SHELL_SHARED_FREE_ENERGY_LEVELS}} are shared |
 | `quadray-ivm` | complementarity | `exact` | `synergetics-oph` | exact tetravolumes from vertex sets and tetrahedral and octahedral FCC hole classes from quadray residues |
-| `equilibrium-propagation` | complementarity | `exact` | `oph-fep` | the energy-based learning identity holds exactly |
+| `equilibrium-propagation` | complementarity | `exact` | `oph-fep` | the free-minus-nudged contrast matches its closed form and tends to the loss gradient as the nudge vanishes |
 | `replicator-potential` | complementarity | `exact` | `oph-fep` | symmetric payoffs give a Shahshahani gradient of half the mean payoff; the tested asymmetric payoff breaks that identity |
 | `kissing-twelve` | complementarity | `exact` | `synergetics-oph` | both twelve-around-one arrangements attain the kissing number, with outer contacts in the cuboctahedron and gaps in the icosahedron |
 | `icosahedron-tetravolume` | complementarity | `exact` | `synergetics-oph` | the carrier's solid is ${{ICOSAHEDRON_TETRAVOLUME}}\ldots$, squared exactly $175 + 75\sqrt{5}$ |
@@ -154,7 +160,7 @@ executed by `oph-fep-synergetics verify`.
 The registry is the source of truth for the paper. The prose in
 [@sec:correspondences], [@sec:disagreements] and [@sec:complementarities] says
 what the probes found; it does not add claims the probes do not carry.
-[@fig:scope-matrix] summarizes the same {{REGISTRY_ENTRIES}} entries by
+[@fig:scope-matrix] summarises the same {{REGISTRY_ENTRIES}} entries by
 scope, kind and evidence status. [@fig:ga-triangle] locates examples on the
 edges between the programmes. [@tbl:registry] lists individual entries.
 

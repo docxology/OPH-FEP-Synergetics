@@ -37,7 +37,7 @@ The gap is the quantity that carries dynamical meaning. Normalising by the total
 degree,
 
 $$
-\gamma \;=\; \frac{\lambda_1}{2\lvert E\rvert} \;=\; \frac{5-\sqrt{5}}{60} \;=\; {{CARRIER_SHELL_GAP}},
+\gamma \;=\; \frac{\lambda_1}{2\lvert E\rvert} \;=\; \frac{5-\sqrt{5}}{60} \;\approx\; {{CARRIER_SHELL_GAP}},
 $$ {#eq:gamma}
 
 gives the gap of the **mean repair operator**. For a uniform seam and a fair
@@ -48,9 +48,12 @@ P \;=\; I - \frac{L}{2\lvert E\rvert},
 $$ {#eq:chain}
 
 whose rows sum to one and whose entries are non-negative. Its second eigenvalue
-is $1-\gamma = {{CERTIFICATE_SECOND_EIGENVALUE}}$ and its induced infinity
+is $1-\gamma \approx {{CERTIFICATE_SECOND_EIGENVALUE}}$ and its induced infinity
 norm is {{CERTIFICATE_INFINITY_NORM}}. These are the values checked by
-`certificate-species`. The operator acts on expected loads at ports. The
+`certificate-species`. An induced infinity norm of one gives no strict
+contraction in the sup norm, so the contraction certificate for the mean
+update is the spectral gap on the zero-sum subspace, in the Euclidean norm
+[@lohmiller1998contraction]. The operator acts on expected loads at ports. The
 binary-shell Markov kernel acts on distributions over configurations, and
 [@sec:pr01] checks its gap separately.
 
@@ -100,17 +103,21 @@ S \;=\; L_{oo} - L_{ox} L_{xx}^{-1} L_{xo},
 $$ {#eq:ve}
 :::
 
-The probe uses two antipodal carrier records with prior precision
+That the conditional mean of a Gaussian field with Laplacian precision is
+the harmonic extension of its clamped values is classical
+[@zhu2003semi; @rue2005gaussian]. What the probe adds is an executable check
+on the carrier. It uses two antipodal carrier records with prior precision
 {{FE_RECORD_PRIOR_PRECISION}} and repeats the checks on a four-node chain.
 It computes the posterior mean in [@eq:ve] in three ways that share no linear
-solve.
-The harmonic extension solves the interior block. The constrained minimiser
+solve. The harmonic extension solves the interior block. The constrained minimiser
 solves one saddle-point (KKT) system for $\min \tfrac{1}{2}z^{\top}Lz$ subject to
 $z_o = o$ over all coordinates and a multiplier per record. The prior contributes
 a fixed term at fixed records, so the same constrained solution minimises the
 relative entropy of a mean shift at fixed joint precision. This is the
 constrained relative-entropy reading of OPH's premise A3.
-The predictive-coding flow `perceive` reaches the same point in
+The predictive-coding flow `perceive`, a gradient descent on the
+precision-weighted prediction error [@rao1999predictive; @bogacz2017tutorial],
+reaches the same point in
 {{VE_ITERATIONS}} iterations with residual {{VE_RESIDUAL}}, from every start
 tried. The probe also evaluates the free energy at the posterior directly, as
 energy minus entropy, and finds it equal to the surprisal: the divergence in
@@ -124,10 +131,11 @@ while numerical integration and a half-Gaussian calculation give a negative
 posterior mean. The equality of minimiser and posterior mean in [@prop:ve]
 depends on the Gaussian assumption.
 
-## Each native repair is exact conditioning {#sec:conditioning}
+## On the binary shell, native repair is exact conditioning {#sec:conditioning}
 
 The identifications above read one object in two vocabularies. This one relates
-the native law itself to a free-energy functional, and it is exact
+the native law itself to a free-energy functional. It is exact on the binary
+load shell with a uniform reference and a fair coin
 [@mueller2026agreement; @mueller2026observers].
 
 A repair of a seam conserves the load on the seam and touches no other port. The
@@ -176,9 +184,12 @@ one for each pair whose seam is incident to its doubled port. Repair then
 moves one unit across with certainty, while conditioning spreads the weight
 over three configurations.
 
-In the FEP's vocabulary each native repair is a perception step whose recognition
-density is the exact posterior, with the uniform reference as prior and the
-repaired datum as observation, so the bound of [@eq:vfe] is tight at every step.
+In the FEP's vocabulary, each native repair on the binary shell is a
+perception step whose recognition density is the exact posterior, with the
+uniform reference as prior and the repaired datum as observation. The bound
+of [@eq:vfe] is therefore tight at every step. This is the degenerate case of
+variational inference in which the recognition family contains the posterior
+[@blei2017variational].
 The functional each step minimises is [@eq:fibre-vfe]. It is a different object
 from the load energy of [@eq:energy], which [@sec:pr01] shows to be constant along
 the binary shell while every step there is exact inference. Registered as
@@ -217,7 +228,7 @@ compares the posterior to the prior for that update
 | Quantity | Definition | Value in the probe model |
 |:---------|:-----------|:-------------------------|
 | numerical surprise | residual norm $\lVert g\rVert$ at the old rest | {{FE_NUMERICAL}} |
-| Record-change Bayesian surprise | $\tfrac{1}{2} g^{\top} L_{xx}^{-1} g$ | {{FE_BAYESIAN}} |
+| record-change Bayesian surprise | $\tfrac{1}{2} g^{\top} L_{xx}^{-1} g$ | {{FE_BAYESIAN}} |
 | record surprisal | $-\ln p(o)$ under the proper joint model | {{FE_SURPRISAL}} |
 | variational free energy | [@eq:vfe] at the posterior | {{FE_VARIATIONAL}} |
 
@@ -281,7 +292,7 @@ matrix-tree theorem [@kirchhoff1847auflosung] that integer is the number of
 spanning trees of the seam graph:
 
 $$
-\tau(K) \;=\; {{CARRIER_TREE_NUMBER}} \;=\; \frac{1}{12}\prod_{i=2}^{12}\lambda_i .
+\tau(K) \;=\; {{CARRIER_TREE_NUMBER}} \;=\; \frac{1}{12}\prod_{i=1}^{11}\lambda_i .
 $$ {#eq:tree}
 :::
 
@@ -355,11 +366,11 @@ $\delta^{0}$. Both dimensions are forced by the graph
 
 The second half of [@prop:cohomology] reconciles two numbers the paper uses. The
 graph's Euler characteristic is {{SHEAF_EULER_CHARACTERISTIC}}; the surface's,
-which the angle-defect count of [@prop:defect] reaches through Gauss-Bonnet, is
+which the angle-defect count of [@prop:defect] reaches through Gauss–Bonnet, is
 {{SHEAF_SURFACE_EULER_CHARACTERISTIC}}. The difference is the faces: the
 face-seam incidence has rank {{SHEAF_FACE_COBOUNDARY_RANK}}, equal to the cycle
 rank, so the face boundaries span the graph's cycle space and no
-first cohomology survives on the sphere. The oriented faces sum to a cycle --
+first cohomology survives on the sphere. The oriented faces sum to a cycle:
 every seam is traversed once in each direction. This checks the coherence of the
 declared orientation used by the rotation and reflection count [@prop:symmetry].
 
@@ -464,7 +475,7 @@ Five equilateral triangles meet at every port, so each port carries an angle
 defect of {{CARRIER_DEFECT_PER_PORT}} pi and the twelve ports carry
 {{CARRIER_TOTAL_DEFECT}} pi in total, which is $2\pi\chi$ for a triangulated
 sphere: Descartes' theorem on the total angular defect, the combinatorial form of
-Gauss-Bonnet, read off the face list [@federico1982descartes].
+Gauss–Bonnet, read off the face list [@federico1982descartes].
 :::
 
 The probe computes each defect as twice pi minus the incident faces times pi over
@@ -522,11 +533,10 @@ are statements about the carrier, its spectrum, its repair rule as an integer ma
 the Gaussian free energy on it, and the sheaf whose Laplacian it is. Every one of
 those is a statement about a finite object that both programmes can be given.
 
-The remaining identifications are structural rather than numerical, and the paper
-reports them with the same care: a symmetry group of order
-{{SYMMETRY_GROUP_ORDER}} is exact arithmetic, a spanning-tree number is an exact
-integer, and a cohomology dimension is an exact rank. What none of them supplies
-is a claim that either programme's *learning* dynamics is the other's.
+The structural identifications are exact integers or ranks: a symmetry group
+of order {{SYMMETRY_GROUP_ORDER}}, a spanning-tree number and the cohomology
+dimensions. None of them identifies either programme's *learning* dynamics
+with the other's.
 
 The next section gives explicit counterexamples to proposed identifications.
 Several keep the same stationary law or equilibrium while changing the
