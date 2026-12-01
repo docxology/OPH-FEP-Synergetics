@@ -24,11 +24,11 @@ the origin. The enumerated coordination shells have
 `{{IVM_SHELL_COUNTS}}` sites for $k = 0,\dots,4$ and cumulative counts
 `{{IVM_CUMULATIVE_COUNTS}}`. The tetravolume table `{{IVM_VOLUME_RATIOS}}` is
 derived exactly: each solid is the convex hull of an explicit integer vertex set
-built from the lattice -- the tetrahedron from the four axes, the cube from the
+built from the lattice — the tetrahedron from the four axes, the cube from the
 axes and their negatives, the octahedron from the pairwise axis sums, the
 cuboctahedron from the twelve neighbours, the rhombic dodecahedron as their
 Voronoi cell, and the truncated octahedron by cutting the frequency-three
-octahedron at the thirds of its edges -- and its volume, computed in rational
+octahedron at the thirds of its edges — and its volume, computed in rational
 arithmetic, is divided by the unit tetrahedron's.
 :::
 
@@ -71,8 +71,11 @@ attain it with different contacts. In the cuboctahedral arrangement, the outer
 spheres touch along the edges, and the ratio of squared edge length to squared
 circumradius is {{KISSING_CUBOCTAHEDRON_EDGE_RATIO_SQUARED}}. In the icosahedral
 arrangement, each outer sphere touches only the centre, with a ratio of
-$2 - 2\sqrt{5}/5 \approx {{KISSING_ICOSAHEDRON_EDGE_RATIO_SQUARED}}$. The
-`kissing-twelve` probe computes both ratios exactly ([@sec:cuboctahedron]).
+$2 - 2\sqrt{5}/5 \approx {{KISSING_ICOSAHEDRON_EDGE_RATIO_SQUARED}}$. Both
+ratios use the central-sphere contact protocol, which places the twelve
+centres at twice the sphere radius from the centre and so fixes the
+circumradius. The `kissing-twelve` probe computes both ratios exactly
+([@sec:cuboctahedron]).
 
 ## The same quadratic sequence appears three times {#sec:subdivision}
 
@@ -100,7 +103,7 @@ closed triangulation is counted twice by the triangle boundaries. Euler's
 formula then gives the vertex count, and duality exchanges vertices and faces.
 The independent lattice count enumerates the cuboctahedral boundary sites
 using the coordination metric. The geodesic counts are the $T = f^{2}$ case
-of the Caspar–Klug construction [@caspar1962physical; @coxeter1973regular].
+of the Caspar–Klug construction [@caspar1962physical; @coxeter1971virus].
 The agreement is between counts. The base solids also appear as landmarks
 of Fuller's Jitterbug, traced in [@sec:jitterbug].
 
@@ -142,6 +145,9 @@ half-mean-payoff gradient identity at every sampled point.
 The replicator equation for a symmetric (partnership) game is a gradient flow
 in the Shahshahani metric [@shahshahani1979new; @taylor1978evolutionary;
 @hofbauer1998evolutionary], and the mean payoff is a Lyapunov function for it.
+On the interior of the simplex the Shahshahani metric is the Fisher
+information metric of the categorical family [@amari2016information;
+@harper2009replicator].
 For an asymmetric payoff the field is still $M(x)Ax$. The particular scalar
 $F = x^{\top}Ax/2$ differentiates to the symmetric part of $A$. A failed check
 against this scalar leaves open the existence of other potentials. In
@@ -157,9 +163,9 @@ selection and inference. Registered as `replicator-potential`.
 ## The carrier's own solid has an exact algebraic volume {#sec:tetravolume}
 
 The tetravolume table of [@sec:quadray] is a table of integers, and the carrier's
-own solid is not in it. It has an exact volume all the same, and the fact that the
-volume is exact while being algebraic rather than integral is the sharpest
-statement of what the synergetic convention buys.
+own solid is not in it. It has an exact volume all the same. That volume is
+algebraic rather than integral, which shows both what the synergetic convention
+makes exact and where its integrality ends.
 
 ::: {#prop:ico-volume .proposition}
 The regular icosahedron whose edge is the prime vector has tetravolume
@@ -172,7 +178,7 @@ $175 + 75\sqrt{5}$. Its twelve vertices are
 
 The probe computes the volume twice. The exact route places the icosahedron of
 edge two at $(0, \pm 1, \pm\varphi)$ and its cyclic permutations, with
-$\varphi = (1+\sqrt{5})/2$, finds its twenty facets by an exact supporting-plane
+$\varphi = (1+\sqrt{5})/2$ [@coxeter1973regular], finds its twenty facets by an exact supporting-plane
 test, and sums signed tetrahedra in the field $\mathbb{Q}(\sqrt{5})$; dividing by
 the regular tetrahedron of the same edge gives the tetravolume as $\sqrt{2}$
 times `{{ICOSAHEDRON_TETRAVOLUME_OVER_SQRT2}}` exactly, with no rounding anywhere.
@@ -221,16 +227,15 @@ checks the result against the surface-integral and pyramid volumes. The
 tetravolume {{PACKING_CELL_TETRAVOLUME}} agrees with the Synergetics table.
 The inscribed ball has radius $\sqrt{2}$, half the prime vector, and
 tetravolume $\pi\sqrt{2}$. Their ratio is
-$\pi\sqrt{2}/6 = \pi/(3\sqrt{2}) = {{PACKING_DENSITY}}$.
-This is the computed density of the face-centred cubic (FCC) packing.
+$\pi\sqrt{2}/6 = \pi/(3\sqrt{2}) \approx {{PACKING_DENSITY}}$.
+This is the computed density of the FCC packing.
 [@fig:ga-synergetics] shows one tetrahedron contributing to the cell volume.
 Optimality among lattice packings and among all congruent-sphere packings
 comes from the cited theorems [@gauss1840seeber; @hales2005kepler; @hales2017formal].
 
-The FCC packing gives the cuboctahedral arrangement of neighbours. The
-carrier's icosahedral arrangement has gaps between the outer spheres,
-tetravolume ${{ICOSAHEDRON_TETRAVOLUME}}$, and a
-{{ICOSAHEDRON_DEGREE}}-regular graph [@sec:cuboctahedron].
+The carrier's icosahedral arrangement differs: its outer spheres do not
+touch one another, and its solid has the algebraic tetravolume
+${{ICOSAHEDRON_TETRAVOLUME}}$ [@sec:cuboctahedron].
 
 ## Exact quantities on different scales {#sec:currencies}
 
@@ -273,7 +278,9 @@ its own energy and the record normaliser.
 
 Across the carrier, the three classes contribute {{RESISTANCE_KIRCHHOFF_INDEX}} in total, and
 the same total is twelve times the reciprocal spectrum sum
-{{GMRF_RECIPROCAL_SPECTRUM_SUM}} from [@sec:gmrf], which is a cross-check between
+{{GMRF_RECIPROCAL_SPECTRUM_SUM}} from [@sec:gmrf], as the identity of the
+Kirchhoff and quasi-Wiener indices requires [@gutman1996quasi]. This is a
+cross-check between
 a rational system solved pair by pair and a closed-form spectral identity. The
 agreement is exact and the two routes share no arithmetic. Registered as
 `effective-resistance`.
@@ -293,7 +300,7 @@ For each neighbour $v$, the Voronoi half-space is
 $v\cdot x\le\lVert v\rVert^{2}/2$. The normals are therefore proportional to
 the cuboctahedron's vertices, all at the same distance from the origin. The
 polar of the cell is their convex hull with a common rescaling. Polarity
-exchanges faces and vertices and preserves edge incidence.
+exchanges faces and vertices and preserves edge incidence [@coxeter1973regular].
 
 `dual-cells` also checks that the cube's line graph is isomorphic to the cuboctahedral graph
 by constructing a vertex correspondence. The volumes under the stated
@@ -311,8 +318,8 @@ tetravolume {{ICOSAHEDRON_TETRAVOLUME}}, $\sqrt{2}$ times
 {{TETRAVOLUME_GALOIS_NORM}}, computed in field arithmetic.
 :::
 
-This is the sharpest statement the paper can make about the difference between
-its two kinds of claim, and it is why [@sec:scope] separates them. A count over a
+The conjugation separates the paper's two kinds of exact claim, which
+[@sec:scope] also distinguishes. A count over a
 finite complex is an integer, so the Galois symmetry of the quadratic field
 cannot see it; a volume in the same field is not an integer, and the symmetry
 moves it to a value that no solid of the table has. The product of the two is an
@@ -333,14 +340,15 @@ values.](../../output/figures/fig_conjugation.png){#fig:conjugation width=90%}
 
 ## What the complements add up to
 
-The {{REGISTRY_COMPLEMENTARITIES}} complements partition the labour cleanly.
+The {{REGISTRY_COMPLEMENTARITIES}} complements divide the labour.
 Synergetics supplies a metric, a volume convention and an exact packing in which
 the carrier's geometry is computable rather than merely drawable. The FEP
-supplies a functional and a bound, and, through predictive coding and the
-replicator's reading as inference, reaches two identities -- the energy-based
-learning gradient and the Shahshahani potential flow -- that make the functional
-computationally and dynamically meaningful. OPH supplies a finite substrate and
-an explicit local update that neither of the others has.
+supplies a functional and a bound. Two neighbouring constructions supply what
+the native repair law does not define: equilibrium propagation, which the FEP
+reaches through predictive coding, gives a parameter gradient, and the
+replicator equation, whose discrete form resembles Bayes' rule, gives a
+potential flow. Neither is a consequence of the FEP. OPH supplies a finite
+substrate and an explicit local update that neither of the others has.
 
 Each complement is stated as a numbered proposition: the quadray accounting
 ([@prop:quadray-ivm]), the subdivision identity ([@prop:subdivision]), the

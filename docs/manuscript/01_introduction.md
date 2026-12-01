@@ -8,8 +8,9 @@ patches. We use its finite carrier and seam repair rule on integer loads
 motivates a variational description of inference and a statistical account of
 boundaries. We use a recognition density to bound record surprisal in a specified
 generative model [@friston2010; @friston2013life; @parr2022active]. From
-Fuller's Synergetics we use the close-packed isotropic vector matrix and
-its tetrahedral unit of volume [@fuller1975synergetics]. We work with the
+Fuller's Synergetics we use the close-packed isotropic vector matrix (IVM),
+which is the face-centred cubic (FCC) lattice, and its tetrahedral unit of
+volume [@fuller1975synergetics]. We work with the
 quadray notation documented by Urner and implemented in QuadMath to
 count lattice shells and compare solid volumes in this unit
 [@urner1997quadrays; @quadmath].
@@ -45,9 +46,10 @@ arithmetic from numerical corroboration at a stated tolerance.
    [@mueller2026agreement, theorem 7, items 2–3]. The comparison is stated in
    [@prop:ve]. Two Gaussian chains share the record density and have
    different interior responses to the same record change [@sec:collision].
-   Native repair is Bayesian conditioning on the uniform binary-shell
-   reference. Its random-seam Dirichlet form is the mean conditional
-   variance [@prop:conditioning; @prop:binary-conditional-variance].
+   On the binary load shell, with a uniform reference and a fair coin,
+   native repair is Bayesian conditioning, and its random-seam Dirichlet
+   form is the mean conditional variance
+   [@prop:conditioning; @prop:binary-conditional-variance].
 3. **Dynamical obstructions.** We check the mediator threshold, the solenoidal
    entropy production, and the stability onset in the stated families
    [@mueller2026agreement, propositions 8–10 and 15]. We report those checks
@@ -72,6 +74,19 @@ arithmetic from numerical corroboration at a stated tolerance.
    probe. The source register records software commits and the identifiers
    used in each reimplementation [@sec:reproducibility].
 
+[@sec:framework] defines the carrier, the repair law, the Gaussian model and
+the lattice conventions, and [@sec:method] defines a correspondence and its
+statuses. [@sec:correspondences], [@sec:disagreements] and
+[@sec:complementarities] report the identifications, obstructions and
+complementarities on the carrier and the first lattice shell.
+[@sec:finite-extensions] derives exact consequences for first passage,
+coarse-graining, record placement and dual geometry. [@sec:jitterbug]
+follows Fuller's Jitterbug from the cuboctahedron through the carrier to the
+octahedron. [@sec:three-way-limits] and [@sec:transfer-criteria] compare the
+carrier with the FCC first shell and with larger graphs and cellulations.
+[@sec:scope] states the limits of the comparison, and
+[@sec:reproducibility] describes how to rerun it.
+
 ## Scope of the comparison
 
 The scope is mathematical verification of finite models motivated by the
@@ -84,48 +99,59 @@ selection of a repair law by laboratory data remain open [@oph].
 ## Related work and positioning
 
 The FEP literature distinguishes statistical and dynamical readings of a
-Markov blanket. The statistical reading is a conditional-independence structure
-[@pearl1988probabilistic]. Dynamical interpretations require further assumptions
-[@bruineberg2022emperor; @biehl2021technical]. The conditions under which
-variational free energy becomes tight are also central
-[@friston2007synthese; @sajid2021demystified]. Bayesian mechanics gives the
+Markov blanket. The statistical reading is a conditional-independence
+structure [@pearl1988probabilistic]. Dynamical interpretations require
+further assumptions [@bruineberg2022emperor; @biehl2021technical;
+@aguilera2022particular], and recent formulations state the boundary as a
+sparse coupling of the flow rather than as a property of the stationary
+density alone [@friston2023simpler]. Bayesian mechanics gives the
 stationary-process reading of the same mathematics
-[@dacosta2021bayesian; @parr2020blankets], and the discrete-state synthesis
-supplies the notation for the active-inference corner
-[@dacosta2020discrete].
+[@dacosta2021bayesian; @parr2020blankets]. In [@sec:stationary] an explicit
+control tests how much a stationary blanket constrains the drift.
+
+Variational free energy bounds surprisal and is tight exactly when the
+recognition density is the posterior [@friston2007synthese;
+@blei2017variational]. Discrete-state treatments give the categorical form
+of the functional used on the binary shell [@dacosta2020discrete;
+@sajid2021demystified]. Predictive coding performs perception as descent
+on precision-weighted prediction error [@rao1999predictive;
+@bogacz2017tutorial]. In a linear-Gaussian model its fixed point is the
+posterior mean, which for a Laplacian precision is the harmonic extension of
+the clamped values [@zhu2003semi]. Gaussian Markov random fields read
+conditional independence from the zeros of the precision
+[@dempster1972covariance; @rue2005gaussian], and cellular sheaves extend
+the graph Laplacian to agreement constraints with general restriction maps
+[@hansen2019sheaves].
 
 One use of *screen* in the FEP literature interprets a Markov blanket as an
-information boundary [@fields2022generic]. In OPH, a patch has a discrete access
-boundary with records and local operations. We compare the carrier graph with
-a Gaussian precision constructed on that graph. In [@sec:stationary], an
-explicit control tests how much a stationary blanket constrains the drift
-[@aguilera2022particular].
+information boundary [@fields2022generic]. In OPH, a patch has a discrete
+access boundary with records and local operations. We compare the carrier
+graph with a Gaussian precision constructed on that graph and do not
+identify the two boundaries.
 
 Edmondson describes Synergetics' geometric conventions
 [@edmondson1987fuller]. The class-I geodesic subdivision of the icosahedron
 and its Goldberg dual exchange vertex and face counts
-[@goldberg1937multisymmetric; @coxeter1973regular]. The subdivision is the
+[@goldberg1937multisymmetric; @coxeter1971virus]. The subdivision is the
 frequency-squared case of the triangulations used by Caspar and Klug
 [@caspar1962physical].
 
-The isotropic vector matrix used here is the face-centred cubic lattice,
-which is isometric up to scale to the root lattice $A_3$
-[@conway1999sphere]. Its lattice kissing arrangement attains the
-three-dimensional kissing number established by Schütte and van der Waerden
-[@schutte1953dreizehn]. Its coordination sequence is $10k^{2}+2$
-[@conway1997lowdim].
+The FCC lattice is isometric up to scale to the root lattice $A_3$
+[@conway1999sphere]. Its kissing arrangement attains the three-dimensional
+kissing number, whose maximality Schütte and van der Waerden first proved
+rigorously [@schutte1953dreizehn], and its coordination sequence is $10k^{2}+2$
+[@conway1997lowdim]. Effective resistance and the Kirchhoff index give the
+network reading of the Gaussian contrast variances [@klein1993resistance].
 
-The tools this paper uses have long pedigrees, and it claims none of them: the
-algebraic connectivity of a graph [@fiedler1973connectivity], the Routh–Hurwitz
-criterion for a cubic [@routh1877stability; @hurwitz1895bedingungen], Lyapunov
-stability [@khalil2002nonlinear], contraction analysis [@lohmiller1998contraction],
+Several standard tools recur: the algebraic connectivity of a graph
+[@fiedler1973connectivity], Lyapunov stability [@khalil2002nonlinear],
 energy landscapes in neural networks [@hopfield1982neural], the information
-measures the surprises are built from [@shannon1948communication;
-@kullback1951information; @amari2016information], topological signal processing
-[@ghrist2014elementary], the Markov-blanket literature [@kirchhoff2018blankets],
-and the predictive-processing reading of the free energy principle
-[@clark2013whatever; @friston2017process; @friston2019particular].
-
-The registry places these established tools in a common executable setting.
-The results distinguish the identities that hold, the assumptions needed for
-domain-specific results, and the mechanisms that obstruct a proposed match.
+measures from which the surprises are built [@shannon1948communication;
+@kullback1951information], and topological signal processing
+[@ghrist2014elementary]. The comparison also draws on the wider
+Markov-blanket and predictive-processing literature
+[@kirchhoff2018blankets; @clark2013whatever; @friston2017process;
+@friston2019particular]. We claim none of these tools. The registry places
+them in one executable setting and records which identities hold, which
+hold only under stated assumptions, and which mechanisms obstruct a
+proposed match.

@@ -2,7 +2,9 @@
 
 The same twelve-port count allows a controlled comparison. The icosahedral
 carrier and the cuboctahedral first shell of the IVM have different seams,
-faces and symmetry groups [@oph; @fuller1975synergetics]. Here we hold an
+faces and symmetry groups [@oph; @fuller1975synergetics]. Below, *the two
+shells* means these two twelve-vertex graphs; neither is a load shell in the
+sense of [@def:shell], and only the second is a coordination shell. Here we hold an
 inference rule or a geometric operation fixed and ask which conclusions
 survive the change in graph. The FCC experiments apply OPH's local rule
 to a comparison graph under the specified protocol. [@fig:three-way]
