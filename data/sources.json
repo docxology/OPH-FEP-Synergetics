@@ -8,7 +8,7 @@
       "name": "Observer Patch Holography",
       "url": "https://github.com/FloatingPragma/observer-patch-holography",
       "checkout": "Username/FloatingPragma/observer-patch-holography",
-      "commit": "a280cfe5352d1b7a47e44c39442c8a6fc55cbdf3",
+      "commit": "393decefcd5d85ec7878cd7295f4bd75067acf94",
       "branch": "main",
       "license": {
         "spdx": "Apache-2.0 AND CC-BY-NC-SA-4.0",
@@ -122,7 +122,7 @@
         {
           "kind": "markdown",
           "path": "model/evaluation/EVIDENCE.md",
-          "lines": "183, 1808",
+          "lines": "192, 1900",
           "symbol": "PR-01",
           "role": "PR-01, the confluent terminating repair contract, is scored per candidate law; for the contrast-memory reference law strict classical writes lower the squared load while overlaps and termination of accepted transactions are open"
         },
@@ -213,7 +213,7 @@
         {
           "kind": "python",
           "path": "model/evaluation/test_evaluation.py",
-          "lines": "126-139",
+          "lines": "201-214",
           "symbol": "test_swapping_gateway_partners_preserves_counts_but_changes_the_labelled_federation",
           "role": "exchanging two gateway partners leaves every federation_checks count unchanged and changes the labelled federation"
         },
@@ -325,9 +325,9 @@
         {
           "kind": "markdown",
           "path": "model/candidate_laws/CANDIDATE.md",
-          "lines": "9-21",
+          "lines": "9-22",
           "symbol": "candidate register",
-          "role": "the nine registered candidate laws with roles and one example number each, including the bare-hopping first read and the cage clock frequency"
+          "role": "the ten registered candidate laws with roles and one example number each, including the bare-hopping first read and the cage clock frequency"
         }
       ]
     },
@@ -336,7 +336,7 @@
       "name": "FEP_Formal",
       "url": "https://github.com/ActiveInferenceInstitute/fep_formal",
       "checkout": "Username/ActiveInferenceInstitute/Public/fep_formal",
-      "commit": "3d3880b9a23ceabc6938a2cdf7d6a755fb246b23",
+      "commit": "ac26c7352c7bfb3bc4d9d929cadd6e390aaf4b64",
       "branch": "main",
       "license": {
         "spdx": "CC-BY-4.0",

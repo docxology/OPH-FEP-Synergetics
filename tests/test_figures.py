@@ -202,6 +202,36 @@ def test_the_candidate_law_figures_draw_the_probe_values(tmp_path, monkeypatch):
     assert make_figures._surd_text(Surd5(Fraction(11, 12), Fraction(-1, 60))) == "(55 − √5)/60"
 
 
+def test_the_registry_figure_lists_every_key_once_within_the_page(tmp_path, monkeypatch):
+    """The registry table keeps every key, balances three columns and fits 44% of the page."""
+    monkeypatch.setattr(make_figures, "FIGURES", tmp_path)
+    monkeypatch.setattr(make_figures, "ALT_TEXT", {})
+    entries = make_figures.CORRESPONDENCES
+    blocks = [
+        (kind, status, sorted(entry.key for entry in entries
+                              if entry.kind == kind and entry.status == status))
+        for kind in make_figures.KINDS for status in make_figures.STATUS_ORDER
+        if any(entry.kind == kind and entry.status == status for entry in entries)
+    ]
+    columns = make_figures._registry_columns(blocks)
+    assert len(columns) == 3
+    listed = [key for column in columns for _, _, keys, _ in column for key in keys]
+    assert sorted(listed) == sorted(entry.key for entry in entries)
+    for column in columns:  # a continued block follows its own first part
+        for kind, status, _, continued in column:
+            assert not continued or any(
+                piece[:2] == (kind, status) and not piece[3]
+                for other in columns for piece in other
+            )
+    height, width, _ = make_figures.plt.imread(make_figures.registry_figure()).shape
+    # At the full 7.5-inch text width the table stays inside 4.4 of the 10 inches.
+    assert height / width < 4.4 / 7.5
+    alt = json.loads(make_figures.write_registry().read_text(encoding="utf-8"))["figures"][0]["alt"]
+    assert f"The {len(entries)} correspondences" in alt
+    assert make_figures._count_text(4680) == "4680"
+    assert make_figures._count_text(5184000) == "5 184 000"
+
+
 def test_the_same_builder_is_byte_deterministic(tmp_path, monkeypatch):
     """A rebuilt figure is byte-identical, so the delivered copy stays identical."""
     monkeypatch.setattr(make_figures, "FIGURES", tmp_path)

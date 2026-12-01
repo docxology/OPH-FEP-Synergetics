@@ -8,11 +8,12 @@ from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
 from oph_fep_synergetics.core.pair_projection_transfer import pair_projection_transfer_census, switching_pair_census
 from oph_fep_synergetics.core.readout_motion import moving_readout_census
 
-INK = "#1b2a3a"
+INK = "#1B2A3A"
 MUTED = "#526371"
 BLUE = "#0072B2"
-ORANGE = "#BC4B0A"
-GREEN = "#007C66"
+SKY = "#56B4E9"
+VERMILLION = "#D55E00"
+GREEN = "#009E73"
 GRID = "#D7E2E9"
 
 
@@ -44,20 +45,20 @@ def draw_readout_transfer():
     ax, bx, cx, dx = panels.flat
     figure.subplots_adjust(left=0.035, right=0.975, top=0.93, bottom=0.035, wspace=0.17, hspace=0.35)
     for axis, title in zip(panels.flat, (
-        "A   A longer lag survives on the weighted square",
-        "B   Path precision signs and lag defects",
-        "C   Fixed pairs can preserve lags and retain memory",
-        "D   Changing pairings on the tetrahedron",
+        "A  A longer lag survives on the weighted square",
+        "B  Path precision signs and lag defects",
+        "C  Fixed pairs can preserve lags and retain memory",
+        "D  Changing pairings on the tetrahedron",
     )):
         axis.set_axis_off()
-        axis.set_title(title, loc="left", fontweight="bold", fontsize=12.3, color=INK)
+        axis.set_title(title, loc="left", fontweight="bold", fontsize=12, color=INK)
 
     xs = (0.09, 0.36, 0.63, 0.90)
     arc = FancyArrowPatch((xs[0], 0.65), (xs[-1], 0.65), transform=ax.transAxes,
                           connectionstyle="arc3,rad=-0.24", arrowstyle="-|>",
-                          color=ORANGE, linewidth=1.8, mutation_scale=12)
+                          color=VERMILLION, linewidth=1.8, mutation_scale=12)
     ax.add_patch(arc)
-    _label(ax, 0.50, 0.89, f"Endpoint residual  {motion['endpoint_defects'][0]}", color=ORANGE,
+    _label(ax, 0.50, 0.89, f"Endpoint residual  {motion['endpoint_defects'][0]}", color=VERMILLION,
            weight="bold", align="center", size=11.3)
     ax.plot(xs, [0.56] * len(xs), color=BLUE, linewidth=2, transform=ax.transAxes)
     ax.scatter(xs, [0.56] * len(xs), color=BLUE, s=35, edgecolors="white", linewidth=0.8,
@@ -76,7 +77,7 @@ def draw_readout_transfer():
         row = graphs[case]
         _pair_path(bx, row, y)
         _label(bx, 0.50, y, f"{row['endpoint_precision']:+}".replace("-", "−"),
-               color=ORANGE if row["endpoint_precision"] > 0 else BLUE,
+               color=VERMILLION if row["endpoint_precision"] > 0 else BLUE,
                weight="bold", size=11.5)
         _label(bx, 0.79, y, str(row["lag_two_defect_trace"]), weight="bold", size=11.5)
     _label(bx, 0.03, 0.09, "The shorter path has ordinary site conductances.", color=MUTED)
@@ -89,20 +90,21 @@ def draw_readout_transfer():
         cx.plot((0.02, 0.97), (y + 0.11, y + 0.11), color=GRID, linewidth=0.8, transform=cx.transAxes)
         _label(cx, 0.03, y, label, size=10.4)
         _label(cx, 0.49, y, str(present_only), color=BLUE, align="center", size=11.5)
-        _label(cx, 0.82, y, str(with_past), color=ORANGE if with_past != present_only else GREEN,
+        _label(cx, 0.82, y, str(with_past), color=VERMILLION if with_past != present_only else GREEN,
                weight="bold", align="center", size=11.5)
     _label(cx, 0.03, 0.11, "Return probabilities after a split middle count.", color=MUTED)
 
-    for x, letter in zip((0.13, 0.50, 0.87), ("A", "B", "A")):
-        color = BLUE if letter == "A" else GREEN
-        dx.add_patch(FancyBboxPatch((x - 0.059, 0.60), 0.118, 0.19, transform=dx.transAxes,
+    for x, pairing in zip((0.13, 0.50, 0.87), (1, 2, 1)):
+        fill, ink = (BLUE, "white") if pairing == 1 else (SKY, INK)
+        dx.add_patch(FancyBboxPatch((x - 0.095, 0.60), 0.19, 0.19, transform=dx.transAxes,
                                     boxstyle="round,pad=0,rounding_size=0.022",
-                                    facecolor=color, edgecolor="none"))
-        _label(dx, x, 0.695, letter, color="white", weight="bold", align="center", size=12)
+                                    facecolor=fill, edgecolor="none"))
+        _label(dx, x, 0.695, f"Pairing {pairing}", color=ink, weight="bold", align="center",
+               size=11)
     for x in (0.313, 0.683):
         _label(dx, x, 0.695, "→", align="center", color=MUTED, size=17)
     _label(dx, 0.50, 0.44, f"Endpoint covariance residual  {switched['lag_two_residual']}",
-           align="center", color=ORANGE, weight="bold", size=11)
+           align="center", color=VERMILLION, weight="bold", size=11)
     history, present = switched["return_probabilities"]
     _label(dx, 0.50, 0.25, f"Return probability  {present} alone  ·  {history} with past",
            align="center", size=10.3)
@@ -120,7 +122,8 @@ def draw_readout_transfer():
         f"positive {long['endpoint_precision']} and {long['lag_two_defect_trace']}. "
         f"C, conditioned on a split middle count, the unit square's return probability is {square_present} "
         f"and becomes {square_history} given a prior return target. Both complete-graph rates are {complete_present} "
-        f"and {complete_history}, respectively. D, on the tetrahedron the readouts alternate A, B, A, "
+        f"and {complete_history}, respectively. D, on the tetrahedron the readouts alternate "
+        "between two balanced pairings, the first, the second and the first again, "
         f"giving covariance residual {switched['lag_two_residual']}. Return probability is {present} "
         f"conditioned on the present and {history} conditioned on both past and present."
     )
