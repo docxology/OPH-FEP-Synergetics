@@ -12,8 +12,9 @@ its Goldberg dual, so the three sequences are one sequence seen through three
 constructions.
 
 Provenance: ``docxology/QuadMath`` (Apache-2.0),
-``src/quadmath/lattice/omni_numbering.py`` and the polyhedra table in
-``docs/manuscript/03_quadray_methods.md``.  The commit actually read is
+``src/quadmath/lattice/omni_numbering.py`` and the polyhedra table in the
+canonical chapter ``docs/chapters/03_quadray_methods.md`` (QuadMath's
+``docs/manuscript/`` holds a generated projection).  The commit actually read is
 pinned once in ``data/sources.json`` and reported by
 ``oph-fep-synergetics sources``; it is deliberately not restated here.
 """

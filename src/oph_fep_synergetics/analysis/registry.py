@@ -1890,9 +1890,12 @@ _LAW_SOURCE = "OPH model/observer/native.py:45-52 and the 'Agreement and Surpris
 _PAPER_SOURCE = "Mueller, 'Agreement and Surprise: Local Repair, Dynamics and the Limits of Equilibrium', preprint of 22 October 2026 (PhilPapers MUEAAS-2)"
 _QUADRAY_SOURCE = (
     "QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and "
-    "the polyhedra table in docs/manuscript/03_quadray_methods.md"
+    "the polyhedra table in docs/chapters/03_quadray_methods.md"
 )
 _SHEAF_SOURCE = f"{_PAPER_SOURCE}, Section 7.2 and Theorem 7 (the cellular sheaf over the carrier complex)"
+#: FEP_Formal topics cited for an FEP reading; each is a cited identifier of the
+#: ``fep_formal`` pin in ``data/sources.json``, which records its scope and disposition.
+_FEP_BOUND = "FEP_Formal fep-001 for the variational bound and its equality at the posterior"
 
 def _probe_binary_conditional_variance() -> tuple[bool, dict]:
     """Compare exact Dirichlet and conditional-variance matrix coefficients."""
@@ -2844,7 +2847,7 @@ CORRESPONDENCES: tuple[Correspondence, ...] = (
         fep="Perception as the descent of variational free energy in the means.",
         synergetics="A minimal-energy configuration of the coordination framework.",
         status="exact-on-domain",
-        source=f"{_PAPER_SOURCE}, Theorem 7 items 2 and 3",
+        source=f"{_PAPER_SOURCE}, Theorem 7 items 2 and 3; {_FEP_BOUND}",
         probe=_probe_variational_equivalence,
     ),
     Correspondence(
@@ -2856,7 +2859,7 @@ CORRESPONDENCES: tuple[Correspondence, ...] = (
         fep="The variational bound, its gap, and Bayesian surprise.",
         synergetics="No counterpart; the geometry supplies no probabilistic reading.",
         status="exact-on-domain",
-        source=f"{_PAPER_SOURCE}, Theorem 7 item 5 and Table 7",
+        source=f"{_PAPER_SOURCE}, Theorem 7 item 5 and Table 7; {_FEP_BOUND}",
         probe=_probe_free_energy_dictionary,
     ),
     Correspondence(
@@ -2868,7 +2871,7 @@ CORRESPONDENCES: tuple[Correspondence, ...] = (
         fep="Message passing across a blanket; the sheaf Laplacian is the precision-weighted interface energy.",
         synergetics="Heterogeneous local states agreeing through interface maps.",
         status="exact",
-        source=_SHEAF_SOURCE,
+        source=f"{_SHEAF_SOURCE}; FEP_Formal fep-086 for the scalar precision-weighted error of one seam",
         probe=_probe_sheaf_agreement,
     ),
     Correspondence(
@@ -2988,7 +2991,7 @@ CORRESPONDENCES: tuple[Correspondence, ...] = (
         fep="Variational free energy bounds normalised record surprisal, with equality at the posterior.",
         synergetics="No counterpart.",
         status="obstructed",
-        source=f"{_PAPER_SOURCE}, Section 7.1 and Theorem 7 item 3; review caution 1 on disambiguating 'free energy'",
+        source=f"{_PAPER_SOURCE}, Section 7.1 and Theorem 7 item 3; review caution 1 on disambiguating 'free energy'; {_FEP_BOUND}",
         probe=_probe_energy_name_collision,
     ),
     Correspondence(
@@ -3012,7 +3015,11 @@ CORRESPONDENCES: tuple[Correspondence, ...] = (
         fep="The zero precision entry gives conditional independence at stationarity. The tested drift can still couple exterior and interior directly.",
         synergetics="No counterpart.",
         status="obstructed",
-        source=f"{_PAPER_SOURCE}, Proposition 11; Da Costa et al., Bayesian Mechanics for Stationary Processes",
+        source=(
+            f"{_PAPER_SOURCE}, Proposition 11; Da Costa et al., Bayesian Mechanics for Stationary Processes; "
+            "FEP_Formal fep-141 for the finite discrete-time converse (factorised transitions preserve the blanket) "
+            "and fep-163 for the constant skew solenoidal term"
+        ),
         probe=_probe_stationary_blanket,
     ),
     Correspondence(
@@ -3024,7 +3031,11 @@ CORRESPONDENCES: tuple[Correspondence, ...] = (
         fep="A stationary law does not fix the law that preserves it; the solenoidal part is a free parameter.",
         synergetics="No counterpart.",
         status="obstructed",
-        source=f"{_PAPER_SOURCE}, Proposition 9; Hwang, Hwang-Ma and Sheu (1993); Lelièvre, Nier and Pavliotis (2013)",
+        source=(
+            f"{_PAPER_SOURCE}, Proposition 9; Hwang, Hwang-Ma and Sheu (1993); Lelièvre, Nier and Pavliotis (2013); "
+            "FEP_Formal fep-163 for the constant skew solenoidal term and fep-160 for the finite-state "
+            "reversible and circulation split"
+        ),
         probe=_probe_solenoidal,
     ),
     Correspondence(
@@ -3156,7 +3167,7 @@ CORRESPONDENCES: tuple[Correspondence, ...] = (
         fep="A comparison class, not a process theory.",
         synergetics="No counterpart.",
         status="exact",
-        source=f"{_PAPER_SOURCE}, Section 6.3",
+        source=f"{_PAPER_SOURCE}, Section 6.3; FEP_Formal fep-106 for the replicator field as a natural gradient",
         probe=_probe_replicator,
     ),
     Correspondence(
