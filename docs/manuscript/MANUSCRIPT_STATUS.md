@@ -265,3 +265,37 @@ departure-pose updates. A fixed six-slot readout restores the covariance
 match for arbitrary nonnegative weight schedules. Finite pair means and
 pair totals expose the same hidden coupling in Gaussian precision and
 repair lag covariances. The new figure and revised poster show these tests.
+
+## Agenda for the next OPH re-pin
+
+The OPH pin stays at the revision where all thirteen cited identifiers were
+read (see [docs/PROVENANCE.md](../PROVENANCE.md)). Upstream `main` now tests
+candidate repair laws on the same twelve-port carrier. The 2026-12-01 reading
+found the following candidates for new registry entries. None is registered,
+because each cites code or Lean theorems that exist only after the pinned
+revision; they become admissible once a re-pin can re-read every identifier.
+
+- **Comparison channel and native binary kernel** (`oph-fep`, isomorphism,
+  `exact-on-domain`): on the 66-state binary shell, the fair native kernel over
+  sixty seam-and-coin draws equals the average of `(I + S_e) / 2` over the thirty
+  seam swaps, the Mamenas–Visser comparison channel; the one-mark restriction is
+  `I - L / 60`.
+- **Classical reduction of the contrast-memory write** (`oph-fep`,
+  isomorphism, `exact-on-domain`): on diagonal inputs the write's Kraus
+  reduction reproduces the fair-coin native law on every state and seam of the
+  load-two shell, so `repair-is-conditioning` carries over to that reduction.
+- **The free exchange generator conserves load energy** (`oph-fep`,
+  disagreement, `obstructed`): the swap generator commutes with the sum of
+  squared loads, whereas the native law lowers the native repair energy on some
+  branches.
+- **The carrier Laplacian as a Hamiltonian** (`oph-fep`, complementarity,
+  `exact`): on one load the exchange generator is `L / 2`, so the same `L` is a
+  Hamiltonian in Interval Echo and the mean repair operator in the native law.
+- **Commuting enabled moves fail on the shell** (`oph-fep`, disagreement,
+  `obstructed`): the hypothesis of upstream's new confluence theorem fails for
+  the native moves, consistently with `pr01-obstruction`.
+- **Sector-freezing service** (`oph-fep`, disagreement, `obstructed`): the
+  Mamenas–Visser service terms are block-diagonal in the load sectors.
+
+Upstream's new finite conditional-repair theorems would also give
+`repair-is-conditioning` a Lean citation once they can be pinned.

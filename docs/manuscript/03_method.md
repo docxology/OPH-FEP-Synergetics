@@ -189,12 +189,19 @@ FEP_Formal is CC BY 4.0 and is cited by DOI and by topic identifier
 (`config/catalogue_metadata.yaml`), which is the schema-2 roster sealed at
 `fep-001` through `fep-{{FEP_FORMAL_TOPICS}}`; the generated projection
 `config/topics.yaml` is never authored or edited, because FEP_Formal declares it
-a projection and regenerates it.
+a projection and regenerates it. A topic is cited by its review record in
+`config/theorem_maturity.yaml`, which names the Lean theorem, its assumptions and
+its disposition. Most cited topics are finite-state or scalar statements, so they
+ground the FEP reading of a Gaussian probe without proving it, and the topics
+recorded as conditional proxies are cited as such.
 
 QuadMath is Apache-2.0 [@quadmath]. The constants this package needs are
 reimplemented and the source is cited by symbol: the neighbour moves, the
-embedding, the shell formula and the tetravolume convention. This paper quotes no
-QuadMath prose.
+embedding, the shell formula, the cumulative count and the tetravolume
+convention. QuadMath's Lean enumeration checks the shell count on the first
+shells and proves no general count, so the general formula rests on the FCC
+coordination sequence [@conway1997lowdim] and on this package's own
+enumeration. This paper quotes no QuadMath prose.
 
 The provenance record identifies the OPH software containing the oriented face
 list and the QuadMath revision examined for the lattice derivations. The

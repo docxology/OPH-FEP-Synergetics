@@ -181,3 +181,29 @@ def test_the_guides_state_the_collected_test_count(request):
     count = request.session.testscollected
     for guide in (ROOT / "README.md", ROOT / "docs" / "VERIFICATION.md"):
         assert f"{count} tests" in guide.read_text(encoding="utf-8"), guide.name
+
+
+def test_release_metadata_agrees_with_the_package_and_manuscript():
+    """Zenodo, CITATION.cff, pyproject and the manuscript config name one release."""
+    zenodo = json.loads((ROOT / ".zenodo.json").read_text(encoding="utf-8"))
+    cff = (ROOT / "CITATION.cff").read_text(encoding="utf-8")
+    pyproject = (ROOT / "pyproject.toml").read_text(encoding="utf-8")
+    config = (ROOT / "docs" / "manuscript" / "config.yaml").read_text(encoding="utf-8")
+
+    version = re.search(r'^version = "([^"]+)"', pyproject, re.M).group(1)
+    assert zenodo["version"] == version
+    assert re.search(r'^version: "([^"]+)"', cff, re.M).group(1) == version
+    assert re.search(r'^  version: "([^"]+)"', config, re.M).group(1) == version
+
+    assert zenodo["license"] == "mit"
+    assert re.search(r"^license: (\S+)", cff, re.M).group(1) == "MIT"
+
+    zenodo_orcids = [creator["orcid"] for creator in zenodo["creators"]]
+    cff_orcids = re.findall(r'orcid: "https://orcid.org/([0-9X-]+)"', cff)
+    config_orcids = re.findall(r'orcid: "([0-9X-]+)"', config)
+    assert zenodo_orcids == cff_orcids == config_orcids
+    assert len(zenodo_orcids) == 2
+
+    # A probe count in free-text metadata drifts silently; state none.
+    for text in (zenodo["description"], cff):
+        assert not re.search(r"\b\w+ executable probes", text, re.I), text

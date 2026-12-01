@@ -60,7 +60,7 @@ or manuscript sources and regenerate them with `scripts/render_docs.py`.
    `unavailable`.
 8. **Do not claim more than the code does.** Measurements are labelled as
    measurements: the source states the `0.84` bound and the `7.58` period, and
-   this package states its own measured `0.8401` and `7.575` alongside them.
+   this package states its own measured `0.8401` and `7.5759` alongside them.
    Where the source cannot be reproduced from its text, record
    `not-reproduced` and say why.
 9. **The prose quotes tokens, never numbers.** Every numeric claim in

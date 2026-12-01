@@ -107,13 +107,13 @@ the three kinds and `--pair` to one of the four scopes. The full table, with the
 Synergetics reading of each entry and the values its probe asserts, is generated
 into [docs/CORRESPONDENCES.md](docs/CORRESPONDENCES.md).
 
-The [three-way chapter](docs/manuscript/07_three_way_limits.md) compares the OPH
+The [three-way chapter](docs/manuscript/07_00_three_way_limits.md) compares the OPH
 carrier and the FCC first shell under the same finite models. It gives exact
 contrast-variance quotients and tests where geometry fails to transfer between
 the shells. A Gaussian process reproduces all lag covariances of the stationary
 centroid on either shell, yet three-time events detect memory.
 
-The [transfer chapter](docs/manuscript/07_transfer_criteria.md) proves when these
+The [transfer chapter](docs/manuscript/07_01_transfer_criteria.md) proves when these
 claims generalise. It checks a cube quotient, resistance collisions on
 periodic FCC, a weighted twenty-four-cell, harmonic covariance on a torus
 and plane screening under global constraints. A weighted square separates
@@ -121,7 +121,7 @@ consecutive covariance checks from full history. Paired paths and a
 square separate Gaussian precision, linear lag, and count criteria.
 Switching tetrahedral pairings tests all three on a common graph.
 
-The [Jitterbug chapter](docs/manuscript/07_jitterbug.md) reconstructs Fuller's
+The [Jitterbug chapter](docs/manuscript/07_02_jitterbug.md) reconstructs Fuller's
 fixed-bar path from the cuboctahedron through the regular icosahedron to
 octahedral joint coalescence. The nearest-only graph separates into dimers
 after regularity. Tuning gives Gaussian covariance closure at each fixed
@@ -306,7 +306,7 @@ scripts/make_figures.py              renders the 32 figures, standalone vector p
 scripts/build.py                     runs the four manuscript steps, ending in the render contract
 scripts/z_generate_manuscript_variables.py   resolves every token into output/manuscript/
 src/oph_fep_synergetics/             the package
-tests/                               the suite (533 tests)
+tests/                               the suite (535 tests)
 ```
 
 ## Tests and local CI
@@ -327,7 +327,7 @@ checks. During development you can run the suite directly.
 .venv/bin/python -m pytest tests/ -q --cov --cov-report=term-missing
 ```
 
-533 tests. The suite checks exact values rather than
+535 tests. The suite checks exact values rather than
 smoke behaviour: the 78-state shell and all 4680 transitions, the exact
 rational contrast, the closed-form Routh column, the Lyapunov determinant
 `115/27`, the mediator threshold at `epsilon = 1/3`, the IVM round-trip over

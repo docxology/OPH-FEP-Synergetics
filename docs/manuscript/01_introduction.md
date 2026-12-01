@@ -80,10 +80,10 @@ statuses. [@sec:correspondences], [@sec:disagreements] and
 [@sec:complementarities] report the identifications, obstructions and
 complementarities on the carrier and the first lattice shell.
 [@sec:finite-extensions] derives exact consequences for first passage,
-coarse-graining, record placement and dual geometry. [@sec:jitterbug]
-follows Fuller's Jitterbug from the cuboctahedron through the carrier to the
-octahedron. [@sec:three-way-limits] and [@sec:transfer-criteria] compare the
-carrier with the FCC first shell and with larger graphs and cellulations.
+coarse-graining, record placement and dual geometry. [@sec:three-way-limits]
+and [@sec:transfer-criteria] compare the carrier with the FCC first shell and
+with larger graphs and cellulations. [@sec:jitterbug] follows Fuller's
+Jitterbug from the cuboctahedron through the carrier to the octahedron.
 [@sec:scope] states the limits of the comparison, and
 [@sec:reproducibility] describes how to rerun it.
 

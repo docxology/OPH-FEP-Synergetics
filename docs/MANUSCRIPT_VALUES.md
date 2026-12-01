@@ -319,3 +319,6 @@ gives one; `Note` records what is measured rather than quoted.
 | `carrier.chart_9` | 1, 3, 4, 5, 8 |  | core/carrier.py OPH_NEIGHBOURS: the port chart derived from OPH_ORIENTED_BASE_FACES | the five neighbours of port 9 |
 | `carrier.chart_10` | 0, 2, 6, 7, 11 |  | core/carrier.py OPH_NEIGHBOURS: the port chart derived from OPH_ORIENTED_BASE_FACES | the five neighbours of port 10 |
 | `carrier.chart_11` | 0, 2, 4, 5, 10 |  | core/carrier.py OPH_NEIGHBOURS: the port chart derived from OPH_ORIENTED_BASE_FACES | the five neighbours of port 11 |
+| `sources.oph.cited_identifiers` | 13 |  | data/sources.json, cited_identifiers of the Observer Patch Holography pin | each identifier names a file, a line range and a symbol at the pinned revision |
+| `sources.fep_formal.cited_identifiers` | 14 |  | data/sources.json, cited_identifiers of the FEP_Formal pin | each identifier names a file, a line range and a symbol at the pinned revision |
+| `sources.quadmath.cited_identifiers` | 7 |  | data/sources.json, cited_identifiers of the QuadMath (Synergetics) pin | each identifier names a file, a line range and a symbol at the pinned revision |

@@ -147,7 +147,9 @@ in the Shahshahani metric [@shahshahani1979new; @taylor1978evolutionary;
 @hofbauer1998evolutionary], and the mean payoff is a Lyapunov function for it.
 On the interior of the simplex the Shahshahani metric is the Fisher
 information metric of the categorical family [@amari2016information;
-@harper2009replicator].
+@harper2009replicator]. FEP_Formal records the replicator field as a natural
+gradient on the categorical Fisher carrier as a conditional proxy (`fep-106`)
+[@fepformal].
 For an asymmetric payoff the field is still $M(x)Ax$. The particular scalar
 $F = x^{\top}Ax/2$ differentiates to the symmetric part of $A$. A failed check
 against this scalar leaves open the existence of other potentials. In
