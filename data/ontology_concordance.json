@@ -836,6 +836,95 @@
           "citations": ["oph", "fuller1975synergetics", "dorfler2013kron"]
         }
       ]
+    },
+    {
+      "id": "candidate-laws",
+      "title": "Candidate laws and federations",
+      "entries": [
+        {
+          "id": "comparison-channel",
+          "term": "Comparison channel",
+          "meanings": {
+            "oph": "The average of the two sharp SWAP branches of a Mamenas-Visser seam comparison.",
+            "fep": "A symmetric update that keeps the uniform binary reference stationary and resamples within a seam record."
+          },
+          "relation": "conditional-identity",
+          "limit": "Equal to the fair native kernel on the binary shell only. Native repair splits a doubled port and an exchange cannot.",
+          "probes": ["comparison-native-kernel", "contrast-write-classical-reduction"],
+          "citations": ["oph"],
+          "pinned_sources": [{"id": "oph", "symbol": "swap_branch_sum"}, {"id": "oph", "symbol": "measured_pair_mean"}]
+        },
+        {
+          "id": "free-exchange",
+          "term": "Free exchange",
+          "meanings": {
+            "oph": "The seam swap generator shared by contrast memory, Interval Echo and bare hopping.",
+            "fep": "A flow within level sets of the load energy rather than a descent of it.",
+            "synergetics": "On one load, the icosahedron's Laplacian with its golden spectrum."
+          },
+          "relation": "counterexample",
+          "limit": "The exchange commutes with the sum of squared loads on every sector. Native repair supplies the descent.",
+          "probes": ["free-exchange-load-energy", "exchange-laplacian-roles", "bare-hopping-first-read"],
+          "citations": ["oph", "ao2004potential", "caputo2010proof"],
+          "pinned_sources": [{"id": "oph", "symbol": "PairSector"}]
+        },
+        {
+          "id": "sector-label",
+          "term": "Sector label",
+          "meanings": {
+            "oph": "The rank-three sector of a Mamenas-Visser port register, read by its projector.",
+            "fep": "A conserved label that no service outcome updates.",
+            "synergetics": "The golden icosahedral frame and its Galois conjugate occupy the two sectors."
+          },
+          "relation": "counterexample",
+          "limit": "Holds for every booked contrast on every seam of one cell with zero port charge.",
+          "probes": ["sector-service-freeze"],
+          "citations": ["oph"],
+          "pinned_sources": [{"id": "oph", "symbol": "generators, seam_terms"}]
+        },
+        {
+          "id": "cage",
+          "term": "Cage",
+          "meanings": {
+            "oph": "A four-port ring profile that the scalar channel keeps and couples to nothing else.",
+            "fep": "A seam profile in the null space of the port-load readout.",
+            "synergetics": "One ring per icosahedron edge, as the rhombic triacontahedron has one rhombus per edge."
+          },
+          "relation": "geometric-comparison",
+          "limit": "One cell with five seams at every port of a ring. The clock frequency is the law value, not a sampled mean.",
+          "probes": ["cage-flat-band-clock"],
+          "citations": ["oph", "fuller1975synergetics"],
+          "pinned_sources": [{"id": "oph", "symbol": "incidences, line_graph_identity, ring_profile, rings"}]
+        },
+        {
+          "id": "federation",
+          "term": "Federation",
+          "meanings": {
+            "oph": "Complete cells joined at three gateway ports each.",
+            "fep": "A port graph whose Gaussian normaliser depends on the labelled gateways.",
+            "synergetics": "The Goldberg dual of a geodesic icosahedron at a power-of-two frequency."
+          },
+          "relation": "geometric-comparison",
+          "limit": "The geodesic description fixes the cell graph and every counted hypothesis, not which ports carry the external seams.",
+          "probes": ["federation-geodesic-dual", "federation-dual-tree-number", "gateway-labelling-obstruction", "federation-seam-orbits"],
+          "citations": ["oph", "goldberg1937multisymmetric", "fuller1975synergetics"],
+          "pinned_sources": [{"id": "oph", "symbol": "federation_checks"}, {"id": "oph", "symbol": "SphericalCarrier.census"}]
+        },
+        {
+          "id": "cell-blanket",
+          "term": "Blanket of a cell",
+          "meanings": {
+            "oph": "The external partner ports of a cell's three gateways.",
+            "fep": "The ports that screen a cell in the proper Gaussian on the port graph.",
+            "synergetics": "The three triangles across a geodesic triangle's sides."
+          },
+          "relation": "model-correspondence",
+          "limit": "The proper Gaussian with precision equal to the federation Laplacian plus a multiple of the identity, under any gateway rule that forms a matching.",
+          "probes": ["federation-cell-blanket"],
+          "citations": ["oph", "pearl1988probabilistic"],
+          "pinned_sources": [{"id": "oph", "symbol": "federation_checks"}]
+        }
+      ]
     }
   ]
 }
