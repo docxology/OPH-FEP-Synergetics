@@ -1102,9 +1102,11 @@ def subdivision_figure() -> Path:
 #: so at the 7.5-inch text width every panel prints at one scale, 7.5/10.6, and
 #: its type at the same sizes on every page.
 GA_WIDTH = 10.6
-#: The panels' type hierarchy, in canvas points. The note size is the floor: at
-#: the common scale it prints at 7.4 pt.
-GA_TYPE = {"panel": 14.0, "heading": 12.5, "label": 11.5, "note": 10.5}
+#: The panels' type hierarchy, in canvas points. A panel heading is a body panel
+#: title one step up: bold, ink and flush left, led by programme glyphs rather
+#: than a letter, since no caption refers to a sub-panel. The note size is the
+#: floor: at the common scale it prints at 7.4 pt.
+GA_TYPE = {"panel": PANEL_TITLE_SIZE + 2.0, "heading": 12.5, "label": 11.5, "note": 10.5}
 #: The panels' line weights, in canvas points.
 GA_LINE = {"hair": 0.8, "regular": 1.3, "strong": 2.6}
 GA_RULE = "#CBD5E1"
@@ -1439,14 +1441,14 @@ def cover_figure() -> Path:
         "OPH": (f"{carrier.port_count} ports · {carrier.seam_count} seams · "
                 f"{len(carrier.faces)} faces",
                 f"Load two: {values['shell.total_two']} states, "
-                f"{values['shell.transitions']:,} attempts"),
+                f"{_count_text(values['shell.transitions'])} attempts"),
         "FEP": ("Gaussian precision L", "Mean repair I − L/60, exchange L/2"),
         "Synergetics": (" · ".join(map(str, cells)) + " cells at f = " + ", ".join(map(str, frequencies)),
                         f"{faces[5]} pentagons + {faces[6]} hexagons at f = {dual[level]['frequency']}"),
     }
     findings = {
         "OPH": ("Native repair = averaged SWAP",
-                (f"All {kernel['entries_equal']:,} kernel entries agree",
+                (f"All {_count_text(kernel['entries_equal'])} kernel entries agree",
                  f"on the {kernel['binary_states']} binary load states.")),
         "FEP": ("Repair is Bayesian conditioning",
                 ("With a fair coin on binary loads,", "one repair conditions on its record.")),
@@ -1592,7 +1594,7 @@ def ga_triangle_figure() -> Path:
         kind_pieces = []
         for kind, phrase in zip((kind for kind in KINDS if counts[kind]), _kind_phrases(counts),
                                 strict=True):
-            face, edge, glyph = KIND_SHADES[kind]
+            _, edge, glyph = KIND_SHADES[kind]
             kind_pieces += [(glyph + " ", {"color": edge}), (phrase + "     ", {"color": INK})]
         _rich_text(overlay, left, top - 0.27, kind_pieces, va="baseline", fontsize=GA_TYPE["note"])
         overlay.text(left, top - 0.54, result, va="baseline", color=INK, fontsize=GA_TYPE["label"])
@@ -1686,10 +1688,10 @@ def ga_carrier_figure() -> Path:
     (blanket_size,) = set(blanket)
     (seam_precision,) = set(precision.values())
     ledger = (
-        (("Spanning trees", f"{tree_number:,}", INK),
+        (("Spanning trees", _count_text(tree_number), INK),
          ("Sheaf (H⁰, H¹)", f"({cohomology['h0']}, {cohomology['h1']})", INK)),
         (("Automorphisms", str(len(group)), INK),
-         ("Intrinsic port variance", str(marginal), BLUE)),
+         ("Port variance", str(marginal), BLUE)),
         (("Proper Gaussian blanket", str(blanket_size), BLUE),
          ("Seam precision", str(seam_precision).replace("-", "−"), BLUE)),
     )
@@ -1850,7 +1852,7 @@ def ga_descent_figure() -> Path:
     stay_adjacent, = kernel["stay_adjacent"]
     stay_separated, = kernel["stay_separated"]
     move, = kernel["move_probabilities"]
-    overlay.text(0.15, 2.66, f"All {kernel['entries_equal']:,} entries of K agree on the "
+    overlay.text(0.15, 2.66, f"All {_count_text(kernel['entries_equal'])} entries of K agree on the "
                  f"{kernel['binary_states']} binary states:", va="baseline", color=INK,
                  fontsize=GA_TYPE["note"])
     overlay.text(0.15, 2.42, f"stay adjacent {stay_adjacent} · stay separated {stay_separated} · "
@@ -1861,7 +1863,7 @@ def ga_descent_figure() -> Path:
     values = (census["strict"], census["zero"], census["noop"])
     total = sum(values)
     shades = (VERMILLION, "#F4B48B", "#D9DEE4")
-    overlay.text(0.15, 1.88, f"{total:,} attempts on the total-two shell", va="baseline", color=INK,
+    overlay.text(0.15, 1.88, f"{_count_text(total)} attempts on the total-two shell", va="baseline", color=INK,
                  fontsize=GA_TYPE["heading"], fontweight="bold")
     start, bar_width = 0.15, 4.55
     for value, shade in zip(values, shades, strict=True):
@@ -1873,7 +1875,7 @@ def ga_descent_figure() -> Path:
         y = 1.16 - 0.25 * row
         overlay.add_patch(matplotlib.patches.Rectangle((0.15, y - 0.02), 0.16, 0.13,
                                                        facecolor=shade, edgecolor="none"))
-        overlay.text(0.40, y, f"{value:,}", va="baseline", color=INK, fontsize=GA_TYPE["note"],
+        overlay.text(0.40, y, _count_text(value), va="baseline", color=INK, fontsize=GA_TYPE["note"],
                      fontweight="bold")
         overlay.text(0.98, y, f"{label} ({value / total:.1%})", va="baseline", color=INK,
                      fontsize=GA_TYPE["note"])
@@ -1919,7 +1921,7 @@ def ga_descent_figure() -> Path:
     chart.grid(False, axis="x")
     chart.legend(loc="upper left", fontsize=GA_TYPE["note"], handletextpad=0.4,
                  borderaxespad=0.2)
-    outcome_text = " ".join(f"{value:,} {label}, {value / total:.1%}."
+    outcome_text = " ".join(f"{value} {label}, {value / total:.1%}."
                             for label, value in zip(labels, values, strict=True))
     return _save_panel(
         figure,
@@ -1931,7 +1933,7 @@ def ga_descent_figure() -> Path:
         f"{kernel['entries_equal']} kernel entries agree on the {kernel['binary_states']} binary "
         f"states, with stay-adjacent probability {stay_adjacent}, stay-separated probability "
         f"{stay_separated} and probability {move} for each move. A stacked bar splits the "
-        f"{total:,} enumerated attempts on the total-two shell: {outcome_text} In one strict "
+        f"{total} enumerated attempts on the total-two shell: {outcome_text} In one strict "
         f"descent seam loads {before} become {after}, lowering the load energy by "
         f"{example.energy_decrease}. Right: distinct unit-covariance Gaussian KL values on each of "
         f"the first {len(k_values)} IVM coordination shells, blue circles, with grey bars spanning "
