@@ -11,9 +11,11 @@ paper:
   version: "0.1.0"
   date: ""  # left empty: the renderer stamps the build date
   cover:
-    # Page 1 summarises the carrier, lattice geometry and executable comparisons.
+    # Page 1 reads OPH's one cell three ways, one column per programme, above
+    # the registry ledger. The figure registry carries the full alt text with
+    # its numbers; this one stays literal and free of counts that could go stale.
     image: "../../output/figures/fig_cover.png"
-    alt: "The numbered icosahedral carrier and cuboctahedral FCC shell flank a chart of squared chord length and full intrinsic Gaussian contrast variance by graph distance, each divided by its adjacent-port value. Squared chords rise faster. Distance fixes the next distance-class law for fair binary repair on the carrier. Axis and body-diagonal planes separate the FCC halves and fixing on-plane sites screens the grounded fields. The registry ledger includes three-way claims within its total."
+    alt: "Under the heading One cell, three readings, three columns read OPH's twelve-port icosahedral cell. Left, in vermillion for Observer Patch Holography: the numbered carrier with front and rear seams, where native repair equals the averaged SWAP comparison on the binary load states. Centre, in blue for the Free Energy Principle: a stem chart of the carrier Laplacian's eigenvalues and multiplicities, one eigenbasis shared by the Gaussian precision, the mean native repair update and the free-exchange Hamiltonian; with a fair coin on binary loads one native repair is Bayesian conditioning on its record. Right, in green for Fuller's Synergetics: a federation of cells drawn as a Goldberg polyhedron, one cell marked with a diamond and its three Goldberg neighbours, which hold its Markov blanket, marked with circles. A bar at the foot divides the registry's executable claims into isomorphisms, disagreements and complementarities, with the count on each pair of programmes."
 
 # Layout. The front-matter bound is a shade tighter than the ordinary one on
 # purpose: the first figure in the document is panel 1 of the graphical

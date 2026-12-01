@@ -18,44 +18,63 @@ complementarities across `oph-fep` ({{REGISTRY_OPH_FEP}}),
 `synergetics-oph` ({{REGISTRY_SYNERGETICS_OPH}}), `fep-synergetics`
 ({{REGISTRY_FEP_SYNERGETICS}}) and `three-way` ({{REGISTRY_THREE_WAY}}).
 
-The panels map the claims, show the carrier and its Gaussian reading,
-compare native repair attempts with Gaussian costs on lattice shells, measure
-tetravolumes, and trace the carrier back to Fuller's Jitterbug.
+OPH is read at its current executable model: one fixed twelve-port cell,
+federations of such cells and candidate repair laws that act on them. The
+panels map the claims, read the cell's Laplacian in several roles, compare
+native repair with the averaged SWAP comparison and with Gaussian costs on
+lattice shells, relate tetravolumes and packing to geodesic federations, and
+trace the cell back to Fuller's Jitterbug. Every panel and the cover keep one
+colour and marker per programme: vermillion diamonds for OPH, blue circles
+for FEP and green triangles for Synergetics.
 
 ## Panel 1 — scope of the executable claims {#sec:ga-triangle}
 
-Each edge shows the total for one pair. For each claim, specify the finite
-model, derive a comparison and check it with the executable probe. Run
-`oph-fep-synergetics verify --pair` with the scope name to check its entries.
+Each edge of the triangle carries the number of claims for one pair of
+programmes, and the centre counts the claims that use all three. For each
+claim, specify the finite model, derive a comparison and check it with the
+executable probe. Run `oph-fep-synergetics verify --pair` with the scope name
+to check its entries.
 
-![Pairwise claim totals and representative results. The guide below the triangle gives the workflow from model to probe. The centre counts claims that use all three frameworks.](../../output/figures/fig_ga_triangle.png){#fig:ga-triangle width=100%}
+![Pairwise claim totals and one representative probe on each edge. Each edge is drawn half in the colour of each programme it joins. The ledger shades the kinds of claim, dark for isomorphisms, grey for disagreements and open for complementarities, and names one probe with its kind and status.](../../output/figures/fig_ga_triangle.png){#fig:ga-triangle width=100%}
 
-- `spectral-gap` links mean repair and Gaussian precision through one Laplacian.
-- `jitterbug-rigid-motion` reaches the regular carrier hull along a fixed-bar branch.
-- `cuboctahedral-distance-split` finds distinct contrast variances at the same
-  graph distance on the FCC first shell.
+- `comparison-native-kernel` identifies native repair with the averaged SWAP
+  comparison on the binary shell.
+- `federation-geodesic-dual` identifies OPH's federations with Goldberg duals
+  of geodesic spheres.
+- `shell-vs-free-energy` finds several Gaussian divergence levels on one
+  coordination shell.
+- `exchange-laplacian-roles` reads one Laplacian as a Hamiltonian, a mean
+  repair update and a precision.
 
-[@tbl:registry] gives the scope of each claim. [@sec:transfer-criteria] checks
-analogous results on other finite graphs, lattice shells and cellulations.
+[@tbl:registry] gives the scope of each claim. [@sec:candidate-laws] reads the
+candidate laws and federations, and [@sec:transfer-criteria] checks analogous
+results on other finite graphs, lattice shells and cellulations.
 
 \clearpage
 
-## Panel 2 — the carrier graph and its Gaussian reading {#sec:ga-carrier}
+## Panel 2 — the carrier, its Laplacian and a Markov blanket {#sec:ga-carrier}
 
 The icosahedral carrier has degree {{CARRIER_DEGREE}} and Laplacian spectral
 gap {{CARRIER_LAMBDA1}}. The OPH model repairs the graph's seams, and a diagonal
 shift of the Laplacian gives a proper Gaussian precision. In that Gaussian,
 two ports are conditionally dependent given the rest exactly when they share a
-seam. The graph also determines the spanning-tree count and the agreement
-sheaf's cohomology dimensions ([@prop:sheaf]; [@prop:cohomology]).
+seam. The same Laplacian $L$ is the free-exchange Hamiltonian $L/2$ on one
+load and fixes the mean native repair update $I-L/60$, so the three operators
+share one eigenbasis, with multiplicities {{CANDIDATE_ONE_LOAD_MULTIPLICITIES}}
+([@prop:free-exchange]; [@prop:comparison-kernel]).
 
-![An icosahedral port and its Markov blanket. A dark diamond marks the target, and blue circles and seams mark its neighbours. Solid and dashed lines distinguish the front and rear of the carrier. The ledger gives graph, sheaf, symmetry and Gaussian quantities.](../../output/figures/fig_ga_carrier.png){#fig:ga-carrier width=100%}
+![The carrier, one Markov blanket and one Laplacian in three roles. The target port is a vermillion diamond, and its seam neighbours, blue circles, form its blanket in the proper Gaussian. Solid and dashed seams are front and rear. The table lists the eigenvalues of $L$, $L/2$ and $I-L/60$ on the shared eigenspaces, and below it two of OPH's printed numbers are recomputed. The ledger gives graph, sheaf, symmetry and Gaussian quantities.](../../output/figures/fig_ga_carrier.png){#fig:ga-carrier width=100%}
+
+Two of OPH's printed example numbers follow from the same generators. The
+bare-hopping first read is {{CANDIDATE_BARE_HOPPING_READ}}, which OPH prints
+as {{CANDIDATE_BARE_HOPPING_PUBLISHED}} ([@prop:bare-hopping]). The cage clock
+is {{CANDIDATE_CAGE_CLOCK}}, against the register's sampled
+{{CANDIDATE_CAGE_PUBLISHED}} ([@prop:cage-clock]).
 
 The reduced Laplacian has determinant {{CARRIER_TREE_NUMBER}}. By the
-matrix-tree theorem, it equals the carrier's spanning-tree count. The count
-also equals the product of the nonzero Laplacian eigenvalues divided by the
-number of ports. The scalar agreement sheaf has a {{SHEAF_H0}}-dimensional
-space of global sections and {{SHEAF_H1}} independent cycle classes.
+matrix-tree theorem, it equals the carrier's spanning-tree count. The scalar
+agreement sheaf has a {{SHEAF_H0}}-dimensional space of global sections and
+{{SHEAF_H1}} independent cycle classes ([@prop:sheaf]; [@prop:cohomology]).
 The coboundary has rank {{SHEAF_COBOUNDARY_RANK}} and the graph's Euler
 characteristic is {{SHEAF_EULER_CHARACTERISTIC}}. Adding the oriented faces
 fills the cycle space and gives the surface Euler characteristic
@@ -72,16 +91,24 @@ per port. The centred intrinsic field gives port variance
 
 \clearpage
 
-## Panel 3 — native repair and Gaussian costs on lattice shells {#sec:ga-descent}
+## Panel 3 — native repair, the SWAP comparison and lattice costs {#sec:ga-descent}
 
-Native repair acts on a configuration, a seam and a coin outcome. Of the
-{{SHELL_TOTAL_TWO}} states in the census, {{SHELL_BINARY}} are binary. Over
-{{SHELL_TRANSITIONS}} attempts, {{SHELL_STRICT_DESCENT}} lower the load energy,
-{{SHELL_ZERO_DESCENT}} move with the energy unchanged, and {{SHELL_NOOP}}
-leave the state unchanged. The repair rule commutes with the carrier
-symmetries, so the census is invariant under their action.
+Native repair applies OPH's native seam event at a uniformly chosen seam with a
+fair coin. On a seam with one occupied end the two coins keep or exchange the
+unit, so each draw is the lazy interchange $\tfrac12(I+S_e)$, and native repair
+is the averaged SWAP comparison of [@prop:comparison-kernel]. On the
+{{SHELL_BINARY}} binary states all {{CANDIDATE_KERNEL_ENTRIES}} kernel entries
+agree. An adjacent pair stays with probability {{CANDIDATE_STAY_ADJACENT}}, a
+separated pair with probability {{CANDIDATE_STAY_SEPARATED}}, and each
+reachable move has probability {{CANDIDATE_MOVE_PROBABILITY}}.
 
-![Native repair attempts by outcome, with a seam transition that lowers the load energy. The adjacent chart gives unit-covariance Gaussian costs on coordination shells. Open diamonds and dotted guides mark shared costs, and the dashed curve joins the shell maxima.](../../output/figures/fig_ga_descent.png){#fig:ga-descent width=100%}
+![Native repair as the averaged SWAP comparison, the outcomes of its attempts, and Gaussian costs on coordination shells. On a seam with one occupied end the fair coin keeps or exchanges the unit. Open circles and dotted guides mark costs that several shells share, and the dashed green curve joins the shell maxima.](../../output/figures/fig_ga_descent.png){#fig:ga-descent width=100%}
+
+The total-two census holds {{SHELL_TOTAL_TWO}} states. Over
+{{SHELL_TRANSITIONS}} attempts, {{SHELL_STRICT_DESCENT}} lower the load
+energy, {{SHELL_ZERO_DESCENT}} move with the energy unchanged, and
+{{SHELL_NOOP}} leave the state unchanged. The repair rule commutes with the
+carrier symmetries, so the census is invariant under their action.
 
 Gaussian divergence at unit covariance is half the squared distance between
 the means. One lattice step has squared length {{KL_STEP_SQUARED_DISTANCE}}
@@ -95,7 +122,7 @@ several shells.
 
 \clearpage
 
-## Panel 4 — tetravolumes and packing {#sec:ga-synergetics}
+## Panel 4 — tetravolumes, packing and geodesic federations {#sec:ga-synergetics}
 
 The IVM table measures volume in regular tetrahedra whose edge is the
 nearest-neighbour distance. Its selected solids have integer tetravolumes
@@ -103,7 +130,7 @@ nearest-neighbour distance. Its selected solids have integer tetravolumes
 tetrahedra of its own edge length, has tetravolume
 $(5/2)(3\sqrt{2} + \sqrt{10}) \approx {{ICOSAHEDRON_TETRAVOLUME}}$.
 
-![Exact IVM tetravolumes and the carrier icosahedron's approximate tetravolume on a logarithmic axis. The Voronoi cell highlights a face triangle with dotted segments to the cell centre, showing one tetrahedron in the volume calculation.](../../output/figures/fig_ga_synergetics.png){#fig:ga-synergetics width=100%}
+![Exact IVM tetravolumes and the carrier icosahedron's tetravolume on a logarithmic axis; the IVM Voronoi cell, where a face triangle joined to the cell centre shows one tetrahedron in the volume calculation; and the first two federations drawn as Goldberg polyhedra. One cell is a vermillion diamond and its Goldberg neighbours, which hold its Markov blanket, are blue circles. The table compares the Goldberg face counts with the IVM shell counts.](../../output/figures/fig_ga_synergetics.png){#fig:ga-synergetics width=100%}
 
 The IVM Voronoi cell is a rhombic dodecahedron with {{VORONOI_VERTICES}}
 vertices, {{VORONOI_FACES}} faces and {{VORONOI_EDGES}} edges. Triangulating
@@ -114,10 +141,17 @@ occupies {{PACKING_BALL_TETRAVOLUME}} tetravolumes, so the packing density is
 three-dimensional maximum established by Hales [@hales2005kepler].
 The carrier's tetravolume is $\sqrt{2}$ times an element of
 $\mathbb{Q}(\sqrt{5})$, with square $175 + 75\sqrt{5} \approx
-{{ICOSAHEDRON_TETRAVOLUME_SQUARED}}$. Together with the integer
-{{KL_ONE_STEP}} nats for a lattice step and the quadratic surd
-$(5-\sqrt{5})/60 \approx {{CARRIER_SHELL_GAP}}$ for the normalised repair gap,
-it shows the distinct number systems of the three comparisons.
+{{ICOSAHEDRON_TETRAVOLUME_SQUARED}}$.
+
+OPH's federations place one cell on each triangle of a midpoint-refined
+icosahedral sphere. At refinement level $k$ the cell graph is the Goldberg
+dual of Fuller's frequency-$2^k$ geodesic icosahedron, so the federations have
+{{FEDERATION_CELLS}} cells and {{FEDERATION_FACES}} faces, the IVM shell
+counts at the same frequencies ([@prop:federation-dual]). Every level has
+{{FEDERATION_PENTAGONS}} pentagons, with {{FEDERATION_HEXAGONS}} hexagons. In
+the proper Gaussian each cell's Markov blanket is its
+{{FEDERATION_BLANKET_SIZE}} partner ports, one in each neighbouring cell
+([@prop:federation-blanket]).
 
 \clearpage
 

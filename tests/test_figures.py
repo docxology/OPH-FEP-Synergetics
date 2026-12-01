@@ -110,10 +110,11 @@ def test_a_sample_of_builders_writes_figures_and_the_registry(tmp_path, monkeypa
     assert f"{carrier.port_count} numbered ports" in cover["alt_text"]
     assert f"{carrier.seam_count} seams" in cover["alt_text"]
     assert "dashed lines" in cover["alt_text"]
-    assert "cuboctahedral FCC shell" in cover["alt_text"]
-    assert "full Gaussian contrast variance by graph distance" in cover["alt_text"]
-    assert "lowest-mode variance" in cover["alt_text"]
-    assert f"{len(make_figures.CORRESPONDENCES)} claims" in cover["alt_text"]
+    assert "averaged SWAP comparison: all 4356 kernel entries agree" in cover["alt_text"]
+    assert "eigenvalues 0, 5 − √5, 6 and 5 + √5 with multiplicities 1, 3, 5 and 3" in cover["alt_text"]
+    assert "Goldberg polyhedron with 12 pentagonal and 30 hexagonal faces" in cover["alt_text"]
+    assert "Federations of 20, 80 and 320 cells" in cover["alt_text"]
+    assert f"{len(make_figures.CORRESPONDENCES)} executable claims" in cover["alt_text"]
     centroid = next(entry for entry in payload["figures"] if entry["label"] == "fig:centroid-memory")
     assert all(value in centroid["alt"] for value in ("1/180", "1/60", "1/72", "1/48"))
     observations = next(entry for entry in payload["figures"] if entry["label"] == "fig:jitterbug-observation-limits")
@@ -130,6 +131,47 @@ def test_a_sample_of_builders_writes_figures_and_the_registry(tmp_path, monkeypa
     assert 2 < width / height < 3
     height, width, _ = make_figures.plt.imread(written[-1]).shape
     assert width > height
+
+
+def test_the_graphical_abstract_panels_share_one_scale_and_name_their_values(tmp_path, monkeypatch):
+    """Panels 1 to 4 print at one scale, keep one palette and name the probe values they draw."""
+    monkeypatch.setattr(make_figures, "FIGURES", tmp_path)
+    monkeypatch.setattr(make_figures, "ALT_TEXT", {})
+    written = (make_figures.ga_triangle_figure(), make_figures.ga_carrier_figure(),
+               make_figures.ga_descent_figure(), make_figures.ga_synergetics_figure())
+    dpi = make_figures.plt.rcParams["savefig.dpi"]
+    if dpi == "figure":
+        dpi = make_figures.plt.rcParams["figure.dpi"]
+    for path in written:
+        height, width, _ = make_figures.plt.imread(path).shape
+        # Every panel is saved uncropped at the common canvas width, so at the
+        # 7.5-inch text width each prints at 7.5/10.6 and its smallest type,
+        # the 10.5 pt note size, at 7.4 pt.
+        assert width == round(make_figures.GA_WIDTH * dpi)
+        assert height / width < 0.5
+    assert min(make_figures.GA_TYPE.values()) * 7.5 / make_figures.GA_WIDTH >= 7.0
+    assert set(make_figures.PROGRAMME_COLOURS) == set(make_figures.PROGRAMMES)
+    assert len(set(make_figures.PROGRAMME_COLOURS.values())) == len(make_figures.PROGRAMMES)
+    assert len(set(make_figures.PROGRAMME_MARKERS.values())) == len(make_figures.PROGRAMMES)
+    payload = json.loads(make_figures.write_registry().read_text(encoding="utf-8"))
+    entries = {entry["label"]: entry["alt"] for entry in payload["figures"]}
+    assert set(entries) == {"fig:ga-triangle", "fig:ga-carrier", "fig:ga-descent", "fig:ga-synergetics"}
+    assert all(value in entries["fig:ga-triangle"] for value in (
+        "37 on OPH–FEP", "19 on Synergetics–OPH", "5 on FEP–Synergetics", "42 three-way claims",
+        "comparison-native-kernel, isomorphism, exact-on-domain",
+        "shell-vs-free-energy, disagreement, obstructed",
+    ))
+    assert all(value in entries["fig:ga-carrier"] for value in (
+        "(55 + √5)/60", "(5 − √5)/2", "9/10", "5184000 spanning trees", "7/36",
+        "0.459486341793", "4.898979", "4.89898",
+    ))
+    assert all(value in entries["fig:ga-descent"] for value in (
+        "4356 kernel entries agree on the 66 binary states", "13/15", "5/6", "1/60",
+        "120 lower the load energy", "36 and 52 nats",
+    ))
+    assert all(value in entries["fig:ga-synergetics"] for value in (
+        "(15 + 5√5)/2", "20 and 80 cells", "12, 42 and 162", "3 partner ports",
+    ))
 
 
 def test_the_candidate_law_figures_draw_the_probe_values(tmp_path, monkeypatch):

@@ -12,7 +12,7 @@ argue by key.
 | key | kind | status | pair | named in prose (outside the registry table) | outlined in |
 | --- | --- | --- | --- | --- | --- |
 | `carrier-port-chart` | isomorphism | exact | synergetics-oph | `02_framework.md` | yes |
-| `spectral-gap` | isomorphism | exact | oph-fep | `00_00_graphical_abstract.md`, `02_framework.md` | yes |
+| `spectral-gap` | isomorphism | exact | oph-fep | `02_framework.md` | yes |
 | `shell-counts` | isomorphism | exact | oph-fep | `02_framework.md` | yes |
 | `native-repair-law` | isomorphism | exact | oph-fep | `02_framework.md`, `04_correspondences.md` | yes |
 | `variational-equivalence` | isomorphism | exact-on-domain | oph-fep | `02_framework.md` | yes |
@@ -38,7 +38,7 @@ argue by key.
 | `directed-gradient` | disagreement | obstructed | oph-fep | `05_disagreements.md` | yes |
 | `four-cycle-local-minimum` | disagreement | obstructed | oph-fep | `05_disagreements.md` | yes |
 | `cuboctahedron-vs-icosahedron` | disagreement | obstructed | synergetics-oph | `02_framework.md`, `05_disagreements.md` | yes |
-| `shell-vs-free-energy` | disagreement | obstructed | fep-synergetics | `05_disagreements.md` | yes |
+| `shell-vs-free-energy` | disagreement | obstructed | fep-synergetics | `00_00_graphical_abstract.md`, `05_disagreements.md` | yes |
 | `quadray-ivm` | complementarity | exact | synergetics-oph | `06_complementarities.md` | yes |
 | `equilibrium-propagation` | complementarity | exact | oph-fep | `06_complementarities.md` | yes |
 | `replicator-potential` | complementarity | exact | oph-fep | `06_complementarities.md` | yes |
@@ -63,7 +63,7 @@ argue by key.
 | `greedy-record-placement` | disagreement | obstructed | oph-fep | `06_finite_extensions.md` | yes |
 | `planar-dual-covariance` | isomorphism | exact-on-domain | three-way | `06_finite_extensions.md` | yes |
 | `cuboctahedral-spectral-chords` | isomorphism | exact-on-domain | fep-synergetics | `06_finite_extensions.md` | yes |
-| `cuboctahedral-distance-split` | disagreement | obstructed | fep-synergetics | `00_00_graphical_abstract.md`, `06_finite_extensions.md` | yes |
+| `cuboctahedral-distance-split` | disagreement | obstructed | fep-synergetics | `06_finite_extensions.md` | yes |
 | `repair-contrast-quotient` | isomorphism | exact-on-domain | three-way | `07_00_three_way_limits.md` | yes |
 | `repair-distance-counterexample` | disagreement | obstructed | three-way | `07_00_three_way_limits.md` | yes |
 | `reciprocal-dual-weights` | isomorphism | exact-on-domain | three-way | `07_00_three_way_limits.md` | yes |
@@ -82,7 +82,7 @@ argue by key.
 | `root-shell-quadratic-precision` | isomorphism | exact-on-domain | three-way | `07_01_transfer_criteria.md` | yes |
 | `fcc-plane-screen-transfer` | isomorphism | exact-on-domain | three-way | `07_01_transfer_criteria.md` | yes |
 | `centered-gaussian-screen-obstruction` | disagreement | obstructed | three-way | `07_01_transfer_criteria.md` | yes |
-| `jitterbug-rigid-motion` | isomorphism | exact-on-domain | synergetics-oph | `00_00_graphical_abstract.md`, `02_framework.md`, `91_supplement_jitterbug.md` | yes |
+| `jitterbug-rigid-motion` | isomorphism | exact-on-domain | synergetics-oph | `02_framework.md`, `91_supplement_jitterbug.md` | yes |
 | `jitterbug-graph-obstruction` | disagreement | obstructed | synergetics-oph | `91_supplement_jitterbug.md` | yes |
 | `jitterbug-weighted-precision` | isomorphism | exact-on-domain | three-way | `91_supplement_jitterbug.md` | yes |
 | `jitterbug-coordinate-closure` | isomorphism | exact-on-domain | three-way | `91_supplement_jitterbug.md` | yes |
@@ -100,16 +100,16 @@ argue by key.
 | `pair-precision-sign-obstruction` | disagreement | obstructed | three-way | `07_01_transfer_criteria.md` | yes |
 | `pair-count-lumpability-obstruction` | disagreement | obstructed | three-way | `07_01_transfer_criteria.md` | yes |
 | `switching-pair-obstruction` | disagreement | obstructed | three-way | `07_01_transfer_criteria.md` | yes |
-| `comparison-native-kernel` | isomorphism | exact-on-domain | oph-fep | `07_03_candidate_laws.md` | yes |
+| `comparison-native-kernel` | isomorphism | exact-on-domain | oph-fep | `00_00_graphical_abstract.md`, `07_03_candidate_laws.md` | yes |
 | `contrast-write-classical-reduction` | isomorphism | exact-on-domain | oph-fep | `07_03_candidate_laws.md` | yes |
 | `free-exchange-load-energy` | disagreement | obstructed | oph-fep | `07_03_candidate_laws.md` | yes |
-| `exchange-laplacian-roles` | complementarity | exact | three-way | `07_03_candidate_laws.md` | yes |
+| `exchange-laplacian-roles` | complementarity | exact | three-way | `00_00_graphical_abstract.md`, `07_03_candidate_laws.md` | yes |
 | `commuting-moves-obstruction` | disagreement | obstructed | oph-fep | `07_03_candidate_laws.md` | yes |
 | `sector-service-freeze` | disagreement | obstructed | oph-fep | `07_03_candidate_laws.md` | yes |
 | `bare-hopping-first-read` | isomorphism | exact | synergetics-oph | `07_03_candidate_laws.md` | yes |
 | `cage-flat-band-clock` | isomorphism | exact | three-way | `07_03_candidate_laws.md` | yes |
 | `comparison-green-coulomb` | isomorphism | exact | oph-fep | `07_03_candidate_laws.md` | yes |
-| `federation-geodesic-dual` | isomorphism | exact | synergetics-oph | `07_03_candidate_laws.md` | yes |
+| `federation-geodesic-dual` | isomorphism | exact | synergetics-oph | `00_00_graphical_abstract.md`, `07_03_candidate_laws.md` | yes |
 | `federation-cell-blanket` | isomorphism | exact | three-way | `07_03_candidate_laws.md` | yes |
 | `federation-dual-tree-number` | isomorphism | exact | three-way | `07_03_candidate_laws.md` | yes |
 | `gateway-labelling-obstruction` | disagreement | obstructed | three-way | `07_03_candidate_laws.md` | yes |
@@ -121,7 +121,7 @@ argue by key.
 
 | section | claims its prose names |
 | --- | --- |
-| `00_00_graphical_abstract.md` | `spectral-gap`, `cuboctahedral-distance-split`, `jitterbug-rigid-motion` |
+| `00_00_graphical_abstract.md` | `shell-vs-free-energy`, `comparison-native-kernel`, `exchange-laplacian-roles`, `federation-geodesic-dual` |
 | `00_abstract.md` | *none* |
 | `01_introduction.md` | *none* |
 | `02_framework.md` | `carrier-port-chart`, `spectral-gap`, `shell-counts`, `native-repair-law`, `variational-equivalence`, `sheaf-agreement`, `gmrf-independence`, `sheaf-cohomology`, `kl-lattice-metric`, `cuboctahedron-vs-icosahedron`, `kissing-twelve`, `icosahedron-tetravolume`, `packing-density`, `tetravolume-arithmetic`, `repair-is-conditioning`, `jitterbug-rigid-motion` |
@@ -270,16 +270,16 @@ argue by key.
 | `prop:surface-harmonic-transfer` | prop | [`07_01_transfer_criteria.md`](manuscript/07_01_transfer_criteria.md) | [`07_01_transfer_criteria.md`](manuscript/07_01_transfer_criteria.md) |
 | `prop:root-quadratic-transfer` | prop | [`07_01_transfer_criteria.md`](manuscript/07_01_transfer_criteria.md) | [`07_01_transfer_criteria.md`](manuscript/07_01_transfer_criteria.md) |
 | `prop:sum-constraint-transfer` | prop | [`07_01_transfer_criteria.md`](manuscript/07_01_transfer_criteria.md) | [`07_01_transfer_criteria.md`](manuscript/07_01_transfer_criteria.md) |
-| `prop:comparison-kernel` | prop | [`07_03_candidate_laws.md`](manuscript/07_03_candidate_laws.md) | [`07_03_candidate_laws.md`](manuscript/07_03_candidate_laws.md) |
+| `prop:comparison-kernel` | prop | [`07_03_candidate_laws.md`](manuscript/07_03_candidate_laws.md) | [`00_00_graphical_abstract.md`](manuscript/00_00_graphical_abstract.md), [`07_03_candidate_laws.md`](manuscript/07_03_candidate_laws.md) |
 | `prop:contrast-write` | prop | [`07_03_candidate_laws.md`](manuscript/07_03_candidate_laws.md) | [`07_03_candidate_laws.md`](manuscript/07_03_candidate_laws.md) |
-| `prop:free-exchange` | prop | [`07_03_candidate_laws.md`](manuscript/07_03_candidate_laws.md) | [`07_03_candidate_laws.md`](manuscript/07_03_candidate_laws.md) |
+| `prop:free-exchange` | prop | [`07_03_candidate_laws.md`](manuscript/07_03_candidate_laws.md) | [`00_00_graphical_abstract.md`](manuscript/00_00_graphical_abstract.md), [`07_03_candidate_laws.md`](manuscript/07_03_candidate_laws.md) |
 | `prop:commuting-moves` | prop | [`07_03_candidate_laws.md`](manuscript/07_03_candidate_laws.md) | [`07_03_candidate_laws.md`](manuscript/07_03_candidate_laws.md) |
 | `prop:sector-service` | prop | [`07_03_candidate_laws.md`](manuscript/07_03_candidate_laws.md) | [`07_03_candidate_laws.md`](manuscript/07_03_candidate_laws.md) |
 | `prop:comparison-green` | prop | [`07_03_candidate_laws.md`](manuscript/07_03_candidate_laws.md) | [`07_03_candidate_laws.md`](manuscript/07_03_candidate_laws.md) |
-| `prop:bare-hopping` | prop | [`07_03_candidate_laws.md`](manuscript/07_03_candidate_laws.md) | [`07_03_candidate_laws.md`](manuscript/07_03_candidate_laws.md) |
-| `prop:cage-clock` | prop | [`07_03_candidate_laws.md`](manuscript/07_03_candidate_laws.md) | [`07_03_candidate_laws.md`](manuscript/07_03_candidate_laws.md) |
-| `prop:federation-dual` | prop | [`07_03_candidate_laws.md`](manuscript/07_03_candidate_laws.md) | [`07_03_candidate_laws.md`](manuscript/07_03_candidate_laws.md) |
-| `prop:federation-blanket` | prop | [`07_03_candidate_laws.md`](manuscript/07_03_candidate_laws.md) | [`07_03_candidate_laws.md`](manuscript/07_03_candidate_laws.md) |
+| `prop:bare-hopping` | prop | [`07_03_candidate_laws.md`](manuscript/07_03_candidate_laws.md) | [`00_00_graphical_abstract.md`](manuscript/00_00_graphical_abstract.md), [`07_03_candidate_laws.md`](manuscript/07_03_candidate_laws.md) |
+| `prop:cage-clock` | prop | [`07_03_candidate_laws.md`](manuscript/07_03_candidate_laws.md) | [`00_00_graphical_abstract.md`](manuscript/00_00_graphical_abstract.md), [`07_03_candidate_laws.md`](manuscript/07_03_candidate_laws.md) |
+| `prop:federation-dual` | prop | [`07_03_candidate_laws.md`](manuscript/07_03_candidate_laws.md) | [`00_00_graphical_abstract.md`](manuscript/00_00_graphical_abstract.md), [`07_03_candidate_laws.md`](manuscript/07_03_candidate_laws.md) |
+| `prop:federation-blanket` | prop | [`07_03_candidate_laws.md`](manuscript/07_03_candidate_laws.md) | [`00_00_graphical_abstract.md`](manuscript/00_00_graphical_abstract.md), [`07_03_candidate_laws.md`](manuscript/07_03_candidate_laws.md) |
 | `prop:federation-trees` | prop | [`07_03_candidate_laws.md`](manuscript/07_03_candidate_laws.md) | [`07_03_candidate_laws.md`](manuscript/07_03_candidate_laws.md) |
 | `prop:gateway-labelling` | prop | [`07_03_candidate_laws.md`](manuscript/07_03_candidate_laws.md) | [`07_03_candidate_laws.md`](manuscript/07_03_candidate_laws.md) |
 | `prop:seam-orbits` | prop | [`07_03_candidate_laws.md`](manuscript/07_03_candidate_laws.md) | [`07_03_candidate_laws.md`](manuscript/07_03_candidate_laws.md) |
@@ -322,14 +322,14 @@ argue by key.
 | `{{BLANKET_Q}}` | `05_disagreements.md` |
 | `{{CANDIDATE_AGREEMENT_COUNTS}}` | `07_03_candidate_laws.md` |
 | `{{CANDIDATE_AGREEMENT_VALUES}}` | `07_03_candidate_laws.md` |
-| `{{CANDIDATE_BARE_HOPPING_PUBLISHED}}` | `03_method.md`, `07_03_candidate_laws.md` |
+| `{{CANDIDATE_BARE_HOPPING_PUBLISHED}}` | `00_00_graphical_abstract.md`, `03_method.md`, `07_03_candidate_laws.md` |
 | `{{CANDIDATE_BARE_HOPPING_RADIUS}}` | `07_03_candidate_laws.md` |
-| `{{CANDIDATE_BARE_HOPPING_READ}}` | `07_03_candidate_laws.md` |
-| `{{CANDIDATE_CAGE_CLOCK}}` | `03_method.md`, `07_03_candidate_laws.md` |
+| `{{CANDIDATE_BARE_HOPPING_READ}}` | `00_00_graphical_abstract.md`, `07_03_candidate_laws.md` |
+| `{{CANDIDATE_CAGE_CLOCK}}` | `00_00_graphical_abstract.md`, `03_method.md`, `07_03_candidate_laws.md` |
 | `{{CANDIDATE_CAGE_CLOCK_SQUARED}}` | `07_03_candidate_laws.md` |
 | `{{CANDIDATE_CAGE_FLAT_DIMENSION}}` | `07_03_candidate_laws.md` |
 | `{{CANDIDATE_CAGE_FLAT_LEVEL}}` | `07_03_candidate_laws.md` |
-| `{{CANDIDATE_CAGE_PUBLISHED}}` | `07_03_candidate_laws.md` |
+| `{{CANDIDATE_CAGE_PUBLISHED}}` | `00_00_graphical_abstract.md`, `07_03_candidate_laws.md` |
 | `{{CANDIDATE_CAGE_RINGS}}` | `07_03_candidate_laws.md` |
 | `{{CANDIDATE_CAGE_WEDGES}}` | `07_03_candidate_laws.md` |
 | `{{CANDIDATE_CUT_MULTIPLICITIES}}` | `07_03_candidate_laws.md` |
@@ -341,20 +341,20 @@ argue by key.
 | `{{CANDIDATE_GREEN_VALUES}}` | `07_03_candidate_laws.md` |
 | `{{CANDIDATE_HAMILTONIAN_MULTIPLICITIES}}` | `07_03_candidate_laws.md` |
 | `{{CANDIDATE_INPUT_COHERENCES}}` | `07_03_candidate_laws.md` |
-| `{{CANDIDATE_KERNEL_ENTRIES}}` | `07_03_candidate_laws.md` |
+| `{{CANDIDATE_KERNEL_ENTRIES}}` | `00_00_graphical_abstract.md`, `07_03_candidate_laws.md` |
 | `{{CANDIDATE_KRAUS_NONZERO}}` | `07_03_candidate_laws.md` |
-| `{{CANDIDATE_MOVE_PROBABILITY}}` | `07_03_candidate_laws.md` |
+| `{{CANDIDATE_MOVE_PROBABILITY}}` | `00_00_graphical_abstract.md`, `07_03_candidate_laws.md` |
 | `{{CANDIDATE_NATIVE_BRANCHES}}` | `07_03_candidate_laws.md` |
 | `{{CANDIDATE_ONE_LOAD_AGREEMENT}}` | `07_03_candidate_laws.md` |
-| `{{CANDIDATE_ONE_LOAD_MULTIPLICITIES}}` | `07_03_candidate_laws.md` |
+| `{{CANDIDATE_ONE_LOAD_MULTIPLICITIES}}` | `00_00_graphical_abstract.md`, `07_03_candidate_laws.md` |
 | `{{CANDIDATE_PAIR_DISCRIMINANTS}}` | `07_03_candidate_laws.md` |
 | `{{CANDIDATE_PAIR_STATES}}` | `07_03_candidate_laws.md` |
 | `{{CANDIDATE_REFERENCE_PUBLISHED}}` | `07_03_candidate_laws.md` |
 | `{{CANDIDATE_REFERENCE_READ}}` | `07_03_candidate_laws.md` |
 | `{{CANDIDATE_SERVICE_RUNS}}` | `07_03_candidate_laws.md` |
 | `{{CANDIDATE_SERVICE_SEAMS}}` | `07_03_candidate_laws.md` |
-| `{{CANDIDATE_STAY_ADJACENT}}` | `07_03_candidate_laws.md` |
-| `{{CANDIDATE_STAY_SEPARATED}}` | `07_03_candidate_laws.md` |
+| `{{CANDIDATE_STAY_ADJACENT}}` | `00_00_graphical_abstract.md`, `07_03_candidate_laws.md` |
+| `{{CANDIDATE_STAY_SEPARATED}}` | `00_00_graphical_abstract.md`, `07_03_candidate_laws.md` |
 | `{{CANDIDATE_STRICT_BRANCHES}}` | `03_method.md`, `07_03_candidate_laws.md` |
 | `{{CANDIDATE_SURVIVING_COHERENCES}}` | `07_03_candidate_laws.md` |
 | `{{CANDIDATE_UNGATED_NONCOMMUTING}}` | `07_03_candidate_laws.md` |
@@ -384,7 +384,7 @@ argue by key.
 | `{{CARRIER_PERFECT_MATCHINGS}}` | `03_method.md`, `04_correspondences.md` |
 | `{{CARRIER_PORTS}}` | `02_framework.md`, `04_correspondences.md`, `06_complementarities.md`, `08_00_scope.md` |
 | `{{CARRIER_SEAMS}}` | `02_framework.md`, `04_correspondences.md`, `05_disagreements.md` |
-| `{{CARRIER_SHELL_GAP}}` | `00_00_graphical_abstract.md`, `02_framework.md`, `04_correspondences.md`, `06_complementarities.md` |
+| `{{CARRIER_SHELL_GAP}}` | `02_framework.md`, `04_correspondences.md`, `06_complementarities.md` |
 | `{{CARRIER_SHELL_SIZES}}` | `03_method.md`, `05_disagreements.md` |
 | `{{CARRIER_TOTAL_DEFECT}}` | `04_correspondences.md` |
 | `{{CARRIER_TREE_NUMBER}}` | `00_00_graphical_abstract.md`, `03_method.md`, `04_correspondences.md`, `05_disagreements.md`, `06_complementarities.md`, `91_supplement_jitterbug.md` |
@@ -447,14 +447,14 @@ argue by key.
 | `{{FCC_KIRCHHOFF_INDEX}}` | `06_finite_extensions.md` |
 | `{{FEDERATION_AUTOMORPHISMS}}` | `07_03_candidate_laws.md` |
 | `{{FEDERATION_BLANKET_CELLS}}` | `07_03_candidate_laws.md` |
-| `{{FEDERATION_BLANKET_SIZE}}` | `03_method.md`, `07_03_candidate_laws.md` |
-| `{{FEDERATION_CELLS}}` | `07_03_candidate_laws.md` |
-| `{{FEDERATION_FACES}}` | `03_method.md`, `07_03_candidate_laws.md` |
-| `{{FEDERATION_HEXAGONS}}` | `07_03_candidate_laws.md` |
+| `{{FEDERATION_BLANKET_SIZE}}` | `00_00_graphical_abstract.md`, `03_method.md`, `07_03_candidate_laws.md` |
+| `{{FEDERATION_CELLS}}` | `00_00_graphical_abstract.md`, `07_03_candidate_laws.md` |
+| `{{FEDERATION_FACES}}` | `00_00_graphical_abstract.md`, `03_method.md`, `07_03_candidate_laws.md` |
+| `{{FEDERATION_HEXAGONS}}` | `00_00_graphical_abstract.md`, `07_03_candidate_laws.md` |
 | `{{FEDERATION_KRON_CONDUCTANCES}}` | `07_03_candidate_laws.md` |
 | `{{FEDERATION_LINKS}}` | `07_03_candidate_laws.md` |
 | `{{FEDERATION_LINK_ORBITS}}` | `07_03_candidate_laws.md` |
-| `{{FEDERATION_PENTAGONS}}` | `07_03_candidate_laws.md` |
+| `{{FEDERATION_PENTAGONS}}` | `00_00_graphical_abstract.md`, `07_03_candidate_laws.md` |
 | `{{FEDERATION_PORTS}}` | `07_03_candidate_laws.md` |
 | `{{FEDERATION_PORT_FACES}}` | `07_03_candidate_laws.md` |
 | `{{FEDERATION_SEAMS}}` | `07_03_candidate_laws.md` |
