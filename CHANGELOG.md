@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Re-read OPH's upstream `main`. Upstream removed most of the files cited at
+  the OPH pin and now treats the repair law as open, so the pin stays where
+  every identifier was read. `data/sources.json` records the later reading and
+  where it found each identifier, and the prose states OPH's native law, PR-01,
+  PR-07 and empirical status at the pinned revision.
 - Generalise moving-readout and pair-projection tests to weighted squares,
   paths, and tetrahedral pairings. Add exact history and lumpability
   controls, a transfer figure and revised poster.
