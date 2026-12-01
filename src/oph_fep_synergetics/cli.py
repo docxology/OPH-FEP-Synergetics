@@ -24,11 +24,32 @@ from .manuscript_variables import MANUSCRIPT_VALUES
 
 
 def _json_default(value: object) -> object:
-    if isinstance(value, (set, frozenset)):
-        return sorted(value)
-    if hasattr(value, "tolist"):
-        return value.tolist()  # type: ignore[attr-defined]
+    """Exact numbers (``Fraction``, ``Surd5``) and other objects print as text."""
     return str(value)
+
+
+def _finite(value: object) -> object:
+    """Replace non-finite floats by their names, so the output is strict JSON.
+
+    ``json`` writes ``NaN`` and ``Infinity`` for such floats, which no strict
+    JSON parser accepts; containers, sets and array-likes are converted
+    recursively.
+    """
+    if isinstance(value, float):
+        return value if math.isfinite(value) else str(value)
+    if isinstance(value, dict):
+        return {key: _finite(item) for key, item in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [_finite(item) for item in value]
+    if isinstance(value, (set, frozenset)):
+        return [_finite(item) for item in sorted(value)]
+    if hasattr(value, "tolist") and not isinstance(value, (bool, int)):
+        return _finite(value.tolist())  # type: ignore[attr-defined]
+    return value
+
+
+def _dumps(payload: object) -> str:
+    return json.dumps(_finite(payload), indent=2, default=_json_default, allow_nan=False)
 
 
 def _cmd_verify(args: argparse.Namespace) -> int:
@@ -57,7 +78,7 @@ def _cmd_verify(args: argparse.Namespace) -> int:
                 for result in results
             ],
         }
-        print(json.dumps(payload, indent=2, default=_json_default))
+        print(_dumps(payload))
     else:
         for result in results:
             mark = "PASS" if result.passed else "FAIL"
@@ -78,7 +99,7 @@ def _cmd_sources(args: argparse.Namespace) -> int:
     checks = check_pins(pins, vault_root=root)
     if args.json:
         print(
-            json.dumps(
+            _dumps(
                 {
                     "sources": [
                         {
@@ -105,9 +126,7 @@ def _cmd_sources(args: argparse.Namespace) -> int:
                         }
                         for check in checks
                     ],
-                },
-                indent=2,
-                default=_json_default,
+                }
             )
         )
         return 0
@@ -130,7 +149,7 @@ def _cmd_sources(args: argparse.Namespace) -> int:
 def _cmd_values(args: argparse.Namespace) -> int:
     if args.json:
         print(
-            json.dumps(
+            _dumps(
                 {
                     entry.key: {
                         "value": entry.value,
@@ -139,9 +158,7 @@ def _cmd_values(args: argparse.Namespace) -> int:
                         "note": entry.note,
                     }
                     for entry in MANUSCRIPT_VALUES
-                },
-                indent=2,
-                default=_json_default,
+                }
             )
         )
         return 0
