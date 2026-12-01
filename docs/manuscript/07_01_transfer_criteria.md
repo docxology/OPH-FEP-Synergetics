@@ -138,7 +138,7 @@ of two occupied ports and a separate weighted vertex calculation agree
 on the entire lag-two defect matrix. [@fig:repair-transfer] compares this
 defect with the distance and resistance tests on the other graphs.
 
-![Repair transfer to the four-dimensional cube, bipartite and periodic FCC graphs, and the twenty-four-cell. The periodic FCC witness has two one-step rates {{TRANSFER_PERIODIC_FCC_JUMPS}} from the same variance class. The weighted twenty-four-cell has a nonzero two-lag defect {{TRANSFER_24CELL_LAG_DEFECT}}.](../../output/figures/fig_repair_transfer.png){#fig:repair-transfer width=100%}
+![Repair transfer to the four-dimensional cube (A), a periodic FCC graph (B), complete bipartite graphs (C) and the twenty-four-cell (D). The periodic FCC witness has two one-step rates {{TRANSFER_PERIODIC_FCC_JUMPS}} from the same variance class. The weighted twenty-four-cell has a nonzero two-lag defect {{TRANSFER_24CELL_LAG_DEFECT}}.](../../output/figures/fig_repair_transfer.png){#fig:repair-transfer width=100%}
 
 ## Moving observations require the whole recorded past {#sec:moving-readout-transfer}
 
