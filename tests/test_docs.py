@@ -207,3 +207,11 @@ def test_release_metadata_agrees_with_the_package_and_manuscript():
     # A probe count in free-text metadata drifts silently; state none.
     for text in (zenodo["description"], cff):
         assert not re.search(r"\b\w+ executable probes", text, re.I), text
+
+
+def test_manuscript_config_states_the_registry_size():
+    from oph_fep_synergetics.analysis.registry import CORRESPONDENCES
+
+    config = (ROOT / "docs" / "manuscript" / "config.yaml").read_text(encoding="utf-8")
+    stated = int(re.search(r"^    entry_count: (\d+)$", config, re.M).group(1))
+    assert stated == len(CORRESPONDENCES)

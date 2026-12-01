@@ -115,7 +115,7 @@ uv run --no-project --python 3.14 python scripts/check_local_ci.py  # local CI g
 python3 scripts/local_ci_receipts.py --install                     # pre-push hook
 .venv/bin/python -m pytest tests/ -q                  # the suite
 .venv/bin/python -m pytest tests/ -q --cov --cov-report=term-missing
-.venv/bin/oph-fep-synergetics verify                  # the registry, all 89 probes
+.venv/bin/oph-fep-synergetics verify                  # the registry, all 103 probes
 .venv/bin/oph-fep-synergetics verify --pair oph-fep   # one pairwise ledger
 .venv/bin/oph-fep-synergetics verify --kind disagreement   # one kind of claim
 .venv/bin/oph-fep-synergetics sources --vault-root /path/to/vault
