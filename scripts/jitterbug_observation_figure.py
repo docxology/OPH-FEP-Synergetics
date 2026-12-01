@@ -52,7 +52,8 @@ def draw_jitterbug_observation_limits() -> tuple[plt.Figure, str]:
     motion.set_xticks((0.25, 1 / 3, 0.5, 0.6), labels=("$1/4$", "$1/3$", "$1/2$", "$3/5$"))
     motion.set_yticks((-0.02, -0.01, 0, 0.01))
     motion.yaxis.set_major_formatter(StrMethodFormatter("{x:g}"))
-    motion.set_title("A   Moving geometric coordinates", loc="left", fontweight="bold")
+    motion.set_title("A  Moving geometric coordinates", loc="left", fontweight="bold", fontsize=12,
+                     color=INK)
     motion.text(0.035, 0.945, f"Departure poses $a={a}$, $b={b}$",
                 transform=motion.transAxes, va="top", fontsize=10.3, color=INK)
 
@@ -76,7 +77,8 @@ def draw_jitterbug_observation_limits() -> tuple[plt.Figure, str]:
                       color=INK, fontsize=10.3, ha="left", va="bottom")
         axis.set_xlim(-0.2, 12.2)
         axis.grid(False, axis="x")
-    precision.set_title("B   Finite pair projections", loc="left", fontweight="bold")
+    precision.set_title("B  Finite pair projections", loc="left", fontweight="bold", fontsize=12,
+                        color=INK)
     precision.set(ylabel="Opposite-site\nprecision entry", ylim=(0, 1.10))
     precision.set_yticks((0, 0.5, 1))
     precision.tick_params(axis="x", bottom=False, labelbottom=False)
