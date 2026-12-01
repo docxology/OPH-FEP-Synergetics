@@ -28,8 +28,8 @@
           "relation": "distinction",
           "limit": "Access rules, conditional independence and geometric incidence define different boundary structures.",
           "probes": [],
-          "citations": ["oph", "pearl1988probabilistic", "quadmath"],
-          "pinned_sources": [{"id": "oph"}, {"id": "quadmath", "symbol": "volume ratios"}]
+          "citations": ["oph", "fepformal", "pearl1988probabilistic", "quadmath"],
+          "pinned_sources": [{"id": "oph"}, {"id": "fep_formal", "symbol": "fep-139"}, {"id": "quadmath", "symbol": "volume ratios"}]
         },
         {
           "id": "port",
@@ -66,7 +66,8 @@
           "relation": "counterexample",
           "limit": "The proper carrier Gaussian gives neighbour blankets. A stationary blanket can coexist with direct coupling in the drift.",
           "probes": ["gmrf-independence", "stationary-blanket"],
-          "citations": ["pearl1988probabilistic", "mueller2026agreement"]
+          "citations": ["fepformal", "pearl1988probabilistic", "mueller2026agreement"],
+          "pinned_sources": [{"id": "fep_formal", "symbol": "fep-139"}, {"id": "fep_formal", "symbol": "fep-141"}, {"id": "fep_formal", "symbol": "fep-163"}]
         },
         {
           "id": "screen",
@@ -97,7 +98,8 @@
           "relation": "model-correspondence",
           "limit": "For the chosen restrictions, agreement is a global section. The condition specifies compatible assignments separately from their reachability.",
           "probes": ["sheaf-agreement", "sheaf-cohomology"],
-          "citations": ["mueller2026agreement"]
+          "citations": ["fepformal", "mueller2026agreement"],
+          "pinned_sources": [{"id": "fep_formal", "symbol": "fep-086"}]
         },
         {
           "id": "repair",
@@ -109,8 +111,8 @@
           "relation": "conditional-identity",
           "limit": "The conditioning reading uses a fair coin and uniform binary reference. A doubled load supplies a counterexample for the uniform full shell.",
           "probes": ["native-repair-law", "repair-is-conditioning", "binary-conditional-variance"],
-          "citations": ["oph", "mueller2026agreement"],
-          "pinned_sources": [{"id": "oph", "symbol": "native"}, {"id": "oph", "symbol": "PR-07"}]
+          "citations": ["oph", "fepformal", "mueller2026agreement"],
+          "pinned_sources": [{"id": "oph", "symbol": "native"}, {"id": "oph", "symbol": "PR-07"}, {"id": "fep_formal", "symbol": "fep-001"}, {"id": "fep_formal", "symbol": "fep-058"}]
         },
         {
           "id": "descent",
@@ -122,8 +124,8 @@
           "relation": "counterexample",
           "limit": "On the total-load-two shell, the ungated relation is confluent and can cycle. The gated relation terminates with multiple reachable normal forms.",
           "probes": ["pr01-obstruction"],
-          "citations": ["oph", "mueller2026agreement"],
-          "pinned_sources": [{"id": "oph", "symbol": "PR-01"}]
+          "citations": ["oph", "fepformal", "mueller2026agreement"],
+          "pinned_sources": [{"id": "oph", "symbol": "PR-01"}, {"id": "fep_formal", "symbol": "fep-010"}, {"id": "fep_formal", "symbol": "fep-063"}]
         },
         {
           "id": "record",
@@ -148,7 +150,8 @@
           "relation": "conditional-identity",
           "limit": "The carrier comparison fixes the likelihood model and record prior. The asymmetric nonquadratic control separates the energy minimum from the posterior mean.",
           "probes": ["variational-equivalence", "two-record-resistance"],
-          "citations": ["friston2010", "mueller2026agreement"]
+          "citations": ["fepformal", "friston2010", "mueller2026agreement"],
+          "pinned_sources": [{"id": "fep_formal", "symbol": "fep-001"}]
         },
         {
           "id": "energy",
@@ -160,8 +163,8 @@
           "relation": "distinction",
           "limit": "Fixed-record interface minima, unnormalised record potentials and normalised surprisals carry different normalisation terms.",
           "probes": ["free-energy-name-collision", "free-energy-dictionary"],
-          "citations": ["oph", "friston2010", "mueller2026agreement"],
-          "pinned_sources": [{"id": "oph", "symbol": "mean update"}]
+          "citations": ["oph", "fepformal", "friston2010", "mueller2026agreement"],
+          "pinned_sources": [{"id": "oph", "symbol": "mean update"}, {"id": "fep_formal", "symbol": "fep-001"}]
         },
         {
           "id": "mean-and-ensemble",
@@ -219,7 +222,7 @@
           "limit": "The cuboctahedral gauge gives the coordination index. A shell contains multiple divergence levels, and a divergence level can intersect several shells.",
           "probes": ["quadray-ivm", "shell-vs-free-energy"],
           "citations": ["quadmath", "conway1997lowdim"],
-          "pinned_sources": [{"id": "quadmath", "symbol": "MAX_SHELL, shell_count"}]
+          "pinned_sources": [{"id": "quadmath", "symbol": "MAX_SHELL, shell_count"}, {"id": "quadmath", "symbol": "shellSites_card_target"}]
         },
         {
           "id": "quadray",
