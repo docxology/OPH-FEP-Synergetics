@@ -38,7 +38,7 @@ diagnostics below `1e-9` in magnitude are reported as such.
 | oph-fep | disagreement | obstructed | `d-stability` | A linear rest admits a free-energy form exactly when it is stable, and one positive local gain removes that form without moving the rest: at k = 4 the Routh first column is (1, 6, -2, 24) and the scaled matrix has two right-half-plane roots. |
 | oph-fep | disagreement | obstructed | `schedule-path` | Agreement and dissipation are state functions while finite phases are path functions: full and half-damped iteration of the same affine rule share every answer, yet their centered contrasts after twelve steps differ by exactly 921633999 / 40000000000. |
 | oph-fep | disagreement | obstructed | `reduction-criterion` | Two histories can share the present observation and need different futures, so a summary that drops the record must err by at least half the response distance on one of them: here the worst-case error floor is exactly one. |
-| oph-fep | disagreement | obstructed | `existence-without-reachability` | Exact case analysis gives the origin as the only fixed point of the clipped two-node map. It is a source for the associated continuous relaxation, for which the probe estimates a radius range and period from a finite integration window. The synchronous map has an exact cycle on the clipping boundary and can therefore fail to reach the fixed point. |
+| oph-fep | disagreement | obstructed | `existence-without-reachability` | Exact case analysis gives the origin as the only fixed point of the clipped two-node map. It is a source for the associated continuous relaxation, for which the probe measures a radius range and period by RK4 over a finite window and checks them against a closed-form integration of each clipping regime; both are numerical, not proofs. The synchronous map has an exact cycle on the clipping boundary and can therefore fail to reach the fixed point. |
 | oph-fep | disagreement | obstructed | `directed-gradient` | For J = [[-1, 2], [0, -1]] and a state loss derivative c = (1, 0), the direct nudging response is (1, 0) while the adjoint is (1, 2). The adjoint gives the loss gradient with respect to an additive drive. |
 | oph-fep | disagreement | obstructed | `four-cycle-local-minimum` | A local minimum of an independently defined discrepancy can be incompatible: on a four-cycle, 0011 violates two edges and every single-bit flip also violates two. |
 | synergetics-oph | disagreement | obstructed | `cuboctahedron-vs-icosahedron` | The twelve-around-one shell and the carrier are not the same solid although each has twelve vertices: the cuboctahedron is four-regular with eight triangles and six squares and tetravolume 20, while the carrier is the icosahedron, five-regular with twenty triangles and tetravolume 18.512295868219..., so a count coincidence of twelve is not an identification. |
@@ -159,6 +159,9 @@ Probe values:
 - `expected_shell_gap` = 0.0460655337
 - `laplacian_is_5I_minus_A` = True
 - `spectrum` = (0, 2.76393202, 2.76393202, 2.76393202, 6, 6, 6, 6, 6, 7.23606798, 7.23606798, 7.23606798)
+- `exact_spectrum` = ((0, 1), (5 - 1 sqrt 5, 3), (6, 5), (5 + 1 sqrt 5, 3))
+- `exact_lambda_1` = 5 - 1 sqrt 5
+- `exact_shell_gap` = 1/12 - 1/60 sqrt 5
 
 ## `shell-counts`
 
@@ -384,7 +387,9 @@ Probe values:
 - `laplacian_equals_coboundary_square` = True
 - `laplacian_equals_carrier_laplacian` = True
 - `global_section_basis_columns` = 1
-- `coboundary_rank_direct` = 11
+- `coboundary_rank_exact` = 11
+- `connected_components` = 1
+- `coboundary_rank_from_components` = 11
 - `surface_betti` = (1, 0, 1)
 - `surface_euler_characteristic` = 2
 - `face_coboundary_rank` = 19
@@ -434,6 +439,10 @@ Probe values:
 - `commutant_dims` = (1, 1, 1)
 - `irreducible` = True
 - `eigenvalue_count` = 4
+- `exact_eigenspace_dimensions` = 0=1, 5 - 1 sqrt 5=3, 6=5, 5 + 1 sqrt 5=3
+- `character_norms` = (1, 1, 1, 1)
+- `permutation_character_norm` = 4
+- `characters_sum_to_permutation_character` = True
 
 ## `law-equivariance`
 
@@ -589,6 +598,13 @@ Probe values:
 - `decomposition_at_threshold_exists` = True
 - `decomposition_is_positive_semidefinite` = True
 - `decomposition_matches_target` = True
+- `exact_schur_matches_closed_form` = True
+- `certificate_blocks_psd` = True
+- `certificate_pairing_below` = -2/5
+- `certificate_pairing_matches_margin` = True
+- `threshold_from_certificate` = 1/3
+- `exact_decomposition_at_threshold` = True
+- `exact_decomposition_below_exists` = False
 - `pairwise_representation_exists_iff_epsilon_ge_one_third` = True
 
 ## `stationary-blanket`
@@ -605,6 +621,7 @@ A blanket visible in the stationary statistics need not bound the dynamics: with
 Probe values:
 
 - `conditional_independence` = True
+- `stationary_precision_is_h` = True
 - `mu_drift_external` = 1.5
 - `mu_drift_blanket` = -0.25
 - `mu_drift_internal` = -2
@@ -662,6 +679,14 @@ Probe values:
 - `right_half_plane_count` = 2
 - `charpoly_matches_closed_form` = True
 - `logistic_embedding` = f_zero_norm=abs < 1e-9, jacobian_error=abs < 1e-9
+- `exact_P_matches_source` = True
+- `exact_Q_matches_source` = True
+- `exact_Q_is_antisymmetric` = True
+- `exact_leading_minors` = (11/3, 13/3, 115/27)
+- `exact_determinant` = 115/27
+- `exact_charpoly_matches_closed_form` = True
+- `exact_routh_first_column_at_k4` = (1, 6, -2, 24)
+- `exact_routh_matches_closed_form` = True
 
 ## `schedule-path`
 
@@ -699,6 +724,8 @@ Probe values:
 - `second_after` = -1
 - `response_distance` = 2
 - `worst_case_error_lower_bound` = 1
+- `dropped_record_minimax_error` = 1
+- `retained_record_minimax_error` = abs < 1e-9
 - `retaining_the_record_is_exact` = True
 - `record_feedback_paths` = 264
 - `record_feedback_occupation` = 35/264
@@ -711,7 +738,7 @@ Probe values:
 
 **disagreement** / **obstructed** / **oph-fep** / probe PASS
 
-Exact case analysis gives the origin as the only fixed point of the clipped two-node map. It is a source for the associated continuous relaxation, for which the probe estimates a radius range and period from a finite integration window. The synchronous map has an exact cycle on the clipping boundary and can therefore fail to reach the fixed point.
+Exact case analysis gives the origin as the only fixed point of the clipped two-node map. It is a source for the associated continuous relaxation, for which the probe measures a radius range and period by RK4 over a finite window and checks them against a closed-form integration of each clipping regime; both are numerical, not proofs. The synchronous map has an exact cycle on the clipping boundary and can therefore fail to reach the fixed point.
 
 - OPH: Existence of a public fixed point is not reachability by the repair dynamics.
 - FEP: Existence of a fixed point is not convergence of the process theory.
@@ -721,9 +748,23 @@ Exact case analysis gives the origin as the only fixed point of the clipped two-
 Probe values:
 
 - `relaxation_jacobian_eigenvalues` = ((1, -2), (1, 2))
-- `relaxation_min_radius` = 0.840070783
-- `relaxation_max_radius` = 1.05339122
-- `relaxation_period` = 7.575
+- `relaxation_min_radius` = 0.840070778
+- `relaxation_max_radius` = 1.05339124
+- `relaxation_period` = 7.575911
+- `relaxation_period_spread` = 1.88430079e-07
+- `relaxation_section_crossings` = 8
+- `relaxation_step` = 0.0005
+- `relaxation_transient_time` = 40
+- `cycle_min_radius` = 0.840070779
+- `cycle_max_radius` = 1.05339123
+- `cycle_period` = 7.575911
+- `cycle_section_radius` = 0.849527923
+- `cycle_closure_residual` = abs < 1e-9
+- `cycle_quarter_time_spread` = 0
+- `cycle_return_map_slope` = 0.00172431791
+- `routes_period_difference` = 1.96085015e-09
+- `routes_min_radius_difference` = 9.67538161e-10
+- `routes_max_radius_difference` = 8.29928593e-09
 - `sync_map_min_radius` = 1
 - `sync_boundary_cycle_verified` = True
 - `source_relaxation_min_radius` = 0.84
@@ -869,6 +910,7 @@ Probe values:
 - `closed_form_error` = abs < 1e-9
 - `distance_to_gradient` = 1.24999875e-06
 - `expected_distance_to_gradient` = 1.24999875e-06
+- `exact_contrast_matches_closed_form` = True
 
 ## `replicator-potential`
 
@@ -891,6 +933,9 @@ Probe values:
 - `symmetric_payoff_points_checked` = 25
 - `symmetric_payoffs_are_gradients` = True
 - `asymmetric_payoff_is_not_a_gradient` = True
+- `exact_rational_points_checked` = 4
+- `exact_symmetric_payoff_is_a_gradient` = True
+- `exact_asymmetric_payoff_is_not_a_gradient` = True
 
 ## `kissing-twelve`
 
@@ -1162,6 +1207,7 @@ Probe values:
 - `cell_faces` = 12
 - `cell_edges` = 24
 - `cell_tetravolume` = 6
+- `cell_tetravolume_exact` = 6
 - `cell_euler_characteristic` = 2
 - `cuboctahedron_vertices` = 12
 - `cuboctahedron_faces` = 14

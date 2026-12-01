@@ -320,8 +320,19 @@ def coboundary_matrix(sheaf: CellularSheaf) -> np.ndarray:
 
 
 def coboundary_rank(sheaf: CellularSheaf, *, tolerance: float = 1e-9) -> int:
-    """Return the rank of ``delta^0``."""
+    """Return the rank of ``delta^0`` from a singular-value threshold."""
     return int(np.linalg.matrix_rank(coboundary_matrix(sheaf), tol=tolerance))
+
+
+def exact_coboundary_rank(sheaf: CellularSheaf) -> int:
+    """Return the rank of ``delta^0`` by Gaussian elimination over the rationals.
+
+    Every stored entry is converted to the rational it represents, so for a
+    sheaf with integer restriction maps -- the carrier's -- this is the exact
+    rank, computed without the singular-value threshold of
+    :func:`coboundary_rank`.
+    """
+    return _exact_rank(coboundary_matrix(sheaf).tolist())
 
 
 def cohomology_dimensions(sheaf: CellularSheaf, *, tolerance: float = 1e-9) -> dict[str, object]:

@@ -8,6 +8,7 @@ from oph_fep_synergetics.core import (
     automorphism_group_is_closed,
     carrier_automorphisms,
     descent_outcome_multiset,
+    eigenspace_characters,
     eigenspace_irreducibility,
     icosahedral_carrier,
     law_equivariance,
@@ -16,6 +17,7 @@ from oph_fep_synergetics.core import (
     rotation_subgroup,
 )
 from oph_fep_synergetics.core import carrier as carrier_module
+from fractions import Fraction
 
 
 def test_carrier_has_one_hundred_and_twenty_automorphisms():
@@ -81,6 +83,43 @@ def test_eigenspaces_are_irreducible_under_the_group():
         assert entry["orbit_rank"] == entry["dim"]
         if "min_orbit_rank" in entry:
             assert entry["min_orbit_rank"] <= entry["orbit_rank"]
+
+
+def test_eigenspace_characters_decide_irreducibility_exactly():
+    report = eigenspace_characters()
+    assert {key: entry["dim"] for key, entry in report["eigenspaces"].items()} == {
+        "0": 1, "5 - 1 sqrt 5": 3, "6": 5, "5 + 1 sqrt 5": 3,
+    }
+    assert all(entry["character_norm"] == 1 and entry["irreducible"] is True
+               for entry in report["eigenspaces"].values())
+    # Burnside: orbits on ordered port pairs are the four distance classes.
+    assert report["permutation_character_norm"] == Fraction(4)
+    assert report["irreducible_constituents"] == 4
+    assert report["projector_traces_sum_to_ports"] is True
+    assert report["characters_sum_to_permutation_character"] is True
+    assert report["group_order"] == 120
+
+
+def test_exact_and_floating_eigenspace_routes_agree():
+    exact = eigenspace_characters()["eigenspaces"]
+    floating = eigenspace_irreducibility()
+    assert sorted(entry["dim"] for entry in exact.values()) == sorted(
+        entry["dim"] for entry in floating.values()
+    )
+    assert all(entry["irreducible"] for entry in floating.values())
+
+
+def test_the_character_route_refuses_a_graph_off_the_spectral_polynomial():
+    carrier = icosahedral_carrier()
+    damaged = carrier_module.IcosahedralCarrier(carrier.vertices, carrier.edges[1:], carrier.faces)
+    with pytest.raises(AssertionError, match="spectral polynomial"):
+        eigenspace_characters(damaged)
+
+
+def test_the_geometric_carrier_has_the_same_characters():
+    report = eigenspace_characters(carrier_module.geometric_carrier())
+    assert sorted(entry["dim"] for entry in report["eigenspaces"].values()) == [1, 3, 3, 5]
+    assert report["permutation_character_norm"] == 4
 
 
 def test_the_native_law_is_equivariant():

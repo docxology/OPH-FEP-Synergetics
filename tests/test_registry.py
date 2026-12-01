@@ -192,6 +192,12 @@ def test_spectral_gap_values():
     assert values["lambda_1"] == pytest.approx(exact, abs=1e-12)
     assert values["shell_gap"] == pytest.approx(exact / 60.0, abs=1e-15)
     assert values["laplacian_is_5I_minus_A"] is True
+    # The exact route picks the least positive eigenvalue in Q(sqrt 5).
+    assert values["exact_lambda_1"] == "5 - 1 sqrt 5"
+    assert values["exact_shell_gap"] == "1/12 - 1/60 sqrt 5"
+    assert values["exact_spectrum"] == (
+        ("0", 1), ("5 - 1 sqrt 5", 3), ("6", 5), ("5 + 1 sqrt 5", 3),
+    )
 
 
 def test_shell_count_values():
@@ -216,6 +222,9 @@ def test_variational_equivalence_values():
     assert values["chain_control_passes"] is True
     assert values["nonquadratic_energy_minimiser"] == 0.0
     assert values["nonquadratic_posterior_mean"] < -0.1
+    assert values["nonquadratic_posterior_mean"] == pytest.approx(
+        values["nonquadratic_expected_posterior_mean"], abs=1e-12
+    )
     assert values["perceive_matches_harmonic_extension"] is True
     assert values["posterior_mean_is_harmonic_extension"] is True
     assert values["residual"] < 1e-9
@@ -320,6 +329,15 @@ def test_mediator_obstruction_values():
     assert values["decomposition_at_threshold_exists"] is True
     assert values["decomposition_is_positive_semidefinite"] is True
     assert values["decomposition_matches_target"] is True
+    # The exact routes: rational elimination, the separating certificate whose
+    # root is the threshold, and the exact rank-one decomposition there.
+    assert values["exact_schur_matches_closed_form"] is True
+    assert values["certificate_blocks_psd"] is True
+    assert values["certificate_pairing_below"] == "-2/5"
+    assert values["certificate_pairing_matches_margin"] is True
+    assert values["threshold_from_certificate"] == "1/3"
+    assert values["exact_decomposition_at_threshold"] is True
+    assert values["exact_decomposition_below_exists"] is False
 
 
 def test_stationary_blanket_values():
@@ -353,6 +371,14 @@ def test_d_stability_values():
     assert values["determinant"] == pytest.approx(115.0 / 27.0, abs=1e-12)
     assert values["lyapunov_residual"] < 1e-12
     assert values["logistic_embedding"] == {"f_zero_norm": 0.0, "jacobian_error": 0.0}
+    assert values["exact_P_matches_source"] is True
+    assert values["exact_Q_matches_source"] is True
+    assert values["exact_Q_is_antisymmetric"] is True
+    assert values["exact_leading_minors"] == ("11/3", "13/3", "115/27")
+    assert values["exact_determinant"] == "115/27"
+    assert values["exact_charpoly_matches_closed_form"] is True
+    assert values["exact_routh_first_column_at_k4"] == ("1", "6", "-2", "24")
+    assert values["exact_routh_matches_closed_form"] is True
 
 
 def test_schedule_path_values():
@@ -366,6 +392,8 @@ def test_schedule_path_values():
 def test_reduction_criterion_values():
     values = by_key()["reduction-criterion"].run().values
     assert values["retaining_the_record_is_exact"] is True
+    assert values["retained_record_minimax_error"] == 0.0
+    assert values["dropped_record_minimax_error"] == values["worst_case_error_lower_bound"]
     assert values["same_observation"] == 1.0
     assert (values["first_after"], values["second_after"]) == (1.0, -1.0)
     assert values["response_distance"] == 2.0
@@ -383,8 +411,21 @@ def test_existence_without_reachability_values():
     assert values["sync_boundary_cycle_verified"] is True
     assert values["sync_map_min_radius"] >= 0.99
     assert values["relaxation_min_radius"] > values["source_relaxation_min_radius"] > 0.8
-    assert abs(values["relaxation_period"] - values["source_relaxation_period"]) < 0.1
     assert values["relaxation_max_radius"] > values["relaxation_min_radius"]
+    # The source's period is stated to two decimals; the cycle rounds to it.
+    assert round(values["cycle_period"], 2) == values["source_relaxation_period"]
+    assert values["cycle_period"] == pytest.approx(7.575910999568, abs=1e-11)
+    assert values["cycle_min_radius"] == pytest.approx(0.840070779091, abs=1e-11)
+    assert values["cycle_max_radius"] == pytest.approx(1.053391228589, abs=1e-11)
+    assert 0.0015 < values["cycle_return_map_slope"] < 0.0020
+    assert values["cycle_closure_residual"] < 1e-13
+    # The RK4 measurement and the closed-form cycle share no integration code.
+    for key in ("period", "min_radius", "max_radius"):
+        assert values[f"routes_{key}_difference"] < 1e-8
+    assert (values["relaxation_step"], values["relaxation_transient_time"]) == (5e-4, 40.0)
+    assert values["relaxation_section_crossings"] == 8
+    assert values["relaxation_period_spread"] < 1e-6
+    assert values["fixed_points"] == ((0, 0),)
 
 
 def test_directed_gradient_values():
@@ -418,6 +459,7 @@ def test_quadray_ivm_values():
 def test_equilibrium_propagation_values():
     values = by_key()["equilibrium-propagation"].run().values
     assert values["exact_gradient"] == -1.25
+    assert values["exact_contrast_matches_closed_form"] is True
     assert values["closed_form_error"] < 1e-9
     assert values["distance_to_gradient"] == pytest.approx(
         values["expected_distance_to_gradient"], abs=1e-12
@@ -468,3 +510,42 @@ def test_repair_is_conditioning_values():
     assert values["off_shell_binary_reference_holds"] == 60
     assert values["off_shell_null_datum"] == 300
 
+
+
+def test_sheaf_cohomology_rank_has_three_routes():
+    values = by_key()["sheaf-cohomology"].run().values
+    assert values["coboundary_rank"] == values["coboundary_rank_exact"] == 11
+    assert values["coboundary_rank_from_components"] == 11
+    assert values["connected_components"] == values["h0"] == 1
+    assert "coboundary_rank_direct" not in values
+
+
+def test_eigenspace_irreducibility_has_an_exact_character_route():
+    values = by_key()["eigenspace-irreducibility"].run().values
+    assert values["exact_eigenspace_dimensions"] == {
+        "0": 1, "5 - 1 sqrt 5": 3, "6": 5, "5 + 1 sqrt 5": 3,
+    }
+    assert values["character_norms"] == ("1", "1", "1", "1")
+    assert values["permutation_character_norm"] == "4"
+    assert values["characters_sum_to_permutation_character"] is True
+
+
+def test_dual_cells_tetravolume_is_exact():
+    values = by_key()["dual-cells"].run().values
+    assert values["cell_tetravolume_exact"] == "6"
+    assert values["cell_tetravolume"] == pytest.approx(6.0, abs=1e-12)
+
+
+def test_a_probe_that_raises_is_reported_as_a_failure():
+    from oph_fep_synergetics.analysis import Correspondence
+
+    def broken() -> tuple[bool, dict]:
+        raise ZeroDivisionError("division by zero in Q(sqrt 5)")
+
+    entry = Correspondence(
+        key="broken", kind=ISOMORPHISM, pair=OPH_FEP, claim="", oph="", fep="",
+        synergetics="", status="exact", source="", probe=broken,
+    )
+    result = entry.run()
+    assert result.passed is False
+    assert result.values == {"error": "ZeroDivisionError: division by zero in Q(sqrt 5)"}

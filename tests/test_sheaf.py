@@ -12,6 +12,7 @@ from oph_fep_synergetics.core import (
     coboundary_matrix,
     coboundary_rank,
     cohomology_dimensions,
+    exact_coboundary_rank,
     icosahedral_carrier,
     linear_chain_sheaf,
 )
@@ -268,3 +269,27 @@ def test_weak_restrictions_use_one_tolerance_for_rank_and_kernel():
     assert np.allclose(coboundary_matrix(sheaf) @ basis, 0.0)
     assert sheaf.record_injectivity([0])
     assert not sheaf.record_injectivity([])
+
+
+def test_exact_coboundary_rank_agrees_with_the_singular_value_route():
+    carrier_case = carrier_sheaf(icosahedral_carrier())
+    assert exact_coboundary_rank(carrier_case) == coboundary_rank(carrier_case) == 11
+    assert exact_coboundary_rank(linear_chain_sheaf(4)) == 3
+    # Two components leave a two-dimensional kernel.
+    split = CellularSheaf(stalk_dims=(1, 1, 1, 1), edges=(identity_edge(0, 1), identity_edge(2, 3)))
+    assert exact_coboundary_rank(split) == coboundary_rank(split) == 2
+
+
+def test_exact_rank_sees_a_rank_drop_below_the_singular_value_threshold():
+    # Restrictions 1 and 1 + 1e-12 on a two-edge cycle of one node pair: the
+    # singular-value route rounds the tiny independent direction away; the
+    # rational route keeps it, because it ranks the stored entries exactly.
+    nearly = CellularSheaf(
+        stalk_dims=(1, 1),
+        edges=(
+            EdgeRestriction(u=0, v=1, map_u=np.array([[1.0]]), map_v=np.array([[1.0]])),
+            EdgeRestriction(u=0, v=1, map_u=np.array([[1.0]]), map_v=np.array([[1.0 + 1e-12]])),
+        ),
+    )
+    assert coboundary_rank(nearly) == 1
+    assert exact_coboundary_rank(nearly) == 2
