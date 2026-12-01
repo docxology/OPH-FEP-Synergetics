@@ -109,7 +109,7 @@ It also checks the first conditional moment and stationary variance over
 the entire binary shell. [@fig:centroid-memory] contrasts what the lag
 covariance and conditional return probabilities reveal.
 
-![The repair centroid and its Gaussian match share a normalised lag covariance on each shell. Conditioning on the previous centroid changes the return probabilities from zero. The two probabilities are {{THREE_CARRIER_CENTROID_PROBS}} on the carrier and {{THREE_FCC_CENTROID_PROBS}} on the FCC shell.](../../output/figures/fig_centroid_memory.png){#fig:centroid-memory width=100%}
+![A: the repair centroid and its Gaussian match share a normalised lag covariance on each shell. B: conditioning on the previous centroid changes the return probabilities from zero. The two probabilities are {{THREE_CARRIER_CENTROID_PROBS}} on the carrier and {{THREE_FCC_CENTROID_PROBS}} on the FCC shell.](../../output/figures/fig_centroid_memory.png){#fig:centroid-memory width=100%}
 
 ## Reciprocal conductances preserve planar duality {#sec:reciprocal-dual-weights}
 

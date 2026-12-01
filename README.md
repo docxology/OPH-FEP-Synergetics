@@ -18,10 +18,11 @@ constructions can be used together.
 - **Fuller's Synergetics** — the isotropic vector matrix, its cuboctahedral
   coordination shell, and tetravolumes computed from quadray coordinates.
 
-![Three pairwise comparisons. Harmonic extension and variational inference give the same posterior mean. The kissing arrangements share twelve central contacts and differ in outer contacts. A coordination shell spans multiple Gaussian divergence levels.](docs/overview.svg)
+![Three pairwise comparisons and two results on current OPH. An isomorphism: harmonic extension and variational inference give the same posterior mean. A complementarity: the kissing arrangements share twelve central contacts and differ in outer contacts. A disagreement: a coordination shell spans multiple Gaussian divergence levels. Below, OPH's one fixed twelve-port cell joins into federations of 20, 80 and 320 cells, the Goldberg duals of geodesic spheres, and native repair equals the averaged SWAP comparison on the total-two shell.](docs/overview.svg)
 
 The diagram shows one example for each pair in the
-[executable correspondence ledger](docs/CORRESPONDENCES.md).
+[executable correspondence ledger](docs/CORRESPONDENCES.md), marked with its
+claim kind, and two results on OPH's fixed cell and its federations.
 
 [*Observers, Blankets, and Screens*](output/pdf/OPH-FEP-Synergetics_combined.pdf)
 is the paper by Daniel Ari Friedman and
@@ -324,7 +325,7 @@ scripts/make_figures.py              renders the 34 figures, standalone vector p
 scripts/build.py                     runs the four manuscript steps, ending in the render contract
 scripts/z_generate_manuscript_variables.py   resolves every token into output/manuscript/
 src/oph_fep_synergetics/             the package
-tests/                               the suite (600 tests)
+tests/                               the suite (601 tests)
 ```
 
 ## Tests and local CI
@@ -345,7 +346,7 @@ checks. During development you can run the suite directly.
 .venv/bin/python -m pytest tests/ -q --cov --cov-report=term-missing
 ```
 
-600 tests. The suite checks exact values rather than
+601 tests. The suite checks exact values rather than
 smoke behaviour: the 78-state shell and all 4680 transitions, the exact
 rational contrast, the closed-form Routh column, the Lyapunov determinant
 `115/27`, the mediator threshold at `epsilon = 1/3`, the IVM round-trip over

@@ -183,8 +183,9 @@ The supplement in [@sec:jitterbug] states, proves and checks each of them,
 and the main text uses only their conclusions.
 
 ![Correspondence counts by scope. Each row aligns counts by claim kind with
-counts by evidence status and a shared scope total. The matrix labels zeros
-explicitly and reads from the executable registry.](../../output/figures/fig_scope_matrix.png){#fig:scope-matrix width=100%}
+counts by evidence status and a shared scope total, and a final row gives the
+registry totals. The matrix labels zeros explicitly and reads from the executable
+registry.](../../output/figures/fig_scope_matrix.png){#fig:scope-matrix width=100%}
 
 ## Reading a source without copying it
 
