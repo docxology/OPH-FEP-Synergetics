@@ -225,8 +225,8 @@ def binary_shell_configurations(
     """The 66 binary load vectors with two unit loads on distinct ports.
 
     This is the module-level convenience wrapper around
-    :meth:`IcosahedralCarrier.binary_shell_configurations`, matching OPH's
-    ``model/observer/native.py`` binary shell.
+    :meth:`IcosahedralCarrier.binary_shell_configurations`, matching the
+    binary shell of OPH's ``model/observer/native.py`` at the pinned revision.
     """
     graph = carrier if carrier is not None else icosahedral_carrier()
     return graph.binary_shell_configurations()

@@ -5,8 +5,10 @@ inference, and Fuller's lattice geometry. Its executable registry reports
 which correspondences hold, where a proposed identification fails, and which
 constructions can be used together.
 
-- **Observer Patch Holography** (OPH) — an executable observer on a twelve-port
-  icosahedral carrier with a native integer repair law.
+- **Observer Patch Holography** (OPH) — at the pinned revision, an executable
+  observer on a twelve-port icosahedral carrier with a native integer repair
+  law. OPH now treats the repair law as an open question and tests candidate
+  laws on the same carrier ([provenance](docs/PROVENANCE.md#re-reading-the-pins)).
 - **The Free Energy Principle** (FEP) — variational inference and the
   conditional-independence structure of a Markov blanket.
 - **Fuller's Synergetics** — the isotropic vector matrix, its cuboctahedral
@@ -179,7 +181,8 @@ inference, continuum OPH, and empirical comparisons remain open. See the
 [scope and limits](docs/SCOPE.md).
 
 Three quantities that *Agreement and Surprise* states for the native law are
-reproduced exactly from the protocols in OPH's public model. One attempt is a
+reproduced exactly from the protocols in OPH's public model at the pinned
+revision. One attempt is a
 uniform seam and a fair coin: from `(1, 1, 0, ..., 0)` the configuration stays
 with probability `13/15` and reaches each of eight neighbouring configurations with probability
 `1/60` (`pr01-obstruction`). The two-event observer that chooses its second
@@ -190,6 +193,9 @@ against `1/6` with the selector disconnected (`reduction-criterion`).
 
 Three source programs are pinned by commit in [data/sources.json](data/sources.json)
 and reported by `oph-fep-synergetics sources`. Nothing here is relicensed.
+Upstream OPH later removed most of the files cited at its pin, so the OPH pin
+stays where every identifier was read. Its `upstream_review` and `at_review`
+fields record the later reading and where it found each identifier.
 
 | source | licence | reuse |
 | --- | --- | --- |
