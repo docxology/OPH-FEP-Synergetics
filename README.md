@@ -125,9 +125,11 @@ consecutive covariance checks from full history. Paired paths and a
 square separate Gaussian precision, linear lag, and count criteria.
 Switching tetrahedral pairings tests all three on a common graph.
 
-The [Jitterbug chapter](docs/manuscript/07_02_jitterbug.md) reconstructs Fuller's
-fixed-bar path from the cuboctahedron through the regular icosahedron to
-octahedral joint coalescence. The nearest-only graph separates into dimers
+The [Jitterbug supplement](docs/manuscript/91_supplement_jitterbug.md), placed
+after the main text, reconstructs Fuller's fixed-bar path from the
+cuboctahedron through the regular icosahedron to octahedral joint
+coalescence, with a statement, proof and probe description for each of its
+registry entries. The nearest-only graph separates into dimers
 after regularity. Tuning gives Gaussian covariance closure at each fixed
 pose. Moving the coordinate readout introduces a signed residual. Retaining
 six fixed components restores the covariance match. At finite weights,

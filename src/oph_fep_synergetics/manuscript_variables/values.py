@@ -427,12 +427,52 @@ def _jitterbug_values() -> tuple[BoundValue, ...]:
             "pair_mean_opposite_precision", "pair_mean_contrast_variances", "pair_odd_lag_defect",
         )),
     )
+    # Supplement-only readings: a probe field quoted under a more specific key,
+    # or one row of a probe's per-pose table (the ``:N`` source suffix).
+    renamed = (
+        ("jitterbug-graph-obstruction", "incidences_cuboctahedron", "incidence_counts", 0),
+        ("jitterbug-graph-obstruction", "incidences_intermediate", "incidence_counts", 1),
+        ("jitterbug-graph-obstruction", "incidences_icosahedron", "incidence_counts", 2),
+        ("jitterbug-graph-obstruction", "incidences_contracted", "incidence_counts", 3),
+        ("jitterbug-nearest-only-obstruction", "threshold_contact_count", "threshold_contact_count", None),
+        ("jitterbug-nearest-only-obstruction", "sphere_overlap_counts", "sphere_overlap_counts", None),
+        ("jitterbug-weight-policy-obstruction", "inverse_square_third_weight", "inverse_square_third_weight", None),
+        ("jitterbug-octahedral-gaussian-limit", "octahedral_limit_spectrum", "pair_mean_spectrum", None),
+        ("jitterbug-pair-load-memory", "witness_probabilities_half_pose", "witness_probabilities_half_pose", None),
+        ("jitterbug-pair-load-memory", "stationary_return_bias_factor", "stationary_return_bias_factor", None),
+        ("jitterbug-averaged-repair-limit", "positive_rates", "positive_rates", None),
+        ("jitterbug-moving-closure-obstruction", "expanding_defect", "expanding_defect", None),
+        ("jitterbug-pair-projection-defect", "pair_projection_weights", "sample_weights", None),
+        ("jitterbug-pair-projection-defect", "lag_defect_rank", "lag_defect_rank", None),
+    )
     entries = []
     for probe, fields in groups:
         evidence = _probe_values(probe)
         entries.extend(BoundValue(f"jitterbug.{field}", evidence[field], f"probe:{probe}:{field}")
                        for field in fields)
+    for probe, key, field, row in renamed:
+        evidence = _probe_values(probe)
+        if row is None:
+            entries.append(BoundValue(f"jitterbug.{key}", evidence[field], f"probe:{probe}:{field}"))
+        else:
+            entries.append(BoundValue(f"jitterbug.{key}", tuple(evidence[field][row]),
+                                      f"probe:{probe}:{field}:{row}",
+                                      note="bars, hull edges, nearest pairs and outer sphere contacts"))
+    entries.extend(_jitterbug_registry_values())
     return tuple(entries)
+
+
+def _jitterbug_registry_values() -> tuple[BoundValue, ...]:
+    """Count the Jitterbug entries of the registry by kind, from the registry itself."""
+    entries = [entry for entry in registry_module.CORRESPONDENCES if entry.key.startswith("jitterbug-")]
+    source = "analysis/registry.py: the entries whose keys begin with jitterbug-"
+    return (
+        BoundValue("jitterbug.registry_entries", len(entries), source),
+        BoundValue("jitterbug.registry_identifications",
+                   sum(entry.kind == registry_module.ISOMORPHISM for entry in entries), source),
+        BoundValue("jitterbug.registry_obstructions",
+                   sum(entry.kind == registry_module.DISAGREEMENT for entry in entries), source),
+    )
 
 
 def _source_pin_values() -> tuple["BoundValue", ...]:

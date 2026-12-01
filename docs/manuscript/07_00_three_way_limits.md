@@ -12,6 +12,13 @@ compares transition, duality, quadratic variance and screening results.
 [@tbl:ontology-three-way-transfer] gives the assumptions for each
 comparison.
 
+The two shells are also two poses of one hinged linkage, Fuller's Jitterbug.
+The supplement in [@sec:jitterbug] follows the linkage between them. Its
+hull acquires the carrier's extra seams before they reach the bar length,
+and along the way the coordinates of fair repair keep Gaussian Markov lag
+covariances only when the conductance of those seams is tuned to the pose.
+Here the two graphs stay fixed.
+
 ## Which pair records preserve repair dynamics? {#sec:repair-contrast-record}
 
 Select a seam uniformly, then use the fair binary repair rule of

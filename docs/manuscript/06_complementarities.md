@@ -105,7 +105,7 @@ The independent lattice count enumerates the cuboctahedral boundary sites
 using the coordination metric. The geodesic counts are the $T = f^{2}$ case
 of the Caspar–Klug construction [@caspar1962physical; @coxeter1971virus].
 The agreement is between counts. The base solids also appear as landmarks
-of Fuller's Jitterbug, traced in [@sec:jitterbug].
+of Fuller's Jitterbug, traced in the supplement in [@sec:jitterbug].
 
 ## Energy-based learning supplies the gradient native repair lacks {#sec:equilibrium-propagation}
 

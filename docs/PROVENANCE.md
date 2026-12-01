@@ -198,8 +198,13 @@ example and Hwang et al. and Lelièvre et al. for Gaussian diffusions with a com
 stationary law. Three quantities that Mueller reports for native repair are
 reproduced exactly; [SCOPE.md](SCOPE.md) names the source that states each protocol.
 
-The unpublished texts are the author's own working dossier and integration
-proposal (`dossier2026`, `proposal2026`).
+The manuscript cites no unpublished work. Both preprints are public and are
+cited through their PhilPapers records. Every other bibliography entry is a
+published work, an arXiv preprint, a public web page or repository, or a
+DOI-registered deposit. The proposed
+identifications and the
+[four cautions](SCOPE.md#four-cautions-that-shape-the-results) are this
+paper's own and carry no citation.
 
 ## The render pipeline
 
