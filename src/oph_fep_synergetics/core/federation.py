@@ -40,7 +40,7 @@ import numpy as np
 
 from ..geometry.lattice import shell_count
 from ..geometry.subdivision import geodesic_subdivision_counts, goldberg_dual_counts
-from .carrier import OPH_ORIENTED_FACES, icosahedral_carrier
+from .carrier import OPH_ORIENTED_FACES, carrier_isomorphism, geometric_carrier, icosahedral_carrier
 
 __all__ = [
     "GATEWAY_RULES",
@@ -53,9 +53,11 @@ __all__ = [
     "federation_tree_census",
     "gateway_labelling_census",
     "geodesic_dual_census",
+    "goldberg_faces",
     "seam_orbit_census",
     "spanning_tree_number",
     "triangulation",
+    "triangulation_points",
 ]
 
 PORTS_PER_CELL = 12
@@ -70,6 +72,35 @@ LEVELS: tuple[int, ...] = (0, 1, 2)
 
 
 @lru_cache(maxsize=None)
+def _refinement(
+    level: int,
+) -> tuple[int, tuple[tuple[int, int, int], ...], tuple[tuple[int, int], ...]]:
+    """The refined triangulation with, for each added vertex, the side it bisects."""
+    if level < 0:
+        raise ValueError("the refinement level is a nonnegative integer")
+    vertices = PORTS_PER_CELL
+    faces = list(OPH_ORIENTED_FACES)
+    parents: list[tuple[int, int]] = []
+    for _ in range(level):
+        midpoints: dict[tuple[int, int], int] = {}
+
+        def midpoint(a: int, b: int) -> int:
+            nonlocal vertices
+            key = (min(a, b), max(a, b))
+            if key not in midpoints:
+                midpoints[key] = vertices
+                parents.append(key)
+                vertices += 1
+            return midpoints[key]
+
+        children = []
+        for a, b, c in faces:
+            ab, bc, ca = midpoint(a, b), midpoint(b, c), midpoint(c, a)
+            children.extend(((a, ab, ca), (ab, b, bc), (ca, bc, c), (ab, bc, ca)))
+        faces = children
+    return vertices, tuple(faces), tuple(parents)
+
+
 def triangulation(level: int) -> tuple[int, tuple[tuple[int, int, int], ...]]:
     """Return the vertex count and oriented faces after ``level`` midpoint refinements.
 
@@ -79,27 +110,62 @@ def triangulation(level: int) -> tuple[int, tuple[tuple[int, int, int], ...]]:
     orientation; this is the subdivision of OPH's ``_subdivide`` and of its
     triangulation test, reimplemented on labels alone.
     """
-    if level < 0:
-        raise ValueError("the refinement level is a nonnegative integer")
-    vertices = PORTS_PER_CELL
-    faces = list(OPH_ORIENTED_FACES)
-    for _ in range(level):
-        midpoints: dict[tuple[int, int], int] = {}
+    vertices, faces, _ = _refinement(level)
+    return vertices, faces
 
-        def midpoint(a: int, b: int) -> int:
-            nonlocal vertices
-            key = (min(a, b), max(a, b))
-            if key not in midpoints:
-                midpoints[key] = vertices
-                vertices += 1
-            return midpoints[key]
 
-        children = []
-        for a, b, c in faces:
-            ab, bc, ca = midpoint(a, b), midpoint(b, c), midpoint(c, a)
-            children.extend(((a, ab, ca), (ab, b, bc), (ca, bc, c), (ab, bc, ca)))
-        faces = children
-    return vertices, tuple(faces)
+@lru_cache(maxsize=None)
+def triangulation_points(level: int) -> tuple[tuple[float, float, float], ...]:
+    """Unit vectors that realise :func:`triangulation` on the sphere, for drawing.
+
+    Level zero carries the port labels onto the regular icosahedron of
+    :func:`~oph_fep_synergetics.core.carrier.geometric_carrier` through the
+    adjacency-preserving permutation of
+    :func:`~oph_fep_synergetics.core.carrier.carrier_isomorphism`.  Each added
+    vertex is the normalised midpoint of the side it bisects.  The positions
+    are a layout: every count and identity in this module is combinatorial.
+    """
+    _, _, parents = _refinement(level)
+    labelling = carrier_isomorphism(icosahedral_carrier(), geometric_carrier())
+    if labelling is None:  # pragma: no cover - the carrier is the icosahedron
+        raise AssertionError("the carrier is not the geometric icosahedron")
+    geometric = geometric_carrier().vertices
+    points = [np.array(geometric[labelling[port]], dtype=float) for port in range(PORTS_PER_CELL)]
+    for a, b in parents:
+        middle = points[a] + points[b]
+        points.append(middle / np.linalg.norm(middle))
+    return tuple(tuple(float(x) for x in point) for point in points)
+
+
+@lru_cache(maxsize=None)
+def goldberg_faces(level: int) -> tuple[tuple[int, ...], ...]:
+    """For each triangulation vertex, the cells around it in cyclic order.
+
+    The cells on the faces that meet a vertex ``v`` form one face of the
+    Goldberg dual.  Orient each such face so that ``v`` comes first, as
+    ``(v, x, y)``; the next face around ``v`` is the one that starts
+    ``(v, y, ...)``, because consistently oriented neighbours traverse a
+    shared side in opposite directions.  Consecutive cells are therefore
+    linked in :func:`cell_graph`, and each boundary closes after as many cells
+    as ``v`` has triangulation neighbours.
+    """
+    vertices, faces, _ = _refinement(level)
+    around: list[dict[int, tuple[int, int]]] = [{} for _ in range(vertices)]
+    for cell, face in enumerate(faces):
+        for k, vertex in enumerate(face):
+            around[vertex][face[(k + 1) % 3]] = (cell, face[(k + 2) % 3])
+    boundaries = []
+    for vertex in range(vertices):
+        start = min(around[vertex])
+        cell, following = around[vertex][start]
+        boundary = [cell]
+        while following != start:
+            cell, following = around[vertex][following]
+            boundary.append(cell)
+        if len(boundary) != len(around[vertex]):  # pragma: no cover - a closed oriented surface
+            raise AssertionError("the faces around a vertex do not form one cycle")
+        boundaries.append(tuple(boundary))
+    return tuple(boundaries)
 
 
 def _sides(face: Sequence[int]) -> tuple[tuple[int, int], ...]:

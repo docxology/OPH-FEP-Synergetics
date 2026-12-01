@@ -292,4 +292,7 @@ and conditioning on the binary shell; the free exchange and the
 Mamenas–Visser service conserve what repair would have to lower. Two
 published example numbers are derived and compared only at the end. The
 federations are Goldberg duals of geodesic spheres, with nested blankets,
-and their labelled gateways change the Gaussian normaliser.
+and their labelled gateways change the Gaussian normaliser. Two figures
+show the one-load roles of the carrier Laplacian with the bare-hopping read
+and the cage band, and the first two federations with one cell's blanket and
+the counts by level.

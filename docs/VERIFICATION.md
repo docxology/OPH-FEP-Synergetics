@@ -98,7 +98,7 @@ checks pushes made from that clone. Managed Dependabot operates on GitHub.
 .venv/bin/python -m pytest tests/ -q --cov --cov-report=term-missing
 ```
 
-590 tests. The suite runs offline from a fresh process and exercises the actual
+600 tests. The suite runs offline from a fresh process and exercises the actual
 scientific code paths.
 
 | file | what it pins down |
@@ -142,7 +142,7 @@ scientific code paths.
 | `test_pre_push.py` | exact commit and Python receipt checks, destination filtering and safe hook installation |
 | `test_docs.py` | current generated documents and ontology supplement, registry mentions in the main prose, and working relative links in the guides |
 | `test_manuscript.py` | the authored and generated sections the renderer discovers and the placement of the two supplements before the references, token and citation coverage, an explicit label on each top-level heading, registry table order, and correspondence between figure links and the accessibility registry when artefacts exist |
-| `test_figures.py` | that every figure builder exists and is orchestrated, and that a sample renders non-trivial PNGs plus a well-formed registry (skipped without the `figures` extra) |
+| `test_figures.py` | that every figure builder exists and is orchestrated, that a sample renders non-trivial PNGs plus a well-formed registry, and that the candidate-law figures fit within the figure height bound and name the probe values they plot (skipped without the `figures` extra) |
 | `test_render_contract.py` | render diagnostics and the front matter, author attribution and ontology supplement in the tracked PDF |
 
 The provenance test builds its own temporary repository by writing a commit

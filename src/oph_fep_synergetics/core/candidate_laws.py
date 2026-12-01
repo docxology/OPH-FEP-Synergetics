@@ -58,7 +58,9 @@ Field = TypeVar("Field", Fraction, Surd5)
 __all__ = [
     "BARE_HOPPING_PUBLISHED",
     "CAGE_CLOCK_PUBLISHED",
+    "bare_hopping_read_curve",
     "cage_flat_band_census",
+    "cage_seam_levels",
     "comparison_green_census",
     "comparison_native_kernel_census",
     "commuting_moves_census",
@@ -66,6 +68,7 @@ __all__ = [
     "exchange_role_census",
     "free_exchange_census",
     "null_hopping_census",
+    "one_load_role_spectra",
     "sector_service_census",
 ]
 
@@ -572,6 +575,39 @@ def exchange_role_census() -> dict[str, object]:
     }
 
 
+@lru_cache(maxsize=None)
+def one_load_role_spectra() -> dict[str, tuple[tuple[Surd5, int], ...]]:
+    """The one-load spectra of the carrier Laplacian's three roles, exactly.
+
+    Each role sends a Laplacian eigenvalue ``lambda`` to its own eigenvalue: the
+    interface precision ``L`` keeps it, the free-exchange Hamiltonian ``L / 2``
+    halves it, and the mean native repair update ``I - L / 60`` takes
+    ``1 - lambda / 60``.  Every multiplicity is an exact nullity over
+    Q(sqrt 5) of the role's own matrix: the precision from the carrier's seams,
+    the Hamiltonian from the one-load exchange generator, and the repair update
+    from the kernel of the native seam event.  Rows follow the Laplacian
+    eigenvalues in increasing order.
+    """
+    carrier = icosahedral_carrier()
+    one_load = _one_load_states(carrier)
+    matrices = {
+        "precision": [[Fraction(entry) for entry in row] for row in _laplacian_integers(carrier)],
+        "hamiltonian": [[Fraction(entry, 2) for entry in row] for row in _exchange_generator(one_load, carrier)],
+        "repair": _native_kernel(one_load, carrier),
+    }
+    maps = {
+        "precision": lambda value: value,
+        "hamiltonian": lambda value: value * Fraction(1, 2),
+        "repair": lambda value: Surd5(1) - value * Fraction(1, 60),
+    }
+    spectra = {}
+    for role, matrix in matrices.items():
+        values = [maps[role](value) for value, _ in _LAPLACIAN_EIGENVALUES]
+        nullities = _exact_multiplicities(matrix, values)
+        spectra[role] = tuple((value, nullities[str(value)]) for value in values)
+    return spectra
+
+
 # ---------------------------------------------------------------------------
 # 5. The commuting-moves hypothesis of the Lean confluence theorem
 # ---------------------------------------------------------------------------
@@ -875,16 +911,33 @@ def _certified_first_read(kappa: int, terms: int) -> dict[str, object]:
     return {"separated": separated, "error_bound": error, "norm_bound": norm_bound}
 
 
-def _float_first_read(kappa: int) -> float:
+def bare_hopping_read_curve(times: Sequence[float], kappa: int = 0) -> tuple[float, ...]:
+    """The separated-pair first read at each exchange time, by the float spectral route.
+
+    Two unit loads start on the seam ``(0, 1)`` of the 66 binary pairs and
+    evolve under ``H = (1/2) sum_e (I - SWAP_e) - 2 kappa P_adjacent``, the
+    generator of :func:`_certified_first_read`.  The value at time ``t`` is the
+    probability that no seam reads both its ends occupied.  This is a
+    measurement; at unit time the certified rational enclosure of
+    :func:`null_hopping_census` is the exact route.
+    """
     carrier = icosahedral_carrier()
     pairs, doubled, adjacent = _pair_sector(carrier)
     hamiltonian = np.array(doubled, dtype=float) / 2.0 - 2.0 * kappa * np.diag(adjacent)
     values, vectors = np.linalg.eigh(hamiltonian)
     start = np.zeros(len(pairs))
     start[pairs.index((0, 1))] = 1.0
-    state = vectors @ (np.exp(-1j * values) * (vectors.T @ start))
-    seam_weight = float(np.sum(np.abs(state[np.array(adjacent, dtype=bool)]) ** 2))
-    return 1.0 - seam_weight
+    amplitudes = vectors.T @ start
+    on_seams = np.array(adjacent, dtype=bool)
+    reads = []
+    for time in times:
+        state = vectors @ (np.exp(-1j * values * float(time)) * amplitudes)
+        reads.append(1.0 - float(np.sum(np.abs(state[on_seams]) ** 2)))
+    return tuple(reads)
+
+
+def _float_first_read(kappa: int) -> float:
+    return bare_hopping_read_curve((1.0,), kappa)[0]
 
 
 @lru_cache(maxsize=None)
@@ -1110,6 +1163,29 @@ def cage_flat_band_census() -> dict[str, object]:
         "published": CAGE_CLOCK_PUBLISHED,
         "published_matches_to_its_digits": f"{math.sqrt(float(clock_squared)):.5f}" == CAGE_CLOCK_PUBLISHED,
     }
+
+
+@lru_cache(maxsize=None)
+def cage_seam_levels(
+    mass_squared: Fraction = Fraction(1), hop_squared: Fraction = Fraction(1, 2)
+) -> tuple[tuple[Surd5, Surd5, int], ...]:
+    """The scalar law's squared seam levels ``m^2 + c^2 mu`` with their multiplicities.
+
+    ``mu`` runs over the eigenvalues of the seam Gram ``C C^T``, each with its
+    exact nullity over Q(sqrt 5).  Because ``C C^T = 10 I - Q^T Q`` and
+    ``Q Q^T = 5 I + A`` on the five-regular cell, the twelve modes that carry
+    port load have the carrier Laplacian's eigenvalues, and the remaining
+    eighteen, the kernel of ``Q``, sit at ``mu = 10``: the cage band.  Rows are
+    ``(mu, m^2 + c^2 mu, multiplicity)`` with ``mu`` increasing.
+    """
+    signed, _ = _incidences(icosahedral_carrier())
+    gram = [[Fraction(sum(x * y for x, y in zip(r1, r2))) for r2 in signed] for r1 in signed]
+    eigenvalues = [value for value, _ in _LAPLACIAN_EIGENVALUES] + [Surd5(10)]
+    nullities = _exact_multiplicities(gram, eigenvalues)
+    return tuple(
+        (value, Surd5(mass_squared) + value * hop_squared, nullities[str(value)])
+        for value in eigenvalues
+    )
 
 
 # ---------------------------------------------------------------------------
