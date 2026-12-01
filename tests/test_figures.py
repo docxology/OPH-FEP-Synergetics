@@ -10,6 +10,7 @@ really writes non-trivial PNG files.
 from __future__ import annotations
 
 import json
+from fractions import Fraction
 from pathlib import Path
 
 import pytest
@@ -17,6 +18,7 @@ import pytest
 pytest.importorskip("matplotlib", reason="the figures extra is not installed")
 
 import scripts.make_figures as make_figures  # noqa: E402
+from oph_fep_synergetics.geometry.exact import Surd5  # noqa: E402
 
 EXPECTED_BUILDERS = (
     "carrier_figure",
@@ -40,6 +42,8 @@ EXPECTED_BUILDERS = (
     "network_figure",
     "shell_gauge_figure",
     "extended_claims_figure",
+    "laplacian_roles_figure",
+    "federation_figure",
 )
 
 
@@ -126,6 +130,34 @@ def test_a_sample_of_builders_writes_figures_and_the_registry(tmp_path, monkeypa
     assert 2 < width / height < 3
     height, width, _ = make_figures.plt.imread(written[-1]).shape
     assert width > height
+
+
+def test_the_candidate_law_figures_draw_the_probe_values(tmp_path, monkeypatch):
+    """The two candidate-law figures fit the page and name the values they plot."""
+    monkeypatch.setattr(make_figures, "FIGURES", tmp_path)
+    monkeypatch.setattr(make_figures, "ALT_TEXT", {})
+    written = (make_figures.federation_figure(), make_figures.laplacian_roles_figure())
+    for path in written:
+        assert path.stat().st_size > 10_000
+        height, width, _ = make_figures.plt.imread(path).shape
+        # At full text width a figure stays inside 44% of the 10-inch text height.
+        assert height / width < 0.58
+    payload = json.loads(make_figures.write_registry().read_text(encoding="utf-8"))
+    entries = {entry["label"]: entry["alt"] for entry in payload["figures"]}
+    assert set(entries) == {"fig:federations", "fig:laplacian-roles"}
+    federations = entries["fig:federations"]
+    assert all(value in federations for value in (
+        "20 and 80 cells", "30 and 120 links", "12 pentagons with 30 hexagons",
+        "9 interior ports", "3 gateway ports", "These 3 partner ports",
+        "5184000 and 3497104100935210106880000000",
+    ))
+    roles = entries["fig:laplacian-roles"]
+    assert all(value in roles for value in (
+        "(5 − √5)/2 (3)", "(55 + √5)/60 (3)", "9/10 (5)", "5 + √5 (3)",
+        "0.459486341793", "0.007388114538", "6 (18)", "30 cage rings", "4.898979", "4.89898",
+    ))
+    assert make_figures._surd_text(Surd5(0, -1)) == "−√5"
+    assert make_figures._surd_text(Surd5(Fraction(11, 12), Fraction(-1, 60))) == "(55 − √5)/60"
 
 
 def test_the_same_builder_is_byte_deterministic(tmp_path, monkeypatch):

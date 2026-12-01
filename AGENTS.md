@@ -121,7 +121,7 @@ python3 scripts/local_ci_receipts.py --install                     # pre-push ho
 .venv/bin/oph-fep-synergetics sources --vault-root /path/to/vault
 .venv/bin/python scripts/render_docs.py               # regenerate the reference docs and supplement
 .venv/bin/python scripts/render_docs.py --check       # fail when stale
-.venv/bin/python scripts/make_figures.py              # 32 figures, vector Jitterbug poster and registry
+.venv/bin/python scripts/make_figures.py              # 34 figures, vector Jitterbug poster and registry
 .venv/bin/python scripts/build.py --template-root /path/to/template
 ```
 

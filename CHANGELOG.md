@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+- Draw the candidate-law chapter in two figures. `fig_federations` shows the
+  first two cell graphs as Goldberg spheres with their pentagonal faces, one
+  cell's gateways and Markov blanket at the port level, and the exact counts
+  and dual spanning-tree numbers by level. `fig_laplacian_roles` shows the
+  one-load spectra of the free-exchange Hamiltonian, the mean native repair
+  update and the interface precision over one eigenbasis, the bare-hopping
+  first read over exchange time with OPH's printed values at unit time, and
+  the scalar law's seam levels with the cage band. The layouts come from new
+  package functions: `federation.triangulation_points`,
+  `federation.goldberg_faces`, `candidate_laws.one_load_role_spectra`,
+  `candidate_laws.cage_seam_levels` and
+  `candidate_laws.bare_hopping_read_curve`.
 - Register fourteen correspondences on OPH's current executable model in
   `core/candidate_laws.py` and `core/federation.py`, with a new chapter on
   candidate laws and federations. On one cell, native repair is the averaged

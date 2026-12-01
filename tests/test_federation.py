@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+from collections import Counter
+
+import numpy as np
 import pytest
 
 from oph_fep_synergetics.analysis.registry import by_key
@@ -27,6 +30,43 @@ def test_refinement_counts_match_the_geodesic_closed_forms(level):
 def test_a_negative_level_is_rejected():
     with pytest.raises(ValueError):
         fe.triangulation(-1)
+
+
+@pytest.mark.parametrize("level", [0, 1, 2])
+def test_the_drawn_points_realise_the_triangulation_on_the_sphere(level):
+    vertices, faces = fe.triangulation(level)
+    points = np.array(fe.triangulation_points(level))
+    assert points.shape == (vertices, 3)
+    assert np.allclose(np.linalg.norm(points, axis=1), 1.0)
+    sides = {tuple(sorted(pair)) for face in faces for pair in ((face[0], face[1]), (face[1], face[2]), (face[2], face[0]))}
+    lengths = [float(np.linalg.norm(points[a] - points[b])) for a, b in sides]
+    others = [
+        float(np.linalg.norm(points[a] - points[b]))
+        for a in range(vertices) for b in range(a + 1, vertices) if (a, b) not in sides
+    ]
+    # Every side of the triangulation is shorter than every non-side chord.
+    assert max(lengths) < min(others)
+    # Every face turns the same way on the sphere, as the labels' orientation requires.
+    turns = {
+        bool(np.dot(np.cross(b - a, c - a), a + b + c) > 0)
+        for a, b, c in (points[list(face)] for face in faces)
+    }
+    assert len(turns) == 1
+
+
+@pytest.mark.parametrize("level", [0, 1, 2])
+def test_goldberg_faces_are_closed_cycles_of_the_cell_graph(level):
+    boundaries = fe.goldberg_faces(level)
+    neighbours = [{other for _, other in row} for row in fe.cell_graph(level)]
+    for boundary in boundaries:
+        assert len(set(boundary)) == len(boundary)
+        assert all(boundary[k - 1] in neighbours[cell] for k, cell in enumerate(boundary))
+    # Each cell, a triangle, lies on three Goldberg faces.
+    assert Counter(cell for boundary in boundaries for cell in boundary) == Counter(
+        {cell: 3 for cell in range(len(neighbours))}
+    )
+    sizes = Counter(len(boundary) for boundary in boundaries)
+    assert dict(sizes) == fe.geodesic_dual_census()["levels"][level]["goldberg_face_sizes"]
 
 
 def test_every_cell_has_three_distinct_neighbours():

@@ -150,6 +150,7 @@ argue by key.
 | `fig:dstability` | [`05_disagreements.md`](manuscript/05_disagreements.md) | [`05_disagreements.md`](manuscript/05_disagreements.md) | `d-stability` |
 | `fig:extensions` | [`06_finite_extensions.md`](manuscript/06_finite_extensions.md) | [`06_finite_extensions.md`](manuscript/06_finite_extensions.md) | *none* |
 | `fig:families` | [`05_disagreements.md`](manuscript/05_disagreements.md) | [`05_disagreements.md`](manuscript/05_disagreements.md) | *none* |
+| `fig:federations` | [`07_03_candidate_laws.md`](manuscript/07_03_candidate_laws.md) | [`07_03_candidate_laws.md`](manuscript/07_03_candidate_laws.md) | `federation-cell-blanket`, `federation-dual-tree-number`, `federation-geodesic-dual` |
 | `fig:ga-carrier` | [`00_00_graphical_abstract.md`](manuscript/00_00_graphical_abstract.md) | [`02_framework.md`](manuscript/02_framework.md) | *none* |
 | `fig:ga-descent` | [`00_00_graphical_abstract.md`](manuscript/00_00_graphical_abstract.md) | [`05_disagreements.md`](manuscript/05_disagreements.md) | *none* |
 | `fig:ga-jitterbug` | [`00_00_graphical_abstract.md`](manuscript/00_00_graphical_abstract.md) | [`91_supplement_jitterbug.md`](manuscript/91_supplement_jitterbug.md) | *none* |
@@ -159,6 +160,7 @@ argue by key.
 | `fig:ivm` | [`06_complementarities.md`](manuscript/06_complementarities.md) | [`06_complementarities.md`](manuscript/06_complementarities.md) | *none* |
 | `fig:jitterbug` | [`91_supplement_jitterbug.md`](manuscript/91_supplement_jitterbug.md) | [`91_supplement_jitterbug.md`](manuscript/91_supplement_jitterbug.md) | *none* |
 | `fig:jitterbug-observation-limits` | [`91_supplement_jitterbug.md`](manuscript/91_supplement_jitterbug.md) | [`91_supplement_jitterbug.md`](manuscript/91_supplement_jitterbug.md) | *none* |
+| `fig:laplacian-roles` | [`07_03_candidate_laws.md`](manuscript/07_03_candidate_laws.md) | [`07_03_candidate_laws.md`](manuscript/07_03_candidate_laws.md) | `bare-hopping-first-read`, `cage-flat-band-clock`, `comparison-native-kernel`, `exchange-laplacian-roles` |
 | `fig:mediator` | [`05_disagreements.md`](manuscript/05_disagreements.md) | [`05_disagreements.md`](manuscript/05_disagreements.md) | `mediator-obstruction`, `reduction-criterion` |
 | `fig:network` | [`04_correspondences.md`](manuscript/04_correspondences.md) | [`04_correspondences.md`](manuscript/04_correspondences.md) | *none* |
 | `fig:orbit` | [`05_disagreements.md`](manuscript/05_disagreements.md) | [`05_disagreements.md`](manuscript/05_disagreements.md) | *none* |
