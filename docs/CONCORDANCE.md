@@ -64,42 +64,42 @@ argue by key.
 | `planar-dual-covariance` | isomorphism | exact-on-domain | three-way | `06_finite_extensions.md` | yes |
 | `cuboctahedral-spectral-chords` | isomorphism | exact-on-domain | fep-synergetics | `06_finite_extensions.md` | yes |
 | `cuboctahedral-distance-split` | disagreement | obstructed | fep-synergetics | `00_00_graphical_abstract.md`, `06_finite_extensions.md` | yes |
-| `repair-contrast-quotient` | isomorphism | exact-on-domain | three-way | `07_three_way_limits.md` | yes |
-| `repair-distance-counterexample` | disagreement | obstructed | three-way | `07_three_way_limits.md` | yes |
-| `reciprocal-dual-weights` | isomorphism | exact-on-domain | three-way | `07_three_way_limits.md` | yes |
-| `copied-dual-weight-obstruction` | disagreement | obstructed | three-way | `07_three_way_limits.md` | yes |
-| `quadratic-even-field` | isomorphism | exact-on-domain | three-way | `07_three_way_limits.md` | yes |
-| `quadratic-isotropy-obstruction` | disagreement | obstructed | three-way | `07_three_way_limits.md` | yes |
-| `central-plane-screening` | disagreement | obstructed | three-way | `07_three_way_limits.md` | yes |
-| `repair-centroid-memory` | disagreement | obstructed | three-way | `07_three_way_limits.md` | yes |
-| `distance-regular-repair` | isomorphism | exact-on-domain | three-way | `07_transfer_criteria.md` | yes |
-| `bipartite-contrast-collision` | disagreement | obstructed | three-way | `07_transfer_criteria.md` | yes |
-| `periodic-fcc-contrast-collision` | disagreement | obstructed | three-way | `07_transfer_criteria.md` | yes |
-| `linear-lag-closure` | isomorphism | exact-on-domain | three-way | `07_transfer_criteria.md` | yes |
-| `single-seam-lag-obstruction` | disagreement | obstructed | three-way | `07_transfer_criteria.md` | yes |
-| `surface-harmonic-covariance` | isomorphism | exact-on-domain | three-way | `07_transfer_criteria.md` | yes |
-| `copied-surface-weight-obstruction` | disagreement | obstructed | three-way | `07_transfer_criteria.md` | yes |
-| `root-shell-quadratic-precision` | isomorphism | exact-on-domain | three-way | `07_transfer_criteria.md` | yes |
-| `fcc-plane-screen-transfer` | isomorphism | exact-on-domain | three-way | `07_transfer_criteria.md` | yes |
-| `centered-gaussian-screen-obstruction` | disagreement | obstructed | three-way | `07_transfer_criteria.md` | yes |
-| `jitterbug-rigid-motion` | isomorphism | exact-on-domain | synergetics-oph | `00_00_graphical_abstract.md`, `02_framework.md`, `07_jitterbug.md` | yes |
-| `jitterbug-graph-obstruction` | disagreement | obstructed | synergetics-oph | `07_jitterbug.md` | yes |
-| `jitterbug-weighted-precision` | isomorphism | exact-on-domain | three-way | `07_jitterbug.md` | yes |
-| `jitterbug-coordinate-closure` | isomorphism | exact-on-domain | three-way | `07_jitterbug.md` | yes |
-| `jitterbug-nearest-only-obstruction` | disagreement | obstructed | three-way | `07_jitterbug.md` | yes |
-| `jitterbug-weight-policy-obstruction` | disagreement | obstructed | three-way | `07_jitterbug.md` | yes |
-| `jitterbug-octahedral-gaussian-limit` | isomorphism | exact-on-domain | three-way | `07_jitterbug.md` | yes |
-| `jitterbug-pair-load-memory` | disagreement | obstructed | three-way | `07_jitterbug.md` | yes |
-| `jitterbug-averaged-repair-limit` | isomorphism | exact-on-domain | three-way | `07_jitterbug.md` | yes |
-| `jitterbug-moving-closure-obstruction` | disagreement | obstructed | three-way | `07_jitterbug.md` | yes |
-| `jitterbug-augmented-lag-realization` | isomorphism | exact-on-domain | three-way | `07_jitterbug.md` | yes |
-| `jitterbug-pair-projection-defect` | disagreement | obstructed | three-way | `07_jitterbug.md` | yes |
-| `moving-readout-history` | isomorphism | exact-on-domain | three-way | `07_transfer_criteria.md` | yes |
-| `consecutive-readout-obstruction` | disagreement | obstructed | three-way | `07_transfer_criteria.md` | yes |
-| `balanced-pair-transfer` | isomorphism | exact-on-domain | three-way | `07_transfer_criteria.md` | yes |
-| `pair-precision-sign-obstruction` | disagreement | obstructed | three-way | `07_transfer_criteria.md` | yes |
-| `pair-count-lumpability-obstruction` | disagreement | obstructed | three-way | `07_transfer_criteria.md` | yes |
-| `switching-pair-obstruction` | disagreement | obstructed | three-way | `07_transfer_criteria.md` | yes |
+| `repair-contrast-quotient` | isomorphism | exact-on-domain | three-way | `07_00_three_way_limits.md` | yes |
+| `repair-distance-counterexample` | disagreement | obstructed | three-way | `07_00_three_way_limits.md` | yes |
+| `reciprocal-dual-weights` | isomorphism | exact-on-domain | three-way | `07_00_three_way_limits.md` | yes |
+| `copied-dual-weight-obstruction` | disagreement | obstructed | three-way | `07_00_three_way_limits.md` | yes |
+| `quadratic-even-field` | isomorphism | exact-on-domain | three-way | `07_00_three_way_limits.md` | yes |
+| `quadratic-isotropy-obstruction` | disagreement | obstructed | three-way | `07_00_three_way_limits.md` | yes |
+| `central-plane-screening` | disagreement | obstructed | three-way | `07_00_three_way_limits.md` | yes |
+| `repair-centroid-memory` | disagreement | obstructed | three-way | `07_00_three_way_limits.md` | yes |
+| `distance-regular-repair` | isomorphism | exact-on-domain | three-way | `07_01_transfer_criteria.md` | yes |
+| `bipartite-contrast-collision` | disagreement | obstructed | three-way | `07_01_transfer_criteria.md` | yes |
+| `periodic-fcc-contrast-collision` | disagreement | obstructed | three-way | `07_01_transfer_criteria.md` | yes |
+| `linear-lag-closure` | isomorphism | exact-on-domain | three-way | `07_01_transfer_criteria.md` | yes |
+| `single-seam-lag-obstruction` | disagreement | obstructed | three-way | `07_01_transfer_criteria.md` | yes |
+| `surface-harmonic-covariance` | isomorphism | exact-on-domain | three-way | `07_01_transfer_criteria.md` | yes |
+| `copied-surface-weight-obstruction` | disagreement | obstructed | three-way | `07_01_transfer_criteria.md` | yes |
+| `root-shell-quadratic-precision` | isomorphism | exact-on-domain | three-way | `07_01_transfer_criteria.md` | yes |
+| `fcc-plane-screen-transfer` | isomorphism | exact-on-domain | three-way | `07_01_transfer_criteria.md` | yes |
+| `centered-gaussian-screen-obstruction` | disagreement | obstructed | three-way | `07_01_transfer_criteria.md` | yes |
+| `jitterbug-rigid-motion` | isomorphism | exact-on-domain | synergetics-oph | `00_00_graphical_abstract.md`, `02_framework.md`, `07_02_jitterbug.md` | yes |
+| `jitterbug-graph-obstruction` | disagreement | obstructed | synergetics-oph | `07_02_jitterbug.md` | yes |
+| `jitterbug-weighted-precision` | isomorphism | exact-on-domain | three-way | `07_02_jitterbug.md` | yes |
+| `jitterbug-coordinate-closure` | isomorphism | exact-on-domain | three-way | `07_02_jitterbug.md` | yes |
+| `jitterbug-nearest-only-obstruction` | disagreement | obstructed | three-way | `07_02_jitterbug.md` | yes |
+| `jitterbug-weight-policy-obstruction` | disagreement | obstructed | three-way | `07_02_jitterbug.md` | yes |
+| `jitterbug-octahedral-gaussian-limit` | isomorphism | exact-on-domain | three-way | `07_02_jitterbug.md` | yes |
+| `jitterbug-pair-load-memory` | disagreement | obstructed | three-way | `07_02_jitterbug.md` | yes |
+| `jitterbug-averaged-repair-limit` | isomorphism | exact-on-domain | three-way | `07_02_jitterbug.md` | yes |
+| `jitterbug-moving-closure-obstruction` | disagreement | obstructed | three-way | `07_02_jitterbug.md` | yes |
+| `jitterbug-augmented-lag-realization` | isomorphism | exact-on-domain | three-way | `07_02_jitterbug.md` | yes |
+| `jitterbug-pair-projection-defect` | disagreement | obstructed | three-way | `07_02_jitterbug.md` | yes |
+| `moving-readout-history` | isomorphism | exact-on-domain | three-way | `07_01_transfer_criteria.md` | yes |
+| `consecutive-readout-obstruction` | disagreement | obstructed | three-way | `07_01_transfer_criteria.md` | yes |
+| `balanced-pair-transfer` | isomorphism | exact-on-domain | three-way | `07_01_transfer_criteria.md` | yes |
+| `pair-precision-sign-obstruction` | disagreement | obstructed | three-way | `07_01_transfer_criteria.md` | yes |
+| `pair-count-lumpability-obstruction` | disagreement | obstructed | three-way | `07_01_transfer_criteria.md` | yes |
+| `switching-pair-obstruction` | disagreement | obstructed | three-way | `07_01_transfer_criteria.md` | yes |
 
 89 of 89 claims are named by at least one section's prose.
 
@@ -116,9 +116,9 @@ argue by key.
 | `05_disagreements.md` | `pr01-obstruction`, `free-energy-name-collision`, `mediator-obstruction`, `stationary-blanket`, `solenoidal-freedom`, `d-stability`, `schedule-path`, `reduction-criterion`, `existence-without-reachability`, `directed-gradient`, `four-cycle-local-minimum`, `cuboctahedron-vs-icosahedron`, `shell-vs-free-energy`, `vertex-shells`, `twelve-around-one-families` |
 | `06_complementarities.md` | `quadray-ivm`, `equilibrium-propagation`, `replicator-potential`, `kissing-twelve`, `effective-resistance`, `two-record-resistance`, `dual-cells`, `conjugation-norm` |
 | `06_finite_extensions.md` | `repair-first-entry`, `repair-distance-lumping`, `grounded-forest-precision`, `greedy-record-placement`, `planar-dual-covariance`, `cuboctahedral-spectral-chords`, `cuboctahedral-distance-split` |
-| `07_jitterbug.md` | `jitterbug-rigid-motion`, `jitterbug-graph-obstruction`, `jitterbug-weighted-precision`, `jitterbug-coordinate-closure`, `jitterbug-nearest-only-obstruction`, `jitterbug-weight-policy-obstruction`, `jitterbug-octahedral-gaussian-limit`, `jitterbug-pair-load-memory`, `jitterbug-averaged-repair-limit`, `jitterbug-moving-closure-obstruction`, `jitterbug-augmented-lag-realization`, `jitterbug-pair-projection-defect` |
-| `07_three_way_limits.md` | `repair-contrast-quotient`, `repair-distance-counterexample`, `reciprocal-dual-weights`, `copied-dual-weight-obstruction`, `quadratic-even-field`, `quadratic-isotropy-obstruction`, `central-plane-screening`, `repair-centroid-memory` |
-| `07_transfer_criteria.md` | `distance-regular-repair`, `bipartite-contrast-collision`, `periodic-fcc-contrast-collision`, `linear-lag-closure`, `single-seam-lag-obstruction`, `surface-harmonic-covariance`, `copied-surface-weight-obstruction`, `root-shell-quadratic-precision`, `fcc-plane-screen-transfer`, `centered-gaussian-screen-obstruction`, `moving-readout-history`, `consecutive-readout-obstruction`, `balanced-pair-transfer`, `pair-precision-sign-obstruction`, `pair-count-lumpability-obstruction`, `switching-pair-obstruction` |
+| `07_00_three_way_limits.md` | `repair-contrast-quotient`, `repair-distance-counterexample`, `reciprocal-dual-weights`, `copied-dual-weight-obstruction`, `quadratic-even-field`, `quadratic-isotropy-obstruction`, `central-plane-screening`, `repair-centroid-memory` |
+| `07_01_transfer_criteria.md` | `distance-regular-repair`, `bipartite-contrast-collision`, `periodic-fcc-contrast-collision`, `linear-lag-closure`, `single-seam-lag-obstruction`, `surface-harmonic-covariance`, `copied-surface-weight-obstruction`, `root-shell-quadratic-precision`, `fcc-plane-screen-transfer`, `centered-gaussian-screen-obstruction`, `moving-readout-history`, `consecutive-readout-obstruction`, `balanced-pair-transfer`, `pair-precision-sign-obstruction`, `pair-count-lumpability-obstruction`, `switching-pair-obstruction` |
+| `07_02_jitterbug.md` | `jitterbug-rigid-motion`, `jitterbug-graph-obstruction`, `jitterbug-weighted-precision`, `jitterbug-coordinate-closure`, `jitterbug-nearest-only-obstruction`, `jitterbug-weight-policy-obstruction`, `jitterbug-octahedral-gaussian-limit`, `jitterbug-pair-load-memory`, `jitterbug-averaged-repair-limit`, `jitterbug-moving-closure-obstruction`, `jitterbug-augmented-lag-realization`, `jitterbug-pair-projection-defect` |
 | `08_00_scope.md` | `pr01-obstruction`, `reduction-criterion` |
 | `08_reproducibility.md` | *none* |
 | `99_references.md` | *none* |
@@ -129,7 +129,7 @@ argue by key.
 | --- | --- | --- | --- |
 | `fig:blanket` | [`05_disagreements.md`](manuscript/05_disagreements.md) | [`05_disagreements.md`](manuscript/05_disagreements.md) | `stationary-blanket` |
 | `fig:carrier` | [`02_framework.md`](manuscript/02_framework.md) | [`02_framework.md`](manuscript/02_framework.md) | *none* |
-| `fig:centroid-memory` | [`07_three_way_limits.md`](manuscript/07_three_way_limits.md) | [`07_three_way_limits.md`](manuscript/07_three_way_limits.md) | `repair-centroid-memory` |
+| `fig:centroid-memory` | [`07_00_three_way_limits.md`](manuscript/07_00_three_way_limits.md) | [`07_00_three_way_limits.md`](manuscript/07_00_three_way_limits.md) | `repair-centroid-memory` |
 | `fig:conjugation` | [`06_complementarities.md`](manuscript/06_complementarities.md) | [`06_complementarities.md`](manuscript/06_complementarities.md) | *none* |
 | `fig:descent` | [`05_disagreements.md`](manuscript/05_disagreements.md) | [`05_disagreements.md`](manuscript/05_disagreements.md) | `pr01-obstruction` |
 | `fig:dstability` | [`05_disagreements.md`](manuscript/05_disagreements.md) | [`05_disagreements.md`](manuscript/05_disagreements.md) | `d-stability` |
@@ -137,26 +137,26 @@ argue by key.
 | `fig:families` | [`05_disagreements.md`](manuscript/05_disagreements.md) | [`05_disagreements.md`](manuscript/05_disagreements.md) | *none* |
 | `fig:ga-carrier` | [`00_00_graphical_abstract.md`](manuscript/00_00_graphical_abstract.md) | [`02_framework.md`](manuscript/02_framework.md) | *none* |
 | `fig:ga-descent` | [`00_00_graphical_abstract.md`](manuscript/00_00_graphical_abstract.md) | [`05_disagreements.md`](manuscript/05_disagreements.md) | *none* |
-| `fig:ga-jitterbug` | [`00_00_graphical_abstract.md`](manuscript/00_00_graphical_abstract.md) | [`07_jitterbug.md`](manuscript/07_jitterbug.md) | *none* |
+| `fig:ga-jitterbug` | [`00_00_graphical_abstract.md`](manuscript/00_00_graphical_abstract.md) | [`07_02_jitterbug.md`](manuscript/07_02_jitterbug.md) | *none* |
 | `fig:ga-synergetics` | [`00_00_graphical_abstract.md`](manuscript/00_00_graphical_abstract.md) | [`06_complementarities.md`](manuscript/06_complementarities.md) | *none* |
 | `fig:ga-triangle` | [`00_00_graphical_abstract.md`](manuscript/00_00_graphical_abstract.md) | [`03_method.md`](manuscript/03_method.md) | *none* |
-| `fig:geometry-transfer` | [`07_transfer_criteria.md`](manuscript/07_transfer_criteria.md) | [`07_transfer_criteria.md`](manuscript/07_transfer_criteria.md) | `copied-surface-weight-obstruction` |
+| `fig:geometry-transfer` | [`07_01_transfer_criteria.md`](manuscript/07_01_transfer_criteria.md) | [`07_01_transfer_criteria.md`](manuscript/07_01_transfer_criteria.md) | `copied-surface-weight-obstruction` |
 | `fig:ivm` | [`06_complementarities.md`](manuscript/06_complementarities.md) | [`06_complementarities.md`](manuscript/06_complementarities.md) | *none* |
-| `fig:jitterbug` | [`07_jitterbug.md`](manuscript/07_jitterbug.md) | [`07_jitterbug.md`](manuscript/07_jitterbug.md) | *none* |
-| `fig:jitterbug-observation-limits` | [`07_jitterbug.md`](manuscript/07_jitterbug.md) | [`07_jitterbug.md`](manuscript/07_jitterbug.md) | *none* |
+| `fig:jitterbug` | [`07_02_jitterbug.md`](manuscript/07_02_jitterbug.md) | [`07_02_jitterbug.md`](manuscript/07_02_jitterbug.md) | *none* |
+| `fig:jitterbug-observation-limits` | [`07_02_jitterbug.md`](manuscript/07_02_jitterbug.md) | [`07_02_jitterbug.md`](manuscript/07_02_jitterbug.md) | *none* |
 | `fig:mediator` | [`05_disagreements.md`](manuscript/05_disagreements.md) | [`05_disagreements.md`](manuscript/05_disagreements.md) | `mediator-obstruction`, `reduction-criterion` |
 | `fig:network` | [`04_correspondences.md`](manuscript/04_correspondences.md) | [`04_correspondences.md`](manuscript/04_correspondences.md) | *none* |
 | `fig:orbit` | [`05_disagreements.md`](manuscript/05_disagreements.md) | [`05_disagreements.md`](manuscript/05_disagreements.md) | *none* |
 | `fig:pair-triangles` | [`04_correspondences.md`](manuscript/04_correspondences.md) | [`04_correspondences.md`](manuscript/04_correspondences.md) | *none* |
-| `fig:readout-transfer` | [`07_transfer_criteria.md`](manuscript/07_transfer_criteria.md) | [`00_00_graphical_abstract.md`](manuscript/00_00_graphical_abstract.md), [`07_transfer_criteria.md`](manuscript/07_transfer_criteria.md) | *none* |
+| `fig:readout-transfer` | [`07_01_transfer_criteria.md`](manuscript/07_01_transfer_criteria.md) | [`00_00_graphical_abstract.md`](manuscript/00_00_graphical_abstract.md), [`07_01_transfer_criteria.md`](manuscript/07_01_transfer_criteria.md) | *none* |
 | `fig:registry` | [`04_correspondences.md`](manuscript/04_correspondences.md) | [`04_correspondences.md`](manuscript/04_correspondences.md) | *none* |
-| `fig:repair-transfer` | [`07_transfer_criteria.md`](manuscript/07_transfer_criteria.md) | [`07_transfer_criteria.md`](manuscript/07_transfer_criteria.md) | `periodic-fcc-contrast-collision`, `single-seam-lag-obstruction` |
+| `fig:repair-transfer` | [`07_01_transfer_criteria.md`](manuscript/07_01_transfer_criteria.md) | [`07_01_transfer_criteria.md`](manuscript/07_01_transfer_criteria.md) | `periodic-fcc-contrast-collision`, `single-seam-lag-obstruction` |
 | `fig:sandwich` | [`04_correspondences.md`](manuscript/04_correspondences.md) | [`04_correspondences.md`](manuscript/04_correspondences.md) | `free-energy-dictionary`, `free-energy-name-collision` |
 | `fig:schedule` | [`05_disagreements.md`](manuscript/05_disagreements.md) | [`05_disagreements.md`](manuscript/05_disagreements.md) | *none* |
 | `fig:scope-matrix` | [`03_method.md`](manuscript/03_method.md) | [`03_method.md`](manuscript/03_method.md) | *none* |
 | `fig:shell-gauge` | [`05_disagreements.md`](manuscript/05_disagreements.md) | [`05_disagreements.md`](manuscript/05_disagreements.md) | `shell-vs-free-energy` |
 | `fig:subdivision` | [`06_complementarities.md`](manuscript/06_complementarities.md) | [`06_complementarities.md`](manuscript/06_complementarities.md) | *none* |
-| `fig:three-way` | [`07_three_way_limits.md`](manuscript/07_three_way_limits.md) | [`07_three_way_limits.md`](manuscript/07_three_way_limits.md) | `central-plane-screening`, `copied-dual-weight-obstruction`, `quadratic-isotropy-obstruction`, `repair-distance-counterexample` |
+| `fig:three-way` | [`07_00_three_way_limits.md`](manuscript/07_00_three_way_limits.md) | [`07_00_three_way_limits.md`](manuscript/07_00_three_way_limits.md) | `central-plane-screening`, `copied-dual-weight-obstruction`, `quadratic-isotropy-obstruction`, `repair-distance-counterexample` |
 | `fig:vertex-shells` | [`05_disagreements.md`](manuscript/05_disagreements.md) | [`05_disagreements.md`](manuscript/05_disagreements.md) | *none* |
 
 ## Tables
@@ -176,16 +176,16 @@ argue by key.
 | `tbl:ontology-dynamics` | [`90_ontology_concordance.md`](manuscript/90_ontology_concordance.md) | [`08_reproducibility.md`](manuscript/08_reproducibility.md) |
 | `tbl:ontology-geometry` | [`90_ontology_concordance.md`](manuscript/90_ontology_concordance.md) | [`06_complementarities.md`](manuscript/06_complementarities.md) |
 | `tbl:ontology-exact-extensions` | [`90_ontology_concordance.md`](manuscript/90_ontology_concordance.md) | [`06_finite_extensions.md`](manuscript/06_finite_extensions.md) |
-| `tbl:ontology-three-way-transfer` | [`90_ontology_concordance.md`](manuscript/90_ontology_concordance.md) | [`07_three_way_limits.md`](manuscript/07_three_way_limits.md) |
-| `tbl:ontology-transfer-beyond-shells` | [`90_ontology_concordance.md`](manuscript/90_ontology_concordance.md) | [`07_transfer_criteria.md`](manuscript/07_transfer_criteria.md) |
-| `tbl:ontology-jitterbug-linkage` | [`90_ontology_concordance.md`](manuscript/90_ontology_concordance.md) | [`07_jitterbug.md`](manuscript/07_jitterbug.md) |
+| `tbl:ontology-three-way-transfer` | [`90_ontology_concordance.md`](manuscript/90_ontology_concordance.md) | [`07_00_three_way_limits.md`](manuscript/07_00_three_way_limits.md) |
+| `tbl:ontology-transfer-beyond-shells` | [`90_ontology_concordance.md`](manuscript/90_ontology_concordance.md) | [`07_01_transfer_criteria.md`](manuscript/07_01_transfer_criteria.md) |
+| `tbl:ontology-jitterbug-linkage` | [`90_ontology_concordance.md`](manuscript/90_ontology_concordance.md) | [`07_02_jitterbug.md`](manuscript/07_02_jitterbug.md) |
 
 ## Formal statements and equations
 
 | label | kind | stated in | cited by |
 | --- | --- | --- | --- |
 | `def:carrier` | def | [`02_framework.md`](manuscript/02_framework.md) | [`06_complementarities.md`](manuscript/06_complementarities.md) |
-| `def:shell` | def | [`02_framework.md`](manuscript/02_framework.md) | [`04_correspondences.md`](manuscript/04_correspondences.md), [`07_three_way_limits.md`](manuscript/07_three_way_limits.md) |
+| `def:shell` | def | [`02_framework.md`](manuscript/02_framework.md) | [`04_correspondences.md`](manuscript/04_correspondences.md), [`07_00_three_way_limits.md`](manuscript/07_00_three_way_limits.md) |
 | `def:coordination` | def | [`02_framework.md`](manuscript/02_framework.md) | [`02_framework.md`](manuscript/02_framework.md), [`05_disagreements.md`](manuscript/05_disagreements.md), [`08_00_scope.md`](manuscript/08_00_scope.md) |
 | `def:correspondence` | def | [`03_method.md`](manuscript/03_method.md) | [`01_introduction.md`](manuscript/01_introduction.md) |
 | `def:dstability` | def | [`05_disagreements.md`](manuscript/05_disagreements.md) | [`05_disagreements.md`](manuscript/05_disagreements.md) |
@@ -229,37 +229,37 @@ argue by key.
 | `prop:repair-distance-lumping` | prop | [`06_finite_extensions.md`](manuscript/06_finite_extensions.md) | [`06_finite_extensions.md`](manuscript/06_finite_extensions.md) |
 | `prop:grounded-forest-precision` | prop | [`06_finite_extensions.md`](manuscript/06_finite_extensions.md) | [`06_finite_extensions.md`](manuscript/06_finite_extensions.md) |
 | `prop:greedy-record-placement` | prop | [`06_finite_extensions.md`](manuscript/06_finite_extensions.md) | [`06_finite_extensions.md`](manuscript/06_finite_extensions.md) |
-| `prop:planar-dual-covariance` | prop | [`06_finite_extensions.md`](manuscript/06_finite_extensions.md) | [`06_finite_extensions.md`](manuscript/06_finite_extensions.md), [`07_three_way_limits.md`](manuscript/07_three_way_limits.md) |
-| `prop:fcc-spectral-geometry` | prop | [`06_finite_extensions.md`](manuscript/06_finite_extensions.md) | [`06_finite_extensions.md`](manuscript/06_finite_extensions.md), [`07_three_way_limits.md`](manuscript/07_three_way_limits.md) |
-| `prop:jitterbug-rigid-motion` | prop | [`07_jitterbug.md`](manuscript/07_jitterbug.md) | [`07_jitterbug.md`](manuscript/07_jitterbug.md) |
-| `prop:jitterbug-graph-obstruction` | prop | [`07_jitterbug.md`](manuscript/07_jitterbug.md) | [`07_jitterbug.md`](manuscript/07_jitterbug.md) |
-| `prop:jitterbug-weighted-precision` | prop | [`07_jitterbug.md`](manuscript/07_jitterbug.md) | [`07_jitterbug.md`](manuscript/07_jitterbug.md) |
-| `prop:jitterbug-coordinate-closure` | prop | [`07_jitterbug.md`](manuscript/07_jitterbug.md) | [`07_jitterbug.md`](manuscript/07_jitterbug.md) |
-| `prop:jitterbug-nearest-only-obstruction` | prop | [`07_jitterbug.md`](manuscript/07_jitterbug.md) | [`07_jitterbug.md`](manuscript/07_jitterbug.md) |
-| `prop:jitterbug-weight-policy-obstruction` | prop | [`07_jitterbug.md`](manuscript/07_jitterbug.md) | [`07_jitterbug.md`](manuscript/07_jitterbug.md) |
-| `prop:jitterbug-moving-closure` | prop | [`07_jitterbug.md`](manuscript/07_jitterbug.md) | [`07_jitterbug.md`](manuscript/07_jitterbug.md) |
-| `prop:jitterbug-augmented-lag` | prop | [`07_jitterbug.md`](manuscript/07_jitterbug.md) | [`07_jitterbug.md`](manuscript/07_jitterbug.md) |
-| `prop:jitterbug-octahedral-gaussian-limit` | prop | [`07_jitterbug.md`](manuscript/07_jitterbug.md) | [`07_jitterbug.md`](manuscript/07_jitterbug.md) |
-| `prop:jitterbug-pair-load-memory` | prop | [`07_jitterbug.md`](manuscript/07_jitterbug.md) | [`07_jitterbug.md`](manuscript/07_jitterbug.md) |
-| `prop:jitterbug-averaged-repair-limit` | prop | [`07_jitterbug.md`](manuscript/07_jitterbug.md) | [`07_jitterbug.md`](manuscript/07_jitterbug.md) |
-| `prop:jitterbug-pair-projection` | prop | [`07_jitterbug.md`](manuscript/07_jitterbug.md) | [`07_jitterbug.md`](manuscript/07_jitterbug.md) |
-| `prop:repair-contrast-record` | prop | [`07_three_way_limits.md`](manuscript/07_three_way_limits.md) | [`07_three_way_limits.md`](manuscript/07_three_way_limits.md) |
-| `prop:repair-centroid-memory` | prop | [`07_three_way_limits.md`](manuscript/07_three_way_limits.md) | [`07_transfer_criteria.md`](manuscript/07_transfer_criteria.md) |
-| `prop:reciprocal-dual-weights` | prop | [`07_three_way_limits.md`](manuscript/07_three_way_limits.md) | [`07_transfer_criteria.md`](manuscript/07_transfer_criteria.md) |
-| `prop:quadratic-mode-transfer` | prop | [`07_three_way_limits.md`](manuscript/07_three_way_limits.md) | [`07_three_way_limits.md`](manuscript/07_three_way_limits.md) |
-| `prop:central-plane-blanket` | prop | [`07_three_way_limits.md`](manuscript/07_three_way_limits.md) | [`07_transfer_criteria.md`](manuscript/07_transfer_criteria.md) |
-| `prop:distance-regular-repair` | prop | [`07_transfer_criteria.md`](manuscript/07_transfer_criteria.md) | [`07_transfer_criteria.md`](manuscript/07_transfer_criteria.md) |
-| `prop:resistance-collision` | prop | [`07_transfer_criteria.md`](manuscript/07_transfer_criteria.md) | [`07_transfer_criteria.md`](manuscript/07_transfer_criteria.md) |
-| `prop:lag-closure-transfer` | prop | [`07_transfer_criteria.md`](manuscript/07_transfer_criteria.md) | [`07_jitterbug.md`](manuscript/07_jitterbug.md), [`07_transfer_criteria.md`](manuscript/07_transfer_criteria.md) |
-| `prop:moving-readout-history` | prop | [`07_transfer_criteria.md`](manuscript/07_transfer_criteria.md) | [`07_jitterbug.md`](manuscript/07_jitterbug.md), [`07_transfer_criteria.md`](manuscript/07_transfer_criteria.md) |
-| `prop:consecutive-readout-obstruction` | prop | [`07_transfer_criteria.md`](manuscript/07_transfer_criteria.md) | [`07_transfer_criteria.md`](manuscript/07_transfer_criteria.md) |
-| `prop:balanced-pair-transfer` | prop | [`07_transfer_criteria.md`](manuscript/07_transfer_criteria.md) | [`07_jitterbug.md`](manuscript/07_jitterbug.md), [`07_transfer_criteria.md`](manuscript/07_transfer_criteria.md) |
-| `prop:pair-precision-sign-obstruction` | prop | [`07_transfer_criteria.md`](manuscript/07_transfer_criteria.md) | [`07_transfer_criteria.md`](manuscript/07_transfer_criteria.md) |
-| `prop:pair-count-lumpability` | prop | [`07_transfer_criteria.md`](manuscript/07_transfer_criteria.md) | [`07_transfer_criteria.md`](manuscript/07_transfer_criteria.md) |
-| `prop:switching-pair-obstruction` | prop | [`07_transfer_criteria.md`](manuscript/07_transfer_criteria.md) | [`07_jitterbug.md`](manuscript/07_jitterbug.md), [`07_transfer_criteria.md`](manuscript/07_transfer_criteria.md) |
-| `prop:surface-harmonic-transfer` | prop | [`07_transfer_criteria.md`](manuscript/07_transfer_criteria.md) | [`07_transfer_criteria.md`](manuscript/07_transfer_criteria.md) |
-| `prop:root-quadratic-transfer` | prop | [`07_transfer_criteria.md`](manuscript/07_transfer_criteria.md) | [`07_transfer_criteria.md`](manuscript/07_transfer_criteria.md) |
-| `prop:sum-constraint-transfer` | prop | [`07_transfer_criteria.md`](manuscript/07_transfer_criteria.md) | [`07_transfer_criteria.md`](manuscript/07_transfer_criteria.md) |
+| `prop:planar-dual-covariance` | prop | [`06_finite_extensions.md`](manuscript/06_finite_extensions.md) | [`06_finite_extensions.md`](manuscript/06_finite_extensions.md), [`07_00_three_way_limits.md`](manuscript/07_00_three_way_limits.md) |
+| `prop:fcc-spectral-geometry` | prop | [`06_finite_extensions.md`](manuscript/06_finite_extensions.md) | [`06_finite_extensions.md`](manuscript/06_finite_extensions.md), [`07_00_three_way_limits.md`](manuscript/07_00_three_way_limits.md) |
+| `prop:repair-contrast-record` | prop | [`07_00_three_way_limits.md`](manuscript/07_00_three_way_limits.md) | [`07_00_three_way_limits.md`](manuscript/07_00_three_way_limits.md) |
+| `prop:repair-centroid-memory` | prop | [`07_00_three_way_limits.md`](manuscript/07_00_three_way_limits.md) | [`07_01_transfer_criteria.md`](manuscript/07_01_transfer_criteria.md) |
+| `prop:reciprocal-dual-weights` | prop | [`07_00_three_way_limits.md`](manuscript/07_00_three_way_limits.md) | [`07_01_transfer_criteria.md`](manuscript/07_01_transfer_criteria.md) |
+| `prop:quadratic-mode-transfer` | prop | [`07_00_three_way_limits.md`](manuscript/07_00_three_way_limits.md) | [`07_00_three_way_limits.md`](manuscript/07_00_three_way_limits.md) |
+| `prop:central-plane-blanket` | prop | [`07_00_three_way_limits.md`](manuscript/07_00_three_way_limits.md) | [`07_01_transfer_criteria.md`](manuscript/07_01_transfer_criteria.md) |
+| `prop:distance-regular-repair` | prop | [`07_01_transfer_criteria.md`](manuscript/07_01_transfer_criteria.md) | [`07_01_transfer_criteria.md`](manuscript/07_01_transfer_criteria.md) |
+| `prop:resistance-collision` | prop | [`07_01_transfer_criteria.md`](manuscript/07_01_transfer_criteria.md) | [`07_01_transfer_criteria.md`](manuscript/07_01_transfer_criteria.md) |
+| `prop:lag-closure-transfer` | prop | [`07_01_transfer_criteria.md`](manuscript/07_01_transfer_criteria.md) | [`07_01_transfer_criteria.md`](manuscript/07_01_transfer_criteria.md), [`07_02_jitterbug.md`](manuscript/07_02_jitterbug.md) |
+| `prop:moving-readout-history` | prop | [`07_01_transfer_criteria.md`](manuscript/07_01_transfer_criteria.md) | [`07_01_transfer_criteria.md`](manuscript/07_01_transfer_criteria.md), [`07_02_jitterbug.md`](manuscript/07_02_jitterbug.md) |
+| `prop:consecutive-readout-obstruction` | prop | [`07_01_transfer_criteria.md`](manuscript/07_01_transfer_criteria.md) | [`07_01_transfer_criteria.md`](manuscript/07_01_transfer_criteria.md) |
+| `prop:balanced-pair-transfer` | prop | [`07_01_transfer_criteria.md`](manuscript/07_01_transfer_criteria.md) | [`07_01_transfer_criteria.md`](manuscript/07_01_transfer_criteria.md), [`07_02_jitterbug.md`](manuscript/07_02_jitterbug.md) |
+| `prop:pair-precision-sign-obstruction` | prop | [`07_01_transfer_criteria.md`](manuscript/07_01_transfer_criteria.md) | [`07_01_transfer_criteria.md`](manuscript/07_01_transfer_criteria.md) |
+| `prop:pair-count-lumpability` | prop | [`07_01_transfer_criteria.md`](manuscript/07_01_transfer_criteria.md) | [`07_01_transfer_criteria.md`](manuscript/07_01_transfer_criteria.md) |
+| `prop:switching-pair-obstruction` | prop | [`07_01_transfer_criteria.md`](manuscript/07_01_transfer_criteria.md) | [`07_01_transfer_criteria.md`](manuscript/07_01_transfer_criteria.md), [`07_02_jitterbug.md`](manuscript/07_02_jitterbug.md) |
+| `prop:surface-harmonic-transfer` | prop | [`07_01_transfer_criteria.md`](manuscript/07_01_transfer_criteria.md) | [`07_01_transfer_criteria.md`](manuscript/07_01_transfer_criteria.md) |
+| `prop:root-quadratic-transfer` | prop | [`07_01_transfer_criteria.md`](manuscript/07_01_transfer_criteria.md) | [`07_01_transfer_criteria.md`](manuscript/07_01_transfer_criteria.md) |
+| `prop:sum-constraint-transfer` | prop | [`07_01_transfer_criteria.md`](manuscript/07_01_transfer_criteria.md) | [`07_01_transfer_criteria.md`](manuscript/07_01_transfer_criteria.md) |
+| `prop:jitterbug-rigid-motion` | prop | [`07_02_jitterbug.md`](manuscript/07_02_jitterbug.md) | [`07_02_jitterbug.md`](manuscript/07_02_jitterbug.md) |
+| `prop:jitterbug-graph-obstruction` | prop | [`07_02_jitterbug.md`](manuscript/07_02_jitterbug.md) | [`07_02_jitterbug.md`](manuscript/07_02_jitterbug.md) |
+| `prop:jitterbug-weighted-precision` | prop | [`07_02_jitterbug.md`](manuscript/07_02_jitterbug.md) | [`07_02_jitterbug.md`](manuscript/07_02_jitterbug.md) |
+| `prop:jitterbug-coordinate-closure` | prop | [`07_02_jitterbug.md`](manuscript/07_02_jitterbug.md) | [`07_02_jitterbug.md`](manuscript/07_02_jitterbug.md) |
+| `prop:jitterbug-nearest-only-obstruction` | prop | [`07_02_jitterbug.md`](manuscript/07_02_jitterbug.md) | [`07_02_jitterbug.md`](manuscript/07_02_jitterbug.md) |
+| `prop:jitterbug-weight-policy-obstruction` | prop | [`07_02_jitterbug.md`](manuscript/07_02_jitterbug.md) | [`07_02_jitterbug.md`](manuscript/07_02_jitterbug.md) |
+| `prop:jitterbug-moving-closure` | prop | [`07_02_jitterbug.md`](manuscript/07_02_jitterbug.md) | [`07_02_jitterbug.md`](manuscript/07_02_jitterbug.md) |
+| `prop:jitterbug-augmented-lag` | prop | [`07_02_jitterbug.md`](manuscript/07_02_jitterbug.md) | [`07_02_jitterbug.md`](manuscript/07_02_jitterbug.md) |
+| `prop:jitterbug-octahedral-gaussian-limit` | prop | [`07_02_jitterbug.md`](manuscript/07_02_jitterbug.md) | [`07_02_jitterbug.md`](manuscript/07_02_jitterbug.md) |
+| `prop:jitterbug-pair-load-memory` | prop | [`07_02_jitterbug.md`](manuscript/07_02_jitterbug.md) | [`07_02_jitterbug.md`](manuscript/07_02_jitterbug.md) |
+| `prop:jitterbug-averaged-repair-limit` | prop | [`07_02_jitterbug.md`](manuscript/07_02_jitterbug.md) | [`07_02_jitterbug.md`](manuscript/07_02_jitterbug.md) |
+| `prop:jitterbug-pair-projection` | prop | [`07_02_jitterbug.md`](manuscript/07_02_jitterbug.md) | [`07_02_jitterbug.md`](manuscript/07_02_jitterbug.md) |
 | `eq:repair` | eq | [`02_framework.md`](manuscript/02_framework.md) | [`02_framework.md`](manuscript/02_framework.md), [`04_correspondences.md`](manuscript/04_correspondences.md), [`05_disagreements.md`](manuscript/05_disagreements.md) |
 | `eq:energy` | eq | [`02_framework.md`](manuscript/02_framework.md) | [`02_framework.md`](manuscript/02_framework.md), [`04_correspondences.md`](manuscript/04_correspondences.md), [`05_disagreements.md`](manuscript/05_disagreements.md) |
 | `eq:vfe` | eq | [`02_framework.md`](manuscript/02_framework.md) | [`02_framework.md`](manuscript/02_framework.md), [`04_correspondences.md`](manuscript/04_correspondences.md), [`08_00_scope.md`](manuscript/08_00_scope.md) |
@@ -412,39 +412,39 @@ argue by key.
 | `{{IVM_NEIGHBOR_SQUARED_DISTANCE}}` | `02_framework.md`, `06_complementarities.md` |
 | `{{IVM_SHELL_COUNTS}}` | `06_complementarities.md` |
 | `{{IVM_VOLUME_RATIOS}}` | `02_framework.md`, `06_complementarities.md` |
-| `{{JITTERBUG_CENTRED_COUNT_COVARIANCE}}` | `07_jitterbug.md` |
-| `{{JITTERBUG_CENTRED_NULLITY}}` | `07_jitterbug.md` |
-| `{{JITTERBUG_CHORD_FACTORS}}` | `07_jitterbug.md` |
-| `{{JITTERBUG_CONTRACTED_EDGE_COUNTS}}` | `07_jitterbug.md` |
-| `{{JITTERBUG_EVEN_DIAGONAL_EIGENVALUE}}` | `07_jitterbug.md` |
-| `{{JITTERBUG_HALF_POSE_RETENTION}}` | `07_jitterbug.md` |
-| `{{JITTERBUG_HALF_POSE_WEIGHT}}` | `07_jitterbug.md` |
-| `{{JITTERBUG_ICOSAHEDRAL_EDGES}}` | `07_jitterbug.md` |
-| `{{JITTERBUG_INVERSE_SQUARE_THIRD_DEFECT}}` | `07_jitterbug.md` |
-| `{{JITTERBUG_MASS_CLOCK_DECAY_RATE}}` | `07_jitterbug.md` |
-| `{{JITTERBUG_MATCHING_EDGES}}` | `07_jitterbug.md` |
-| `{{JITTERBUG_MATCHING_VARIANCES}}` | `07_jitterbug.md` |
-| `{{JITTERBUG_METRIC_FIRST_VS_COLLAPSE_FIRST_EDGES}}` | `07_jitterbug.md` |
-| `{{JITTERBUG_MICROSTATE_COUNT}}` | `07_jitterbug.md` |
-| `{{JITTERBUG_MOVING_COVARIANCE_SCALE}}` | `07_jitterbug.md` |
-| `{{JITTERBUG_MOVING_DEFECT}}` | `07_jitterbug.md` |
-| `{{JITTERBUG_MOVING_POSES}}` | `07_jitterbug.md` |
-| `{{JITTERBUG_OCTAHEDRAL_EDGES}}` | `07_jitterbug.md` |
-| `{{JITTERBUG_OCTAHEDRAL_FULL_CONTRASTS}}` | `07_jitterbug.md` |
-| `{{JITTERBUG_OCTAHEDRAL_JOINTS}}` | `07_jitterbug.md` |
-| `{{JITTERBUG_OCTAHEDRAL_UNIT_BAR_CHORD_FACTOR}}` | `07_jitterbug.md` |
-| `{{JITTERBUG_ODD_READOUT_DIMENSION}}` | `07_jitterbug.md` |
-| `{{JITTERBUG_PAIR_LOAD_COUNT}}` | `07_jitterbug.md` |
-| `{{JITTERBUG_PAIR_MEAN_CONTRAST_VARIANCES}}` | `07_jitterbug.md` |
-| `{{JITTERBUG_PAIR_MEAN_OPPOSITE_PRECISION}}` | `07_jitterbug.md` |
-| `{{JITTERBUG_PAIR_ODD_LAG_DEFECT}}` | `07_jitterbug.md` |
-| `{{JITTERBUG_PRECISION_RATIO}}` | `07_jitterbug.md` |
-| `{{JITTERBUG_REVERSAL_DEFECT}}` | `07_jitterbug.md` |
-| `{{JITTERBUG_RIGID_BARS}}` | `07_jitterbug.md` |
-| `{{JITTERBUG_RIGID_TRIANGLES}}` | `07_jitterbug.md` |
-| `{{JITTERBUG_SPHERE_CONTACT_THRESHOLD_SQUARED}}` | `07_jitterbug.md` |
-| `{{JITTERBUG_STATIONARY_RETURN_PROBABILITIES_HALF_POSE}}` | `07_jitterbug.md` |
-| `{{JITTERBUG_UNIT_HULL_HALF_DEFECT}}` | `07_jitterbug.md` |
+| `{{JITTERBUG_CENTRED_COUNT_COVARIANCE}}` | `07_02_jitterbug.md` |
+| `{{JITTERBUG_CENTRED_NULLITY}}` | `07_02_jitterbug.md` |
+| `{{JITTERBUG_CHORD_FACTORS}}` | `07_02_jitterbug.md` |
+| `{{JITTERBUG_CONTRACTED_EDGE_COUNTS}}` | `07_02_jitterbug.md` |
+| `{{JITTERBUG_EVEN_DIAGONAL_EIGENVALUE}}` | `07_02_jitterbug.md` |
+| `{{JITTERBUG_HALF_POSE_RETENTION}}` | `07_02_jitterbug.md` |
+| `{{JITTERBUG_HALF_POSE_WEIGHT}}` | `07_02_jitterbug.md` |
+| `{{JITTERBUG_ICOSAHEDRAL_EDGES}}` | `07_02_jitterbug.md` |
+| `{{JITTERBUG_INVERSE_SQUARE_THIRD_DEFECT}}` | `07_02_jitterbug.md` |
+| `{{JITTERBUG_MASS_CLOCK_DECAY_RATE}}` | `07_02_jitterbug.md` |
+| `{{JITTERBUG_MATCHING_EDGES}}` | `07_02_jitterbug.md` |
+| `{{JITTERBUG_MATCHING_VARIANCES}}` | `07_02_jitterbug.md` |
+| `{{JITTERBUG_METRIC_FIRST_VS_COLLAPSE_FIRST_EDGES}}` | `07_02_jitterbug.md` |
+| `{{JITTERBUG_MICROSTATE_COUNT}}` | `07_02_jitterbug.md` |
+| `{{JITTERBUG_MOVING_COVARIANCE_SCALE}}` | `07_02_jitterbug.md` |
+| `{{JITTERBUG_MOVING_DEFECT}}` | `07_02_jitterbug.md` |
+| `{{JITTERBUG_MOVING_POSES}}` | `07_02_jitterbug.md` |
+| `{{JITTERBUG_OCTAHEDRAL_EDGES}}` | `07_02_jitterbug.md` |
+| `{{JITTERBUG_OCTAHEDRAL_FULL_CONTRASTS}}` | `07_02_jitterbug.md` |
+| `{{JITTERBUG_OCTAHEDRAL_JOINTS}}` | `07_02_jitterbug.md` |
+| `{{JITTERBUG_OCTAHEDRAL_UNIT_BAR_CHORD_FACTOR}}` | `07_02_jitterbug.md` |
+| `{{JITTERBUG_ODD_READOUT_DIMENSION}}` | `07_02_jitterbug.md` |
+| `{{JITTERBUG_PAIR_LOAD_COUNT}}` | `07_02_jitterbug.md` |
+| `{{JITTERBUG_PAIR_MEAN_CONTRAST_VARIANCES}}` | `07_02_jitterbug.md` |
+| `{{JITTERBUG_PAIR_MEAN_OPPOSITE_PRECISION}}` | `07_02_jitterbug.md` |
+| `{{JITTERBUG_PAIR_ODD_LAG_DEFECT}}` | `07_02_jitterbug.md` |
+| `{{JITTERBUG_PRECISION_RATIO}}` | `07_02_jitterbug.md` |
+| `{{JITTERBUG_REVERSAL_DEFECT}}` | `07_02_jitterbug.md` |
+| `{{JITTERBUG_RIGID_BARS}}` | `07_02_jitterbug.md` |
+| `{{JITTERBUG_RIGID_TRIANGLES}}` | `07_02_jitterbug.md` |
+| `{{JITTERBUG_SPHERE_CONTACT_THRESHOLD_SQUARED}}` | `07_02_jitterbug.md` |
+| `{{JITTERBUG_STATIONARY_RETURN_PROBABILITIES_HALF_POSE}}` | `07_02_jitterbug.md` |
+| `{{JITTERBUG_UNIT_HULL_HALF_DEFECT}}` | `07_02_jitterbug.md` |
 | `{{KISSING_CUBOCTAHEDRON_EDGE_RATIO_SQUARED}}` | `06_complementarities.md` |
 | `{{KISSING_ICOSAHEDRON_EDGE_RATIO_SQUARED}}` | `06_complementarities.md` |
 | `{{KL_NORM_SPHERE_1}}` | `04_correspondences.md` |
@@ -473,16 +473,16 @@ argue by key.
 | `{{PR01_STAY_PROBABILITY}}` | `05_disagreements.md`, `08_00_scope.md` |
 | `{{PR01_UNGATED_NORMAL_FORMS}}` | `05_disagreements.md` |
 | `{{PR01_WALK_ENERGY}}` | `05_disagreements.md` |
-| `{{READOUT_ADJACENT_COVARIANCES}}` | `07_transfer_criteria.md` |
-| `{{READOUT_AUGMENTATION_DIMENSIONS}}` | `07_transfer_criteria.md` |
-| `{{READOUT_CYCLE4_HISTORY}}` | `07_transfer_criteria.md` |
-| `{{READOUT_ENDPOINT_DEFECT}}` | `07_transfer_criteria.md` |
-| `{{READOUT_PATH4_LAG_TRACE}}` | `07_transfer_criteria.md` |
-| `{{READOUT_PATH4_PRECISION}}` | `07_transfer_criteria.md` |
-| `{{READOUT_PATH6_PRECISION}}` | `07_transfer_criteria.md` |
-| `{{READOUT_SWITCH_HISTORY}}` | `07_transfer_criteria.md` |
-| `{{READOUT_SWITCH_LAG_DEFECT}}` | `07_transfer_criteria.md` |
-| `{{READOUT_TRIPLE_DEFECTS}}` | `07_transfer_criteria.md` |
+| `{{READOUT_ADJACENT_COVARIANCES}}` | `07_01_transfer_criteria.md` |
+| `{{READOUT_AUGMENTATION_DIMENSIONS}}` | `07_01_transfer_criteria.md` |
+| `{{READOUT_CYCLE4_HISTORY}}` | `07_01_transfer_criteria.md` |
+| `{{READOUT_ENDPOINT_DEFECT}}` | `07_01_transfer_criteria.md` |
+| `{{READOUT_PATH4_LAG_TRACE}}` | `07_01_transfer_criteria.md` |
+| `{{READOUT_PATH4_PRECISION}}` | `07_01_transfer_criteria.md` |
+| `{{READOUT_PATH6_PRECISION}}` | `07_01_transfer_criteria.md` |
+| `{{READOUT_SWITCH_HISTORY}}` | `07_01_transfer_criteria.md` |
+| `{{READOUT_SWITCH_LAG_DEFECT}}` | `07_01_transfer_criteria.md` |
+| `{{READOUT_TRIPLE_DEFECTS}}` | `07_01_transfer_criteria.md` |
 | `{{REDUCTION_FIRST_AFTER}}` | `05_disagreements.md` |
 | `{{REDUCTION_RESPONSE_DISTANCE}}` | `05_disagreements.md` |
 | `{{REDUCTION_SAME_OBSERVATION}}` | `05_disagreements.md` |
@@ -525,6 +525,9 @@ argue by key.
 | `{{SHELL_ZERO_DESCENT}}` | `00_00_graphical_abstract.md`, `05_disagreements.md` |
 | `{{SOLENOIDAL_ENTROPY_PRODUCTION}}` | `05_disagreements.md` |
 | `{{SOLENOIDAL_Q_GRID}}` | `05_disagreements.md` |
+| `{{SOURCES_FEP_FORMAL_CITED_IDENTIFIERS}}` | `08_reproducibility.md` |
+| `{{SOURCES_OPH_CITED_IDENTIFIERS}}` | `08_reproducibility.md` |
+| `{{SOURCES_QUADMATH_CITED_IDENTIFIERS}}` | `08_reproducibility.md` |
 | `{{SPECTRAL_LAMBDA_MAX}}` | `04_correspondences.md` |
 | `{{SYMMETRY_CONFIGURATIONS}}` | `00_00_graphical_abstract.md`, `04_correspondences.md` |
 | `{{SYMMETRY_EIGENSPACE_DIMENSIONS}}` | `03_method.md`, `04_correspondences.md` |
@@ -535,50 +538,50 @@ argue by key.
 | `{{SYMMETRY_ROTATIONS}}` | `00_00_graphical_abstract.md`, `03_method.md`, `04_correspondences.md` |
 | `{{TETRAVOLUME_GALOIS_NORM}}` | `03_method.md`, `06_complementarities.md` |
 | `{{TETRAVOLUME_INTEGRAL_SOLIDS}}` | `00_00_graphical_abstract.md` |
-| `{{THREE_CARRIER_CENTROID_PROBS}}` | `07_three_way_limits.md` |
-| `{{THREE_CARRIER_CROSS_SEAMS}}` | `07_three_way_limits.md` |
-| `{{THREE_CARRIER_PLANES}}` | `07_three_way_limits.md` |
-| `{{THREE_CARRIER_QUADRATIC_FRAME}}` | `07_three_way_limits.md` |
-| `{{THREE_CARRIER_QUADRATIC_PRECISION}}` | `07_three_way_limits.md` |
-| `{{THREE_CARRIER_SCREEN_RATIO}}` | `07_three_way_limits.md` |
-| `{{THREE_DUAL_CHANGED_WEIGHT}}` | `07_three_way_limits.md` |
-| `{{THREE_DUAL_COPIED_SUMS}}` | `07_three_way_limits.md` |
-| `{{THREE_FCC_ATTEMPTS}}` | `07_three_way_limits.md` |
-| `{{THREE_FCC_CENTROID_PROBS}}` | `07_three_way_limits.md` |
-| `{{THREE_FCC_COMMON_NEIGHBOURS}}` | `07_three_way_limits.md` |
-| `{{THREE_FCC_DIAGONAL_VARIANCE}}` | `07_three_way_limits.md` |
-| `{{THREE_FCC_HISTORY_INWARD}}` | `07_three_way_limits.md` |
-| `{{THREE_FCC_INWARD}}` | `07_three_way_limits.md` |
-| `{{THREE_FCC_MIDDLE_VARIANCES}}` | `07_three_way_limits.md` |
-| `{{THREE_FCC_OFF_DIAGONAL_VARIANCE}}` | `07_three_way_limits.md` |
-| `{{THREE_FCC_PLANES}}` | `07_three_way_limits.md` |
-| `{{THREE_FCC_QUADRATIC_EIGENVALUES}}` | `07_three_way_limits.md` |
-| `{{THREE_FCC_QUADRATIC_FRAME}}` | `07_three_way_limits.md` |
-| `{{THREE_FCC_QUADRATIC_PRECISIONS}}` | `07_three_way_limits.md` |
-| `{{THREE_FCC_QUADRATIC_VARIANCE_RATIO}}` | `07_three_way_limits.md` |
-| `{{THREE_FCC_QUOTIENT}}` | `07_three_way_limits.md` |
-| `{{THREE_FCC_STATIONARY}}` | `07_three_way_limits.md` |
-| `{{THREE_FCC_STATIONARY_INWARD}}` | `07_three_way_limits.md` |
-| `{{TRANSFER_24CELL_LAG_DEFECT}}` | `07_transfer_criteria.md` |
-| `{{TRANSFER_24CELL_QUADRATIC_VARIANCE}}` | `07_transfer_criteria.md` |
-| `{{TRANSFER_24CELL_UNIT_LAG}}` | `07_transfer_criteria.md` |
-| `{{TRANSFER_24CELL_WEIGHT}}` | `07_transfer_criteria.md` |
-| `{{TRANSFER_24CELL_WEIGHTED_LAG_TWO}}` | `07_transfer_criteria.md` |
-| `{{TRANSFER_CUBE_RESISTANCES}}` | `07_transfer_criteria.md` |
-| `{{TRANSFER_FCC_SECOND_PLANE_RECORDS}}` | `07_transfer_criteria.md` |
-| `{{TRANSFER_FCC_SECOND_SUM_RATIOS}}` | `07_transfer_criteria.md` |
-| `{{TRANSFER_PERIODIC_FCC_COLLISION}}` | `07_transfer_criteria.md` |
-| `{{TRANSFER_PERIODIC_FCC_DEGREE}}` | `07_transfer_criteria.md` |
-| `{{TRANSFER_PERIODIC_FCC_DISPLACEMENTS}}` | `07_transfer_criteria.md` |
-| `{{TRANSFER_PERIODIC_FCC_HISTORY}}` | `07_transfer_criteria.md` |
-| `{{TRANSFER_PERIODIC_FCC_JUMPS}}` | `07_transfer_criteria.md` |
-| `{{TRANSFER_PERIODIC_FCC_TARGET}}` | `07_transfer_criteria.md` |
-| `{{TRANSFER_PERIODIC_FCC_VERTICES}}` | `07_transfer_criteria.md` |
-| `{{TRANSFER_ROOT_DIMENSIONS}}` | `07_transfer_criteria.md` |
-| `{{TRANSFER_TORUS_CELLS}}` | `07_transfer_criteria.md` |
-| `{{TRANSFER_TORUS_COPIED_RESIDUAL}}` | `07_transfer_criteria.md` |
-| `{{TRANSFER_TORUS_RECIPROCAL_RESIDUAL}}` | `07_transfer_criteria.md` |
-| `{{TRANSFER_TORUS_UNIT_RESIDUAL}}` | `07_transfer_criteria.md` |
+| `{{THREE_CARRIER_CENTROID_PROBS}}` | `07_00_three_way_limits.md` |
+| `{{THREE_CARRIER_CROSS_SEAMS}}` | `07_00_three_way_limits.md` |
+| `{{THREE_CARRIER_PLANES}}` | `07_00_three_way_limits.md` |
+| `{{THREE_CARRIER_QUADRATIC_FRAME}}` | `07_00_three_way_limits.md` |
+| `{{THREE_CARRIER_QUADRATIC_PRECISION}}` | `07_00_three_way_limits.md` |
+| `{{THREE_CARRIER_SCREEN_RATIO}}` | `07_00_three_way_limits.md` |
+| `{{THREE_DUAL_CHANGED_WEIGHT}}` | `07_00_three_way_limits.md` |
+| `{{THREE_DUAL_COPIED_SUMS}}` | `07_00_three_way_limits.md` |
+| `{{THREE_FCC_ATTEMPTS}}` | `07_00_three_way_limits.md` |
+| `{{THREE_FCC_CENTROID_PROBS}}` | `07_00_three_way_limits.md` |
+| `{{THREE_FCC_COMMON_NEIGHBOURS}}` | `07_00_three_way_limits.md` |
+| `{{THREE_FCC_DIAGONAL_VARIANCE}}` | `07_00_three_way_limits.md` |
+| `{{THREE_FCC_HISTORY_INWARD}}` | `07_00_three_way_limits.md` |
+| `{{THREE_FCC_INWARD}}` | `07_00_three_way_limits.md` |
+| `{{THREE_FCC_MIDDLE_VARIANCES}}` | `07_00_three_way_limits.md` |
+| `{{THREE_FCC_OFF_DIAGONAL_VARIANCE}}` | `07_00_three_way_limits.md` |
+| `{{THREE_FCC_PLANES}}` | `07_00_three_way_limits.md` |
+| `{{THREE_FCC_QUADRATIC_EIGENVALUES}}` | `07_00_three_way_limits.md` |
+| `{{THREE_FCC_QUADRATIC_FRAME}}` | `07_00_three_way_limits.md` |
+| `{{THREE_FCC_QUADRATIC_PRECISIONS}}` | `07_00_three_way_limits.md` |
+| `{{THREE_FCC_QUADRATIC_VARIANCE_RATIO}}` | `07_00_three_way_limits.md` |
+| `{{THREE_FCC_QUOTIENT}}` | `07_00_three_way_limits.md` |
+| `{{THREE_FCC_STATIONARY}}` | `07_00_three_way_limits.md` |
+| `{{THREE_FCC_STATIONARY_INWARD}}` | `07_00_three_way_limits.md` |
+| `{{TRANSFER_24CELL_LAG_DEFECT}}` | `07_01_transfer_criteria.md` |
+| `{{TRANSFER_24CELL_QUADRATIC_VARIANCE}}` | `07_01_transfer_criteria.md` |
+| `{{TRANSFER_24CELL_UNIT_LAG}}` | `07_01_transfer_criteria.md` |
+| `{{TRANSFER_24CELL_WEIGHT}}` | `07_01_transfer_criteria.md` |
+| `{{TRANSFER_24CELL_WEIGHTED_LAG_TWO}}` | `07_01_transfer_criteria.md` |
+| `{{TRANSFER_CUBE_RESISTANCES}}` | `07_01_transfer_criteria.md` |
+| `{{TRANSFER_FCC_SECOND_PLANE_RECORDS}}` | `07_01_transfer_criteria.md` |
+| `{{TRANSFER_FCC_SECOND_SUM_RATIOS}}` | `07_01_transfer_criteria.md` |
+| `{{TRANSFER_PERIODIC_FCC_COLLISION}}` | `07_01_transfer_criteria.md` |
+| `{{TRANSFER_PERIODIC_FCC_DEGREE}}` | `07_01_transfer_criteria.md` |
+| `{{TRANSFER_PERIODIC_FCC_DISPLACEMENTS}}` | `07_01_transfer_criteria.md` |
+| `{{TRANSFER_PERIODIC_FCC_HISTORY}}` | `07_01_transfer_criteria.md` |
+| `{{TRANSFER_PERIODIC_FCC_JUMPS}}` | `07_01_transfer_criteria.md` |
+| `{{TRANSFER_PERIODIC_FCC_TARGET}}` | `07_01_transfer_criteria.md` |
+| `{{TRANSFER_PERIODIC_FCC_VERTICES}}` | `07_01_transfer_criteria.md` |
+| `{{TRANSFER_ROOT_DIMENSIONS}}` | `07_01_transfer_criteria.md` |
+| `{{TRANSFER_TORUS_CELLS}}` | `07_01_transfer_criteria.md` |
+| `{{TRANSFER_TORUS_COPIED_RESIDUAL}}` | `07_01_transfer_criteria.md` |
+| `{{TRANSFER_TORUS_RECIPROCAL_RESIDUAL}}` | `07_01_transfer_criteria.md` |
+| `{{TRANSFER_TORUS_UNIT_RESIDUAL}}` | `07_01_transfer_criteria.md` |
 | `{{TWO_NODE_RELAXATION_MAX_RADIUS}}` | `05_disagreements.md` |
 | `{{TWO_NODE_RELAXATION_MIN_RADIUS}}` | `05_disagreements.md` |
 | `{{TWO_NODE_RELAXATION_MIN_RADIUS_MEASURED}}` | `05_disagreements.md` |
@@ -592,7 +595,7 @@ argue by key.
 | `{{VORONOI_FACES}}` | `00_00_graphical_abstract.md`, `03_method.md`, `06_complementarities.md` |
 | `{{VORONOI_VERTICES}}` | `00_00_graphical_abstract.md`, `03_method.md`, `06_complementarities.md` |
 
-311 of the bound values are quoted by the prose. The cover is
+314 of the bound values are quoted by the prose. The cover is
 placed by `docs/manuscript/config.yaml`; the accessibility registry that gives
 each figure its alternative text is `output/figures/figure_registry.json`,
 written by `scripts/make_figures.py`.

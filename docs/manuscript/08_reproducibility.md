@@ -51,9 +51,9 @@ licences and identifier counts.
 
 | Source | Repository | Licence | Recorded |
 |:-----------------|:-------------------------------------------|:-------------------------|:-----------|
-| Observer Patch Holography | `FloatingPragma/observer-patch-holography` | Apache-2.0 (software) and CC BY-NC-SA 4.0 (papers, data, ledgers) | commit, branch, thirteen cited identifiers |
-| FEP_Formal | `ActiveInferenceInstitute/fep_formal` | CC BY 4.0, DOI `10.5281/zenodo.19699233` | commit, branch, four cited identifiers |
-| QuadMath | `docxology/QuadMath` | Apache-2.0, DOI `10.5281/zenodo.16887791` | commit, branch, five cited identifiers |
+| Observer Patch Holography | `FloatingPragma/observer-patch-holography` | Apache-2.0 (software) and CC BY-NC-SA 4.0 (papers, data, ledgers) | commit, branch, {{SOURCES_OPH_CITED_IDENTIFIERS}} cited identifiers |
+| FEP_Formal | `ActiveInferenceInstitute/fep_formal` | CC BY 4.0, DOI `10.5281/zenodo.19699233` | commit, branch, {{SOURCES_FEP_FORMAL_CITED_IDENTIFIERS}} cited identifiers |
+| QuadMath | `docxology/QuadMath` | Apache-2.0, DOI `10.5281/zenodo.16887791` | commit, branch, {{SOURCES_QUADMATH_CITED_IDENTIFIERS}} cited identifiers |
 
 : The three pins. The `Recorded` column is the number of identifiers the pin file
 attributes to each source; each identifier names a file, a line range and a
