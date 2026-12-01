@@ -195,7 +195,8 @@ forest counts, and test spectral geometry and planar duality on two solids.
   mapped onto one another here.
 - The `35/264` port-zero occupation and the `13/15` and `1/60` transition
   probabilities are reproduced exactly from the protocols in OPH's public model
-  (`reduction-criterion`, `pr01-obstruction`).
+  at the pinned revision (`reduction-criterion`, `pr01-obstruction`). Upstream
+  later removed those files; see [docs/PROVENANCE.md](../PROVENANCE.md).
 
 See [docs/SCOPE.md](../SCOPE.md) for the full statement.
 

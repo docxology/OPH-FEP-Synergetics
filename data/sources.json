@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "project": "oph-fep-synergetics",
-  "note": "Provenance pins for the three source programs this package maps. Each pin records upstream main as observed with git ls-remote and git rev-parse on 2026-11-13. The cited identifiers and line ranges refer to those revisions. Each source retains its original licence terms.",
+  "note": "Provenance pins for the three source programs this package maps. Each pin records an upstream main revision observed with git ls-remote and git rev-parse; the OPH pin was observed on 2026-11-13 and the FEP_Formal and QuadMath pins on 2026-12-01. The cited identifiers and line ranges refer to the pinned revisions. A pin moves only when every cited identifier still exists at the new revision; an upstream_review block records a later reading that left a pin in place, and each identifier's at_review field records where that reading found it. Each source retains its original licence terms.",
   "sources": [
     {
       "id": "oph",
@@ -27,13 +27,24 @@
         "evidence": "README.md section '## License'; LICENSE is the directory-specific license map"
       },
       "reuse_policy": "Reimplement the software with attribution. Do not copy paper, book, documentation or figure text, and do not reuse the data or ledgers.",
+      "upstream_review": {
+        "date": "2026-12-01",
+        "branch": "main",
+        "commit": "dfd616d9440efad2fc979b05ed17c442ece11272",
+        "outcome": "pin kept",
+        "reason": "Twelve of the thirteen cited identifiers no longer exist at their cited paths on upstream main, and eight of the twelve have no behaviourally identical successor. The upstream commit of 2026-11-18 titled 'The executable model is polynomial-sv' deleted model/observer/native.py, model/PREMISES.md, model/common_source/NATIVE_FIELDS.md and the oph-physics-sim evidence tree with its spec.json, and a later rewrite of docs/EMPIRICAL_STATUS.md dropped the cited line. Between the pin and that deletion the cited lines were unchanged, except that model/PREMISES.md moved its PR-01 and PR-07 rows with their statuses kept. The pin stays at the revision where all thirteen identifiers were read and re-verified by running the pinned code.",
+        "removed_in": "972d81b9b6068938e52457b59497766499222b5d",
+        "framing": "At the review commit upstream treats the repair law as open and tests candidate laws on the same twelve-port carrier, with Interval Echo (model/candidate_laws/interval_echo) as the main candidate and the Mamenas-Visser law (model/candidate_laws/mamenas_visser) beside it.",
+        "licence": "LICENSE and code/LICENSE re-read at the review commit: the Apache-2.0 software and CC-BY-NC-SA-4.0 material split is unchanged, the software scope still names model/ and Lean/, and the CC scope no longer lists the tracking/ ledgers directory, which upstream removed."
+      },
       "cited_identifiers": [
         {
           "kind": "python",
           "path": "model/observer/native.py",
           "lines": "45-52",
           "symbol": "native",
-          "role": "the native seam repair law: d = loads[a] - loads[b]; current = (d - (2*coin - 1)*(abs(d) % 2)) // 2"
+          "role": "the native seam repair law: d = loads[a] - loads[b]; current = (d - (2*coin - 1)*(abs(d) % 2)) // 2",
+          "at_review": "file removed. The same endpoint update, as a function of the two endpoint loads and the coin, is native_event in model/candidate_laws/contrast_memory_spherical_v1/law.py:29-33 on loads 0 to 2; there it is the classical event inside a coherent contrast-memory write, not a stochastic repair law"
         },
         {
           "kind": "python",
@@ -41,84 +52,96 @@
           "lines": "93-114",
           "symbol": "ORIENTED_BASE_FACES",
           "role": "the twenty oriented faces of the twelve-port carrier; the port chart this package uses",
-          "sha256_pinned_by": "evidence/native_geometric_source_20260925/spec.json"
+          "sha256_pinned_by": "evidence/native_geometric_source_20260925/spec.json",
+          "at_review": "file and its SHA-256 pin removed. The same ordered face list is ORIENTED_FACES in evidence/source_net_causal_poset/build_causal_poset.py:76-81"
         },
         {
           "kind": "python",
           "path": "evidence/observer_dynamics_20260925/oph-physics-sim/oph_exact/carrier.py",
           "lines": "125-151",
           "symbol": "seams, laplacian",
-          "role": "the thirty unoriented seams and L = 5*I - A"
+          "role": "the thirty unoriented seams and L = 5*I - A",
+          "at_review": "file removed. The same thirty seams in the same port labels are CELL_SEAMS in model/executable_model/carrier.py:22-26, and Carrier.laplacian at lines 63-65 gives 5*I - A on one cell"
         },
         {
           "kind": "python",
           "path": "model/observer/native.py",
           "symbol": "states",
           "role": "the 78 total-two load configurations and the 66 binary ones",
-          "lines": "28-42"
+          "lines": "28-42",
+          "at_review": "file removed. The contrast-memory replay enumerates the same two-load cell sector in model/candidate_laws/contrast_memory_spherical_v1/replay.py:53"
         },
         {
           "kind": "lean",
           "path": "Lean/ObserverPatchHolography/Primitives.lean",
           "lines": "1198",
           "symbol": "demoCarrier_not_confluent",
-          "role": "the theorem that the library's demonstration carrier is not confluent"
+          "role": "the theorem that the library's demonstration carrier is not confluent",
+          "at_review": "present with an unchanged statement and proof at Lean/ObserverPatchHolography/Primitives.lean:1193"
         },
         {
           "kind": "markdown",
           "path": "model/PREMISES.md",
           "lines": "95",
           "symbol": "PR-01",
-          "role": "PR-01 'confluent terminating repair contract' is recorded as obstructed: the native seam rule waits or swaps at mismatch one, so accepted repairs need not lower a measure, and the consensus theorems hold for the integer and transactional contracts rather than the native law"
+          "role": "PR-01 'confluent terminating repair contract' is recorded as obstructed: the native seam rule waits or swaps at mismatch one, so accepted repairs need not lower a measure, and the consensus theorems hold for the integer and transactional contracts rather than the native law",
+          "at_review": "file removed. PR-01 is scored per candidate law in model/evaluation/EVIDENCE.md:1806, and the native seam law is not among the candidates"
         },
         {
           "kind": "markdown",
           "path": "docs/EMPIRICAL_STATUS.md",
           "lines": "3",
           "symbol": "empirical status",
-          "role": "the reported absence of a retained laboratory comparison that selects among native record laws"
+          "role": "the reported absence of a retained laboratory comparison that selects among native record laws",
+          "at_review": "document rewritten and the cited line removed. The rewritten document reports no laboratory comparison with the model's records at docs/EMPIRICAL_STATUS.md:51"
         },
         {
           "kind": "markdown",
           "path": "model/common_source/NATIVE_FIELDS.md",
           "lines": "79-85",
           "symbol": "mean update",
-          "role": "under the uniform all-seam calibration the mean of the native law is one gradient step of E(m) = m^T L m / 2: m_(k+1) = m_k - (1/60) grad E(m_k)"
+          "role": "under the uniform all-seam calibration the mean of the native law is one gradient step of E(m) = m^T L m / 2: m_(k+1) = m_k - (1/60) grad E(m_k)",
+          "at_review": "file removed. The operator identity for uniform pair averaging over thirty seams, I - L/60, remains as selected_thirty_seam_repair in Lean/ObserverPatchHolography/EqualSeamSelection.lean:364, a statement about real pair averaging rather than the integer law"
         },
         {
           "kind": "markdown",
           "path": "model/common_source/NATIVE_FIELDS.md",
           "lines": "93-129",
           "symbol": "conditional path surprisal",
-          "role": "the state kernel K(x, y) = m(x, y) / 60 over the sixty seam-and-coin branches; from (1,1,0,...,0) the self-transition has probability 13/15 and the move to (0,1,0,...,0,1) has probability 1/60, both at zero quadratic drop"
+          "role": "the state kernel K(x, y) = m(x, y) / 60 over the sixty seam-and-coin branches; from (1,1,0,...,0) the self-transition has probability 13/15 and the move to (0,1,0,...,0,1) has probability 1/60, both at zero quadratic drop",
+          "at_review": "file removed; no successor found"
         },
         {
           "kind": "python",
           "path": "model/observer/native.py",
           "lines": "19-20",
           "symbol": "E, F",
-          "role": "the two seams of the two-event observer, (0, 1) and (0, 5)"
+          "role": "the two seams of the two-event observer, (0, 1) and (0, 5)",
+          "at_review": "file removed; no successor found in the software"
         },
         {
           "kind": "python",
           "path": "model/observer/native.py",
           "lines": "90-96",
           "symbol": "selected_seam",
-          "role": "the selector reads the phase and the committed record only: event one repairs E, event two repairs F when the first current is positive and E otherwise"
+          "role": "the selector reads the phase and the committed record only: event one repairs E, event two repairs F when the first current is positive and E otherwise",
+          "at_review": "file removed; no successor found in the software"
         },
         {
           "kind": "python",
           "path": "model/observer/native.py",
           "lines": "305-306",
           "symbol": "record_feedback_changes_the_occupation_audit",
-          "role": "over the 264 paths from the uniform binary source the final port-zero occupation is 35/264; with the selector disconnected or independent it is 1/6"
+          "role": "over the 264 paths from the uniform binary source the final port-zero occupation is 35/264; with the selector disconnected or independent it is 1/6",
+          "at_review": "file removed; no successor found in the software"
         },
         {
           "kind": "markdown",
           "path": "model/PREMISES.md",
           "lines": "100",
           "symbol": "PR-07",
-          "role": "PR-07 'declared repair law: common faithful reference and repaired-visible fibre' is recorded as derived from native records: on the binary shell each native repair resamples the seam within the fibre of its repaired visible datum for the uniform reference, and each seam preserves this reference"
+          "role": "PR-07 'declared repair law: common faithful reference and repaired-visible fibre' is recorded as derived from native records: on the binary shell each native repair resamples the seam within the fibre of its repaired visible datum for the uniform reference, and each seam preserves this reference",
+          "at_review": "file removed. PR-07 is retitled and scored per candidate law in model/evaluation/EVIDENCE.md:1812, and the native seam law is not among the candidates"
         }
       ]
     },

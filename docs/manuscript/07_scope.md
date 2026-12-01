@@ -39,7 +39,8 @@ volume [@sec:conjugation].
 ## Three source quantities and their protocols
 
 The source states three numbers for the native law [@mueller2026agreement]. Each
-is determined by a protocol in OPH's public model [@oph], and the registry
+is determined by a protocol in OPH's public model at the pinned revision [@oph],
+and the registry
 reproduces all three exactly ([@tbl:reproduced]).
 
 | Quantity | Protocol | Probe |
@@ -58,10 +59,20 @@ checks for all its entries.
 
 The results concern relations between the specified mathematical models.
 Empirical adequacy remains open. In particular, OPH's empirical status
-document leaves the selection of a native record law by laboratory evidence
-undetermined [@oph]. The contribution here is to bring established
-methods into one executable comparison and report both agreements and
-obstructions with their assumptions visible.
+document at the pinned revision leaves the selection of a native record law by
+laboratory evidence undetermined, and later revisions still report no
+laboratory comparison for the model [@oph]. The contribution here is to bring
+established methods into one executable comparison and report both agreements
+and obstructions with their assumptions visible.
+
+OPH has changed since the pinned revision. It has removed the executable
+observer, the premise register and the field notes cited here, treats the
+repair law as an open problem, and tests candidate laws on the same carrier,
+among them Interval Echo and the Mamenas–Visser law [@oph]. In those laws the
+native seam event is the classical update inside a coherent contrast-memory
+write rather than a stochastic repair law. The claims here concern the native
+law at the pinned revision; the candidate laws are not evaluated
+[@sec:reproducibility].
 
 ## Distinctions used in the comparisons
 
@@ -72,7 +83,7 @@ The source dossier states four cautions, and this paper adopts them
 energy, the unnormalised record potential, or the normalised record surprisal
 that bounds variational free energy [@sec:collision].
 
-**Repair rules.** OPH's PR-01 distinguishes the native implementation from the
+**Repair rules.** At the pinned revision, OPH's PR-01 distinguishes the native implementation from the
 contracts with consensus theorems. The ungated and broken-seam relations
 have different reachability properties [@prop:native-rewrite].
 
