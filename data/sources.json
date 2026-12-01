@@ -174,6 +174,160 @@
           "lines": "157-163",
           "symbol": "An observer on a laptop",
           "role": "the two-event observer: it repairs seam (0, 1), records the current, repairs (0, 5) after a crossing from port zero and (0, 1) otherwise; from the uniform binary source the port-zero occupation is 35/264, and 1/6 with the selector cut or replaced by a coin of the same odds"
+        },
+        {
+          "kind": "python",
+          "path": "model/executable_model/carrier.py",
+          "lines": "83-88",
+          "symbol": "federation",
+          "role": "the federations of 20, 80 and 320 cells read from the deposited arrays, which this package does not read"
+        },
+        {
+          "kind": "python",
+          "path": "model/executable_model/carrier.py",
+          "lines": "175-199",
+          "symbol": "federation_checks",
+          "role": "the counted hypotheses of a federation: cells, ports, seams, external seams, degrees, complete cells, the external matching, three external ports per cell, common neighbours of seam ends and of non-adjacent pairs, and faces"
+        },
+        {
+          "kind": "python",
+          "path": "model/executable_model/spherical_carrier.py",
+          "lines": "10-33",
+          "symbol": "SphericalCarrier.census",
+          "role": "one cell per triangle of the fourfold-refined sphere: 20 4^k cells, 12 ports and 30 internal seams per cell, 3/2 shared gateways per cell and cells/2 + 2 triangulation vertices"
+        },
+        {
+          "kind": "python",
+          "path": "model/experiments/seam_program/test_clocked_field.py",
+          "lines": "233-253",
+          "symbol": "test_triangulation_hypothesis_on_every_released_federation",
+          "role": "the cell graph of each released federation is isomorphic to the dual of the midpoint-subdivided icosahedron"
+        },
+        {
+          "kind": "python",
+          "path": "model/executable_model/validation.py",
+          "lines": "7-11",
+          "symbol": "FEDERATION_SEAM_SHA256",
+          "role": "the labelled external seams of each federation are registered by digest"
+        },
+        {
+          "kind": "python",
+          "path": "model/evaluation/test_evaluation.py",
+          "lines": "126-139",
+          "symbol": "test_swapping_gateway_partners_preserves_counts_but_changes_the_labelled_federation",
+          "role": "exchanging two gateway partners leaves every federation_checks count unchanged and changes the labelled federation"
+        },
+        {
+          "kind": "python",
+          "path": "model/candidate_laws/contrast_memory_spherical_v1/law.py",
+          "lines": "36-43",
+          "symbol": "_write_pattern",
+          "role": "the contrast write W|a, b> = 2^(-1/2) sum_c |c, a - b>|y_c> into the ten nonblank memory labels"
+        },
+        {
+          "kind": "python",
+          "path": "model/candidate_laws/contrast_memory_spherical_v1/sectors.py",
+          "lines": "39-76",
+          "symbol": "PairSector",
+          "role": "the free exchange (1/2) sum_e (I - SWAP_e) on two loads at distinct ports, and the agreement term -2 kappa on pairs on a seam"
+        },
+        {
+          "kind": "python",
+          "path": "model/candidate_laws/contrast_memory_spherical_v1/sectors.py",
+          "lines": "226-231",
+          "symbol": "pair_outcomes",
+          "role": "the seam reader's outcome law: no pair, or a record on one of the seams"
+        },
+        {
+          "kind": "python",
+          "path": "model/candidate_laws/contrast_memory_spherical_v1/candidate.py",
+          "lines": "47-62",
+          "symbol": "generator",
+          "role": "the one-load law sum_e h_e + kappa sum_v (6 - d_v) n_v^2 assembled from the implemented seam term"
+        },
+        {
+          "kind": "python",
+          "path": "model/candidate_laws/null_hopping/replay.py",
+          "lines": "15-20",
+          "symbol": "pair_readout",
+          "role": "the bare-hopping first read: two loads on seam (0, 1), free evolution for one exchange-time unit, then the seam reader"
+        },
+        {
+          "kind": "python",
+          "path": "model/candidate_laws/null_hopping/candidate.py",
+          "lines": "11",
+          "symbol": "KAPPA",
+          "role": "the bare-hopping control sets the agreement energy to zero"
+        },
+        {
+          "kind": "markdown",
+          "path": "model/candidate_laws/null_hopping/README.md",
+          "lines": "11-18",
+          "symbol": "two-load discriminator",
+          "role": "the published separated-pair first reads at kappa 0 and kappa 8, compared here with a certified enclosure"
+        },
+        {
+          "kind": "python",
+          "path": "model/candidate_laws/mamenas_visser/candidate.py",
+          "lines": "59-66",
+          "symbol": "port_vectors",
+          "role": "golden icosahedron coordinates and their Galois conjugates in the CELL_SEAMS labelling"
+        },
+        {
+          "kind": "python",
+          "path": "model/candidate_laws/mamenas_visser/candidate.py",
+          "lines": "74-85",
+          "symbol": "generators, seam_terms",
+          "role": "D_p = hat(v/2) + i Q_p (+) hat(w/2) and the seam terms ((D_a + D_b)/2, (i/2)[D_a, D_b])"
+        },
+        {
+          "kind": "python",
+          "path": "model/candidate_laws/mamenas_visser/candidate.py",
+          "lines": "101-115",
+          "symbol": "seam_unitary, kraus",
+          "role": "the seam unitary exp(i theta (i s gamma + s^2 delta)) at theta = pi/5 and the two-sector Kraus family"
+        },
+        {
+          "kind": "python",
+          "path": "model/candidate_laws/mamenas_visser/candidate.py",
+          "lines": "41-45",
+          "symbol": "PR-01 (Mamenas-Visser)",
+          "role": "the law's own premise record: disagreeing sector records are fixed under every allowed seam service"
+        },
+        {
+          "kind": "lean",
+          "path": "model/candidate_laws/mamenas_visser/openwave/row_20/comparison_green/ComparisonGreen.lean",
+          "lines": "9-11",
+          "symbol": "swap_branch_sum",
+          "role": "the two sharp SWAP branches of a comparison sum to the input and its exchange"
+        },
+        {
+          "kind": "lean",
+          "path": "model/candidate_laws/mamenas_visser/openwave/row_20/comparison_green/ComparisonGreen.lean",
+          "lines": "32-69",
+          "symbol": "nonzero_hop, antipodal_unit_flux",
+          "role": "the Green number 1/(10 d) - 4/45 at hop radius d = 1, 2, 3 and one unit through each antipodal cut of multiplicity 5, 10, 5"
+        },
+        {
+          "kind": "python",
+          "path": "model/candidate_laws/scalar_channel/carrier.py",
+          "lines": "28-44",
+          "symbol": "load_source",
+          "role": "the scalar channel's 30 by 120 seam-wedge incidence with coefficient 1/sqrt 2 and the law D = [[I, B], [B^T, -I]]"
+        },
+        {
+          "kind": "python",
+          "path": "model/experiments/cage/construction.py",
+          "lines": "43-120",
+          "symbol": "incidences, line_graph_identity, ring_profile, rings",
+          "role": "C C^T = diag(d_a + d_b) - Q^T Q in integers and the alternating profiles of four-port rings"
+        },
+        {
+          "kind": "markdown",
+          "path": "model/candidate_laws/CANDIDATE.md",
+          "lines": "9-21",
+          "symbol": "candidate register",
+          "role": "the nine registered candidate laws with roles and one example number each, including the bare-hopping first read and the cage clock frequency"
         }
       ]
     },

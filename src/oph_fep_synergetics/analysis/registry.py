@@ -37,8 +37,10 @@ from typing import Callable
 import numpy as np
 
 from .. import geometry
+from ..core import candidate_laws
 from ..core import carrier as carrier_module
 from ..core import centroid_dynamics
+from ..core import federation as federation_module
 from ..core import constraint_screening, contrast_quotients
 from ..core import controls as control_module
 from ..core import free_energy as free_energy_module
@@ -3005,6 +3007,354 @@ def _probe_switching_pair_obstruction() -> tuple[bool, dict]:
     ), values
 
 
+# ---------------------------------------------------------------------------
+# Probes on OPH's current candidate laws and federations
+# ---------------------------------------------------------------------------
+
+_EXECUTABLE_SOURCE = "OPH model/executable_model/carrier.py (CELL_SEAMS, federation, federation_checks)"
+_COMPARISON_SOURCE = (
+    "OPH model/candidate_laws/mamenas_visser/openwave/row_20/comparison_green/ComparisonGreen.lean"
+)
+_CONTRAST_SOURCE = "OPH model/candidate_laws/contrast_memory_spherical_v1"
+_FEDERATION_SOURCE = (
+    f"{_EXECUTABLE_SOURCE}, model/executable_model/spherical_carrier.py (SphericalCarrier.census) and "
+    "model/experiments/seam_program/test_clocked_field.py "
+    "(test_triangulation_hypothesis_on_every_released_federation); the construction is reimplemented "
+    "and the federation arrays are not read"
+)
+
+
+def _probe_comparison_native_kernel() -> tuple[bool, dict]:
+    values = candidate_laws.comparison_native_kernel_census()
+    expected = {
+        "binary_states": 66,
+        "kernel_entries": 4356,
+        "entries_equal": 4356,
+        "entry_census": {"1/60": 600, "5/6": 36, "13/15": 30},
+        "stay_adjacent": ("13/15",),
+        "stay_separated": ("5/6",),
+        "move_probabilities": ("1/60",),
+        "zero_entries": 3690,
+        "row_sums": ("1",),
+        "column_sums": ("1",),
+        "symmetric": True,
+        "full_shell_rows_differing": 12,
+        "full_shell_doubled_rows": 12,
+        "one_load_restriction_is_I_minus_L_over_60": True,
+        "one_load_multiplicities": {
+            "1": 1, "11/12 + 1/60 sqrt 5": 3, "9/10": 5, "11/12 - 1/60 sqrt 5": 3,
+        },
+        "one_load_multiplicity_sequence": (1, 3, 5, 3),
+    }
+    passed = (
+        all(values[key] == value for key, value in expected.items())
+        and values["one_load_eigenvalue_float_error"] < 1e-12
+    )
+    return passed, values
+
+
+def _probe_contrast_write_reduction() -> tuple[bool, dict]:
+    values = candidate_laws.contrast_write_census()
+    return values == {
+        "load_states": 9,
+        "memory_states": 11,
+        "write_is_isometry": True,
+        "kraus_operators": 10,
+        "nonzero_kraus_operators": 10,
+        "kraus_family_complete": True,
+        "basis_inputs_matching_native": 9,
+        "state_seam_pairs": 2340,
+        "state_seam_pairs_matching_native": 2340,
+        "input_coherences": 36,
+        "surviving_coherences": 5,
+        "surviving_pairs_share_contrast": True,
+    }, values
+
+
+def _probe_free_exchange_load_energy() -> tuple[bool, dict]:
+    values = candidate_laws.free_exchange_census()
+    return values == {
+        "states": 78,
+        "commutes_with_sum_of_squares": True,
+        "swaps": 2340,
+        "swaps_preserving_sum_of_squares": 2340,
+        "native_branches": 4680,
+        "native_energy_changes": {"-1": 120, "0": 4560},
+        "strict_branches": 120,
+        "agreement_equals_quadratic_form": 78,
+        "agreement_census": {8: 30, 10: 36, 20: 12},
+        "agreement_values": (8, 10, 20),
+        "agreement_counts": (30, 36, 12),
+    }, values
+
+
+def _probe_exchange_laplacian_roles() -> tuple[bool, dict]:
+    values = candidate_laws.exchange_role_census()
+    passed = (
+        values["one_load_exchange_is_laplacian"]
+        and values["hamiltonian_multiplicities"]
+        == {"0": 1, "5/2 - 1/2 sqrt 5": 3, "3": 5, "5/2 + 1/2 sqrt 5": 3}
+        and values["hamiltonian_multiplicity_sequence"] == (1, 3, 5, 3)
+        and values["hamiltonian_float_error"] < 1e-12
+        and values["mean_repair_is_I_minus_L_over_60"]
+        and values["one_load_agreement_values"] == (6,)
+    )
+    return passed, values
+
+
+def _probe_commuting_moves() -> tuple[bool, dict]:
+    values = candidate_laws.commuting_moves_census()
+    counts = {
+        "gated_enabled_pairs": 540,
+        "gated_noncommuting_pairs": 480,
+        "ungated_enabled_pairs": 3000,
+        "ungated_noncommuting_pairs": 1560,
+    }
+    passed = all(values[key] == count for key, count in counts.items()) and values["closed_forms"] == counts
+    return passed, values
+
+
+def _probe_sector_service() -> tuple[bool, dict]:
+    values = candidate_laws.sector_service_census()
+    passed = (
+        values["seams"] == 30
+        and values["seams_with_block_diagonal_terms"] == 30
+        and values["seams_acting_in_both_sectors"] == 30
+        and values["service_runs"] == 120
+        and values["opposite_sector_survival_deviation"] < 1e-12
+        and values["within_sector_motion_min"] > 1e-4
+    )
+    return passed, values
+
+
+def _probe_bare_hopping() -> tuple[bool, dict]:
+    values = candidate_laws.null_hopping_census()
+    reads = (values["kappa_0"], values["kappa_8"])
+    passed = (
+        values["pair_states"] == 66
+        and values["separated_read"] == candidate_laws.BARE_HOPPING_PUBLISHED[0]
+        and values["reference_read"] == candidate_laws.BARE_HOPPING_PUBLISHED[8]
+        and values["enclosure_radius"] == values["kappa_0"]["enclosure_radius"]
+        and all(read["published_within_rounding"] for read in reads)
+        and all(read["enclosure_radius"] < 1e-25 for read in reads)
+        and all(abs(read["float_route"] - read["exact_enclosure"]) < 1e-12 for read in reads)
+        and values["charpoly_degree"] == 66
+        and values["factor_nullities_match"]
+        and values["quadratic_discriminants"] == (20, 48, 40, 8)
+        and values["golden_quadratic_factors"] == 1
+        and values["cubic_rational_roots"] == 0
+        and values["factor_root_float_error"] < 1e-9
+    )
+    return passed, values
+
+
+def _probe_cage_flat_band() -> tuple[bool, dict]:
+    values = candidate_laws.cage_flat_band_census()
+    passed = (
+        values["seams"] == 30
+        and values["wedges"] == 120
+        and values["line_graph_identity"]
+        and values["rings"] == 30
+        and values["rings_that_are_face_diamonds"] == 30
+        and values["ring_profiles_without_port_load"] == 30
+        and values["ring_profiles_at_ten"] == 30
+        and values["ring_profile_rank"] == 18
+        and values["unsigned_incidence_nullity"] == 18
+        and values["seam_gram_multiplicities"]
+        == {"0": 1, "5 - 1 sqrt 5": 3, "6": 5, "5 + 1 sqrt 5": 3, "10": 18}
+        and values["flat_level_squared"] == "6"
+        and values["clock_frequency_squared"] == "24"
+        and abs(values["float_clock_frequency"] - values["clock_frequency"]) < 1e-12
+        and abs(values["float_weight_on_two_levels"] - 1.0) < 1e-12
+        and values["published_matches_to_its_digits"]
+    )
+    return passed, values
+
+
+def _probe_comparison_green() -> tuple[bool, dict]:
+    values = candidate_laws.comparison_green_census()
+    return values == {
+        "routes_agree": True,
+        "single_value_per_distance": True,
+        "green_by_distance": {0: "7/36", 1: "1/90", 2: "-7/180", 3: "-1/18"},
+        "green_sequence": ("7/36", "1/90", "-7/180", "-1/18"),
+        "coulomb_form_holds": True,
+        "distance_shells": (1, 5, 5, 1),
+        "cut_multiplicities": (5, 10, 5),
+        "antipodal_cut_fluxes": ("1", "1", "1"),
+        "resistances_by_distance": ("11/30", "7/15", "1/2"),
+    }, values
+
+
+_OPH_FEDERATION_HYPOTHESES = {
+    "port_degrees_five_or_six": True,
+    "every_cell_complete": True,
+    "external_seams_form_a_matching": True,
+    "external_ports_per_cell": [3],
+    "common_neighbours_of_internal_seam_ends": [2],
+    "common_neighbours_of_external_seam_ends": [0],
+    "most_common_neighbours_of_a_nonadjacent_pair": 2,
+}
+
+
+def _probe_federation_geodesic_dual() -> tuple[bool, dict]:
+    dual = federation_module.geodesic_dual_census()["levels"]
+    hypotheses = {
+        level: federation_module.federation_census(federation_module.federation(level))
+        for level in federation_module.LEVELS
+    }
+    values = {
+        "cells": tuple(dual[level]["cells"] for level in dual),
+        "cell_links": tuple(dual[level]["cell_links"] for level in dual),
+        "goldberg_faces": tuple(dual[level]["goldberg_faces"] for level in dual),
+        "hexagons": tuple(dual[level]["goldberg_face_sizes"].get(6, 0) for level in dual),
+        "pentagons": tuple(dual[level]["goldberg_face_sizes"][5] for level in dual),
+        "cell_degrees": tuple(tuple(dual[level]["cell_degrees"]) for level in dual),
+        "euler_characteristics": tuple(dual[level]["euler_characteristic"] for level in dual),
+        "closed_forms_agree": tuple(dual[level]["closed_forms_agree"] for level in dual),
+        "ivm_shell_counts": tuple(dual[level]["ivm_shell_count"] for level in dual),
+        "ports": tuple(dual[level]["ports"] for level in dual),
+        "seams": tuple(dual[level]["seams"] for level in dual),
+        "closed_form_ports": tuple(dual[level]["ports_closed_form"] for level in dual),
+        "closed_form_seams": tuple(dual[level]["seams_closed_form"] for level in dual),
+        "degree_census": tuple(tuple(sorted(hypotheses[level]["degrees"].items())) for level in hypotheses),
+        "faces": tuple(hypotheses[level]["faces"] for level in hypotheses),
+        "oph_hypotheses_hold": tuple(
+            all(hypotheses[level][key] == value for key, value in _OPH_FEDERATION_HYPOTHESES.items())
+            for level in hypotheses
+        ),
+        "cell_graph_automorphisms": tuple(dual[level]["cell_graph_automorphisms"] for level in dual),
+        "triangulation_automorphisms": tuple(dual[level]["triangulation_automorphisms"] for level in dual),
+    }
+    return values == {
+        "cells": (20, 80, 320),
+        "cell_links": (30, 120, 480),
+        "goldberg_faces": (12, 42, 162),
+        "hexagons": (0, 30, 150),
+        "pentagons": (12, 12, 12),
+        "cell_degrees": ((3,), (3,), (3,)),
+        "euler_characteristics": (2, 2, 2),
+        "closed_forms_agree": (True, True, True),
+        "ivm_shell_counts": (12, 42, 162),
+        "ports": (240, 960, 3840),
+        "seams": (630, 2520, 10080),
+        "closed_form_ports": (240, 960, 3840),
+        "closed_form_seams": (630, 2520, 10080),
+        "degree_census": (((5, 180), (6, 60)), ((5, 720), (6, 240)), ((5, 2880), (6, 960))),
+        "faces": (400, 1600, 6400),
+        "oph_hypotheses_hold": (True, True, True),
+        "cell_graph_automorphisms": (120, 120, 120),
+        "triangulation_automorphisms": (120, 120, 120),
+    }, values
+
+
+def _probe_federation_cell_blanket() -> tuple[bool, dict]:
+    runs = (
+        federation_module.cell_blanket_census(0, "spread"),
+        federation_module.cell_blanket_census(0, "face"),
+        federation_module.cell_blanket_census(1, "spread"),
+    )
+    values = {
+        "runs": tuple(f"level {run['level']} {run['rule']}" for run in runs),
+        "cells": tuple(run["cells"] for run in runs),
+        "cell_blanket_sizes": tuple(run["cell_blanket_sizes"] for run in runs),
+        "blankets_in_goldberg_neighbours": tuple(
+            run["cells_whose_blanket_lies_in_their_three_neighbours"] for run in runs
+        ),
+        "interiors_screened_by_own_gateways": tuple(
+            run["cells_whose_interior_is_screened_by_own_gateways"] for run in runs
+        ),
+        "conditional_cross_covariance_max": max(run["conditional_cross_covariance_max"] for run in runs),
+        "blanket_sizes_seen": tuple(sorted({size for run in runs for size in run["cell_blanket_sizes"]})),
+    }
+    passed = (
+        values["cells"] == (20, 20, 80)
+        and values["cell_blanket_sizes"] == ({3: 20}, {3: 20}, {3: 80})
+        and values["blankets_in_goldberg_neighbours"] == (20, 20, 80)
+        and values["interiors_screened_by_own_gateways"] == (20, 20, 80)
+        and values["conditional_cross_covariance_max"] < 1e-10
+        and values["blanket_sizes_seen"] == (3,)
+    )
+    return passed, values
+
+
+def _probe_federation_dual_tree_number() -> tuple[bool, dict]:
+    census = federation_module.federation_tree_census()
+    exact = census["exact"]
+    values = {
+        "cell_graph_tree_numbers": (exact[0]["cell_graph"], exact[1]["cell_graph"]),
+        "triangulation_tree_numbers": (exact[0]["triangulation"], exact[1]["triangulation"]),
+        "carrier_tree_number": census["carrier_tree_number"],
+        "float_log_differences": (
+            exact[0]["float_log_difference"], exact[1]["float_log_difference"],
+            census["level_two_float_log_difference"],
+        ),
+    }
+    passed = (
+        values["cell_graph_tree_numbers"] == (5184000, 3497104100935210106880000000)
+        and values["triangulation_tree_numbers"] == values["cell_graph_tree_numbers"]
+        and values["carrier_tree_number"] == 5184000
+        and max(values["float_log_differences"]) < 1e-9
+    )
+    return passed, values
+
+
+def _probe_gateway_labelling() -> tuple[bool, dict]:
+    census = federation_module.gateway_labelling_census(0)
+    values = {
+        "censuses_identical": census["censuses_identical"],
+        "contracted_cell_graphs_identical": census["contracted_cell_graphs_identical"],
+        "tree_numbers_differ": census["tree_numbers_differ"],
+        "tree_ratio": census["tree_ratio"],
+        "tree_number_digits": (census["spread"]["tree_number_digits"], census["face"]["tree_number_digits"]),
+        "interior_minors": (census["spread"]["interior_minor"], census["face"]["interior_minor"]),
+        "kron_conductances": (census["spread"]["kron_conductance"], census["face"]["kron_conductance"]),
+        "float_log_relative_error": max(
+            census["spread"]["float_log_relative_error"], census["face"]["float_log_relative_error"]
+        ),
+    }
+    passed = (
+        values["censuses_identical"]
+        and values["contracted_cell_graphs_identical"]
+        and values["tree_numbers_differ"]
+        and values["tree_ratio"] == "1196683881290399744/550329031716248441"
+        and values["tree_number_digits"] == (143, 143)
+        and values["interior_minors"] == (846720, 522720)
+        and values["kron_conductances"] == ("10/7", "20/11")
+        and values["float_log_relative_error"] < 1e-12
+    )
+    return passed, values
+
+
+def _probe_federation_seam_orbits() -> tuple[bool, dict]:
+    census = federation_module.seam_orbit_census()
+    values = {
+        "seam_classes": census["seam_classes"],
+        "seam_triangle_counts": census["seam_triangle_counts"],
+        "external_never_meets_internal_class": census["external_never_meets_internal_class"],
+        "triangles_separate_external_seams": census["triangles_separate_external_seams"],
+        "cell_link_orbits": census["cell_link_orbits"],
+        "cell_link_orbit_sizes": tuple(census["cell_link_orbits"][level] for level in sorted(census["cell_link_orbits"])),
+    }
+    return values == {
+        "seam_classes": {
+            "spread": {"external 6-6 common 0": 30, "internal 5-5 common 2": 300, "internal 5-6 common 2": 300},
+            "face": {
+                "external 6-6 common 0": 30, "internal 5-5 common 2": 360,
+                "internal 5-6 common 2": 180, "internal 6-6 common 2": 60,
+            },
+        },
+        "seam_triangle_counts": {
+            "spread": {"external on 0 triangles": 30, "internal on 2 triangles": 600},
+            "face": {"external on 0 triangles": 30, "internal on 2 triangles": 600},
+        },
+        "external_never_meets_internal_class": True,
+        "triangles_separate_external_seams": True,
+        "cell_link_orbits": {0: (30,), 1: (60, 60), 2: (60, 60, 60, 60, 120, 120)},
+        "cell_link_orbit_sizes": ((30,), (60, 60), (60, 60, 60, 60, 120, 120)),
+    }, values
+
+
 CORRESPONDENCES: tuple[Correspondence, ...] = (
     Correspondence(
         key="carrier-port-chart",
@@ -4065,6 +4415,146 @@ CORRESPONDENCES: tuple[Correspondence, ...] = (
         status="obstructed",
         source=f"{_CARRIER_SOURCE}. Kemeny and Snell (1976) for fixed-partition lumpability. switching control derived here",
         probe=_probe_switching_pair_obstruction,
+    ),
+    Correspondence(
+        key="comparison-native-kernel", kind=ISOMORPHISM, pair=OPH_FEP,
+        claim="On the 66 binary configurations of the total-two shell, the kernel of native repair over the 60 seam-and-coin draws equals the averaged sharp SWAP comparison (1/30) sum_e (I + S_e)/2 in all 4356 entries. The kernel is symmetric and doubly stochastic, holding an adjacent pair with probability 13/15 and a separated pair with probability 5/6, and its one-load restriction is I - L/60 with eigenvalues 1, (55 + sqrt 5)/60, 9/10 and (55 - sqrt 5)/60 of multiplicities 1, 3, 5 and 3. On the twelve doubled configurations the two kernels differ.",
+        oph="Native repair, the native seam event at a uniformly drawn seam with a fair coin, and the Mamenas-Visser comparison lemma that the two sharp SWAP branches average the input and its exchange.",
+        fep="A symmetric doubly stochastic update whose stationary law is the uniform binary reference; each draw keeps the seam record and resamples within its fibre.",
+        synergetics="No counterpart: the kernel depends on the carrier's seams, not on its geometry.",
+        status="exact-on-domain",
+        source=f"{_COMPARISON_SOURCE} (swap_branch_sum, measured_pair_mean); {_CONTRAST_SOURCE}/law.py (native_event); Lean/Thermodynamics/NativeBinaryThermodynamics.lean (fairSwap_eq_heatBath); Lean/ObserverPatchHolography/EqualSeamSelection.lean (selected_thirty_seam_repair)",
+        probe=_probe_comparison_native_kernel,
+    ),
+    Correspondence(
+        key="contrast-write-classical-reduction", kind=ISOMORPHISM, pair=OPH_FEP,
+        claim="Tracing the contrast-memory write over its eleven-state seam memory leaves ten nonzero Kraus operators. On every diagonal two-port input with loads 0 to 2 the channel returns the distribution of native repair on that seam: 9 of 9 basis inputs and all 2340 state-seam pairs of the 78-state shell. Of the 36 input coherences, the 5 between load pairs with the same signed contrast survive.",
+        oph="The reference law's write stores the old signed difference and a coin in the seam memory; its classical shadow is native repair.",
+        fep="The memory records the seam's signed contrast, a prediction error. Marginalising the record leaves the classical repair, and coherence survives only within one value of the record.",
+        synergetics="No counterpart.",
+        status="exact-on-domain",
+        source=f"{_CONTRAST_SOURCE}/law.py (native_event, _write_pattern, write, echo)",
+        probe=_probe_contrast_write_reduction,
+    ),
+    Correspondence(
+        key="free-exchange-load-energy", kind=DISAGREEMENT, pair=OPH_FEP,
+        claim="The free exchange sum_e (I - S_e) of contrast memory, Interval Echo and bare hopping commutes with sum n^2 on the 78-state two-load cell, and all 2340 swaps preserve it, while native repair lowers (1/2) sum n^2 by one on 120 of its 4680 branches. The free exchange is therefore not a descent of the load energy that native repair lowers. Its agreement term sum_e (n_a - n_b)^2 is the carrier form n^T L n, equal to 8, 10 and 20 on 30, 36 and 12 states.",
+        oph="The free generator moves loads at constant load energy; only the branches of native repair that split a doubled port lower it.",
+        fep="A flow that conserves the potential is the solenoidal part of a Helmholtz decomposition. Descent requires the dissipative part, which here is native repair.",
+        synergetics="No counterpart.",
+        status="obstructed",
+        source=f"{_CONTRAST_SOURCE}/sectors.py (MultisetSector, H_kappa) and law.py (seam_term, exact_checks); model/candidate_laws/interval_echo/candidate.py",
+        probe=_probe_free_exchange_load_energy,
+    ),
+    Correspondence(
+        key="exchange-laplacian-roles", kind=COMPLEMENTARITY, pair=THREE_WAY,
+        claim="On one load the free exchange sum_e (I - S_e) is the carrier Laplacian L. The same matrix is OPH's free Hamiltonian L/2, with eigenvalues 0, (5 - sqrt 5)/2, 3 and (5 + sqrt 5)/2 of multiplicities 1, 3, 5 and 3, the mean operator I - L/60 of native repair, and the FEP's interface precision. With OPH's degree correction the contrast-memory agreement energy is 6 on every one-load state, so it only shifts this spectrum.",
+        oph="The free generator of the reference law and its controls, and the mean of native repair.",
+        fep="The intrinsic Gaussian precision on the ports, whose spectral gap and blankets the earlier entries read.",
+        synergetics="The icosahedron's spectrum in Q(sqrt 5), carried by its irreducible representations of dimensions 1, 3, 5 and 3.",
+        status="exact",
+        source=f"OPH model/candidate_laws/null_hopping/candidate.py (generator) and README.md (one-load preparations); {_CONTRAST_SOURCE}/candidate.py (generator); Lean/ObserverPatchHolography/EqualSeamSelection.lean (selected_thirty_seam_repair)",
+        probe=_probe_exchange_laplacian_roles,
+    ),
+    Correspondence(
+        key="commuting-moves-obstruction", kind=DISAGREEMENT, pair=OPH_FEP,
+        claim="The hypothesis of OPH's confluence_of_commuting_enabled_moves fails for the (seam, coin) moves of native repair on the 78-state shell. Gated at broken seams, 480 of the 540 enabled pairs do not commute, counted in closed form as 12 C(5,2) 4 of 12 C(10,2); ungated, 1560 of the 3000 enabled pairs do not commute.",
+        oph="The Lean theorem joins schedules whose enabled moves commute. Moves of native repair at a shared port do not, as demoCarrier_not_confluent shows on a smaller carrier.",
+        fep="Bayesian updates on conditionally independent data commute. Repairs that share a port do not, so the attempt order is part of the model.",
+        synergetics="No counterpart.",
+        status="obstructed",
+        source=f"OPH Lean/ObserverPatchHolography/Primitives.lean (confluence_of_commuting_enabled_moves, demoCarrier_not_confluent); {_CONTRAST_SOURCE}/law.py (native_event)",
+        probe=_probe_commuting_moves,
+    ),
+    Correspondence(
+        key="sector-service-freeze", kind=DISAGREEMENT, pair=OPH_FEP,
+        claim="Both Mamenas-Visser seam terms are block diagonal in the two rank-three port sectors on all thirty seams, exactly over Q(sqrt 5). Every seam service therefore keeps an opposite-sector pair opposite with probability one, as 120 seam and contrast runs measure, while it still rotates states within each sector.",
+        oph="OPH records PR-01 as failing for this law: disagreeing sector records are fixed under every allowed service.",
+        fep="A label that no update changes is conserved. No service outcome moves a belief about the sector, so disagreement between endpoints cannot be reduced.",
+        synergetics="The two sectors carry the golden icosahedral frame and its Galois conjugate.",
+        status="obstructed",
+        source="OPH model/candidate_laws/mamenas_visser/candidate.py (port_vectors, generators, seam_terms, seam_unitary, kraus, PREMISES)",
+        probe=_probe_sector_service,
+    ),
+    Correspondence(
+        key="bare-hopping-first-read", kind=ISOMORPHISM, pair=SYNERGETICS_OPH,
+        claim="At zero agreement energy the bare-hopping generator on the 66 binary pairs is half the interchange Laplacian of the icosahedron. From the pair on seam (0, 1), one exchange-time unit gives the published separated-pair first read to all twelve printed digits, inside a certified rational enclosure, and the reference value at kappa = 8 also matches. Twice the generator has a characteristic polynomial whose quadratic factors have discriminants 20, 48, 40 and 8, with an irreducible cubic, so only part of the pair spectrum lies in Q(sqrt 5).",
+        oph="The control that isolates the part of the response fixed by the port graph.",
+        fep="No inference reading: the probability is a Born weight of unitary evolution, not a posterior.",
+        synergetics="The icosahedron's seam graph fixes every amplitude. Its golden field contains the one-load spectrum but not the whole two-load spectrum.",
+        status="exact",
+        source=f"OPH model/candidate_laws/null_hopping/replay.py (pair_readout), candidate.py (KAPPA) and README.md (two-load discriminator); {_CONTRAST_SOURCE}/sectors.py (PairSector, pair_outcomes)",
+        probe=_probe_bare_hopping,
+    ),
+    Correspondence(
+        key="cage-flat-band-clock", kind=ISOMORPHISM, pair=THREE_WAY,
+        claim="The scalar channel's thirty four-port cages on one cell are the thirty pairs of faces sharing a seam. Their alternating profiles carry no port load and span the 18-dimensional kernel of the unsigned incidence, on which C C^T = 10. The seam level m^2 + 10 c^2 = 6 is therefore flat, and the cage clock swings at 2 sqrt 6, which is OPH's stated law value and agrees with the register's 4.89898 to its printed digits.",
+        oph="The cage: a ring profile that the scalar law keeps and couples to nothing else.",
+        fep="The flat band is the null space of the port-load readout: no port observation carries information about these seam profiles.",
+        synergetics="One ring per icosahedron edge, as the rhombic triacontahedron has one rhombus per edge, and 30 - 12 = 18 independent alternating cycles.",
+        status="exact",
+        source="OPH model/candidate_laws/scalar_channel/carrier.py (load_source) and candidate.py (generator, response); model/experiments/cage/construction.py (incidences, rings, ring_profile, line_graph_identity); model/candidate_laws/CANDIDATE.md (scalar channel example)",
+        probe=_probe_cage_flat_band,
+    ),
+    Correspondence(
+        key="comparison-green-coulomb", kind=ISOMORPHISM, pair=OPH_FEP,
+        claim="The pseudo-inverse of the carrier Laplacian, the covariance of the centred intrinsic Gaussian field, takes one value per graph distance: 7/36, 1/90, -7/180 and -1/18. For d = 1, 2, 3 this is 1/(10 d) - 4/45, the Green numbers of OPH's Mamenas-Visser comparison. The three cuts of an antipodal source and sink, with 5, 10 and 5 seams, each carry one unit.",
+        oph="The comparison Green numbers and the unit cut fluxes of the Mamenas-Visser comparison lemmas.",
+        fep="The covariance of the centred intrinsic Gaussian whose precision is L, read by graph distance.",
+        synergetics="The icosahedron's distance shells 1, 5, 5, 1 order the four values.",
+        status="exact",
+        source=f"{_COMPARISON_SOURCE} (nonzero_hop, clock_green, antipodal_unit_flux)",
+        probe=_probe_comparison_green,
+    ),
+    Correspondence(
+        key="federation-geodesic-dual", kind=ISOMORPHISM, pair=SYNERGETICS_OPH,
+        claim="OPH's federations of 20, 80 and 320 cells, rebuilt from the carrier's own faces by midpoint subdivision, have cell graphs that are the Goldberg duals of the frequency 1, 2 and 4 geodesic icosahedra. Each is trivalent with 20 f^2 cells, 30 f^2 external seams and 10 f^2 + 2 faces, twelve of them pentagons. Each has Euler characteristic 2 and 120 automorphisms. The port graphs have 240, 960 and 3840 ports and 630, 2520 and 10080 seams and satisfy every local hypothesis that OPH's federation_checks counts.",
+        oph="The federations of the executable model: complete cells joined at three gateway ports each.",
+        fep="No probabilistic reading at this level: the entry fixes the graphs on which the blanket and determinant entries run.",
+        synergetics="Fuller's frequency-f geodesic sphere and its Goldberg dual, whose face count 10 f^2 + 2 is also the IVM shell count.",
+        status="exact",
+        source=_FEDERATION_SOURCE,
+        probe=_probe_federation_geodesic_dual,
+    ),
+    Correspondence(
+        key="federation-cell-blanket", kind=ISOMORPHISM, pair=THREE_WAY,
+        claim="In the proper Gaussian with precision L_F + I/n on a federation's port graph, every cell's Markov blanket is its three external partner ports, one in each of the cell's three Goldberg neighbours, and the cell's own three gateways screen its other nine ports. This holds on the 20-cell federation under both gateway rules and on the 80-cell federation; the conditional cross-covariance vanishes to rounding.",
+        oph="External seams form a matching with three ports on every cell.",
+        fep="Nested blankets: twelve ports per cell are screened by three ports, which lie in three neighbouring cells.",
+        synergetics="Each geodesic triangle meets its three edge neighbours across its three sides.",
+        status="exact",
+        source=_FEDERATION_SOURCE,
+        probe=_probe_federation_cell_blanket,
+    ),
+    Correspondence(
+        key="federation-dual-tree-number", kind=ISOMORPHISM, pair=THREE_WAY,
+        claim="The cell graph of each federation has the spanning-tree number of its geodesic triangulation, as planar duality requires. The 20-cell value is 5184000, the carrier's own tree number, and the 80-cell value is 3497104100935210106880000000; the 320-cell pair agrees in float log determinant.",
+        oph="The 20-cell federation's cell graph is the dodecahedron, dual to the cell's own icosahedron.",
+        fep="Equal grounded Gaussian normalisers on the cell graph and on the triangulation.",
+        synergetics="Planar duality between the geodesic sphere and its Goldberg dual.",
+        status="exact",
+        source=f"{_FEDERATION_SOURCE}; Kirchhoff's matrix-tree theorem",
+        probe=_probe_federation_dual_tree_number,
+    ),
+    Correspondence(
+        key="gateway-labelling-obstruction", kind=DISAGREEMENT, pair=THREE_WAY,
+        claim="The geodesic cell graph and every hypothesis of OPH's federation_checks leave the port graph's Gaussian normaliser undetermined. Two gateway rules with identical censuses and the same contracted cell graph give 20-cell port graphs whose spanning-tree numbers differ by the ratio 1196683881290399744/550329031716248441; their Kron-reduced cell conductances are 10/7 and 20/11.",
+        oph="OPH registers the labelled seam list by digest, because the gateway ports are part of the federation.",
+        fep="The grounded Gaussian normaliser, and with it the model evidence, depends on which ports carry the external seams.",
+        synergetics="The geodesic description fixes the cell graph but not the port at which each side is attached.",
+        status="obstructed",
+        source="OPH model/executable_model/validation.py (FEDERATION_SEAM_SHA256, registered_seam_digest); model/evaluation/test_evaluation.py (test_swapping_gateway_partners_preserves_counts_but_changes_the_labelled_federation)",
+        probe=_probe_gateway_labelling,
+    ),
+    Correspondence(
+        key="federation-seam-orbits", kind=DISAGREEMENT, pair=SYNERGETICS_OPH,
+        claim="No federation's seams form a single symmetry orbit: under either gateway rule, external seams lie on no triangle and internal seams on two, so the transitivity hypothesis of OPH's equal-seam selection fails on every federation. Even the cell-graph links split into orbits of sizes (30), (60, 60) and (60, 60, 60, 60, 120, 120) at 20, 80 and 320 cells.",
+        oph="Equal-seam selection derives the uniform 1/|E| seam choice from a transitive move action; on refined carriers the choice must be supplied as a reference.",
+        fep="The uniform attempt prior over seams is a modelling choice on federations, not a consequence of symmetry.",
+        synergetics="On the refined geodesic sphere the icosahedral group is no longer edge-transitive.",
+        status="obstructed",
+        source="OPH Lean/ObserverPatchHolography/EqualSeamSelection.lean (selected_thirty_seam_repair, exactCountingRepair_eq_id_sub_graphLaplacian); model/executable_model/carrier.py (federation_checks)",
+        probe=_probe_federation_seam_orbits,
     ),
 )
 

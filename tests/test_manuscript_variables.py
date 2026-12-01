@@ -40,6 +40,63 @@ from oph_fep_synergetics.manuscript_variables import MANUSCRIPT_VALUES, as_dict
 from oph_fep_synergetics.manuscript_variables.values import _value
 
 EXPECTED_KEYS = {
+    "candidate.agreement_counts",
+    "candidate.agreement_values",
+    "candidate.bare_hopping_published",
+    "candidate.bare_hopping_radius",
+    "candidate.bare_hopping_read",
+    "candidate.cage_clock",
+    "candidate.cage_clock_squared",
+    "candidate.cage_flat_dimension",
+    "candidate.cage_flat_level",
+    "candidate.cage_published",
+    "candidate.cage_rings",
+    "candidate.cage_wedges",
+    "candidate.cut_multiplicities",
+    "candidate.distance_shells",
+    "candidate.doubled_rows",
+    "candidate.exchange_swaps",
+    "candidate.gated_noncommuting",
+    "candidate.gated_pairs",
+    "candidate.green_values",
+    "candidate.hamiltonian_multiplicities",
+    "candidate.input_coherences",
+    "candidate.kernel_entries",
+    "candidate.kraus_nonzero",
+    "candidate.move_probability",
+    "candidate.native_branches",
+    "candidate.one_load_agreement",
+    "candidate.one_load_multiplicities",
+    "candidate.pair_discriminants",
+    "candidate.pair_states",
+    "candidate.reference_published",
+    "candidate.reference_read",
+    "candidate.service_runs",
+    "candidate.service_seams",
+    "candidate.stay_adjacent",
+    "candidate.stay_separated",
+    "candidate.strict_branches",
+    "candidate.surviving_coherences",
+    "candidate.ungated_noncommuting",
+    "candidate.ungated_pairs",
+    "candidate.write_basis_matches",
+    "candidate.write_state_seam_pairs",
+    "federation.automorphisms",
+    "federation.blanket_cells",
+    "federation.blanket_size",
+    "federation.cells",
+    "federation.faces",
+    "federation.hexagons",
+    "federation.kron_conductances",
+    "federation.link_orbits",
+    "federation.links",
+    "federation.pentagons",
+    "federation.port_faces",
+    "federation.ports",
+    "federation.seams",
+    "federation.tree_digits",
+    "federation.tree_numbers",
+    "federation.tree_ratio",
     "readout.adjacent_covariances",
     "readout.augmentation_dimensions",
     "readout.cycle4_history",
@@ -657,4 +714,20 @@ def test_source_pin_counts_match_the_pin_file():
     for source in raw["sources"]:
         bound = _value(f"sources.{source['id']}.cited_identifiers").value
         assert bound == len(source["cited_identifiers"])
-    assert _value("sources.oph.cited_identifiers").value == 21
+    assert _value("sources.oph.cited_identifiers").value == 43
+
+
+def test_candidate_law_values_match_the_executed_probes():
+    from oph_fep_synergetics.analysis.registry import by_key
+
+    hopping = by_key()["bare-hopping-first-read"].run().values
+    assert _value("candidate.bare_hopping_read").value == _value("candidate.bare_hopping_published").value
+    assert _value("candidate.reference_read").value == _value("candidate.reference_published").value
+    assert _value("candidate.bare_hopping_radius").value == hopping["kappa_0"]["enclosure_radius"]
+    assert _value("candidate.cage_clock").value == pytest.approx(2 * math.sqrt(6), abs=1e-15)
+    assert f"{_value('candidate.cage_clock').value:.5f}" == _value("candidate.cage_published").value
+    assert _value("candidate.one_load_multiplicities").value == (1, 3, 5, 3)
+    assert _value("candidate.stay_adjacent").value == "13/15"
+    assert _value("federation.cells").value == (20, 80, 320)
+    assert _value("federation.faces").value == tuple(shell_count(2**k) for k in range(3))
+    assert _value("federation.tree_numbers").value[0] == invariant_module.spanning_tree_number()
