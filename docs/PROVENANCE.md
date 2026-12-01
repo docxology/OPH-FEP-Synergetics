@@ -15,6 +15,10 @@ relicensed, and no source prose or data is copied.
 - `reuse_policy` — what this project may and may not take
 - `cited_identifiers` — every symbol this package relies on, as
   `kind` / `path` / `lines` / `symbol` / `role`
+- `upstream_review` (optional) — a later reading of upstream `main` that left
+  the pin in place: its date, branch and commit, the outcome and the reason.
+  When it is present, every cited identifier carries an `at_review` field that
+  says where that reading found it, or that it was removed
 
 | id | source | licence |
 | --- | --- | --- |
@@ -30,7 +34,10 @@ OPH's licence is a genuine split and is recorded as one:
   evidenced at `LICENSE`.
 
 That means: reimplement the software with attribution, do not copy paper, book,
-documentation or figure text, and do not reuse the data or the ledgers.
+documentation or figure text, and do not reuse the data or the ledgers. The
+review of 2026-12-01 re-read `LICENSE` and `code/LICENSE` and found the split
+unchanged; the CC BY-NC-SA scope no longer lists the `tracking/` ledgers, which
+upstream removed.
 
 FEP_Formal is CC BY 4.0: attribution is required, and the DOI and the exact
 topic identifiers used must be cited.
@@ -96,9 +103,11 @@ The commit actually read is deliberately **not** restated in code or prose. It
 lives in `data/sources.json`, is printed by `sources`, and a test fails if any
 prefix of seven or more hex digits of a pinned commit appears anywhere in the
 package. That prevents the drift that a hand-copied hash, full or abbreviated,
-invites. Where a source content-addresses a file itself, as OPH does for the
-oriented faces in `evidence/native_geometric_source_20260925/spec.json`, the
-code cites that address rather than a commit.
+invites. Where a source content-addresses a file itself, as OPH did at the
+pinned revision for the oriented faces in
+`evidence/native_geometric_source_20260925/spec.json`, the code cites that
+address rather than a commit. A content address fixes the bytes, not their
+presence: upstream later deleted both that file and the file it addressed.
 
 ## Re-reading the pins
 
@@ -107,11 +116,39 @@ re-pin resolves the upstream `main` with `git ls-remote`, brings the local
 checkout to it, and re-reads every cited identifier at the new commit: the file,
 the line range, the symbol and the paraphrased role. A pin moves only when every
 identifier still says what the package relies on, and the line ranges move with
-it. The pins in `data/sources.json` were last re-read this way on 2026-11-13; at
+it. The pins in `data/sources.json` were last moved this way on 2026-11-13; at
 that reading every OPH file the package cites was unchanged except
 `model/PREMISES.md`, whose PR-01 row was byte-identical, and the Lean citation
 was corrected from three comment lines to the theorem itself
 (`Primitives.lean:1198`).
+
+The OPH pin was re-read against upstream `main` on 2026-12-01 and kept. The
+pinned code was run again and agrees with this package: the native law on every
+load vector of total at most four, the 78- and 66-state shells, the two-event
+observer's `35/264` and `1/6`, and the oriented faces as an ordered list. Upstream
+had since removed `model/observer/native.py`, `model/PREMISES.md`,
+`model/common_source/NATIVE_FIELDS.md` and the `oph-physics-sim` evidence tree
+with its `spec.json`, and had rewritten `docs/EMPIRICAL_STATUS.md`. Only
+`demoCarrier_not_confluent` remains at its cited path. Four identifiers have
+behaviourally identical successors elsewhere: the native seam event is
+`native_event` in `model/candidate_laws/contrast_memory_spherical_v1/law.py`,
+the oriented faces appear unchanged in
+`evidence/source_net_causal_poset/build_causal_poset.py`, the thirty seams and
+`L = 5I - A` are `CELL_SEAMS` and `Carrier.laplacian` in
+`model/executable_model/carrier.py`, and the contrast-memory replay enumerates
+the same two-load shell. The premise register, the field notes, the two-event
+observer and the cited empirical-status line have none. A pin moves only when
+every identifier still says what the package relies on, so the pin stays at the
+revision where all thirteen were read. Its `upstream_review` block and the
+`at_review` fields record the later reading, and `sources --vault-root` reports
+the live checkout as `moved`.
+
+OPH's framing changed with those removals. Upstream now treats the repair law
+as the open problem and tests candidate laws on the same twelve-port carrier,
+with Interval Echo as the main candidate and the Mamenas–Visser law beside it.
+In those laws the native seam event is no longer a stochastic repair law: it is
+the classical update inside a coherent contrast-memory write. The package's
+claims about "the native law" are claims about the law at the pinned revision.
 
 The FEP_Formal and QuadMath pins were re-read the same way on 2026-12-01. In
 FEP_Formal the catalogue metadata and the semantic review file were unchanged,
@@ -154,7 +191,7 @@ preprint where a probe reproduces one of its results or uses one of its
 examples. The manuscript also cites Da Costa et al. for the stationary blanket
 example and Hwang et al. and Lelièvre et al. for Gaussian diffusions with a common
 stationary law. Three quantities that Mueller reports for the native law are
-reproduced from OPH's public model ([SCOPE.md](SCOPE.md)).
+reproduced from OPH's public model at the pinned revision ([SCOPE.md](SCOPE.md)).
 
 The unpublished texts are the author's own working dossier and integration
 proposal (`dossier2026`, `proposal2026`).

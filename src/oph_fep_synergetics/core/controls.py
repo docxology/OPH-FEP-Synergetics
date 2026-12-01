@@ -1155,8 +1155,9 @@ def native_transition_probabilities(
     One attempt draws one of the thirty seams uniformly and a fair coin: sixty
     equally likely draws, so a target reached by ``m`` of them has probability
     ``m / 60``.  The probability space is the set of draws and the only
-    conditioning is on the start configuration.  This is the state kernel of
-    OPH's ``model/common_source/NATIVE_FIELDS.md``.
+    conditioning is on the start configuration.  This is the state kernel
+    stated in OPH's ``model/common_source/NATIVE_FIELDS.md`` at the pinned
+    revision.
 
     From ``(1, 1, 0, ..., 0)``, whose two units share a seam, the law stays put
     with probability ``52/60 = 13/15`` and reaches each of eight neighbouring
@@ -1174,7 +1175,7 @@ def native_transition_probabilities(
 
 
 #: The two seams of OPH's two-event observer, ``E`` and ``F`` in
-#: ``model/observer/native.py``.
+#: ``model/observer/native.py`` at the pinned revision.
 FEEDBACK_FIRST_SEAM: tuple[int, int] = (0, 1)
 FEEDBACK_SECOND_SEAM: tuple[int, int] = (0, 5)
 
@@ -1182,8 +1183,8 @@ FEEDBACK_SECOND_SEAM: tuple[int, int] = (0, 5)
 def record_feedback_occupation() -> dict[str, object]:
     """Port-zero occupation of OPH's two-event record-controlled observer.
 
-    The protocol is the one in OPH's ``model/observer/native.py``.  The source
-    is uniform over the 66 binary configurations.  Event one repairs the seam
+    The protocol is the one in OPH's ``model/observer/native.py`` at the pinned
+    revision.  The source is uniform over the 66 binary configurations.  Event one repairs the seam
     ``(0, 1)`` with a fair coin and records the signed current.  The selector
     reads that record and nothing else: event two repairs ``(0, 5)`` when the
     first current is positive and ``(0, 1)`` otherwise, again with a fair coin.

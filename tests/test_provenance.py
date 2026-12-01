@@ -60,6 +60,14 @@ def test_every_cited_identifier_names_its_role():
             assert cited.path
             assert cited.symbol
             assert cited.role
+        # A later reading that leaves a pin in place says where it found every
+        # cited identifier, so a kept pin is a reading and not an oversight.
+        review = pin.raw.get("upstream_review")
+        if review is not None:
+            assert review["date"] and review["outcome"] and review["reason"]
+            assert re.fullmatch(r"[0-9a-f]{40}", review["commit"])
+            assert review["commit"] != pin.commit
+            assert all(item.get("at_review") for item in pin.raw["cited_identifiers"])
 
 
 def test_identifier_lookup_returns_the_named_entry():
@@ -67,6 +75,7 @@ def test_identifier_lookup_returns_the_named_entry():
     entry = oph.identifier("native")
     assert entry.path.endswith("native.py")
     assert entry.lines == "45-52"
+    assert oph.raw["upstream_review"]["outcome"] == "pin kept"
     with pytest.raises(KeyError):
         oph.identifier("not-a-symbol")
 
