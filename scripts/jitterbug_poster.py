@@ -128,7 +128,7 @@ def draw_jitterbug_poster(rotation):
         center = 0.156 + index * 0.230
         if parameter == half:
             figure.add_artist(FancyBboxPatch(
-                (center - 0.104, 0.476), 0.208, 0.194, boxstyle="round,pad=0.007,rounding_size=0.010",
+                (center - 0.112, 0.476), 0.224, 0.194, boxstyle="round,pad=0.007,rounding_size=0.010",
                 transform=figure.transFigure, facecolor=POST_ICO, edgecolor="none", zorder=-1,
             ))
         axis = figure.add_axes((center - 0.104, 0.544, 0.208, 0.138), facecolor="none")
@@ -137,7 +137,7 @@ def draw_jitterbug_poster(rotation):
         text(center, 0.541, title, 10.4, align="center", weight="bold",
              colour=ORANGE if parameter == half else INK)
         text(center, 0.519, label, 9.8, align="center", colour=MUTED)
-        text(center, 0.496, detail, 9.1, align="center", colour=MUTED)
+        text(center, 0.496, detail, 9.6, align="center", colour=MUTED)
         if index < len(landmarks) - 1:
             text(center + 0.115, 0.619, "→", 10.5, align="center", colour=MUTED)
 
@@ -146,12 +146,12 @@ def draw_jitterbug_poster(rotation):
     text(0.050, 0.405, r"Two seam graphs at $t=1/2$", 10.7, weight="bold")
     comparison = figure.add_axes((0.052, 0.319, 0.143, 0.071), facecolor="none")
     _pose(comparison, half, rotation, (), matching)
-    text(0.125, 0.319, "Nearest seams", 8.6, align="center", colour=ORANGE)
+    text(0.125, 0.319, "Nearest seams", 9.4, align="center", colour=ORANGE)
     text(0.205, 0.380,
          f"Hull  ·  {post_ico['hull_edge_count']} seams, connected\n"
          f"Nearest  ·  {half_tuned['nearest_only_seams']} disjoint dimers\n"
          f"Precision rank {rank}, with {nullity} extra null modes",
-         9.15, colour=MUTED)
+         9.6, colour=MUTED)
 
     text(0.540, 0.405, r"Tune the diagonal weight $w=1/t-t$", 10.7, weight="bold", colour=TEAL)
     text(0.540, 0.380,
@@ -159,7 +159,7 @@ def draw_jitterbug_poster(rotation):
          "lag covariances at each fixed pose.\n"
          rf"At $t=1/3$ it needs ${third_inverse_square['tuned_weight']}$."
          rf" Inverse-square gives ${third_inverse_square['closing_weight']}$.",
-         9.15, colour=MUTED)
+         9.6, colour=MUTED)
 
     rule(0.298)
     text(0.050, 0.284, "Jitterbug readouts and the paired limit", 12.6, weight="bold")
@@ -168,14 +168,14 @@ def draw_jitterbug_poster(rotation):
          r"$3/5 \to 1/2 \to 1/3$ leaves a negative residual." "\n"
          "A hold gives zero. Reversing gives a positive result.\n"
          "Six fixed components restore the covariance match.",
-         9.0, colour=MUTED)
+         9.6, colour=MUTED)
     text(0.540, 0.256, "Pair means and totals", 9.9, weight="bold", colour=TEAL)
     text(0.540, 0.236,
          rf"At $w=3/2$, hidden differences give precision $\!+{pair['pair_mean_opposite_precision']}$" "\n"
          rf"across opposite sites and odd lag defect ${pair['odd_lag_two_defect']}$." "\n"
          rf"At the paired limit, precision is ${shared_bar_weight}L_{{\rm oct}}$ and" "\n"
          rf"accelerated repair has coordinate lag factor $e^{{-{decay}s}}$.",
-         9.0, colour=MUTED)
+         9.6, colour=MUTED)
 
     rule(0.171)
     text(0.050, 0.157, "Beyond the linkage", 12.6, weight="bold")
@@ -184,21 +184,21 @@ def draw_jitterbug_poster(rotation):
          f"A weighted square passes both local triple checks.\n"
          f"A longer lag leaves residual {motion['endpoint_defects'][0]}.\n"
          f"Switching tetrahedral pairs leaves {switched['lag_two_residual']}.",
-         8.9, colour=MUTED)
+         9.6, colour=MUTED)
     text(0.540, 0.130, "Fixed pair readouts", 9.6, weight="bold", colour=TEAL)
     text(0.540, 0.111,
          "Equal external degrees close all linear lags.\n"
          "Pair counts can still depend on the past. The\n"
          f"square's return probability changes {square_present} → {square_past}.",
-         8.9, colour=MUTED)
+         9.6, colour=MUTED)
 
     rule(0.061)
-    text(0.050, 0.047, "Daniel Ari Friedman · Bernhard Mueller  |  Observers, Blankets, and Screens", 9, weight="bold")
-    text(0.050, 0.027, "Fuller, Synergetics, fig. 460.08", 8, colour=BLUE,
+    text(0.050, 0.047, "Daniel Ari Friedman · Bernhard Mueller  |  Observers, Blankets, and Screens", 9.6, weight="bold")
+    text(0.050, 0.027, "Fuller, Synergetics, fig. 460.08", 8.8, colour=BLUE,
          url="https://rwgrayprojects.com/synergetics/s04/figs/f6008.html")
-    text(0.267, 0.027, "Stachel, The HEUREKA-Polyhedron", 8, colour=BLUE,
+    text(0.285, 0.027, "Stachel, The HEUREKA-Polyhedron", 8.8, colour=BLUE,
          url="https://www.geometrie.tuwien.ac.at/stachel/060_Heureka.pdf")
-    text(0.951, 0.027, "github.com/docxology/OPH-FEP-Synergetics", 8, colour=BLUE, align="right", url=REPOSITORY)
+    text(0.951, 0.027, "github.com/docxology/OPH-FEP-Synergetics", 8.8, colour=BLUE, align="right", url=REPOSITORY)
 
     alt = (
         f"Fuller's Jitterbug is a linkage of {len(triangles)} rigid triangles and {len(bars)} fixed bars. "

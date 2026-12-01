@@ -65,24 +65,25 @@ def draw_readout_transfer():
     for x, frame in zip(xs, ("$x+y$", "$x$", "$x$", "$x+y$")):
         _label(ax, x, 0.44, frame, align="center", size=11)
     for left, right, covariance in zip(xs, xs[1:], motion["adjacent_covariances"]):
-        _label(ax, (left + right) / 2, 0.63, str(covariance), color=BLUE, align="center", size=9)
+        _label(ax, (left + right) / 2, 0.64, str(covariance), color=BLUE, align="center", size=10.5)
     _label(ax, 0.025, 0.24, "Blue values give adjacent covariances.")
     _label(ax, 0.025, 0.10, "Both consecutive three-time residuals are zero.", weight="bold")
 
-    _label(bx, 0.03, 0.83, "Consecutive pairs", weight="bold", size=9.5)
-    _label(bx, 0.50, 0.83, "Endpoint\nprecision", weight="bold", size=9.5)
-    _label(bx, 0.79, 0.83, "Lag-defect\ntrace", weight="bold", size=9.5)
+    _label(bx, 0.03, 0.83, "Consecutive pairs", weight="bold", size=10.5)
+    _label(bx, 0.50, 0.83, "Endpoint\nprecision", weight="bold", size=10.5)
+    _label(bx, 0.79, 0.83, "Lag-defect\ntrace", weight="bold", size=10.5)
     for case, y in (("path4", 0.57), ("path6", 0.29)):
         row = graphs[case]
         _pair_path(bx, row, y)
-        _label(bx, 0.50, y, f"{row['endpoint_precision']:+}", color=ORANGE if row["endpoint_precision"] > 0 else BLUE,
+        _label(bx, 0.50, y, f"{row['endpoint_precision']:+}".replace("-", "−"),
+               color=ORANGE if row["endpoint_precision"] > 0 else BLUE,
                weight="bold", size=11.5)
         _label(bx, 0.79, y, str(row["lag_two_defect_trace"]), weight="bold", size=11.5)
     _label(bx, 0.03, 0.09, "The shorter path has ordinary site conductances.", color=MUTED)
 
     labels = ("Unit square", "Complete graph")
-    _label(cx, 0.405, 0.81, "Present alone", weight="bold", size=9.5)
-    _label(cx, 0.72, 0.81, "Past + present", weight="bold", size=9.5)
+    _label(cx, 0.405, 0.81, "Present alone", weight="bold", size=10.5)
+    _label(cx, 0.72, 0.81, "Past + present", weight="bold", size=10.5)
     for label, key, y in zip(labels, ("cycle4", "complete4"), (0.57, 0.34)):
         with_past, present_only = graphs[key]["return_probabilities"]
         cx.plot((0.02, 0.97), (y + 0.11, y + 0.11), color=GRID, linewidth=0.8, transform=cx.transAxes)
@@ -106,7 +107,7 @@ def draw_readout_transfer():
     _label(dx, 0.50, 0.25, f"Return probability  {present} alone  ·  {history} with past",
            align="center", size=10.3)
     _label(dx, 0.50, 0.09, "Each pairing gives an exact count quotient when held fixed.",
-           color=MUTED, align="center", size=9.3)
+           color=MUTED, align="center", size=10)
 
     short, long = graphs["path4"], graphs["path6"]
     square_history, square_present = graphs["cycle4"]["return_probabilities"]
