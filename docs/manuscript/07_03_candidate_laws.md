@@ -6,7 +6,7 @@ several candidate laws act on them [@oph]. The cell is the carrier of
 labelling. The federations have {{FEDERATION_CELLS}} cells. This chapter
 registers the parts of that model whose one-cell generators or federation
 structure are finite and exactly computable. [@tbl:candidate-coverage]
-lists the nine registered candidates and how each enters the registry.
+lists the ten registered candidates and how each enters the registry.
 Every computation is reimplemented from OPH's Apache-licensed code. OPH's
 federation arrays, result files and ledgers are not read.
 [@tbl:ontology-candidate-laws] compares the terms the chapter uses.
@@ -15,6 +15,7 @@ federation arrays, result files and ledgers are not read.
 |:--------------------------|:--------------|:--------------------------------------|:---------------------------------|
 | Interval Echo | main | the free exchange it inherits from contrast memory | `free-exchange-load-energy`, `exchange-laplacian-roles` |
 | Contrast memory | reference | the seam write, the free exchange and the pair sector | `contrast-write-classical-reduction`, `free-exchange-load-energy` |
+| Frame transport | experimental | none: its turn service acts on loads shared by two cells of a federation | none |
 | Interval Echo with partition repair | experimental | none: its repair acts on surveyed regions of a federation | none |
 | Interval Echo with published records | experimental | none: its archive and spherical material are supplied services | none |
 | Mamenas–Visser law | experimental | the seam service and the comparison lemmas | `sector-service-freeze`, `comparison-native-kernel`, `comparison-green-coulomb` |

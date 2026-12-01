@@ -19,7 +19,8 @@ license: MIT
 repository-code: "https://github.com/docxology/OPH-FEP-Synergetics"
 abstract: >-
   Executable probes compare finite models from Observer Patch Holography,
-  the Free Energy Principle, and Fuller's Synergetics. The registry reports
+  the Free Energy Principle, and Fuller's Synergetics, including OPH's
+  candidate repair laws and its federations of cells. The registry reports
   pairwise and three-way correspondences, their domains, and counterexamples.
 keywords:
   - free energy principle

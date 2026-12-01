@@ -13,6 +13,7 @@ Exit codes:
 
 from __future__ import annotations
 
+import itertools
 import json
 import math
 import os
@@ -175,6 +176,30 @@ def _save(
     return target
 
 
+# Body-figure panel titles: one size, one weight and one position, so that the
+# letter of every panel reads the same across the paper.
+PANEL_TITLE_SIZE = 12
+
+
+def _panel_title(axis: plt.Axes, letter: str | None, title: str, **kwargs: object) -> None:
+    """Title a body-figure panel as "A  Title", bold and flush with the axes' left edge.
+
+    A figure with a single panel passes ``letter=None`` and keeps the same type.
+    """
+    text = f"{letter}  {title}" if letter else title
+    axis.set_title(text, loc="left", fontsize=PANEL_TITLE_SIZE, fontweight="bold", color=INK,
+                   **kwargs)
+
+
+def _count_text(number: int) -> str:
+    """Write an integer as the figures print it: digit groups only from five digits on.
+
+    A four-digit count stays as the prose prints it; a longer one is grouped in
+    threes with thin spaces, never with commas.
+    """
+    return str(number) if abs(number) < 10_000 else f"{number:,}".replace(",", "\u2009")
+
+
 def carrier_figure() -> Path:
     """Connect the carrier's labelled incidence with its Laplacian modes."""
     carrier, view = _carrier_view()
@@ -197,17 +222,18 @@ def carrier_figure() -> Path:
         x, y = flat[list(edge)].T
         left.plot(x, y, color=INK if front else GREY, lw=1.35 if front else 0.95,
                   ls="-" if front else "--", zorder=3 if front else 2)
-    left.scatter(flat[:, 0], flat[:, 1], s=245, color="white", edgecolor=INK,
+    # Two-digit port numbers need the larger disc to stay inside it.
+    left.scatter(flat[:, 0], flat[:, 1], s=300, color="white", edgecolor=INK,
                  linewidth=1.25, zorder=4)
     for port, (x, y) in enumerate(flat):
-        left.text(x, y, str(port), ha="center", va="center", fontsize=10, weight="bold",
+        left.text(x, y, str(port), ha="center", va="center", fontsize=9.6, weight="bold",
                   color=INK, zorder=5)
     left.set_aspect("equal", adjustable="datalim")
     left.margins(0.10)
     left.set_axis_off()
-    left.set_title("Icosahedral carrier", loc="left")
+    _panel_title(left, "A", "Icosahedral carrier")
     left.set_xlabel("")
-    left.text(0.5, -0.035, f"{carrier.port_count} ports  /  {carrier.seam_count} seams  /  "
+    left.text(0.5, -0.035, f"{carrier.port_count} ports  ·  {carrier.seam_count} seams  ·  "
               f"{carrier.face_count} faces", transform=left.transAxes, va="top", ha="center",
               color=INK)
 
@@ -231,18 +257,18 @@ def carrier_figure() -> Path:
     right.set_xticks(marks, ("0", r"$5-\sqrt{5}$", "6", r"$5+\sqrt{5}$"))
     right.set_yticks(range(int(counts.max()) + 1))
     right.set_xlabel("Laplacian eigenvalue")
-    right.set_ylabel("multiplicity")
+    right.set_ylabel("Multiplicity")
     right.set_ylim(0, float(counts.max()) + 1.8)
     right.set_xlim(-0.85, float(marks.max()) + 0.85)
-    right.set_title("Spectrum and first gap", loc="left")
+    _panel_title(right, "B", "Spectrum and first gap")
 
     return _save(
         figure,
         "fig_carrier.png",
-        f"Left: the {carrier.port_count} labelled ports in the carrier's spectral embedding, "
+        f"Panel A: the {carrier.port_count} labelled ports in the carrier's spectral embedding, "
         f"using foreground shading and dashed rear seams to show depth. The {carrier.seam_count} "
         f"seams bound {carrier.face_count} triangles. Each port meets {carrier.degree(0)} others. "
-        "Right: the Laplacian spectrum, with the zero eigenvalue once, five minus root five "
+        "Panel B: the Laplacian spectrum, with the zero eigenvalue once, five minus root five "
         "three times, six five times and five plus root five three times. The first positive "
         f"mode is highlighted, and the normalised gap is {normalised:.6f}.",
     )
@@ -325,28 +351,87 @@ def _projected_carrier() -> tuple[IcosahedralCarrier, np.ndarray]:
 STATUS_ORDER = ("exact", "exact-on-domain", "obstructed", "not-reproduced")
 
 
-def _registry_columns(
-    blocks: list[tuple[str, str, list[str]]],
-) -> list[list[tuple[str, str, list[str]]]]:
-    """Pack the kind-and-status blocks into columns no taller than the largest block.
+RegistryPiece = tuple[str, str, list[str], bool]  # kind, status, keys, continued
 
-    Blocks keep their kind-then-status order. A later block drops into the first
-    earlier column with room for it, so a short kind can sit beneath another
-    kind's block instead of opening a column of its own.
+# Row heights of the registry table in units of one key row.
+_KIND_ROW, _STATUS_ROW, _BLOCK_PAD, _KIND_GAP = 1.2, 1.08, 0.2, 0.5
+
+
+def _flow_registry(
+    order: tuple[tuple[str, str, list[str]], ...], capacity: float, *, smallest: int = 4,
+) -> list[list[RegistryPiece]] | None:
+    """Flow status blocks down columns of ``capacity`` rows, splitting a block if it must.
+
+    A block continues at the top of the next column, with a continued kind and
+    status row, only when both parts keep at least ``smallest`` keys.
     """
-    def height(block: tuple[str, str, list[str]]) -> float:
-        return len(block[2]) + 2.0  # kind heading, status heading and the keys
-
-    tallest = max(height(block) for block in blocks)
-    columns: list[list[tuple[str, str, list[str]]]] = []
-    for block in blocks:
-        for column in columns:
-            if sum(height(other) for other in column) + height(block) + 0.6 <= tallest:
-                column.append(block)
-                break
-        else:
-            columns.append([block])
+    columns: list[list[RegistryPiece]] = [[]]
+    used = 0.0
+    for kind, status, keys in order:
+        remaining, continued = list(keys), False
+        while remaining:
+            column = columns[-1]
+            opens = not column or column[-1][0] != kind
+            overhead = (_KIND_GAP if column and opens else 0.0) + (_KIND_ROW if opens else 0.0)
+            overhead += _STATUS_ROW + _BLOCK_PAD
+            room = math.floor(capacity - used - overhead + 1e-9)
+            if room >= len(remaining):
+                column.append((kind, status, remaining, continued))
+                used += overhead + len(remaining)
+                remaining = []
+            elif room >= smallest and len(remaining) - room >= smallest or not column and room >= 1:
+                column.append((kind, status, remaining[:room], continued))
+                remaining, continued = remaining[room:], True
+                columns.append([])
+                used = 0.0
+            elif column:
+                columns.append([])
+                used = 0.0
+            else:
+                return None
     return columns
+
+
+def _registry_column_height(column: list[RegistryPiece]) -> float:
+    """Rows used by one column of the registry table."""
+    total = 0.0
+    for position, (kind, _status, keys, _continued) in enumerate(column):
+        if not position or column[position - 1][0] != kind:
+            total += _KIND_ROW + (_KIND_GAP if position else 0.0)
+        total += _STATUS_ROW + len(keys) + _BLOCK_PAD
+    return total
+
+
+def _registry_columns(
+    blocks: list[tuple[str, str, list[str]]], count: int = 3, footer: float = 1.9,
+) -> list[list[RegistryPiece]]:
+    """Pack the kind-and-status blocks into ``count`` balanced columns.
+
+    Every block order is tried at every column height, and the layout with the
+    least height wins, counting a split block as one extra row and the total
+    line as extra height when no column has room beneath its keys. Ties keep the
+    registry's kind-then-status order.
+    """
+    rows = sum(len(keys) for _, _, keys in blocks)
+    lowest = rows / count
+    highest = max(len(keys) for _, _, keys in blocks) + _KIND_ROW + _STATUS_ROW + _BLOCK_PAD
+    best: tuple[float, tuple[int, ...]] | None = None
+    chosen: list[list[RegistryPiece]] = []
+    for order in itertools.permutations(range(len(blocks))):
+        capacity = lowest
+        while capacity <= highest + 1e-9:
+            columns = _flow_registry(tuple(blocks[index] for index in order), capacity)
+            if columns is not None and len(columns) <= count:
+                heights = [_registry_column_height(column) for column in columns]
+                table = max(heights)
+                room = len(columns) < count or table - min(heights) >= footer
+                splits = sum(piece[3] for column in columns for piece in column)
+                score = (round(table + (0.0 if room else footer) + splits, 6), order)
+                if best is None or score < best:
+                    best, chosen = score, columns
+                break
+            capacity += 0.25
+    return chosen
 
 
 def registry_figure() -> Path:
@@ -360,35 +445,25 @@ def registry_figure() -> Path:
             blocks.append((kind, status, keys))
     columns = _registry_columns(blocks)
     kind_counts = Counter(entry.kind for entry in CORRESPONDENCES)
+    status_counts = Counter((entry.kind, entry.status) for entry in CORRESPONDENCES)
 
     # Lay the table out in inches, so the row pitch follows the type size and
     # rows of monospaced keys cannot touch.
     size, pitch = 10.0, 10.0 / 72
-    heading, status_row, block_gap = 1.2 * pitch, 1.08 * pitch, 0.5 * pitch
     char = 0.602 * size / 72  # DejaVu Sans Mono advance
     marker_room, gap = 0.24, 0.30
     widths = [
-        marker_room + char * (1 + max(max(len(key) for key in block[2]) for block in column))
+        marker_room + char * (1 + max(len(key) for piece in column for key in piece[2]))
         for column in columns
     ]
     lefts = np.cumsum([0.0, *[width + gap for width in widths[:-1]]])
-
-    def column_height(column: list[tuple[str, str, list[str]]]) -> float:
-        total = 0.0
-        for position, (kind, _status, keys) in enumerate(column):
-            if not position or column[position - 1][0] != kind:
-                total += heading + (block_gap if position else 0.0)
-            total += status_row + len(keys) * pitch
-        return total
-
     width = float(lefts[-1] + widths[-1])
-    heights = [column_height(column) for column in columns]
+    heights = [_registry_column_height(column) * pitch for column in columns]
     table = max(heights)
-    # The total and the status key sit in the column with the most room below
-    # its keys, or beneath the table when no column has room for them.
-    key_room = (2.0 + 1.35 * len({entry.status for entry in CORRESPONDENCES})) * pitch
+    # The total sits beneath the shortest column, or beneath the table when no
+    # column has room for it.
     spare = min(range(len(columns)), key=lambda index: heights[index])
-    inset = table - heights[spare] >= key_room + 0.5 * pitch
+    inset = table - heights[spare] >= 1.9 * pitch
     height = table + (0.05 if inset else 0.32)
     figure, axis = plt.subplots(figsize=(width + 0.1, height + 0.1))
     figure.subplots_adjust(left=0, right=1, bottom=0, top=1)
@@ -397,26 +472,29 @@ def registry_figure() -> Path:
     axis.set_ylim(height + 0.05, -0.05)
 
     # A kind heading spans every adjacent column that opens with that kind.
-    heading_rows: dict[tuple[int, str], float] = {}
+    heading_rows: dict[tuple[int, str], tuple[float, bool]] = {}
     for index, column in enumerate(columns):
         y = 0.0
         left, right = lefts[index], lefts[index] + widths[index]
-        for position, (kind, status, keys) in enumerate(column):
+        for position, (kind, status, keys, continued) in enumerate(column):
             colour = KIND_COLOURS[kind]
             marker = STATUS_MARKERS.get(status, "D")
             if not position or column[position - 1][0] != kind:
-                y += block_gap if position else 0.0
-                heading_rows[(index, kind)] = y
-                y += heading
+                y += _KIND_GAP * pitch if position else 0.0
+                heading_rows[(index, kind)] = (y, continued)
+                y += _KIND_ROW * pitch
+            status_row = _STATUS_ROW * pitch
             axis.add_patch(matplotlib.patches.Rectangle(
-                (left, y), widths[index], status_row + len(keys) * pitch + 0.2 * pitch,
+                (left, y), widths[index], status_row + (len(keys) + _BLOCK_PAD) * pitch,
                 facecolor=colour, alpha=0.07, linewidth=0,
             ))
             centre = y + 0.5 * status_row
             axis.scatter(left + 0.10, centre, marker=marker, s=34, facecolor="white",
                          edgecolor=INK, linewidth=1.0, zorder=3)
-            axis.text(left + marker_room, centre, f"{status}  ·  {len(keys)}", va="center",
-                      fontsize=size, style="italic", color=INK)
+            label = (f"{status}, continued" if continued
+                     else f"{status}  ·  {status_counts[(kind, status)]}")
+            axis.text(left + marker_room, centre, label, va="center", fontsize=size,
+                      style="italic", color=INK)
             y += status_row
             axis.hlines(y, left, right, color=colour, linewidth=0.9, alpha=0.7)
             for row, key in enumerate(keys):
@@ -425,47 +503,36 @@ def registry_figure() -> Path:
                              edgecolor=INK, linewidth=0.45, zorder=3)
                 axis.text(left + marker_room, centre, key, va="center", fontsize=size,
                           family="monospace", color=INK)
-            y += len(keys) * pitch + 0.2 * pitch
-    for (index, kind), y in sorted(heading_rows.items()):
-        if index and heading_rows.get((index - 1, kind)) == y == 0.0:
+            y += (len(keys) + _BLOCK_PAD) * pitch
+    for (index, kind), (y, continued) in sorted(heading_rows.items()):
+        if index and heading_rows.get((index - 1, kind), (None,))[0] == y == 0.0:
             continue  # drawn by the column to the left
         span = index
-        while heading_rows.get((span + 1, kind)) == y == 0.0:
+        while heading_rows.get((span + 1, kind), (None,))[0] == y == 0.0:
             span += 1
         right = lefts[span] + widths[span]
         axis.add_patch(matplotlib.patches.Rectangle(
-            (lefts[index], y), right - lefts[index], heading - 0.12 * pitch,
+            (lefts[index], y), right - lefts[index], (_KIND_ROW - 0.12) * pitch,
             facecolor=KIND_COLOURS[kind], alpha=0.22, linewidth=0,
         ))
-        middle = y + 0.5 * (heading - 0.12 * pitch)
-        axis.text(lefts[index] + 0.06, middle, kind.capitalize(), weight="bold",
-                  va="center", color=INK, fontsize=size + 1)
-        axis.text(right - 0.06, middle, str(kind_counts[kind]), weight="bold",
-                  va="center", ha="right", color=INK, fontsize=size + 1)
-    present = sorted({entry.status for entry in CORRESPONDENCES}, key=STATUS_ORDER.index)
-    handles = [
-        plt.Line2D([], [], marker=STATUS_MARKERS.get(status, "D"), linestyle="",
-                   markerfacecolor="white", markeredgecolor=INK, markeredgewidth=1.2,
-                   label=status, markersize=7)
-        for status in present
-    ]
+        middle = y + 0.5 * (_KIND_ROW - 0.12) * pitch
+        axis.text(lefts[index] + 0.06, middle,
+                  f"{kind.capitalize()}, continued" if continued else kind.capitalize(),
+                  weight="bold", va="center", color=INK, fontsize=size + 1)
+        if not continued:
+            axis.text(right - 0.06, middle, str(kind_counts[kind]), weight="bold",
+                      va="center", ha="right", color=INK, fontsize=size + 1)
+    total_text = f"{len(CORRESPONDENCES)} executable comparisons"
     if inset:
-        top = heights[spare] + 0.5 * pitch
-        axis.text(lefts[spare], top + 0.6 * pitch, f"{len(CORRESPONDENCES)} executable comparisons",
-                  va="center", weight="bold", color=INK, fontsize=size + 1)
-        axis.legend(handles=handles, loc="upper left", ncol=1, fontsize=size,
-                    bbox_to_anchor=(lefts[spare], top + 1.4 * pitch), handletextpad=0.5,
-                    bbox_transform=axis.transData, borderaxespad=0.0, borderpad=0.0,
-                    labelspacing=0.35)
+        axis.text(lefts[spare], heights[spare] + 0.95 * pitch, total_text, va="center",
+                  weight="bold", color=INK, fontsize=size + 1)
     else:
-        axis.text(0.0, height - 0.11, f"{len(CORRESPONDENCES)} executable comparisons",
-                  va="center", weight="bold", color=INK, fontsize=size + 1)
-        axis.legend(handles=handles, loc="lower right", bbox_to_anchor=(1.0, 0.0),
-                    ncol=len(handles), fontsize=size, handletextpad=0.3, columnspacing=1.2,
-                    borderaxespad=0.0)
+        axis.text(0.0, height - 0.11, total_text, va="center", weight="bold", color=INK,
+                  fontsize=size + 1)
     layout = "; ".join(
         ", then ".join(
-            f"{kind} {status} ({len(keys)})" for kind, status, keys in column
+            f"{kind} {status}{' continued' if continued else ''} ({len(keys)})"
+            for kind, status, keys, continued in column
         )
         for column in columns
     )
@@ -476,9 +543,11 @@ def registry_figure() -> Path:
         f"headings: {_counted(kind_counts['isomorphism'], 'isomorphism', 'isomorphisms')}, "
         f"{_counted(kind_counts['disagreement'], 'disagreement', 'disagreements')} and "
         f"{_counted(kind_counts['complementarity'], 'complementarity', 'complementarities')}. "
-        f"Within a kind the keys form one block per status. The {len(columns)} columns hold, "
-        f"from left to right: {layout}. Every key carries a marker for its status: a circle "
-        "for exact, a square for exact-on-domain, and a cross for obstructed.",
+        f"Within a kind the keys form one block per status, and a long block continues at the "
+        f"top of the next column. The {len(columns)} columns hold, from left to right: {layout}. "
+        "Every key carries a marker for its status, shown again in the status row that heads "
+        "its block: a circle for exact, a square for exact-on-domain, and a cross for "
+        "obstructed.",
         tight=False,
     )
 
@@ -494,7 +563,7 @@ def descent_figure() -> Path:
     bars = left.barh(labels, values, color=[GREEN, ORANGE, GREY], height=0.54)
     for bar, value in zip(bars, values):
         left.annotate(
-            f"{value:,}  ({value / total:.1%})",
+            f"{_count_text(value)}  ({value / total:.1%})",
             (value, bar.get_y() + bar.get_height() / 2),
             textcoords="offset points",
             xytext=(7, 0),
@@ -506,8 +575,8 @@ def descent_figure() -> Path:
     left.set_axisbelow(True)
     left.grid(False, axis="y")
     left.set_xlim(0, max(values) * 1.42)
-    left.set_xlabel("Native attempts (count)")
-    left.set_title(f"{total:,} attempts on the load shell", loc="left")
+    left.set_xlabel("Native repair attempts (count)")
+    _panel_title(left, "A", f"{_count_text(total)} attempts on the load shell")
 
     ports = [state.index(1) for state in excursion]
     steps = np.arange(len(ports))
@@ -520,12 +589,13 @@ def descent_figure() -> Path:
     right.set_ylim(min(ports) - 0.55, max(ports) + 0.55)
     right.set_xlabel("Repair step")
     right.set_ylabel("Occupied port")
-    right.set_title(f"One unit moves at fixed energy {energy:g}", loc="left")
+    _panel_title(right, "B", f"One unit moves at fixed energy {energy:g}")
     return _save(
         figure,
         "fig_descent.png",
-        f"Left: counts and percentages for {values[0]} strict descents, {values[1]} zero "
-        f"descents and {values[2]} no-ops out of {total} attempts. Right: discrete steps of "
+        f"Panel A: counts and percentages for {values[0]} strict descents, {values[1]} zero "
+        f"descents and {values[2]} no-ops out of {total} native repair attempts on the load "
+        f"shell. Panel B: discrete steps of "
         f"a one-unit excursion visit ports {_enumerated(ports)} in order. Dotted segments "
         f"guide the eye between consecutive steps. The load energy remains {energy:g}.",
     )
@@ -589,7 +659,7 @@ def dstability_figure() -> Path:
     left.set_xticklabels(["−6", "−2", "−0.5", "0", "0.25", "0.5"])
     left.set_xlabel("Real part (symlog scale)")
     left.set_ylabel("Imaginary part")
-    left.set_title(r"Eigenvalues of $D_kA$", loc="left")
+    _panel_title(left, "A", r"Eigenvalues of $D_kA$")
     left.legend(
         handles=handles,
         loc="upper center",
@@ -629,15 +699,15 @@ def dstability_figure() -> Path:
     right.set_xlabel("Coupling $k$")
     right.set_ylabel("Third Routh entry")
     right.set_ylim(float(third.min()) * 1.12, float(third.max()) * 1.10)
-    right.set_title("Stability is lost when the entry crosses zero", loc="left")
+    _panel_title(right, "B", "The third Routh entry changes sign")
     return _save(
         figure,
         "fig_dstability.png",
-        "Two panels. Left: the eigenvalues of D sub k times A in the complex plane for "
+        "Two panels. Panel A: the eigenvalues of D sub k times A in the complex plane for "
         f"{len(samples)} couplings. The real axis uses a symmetric log scale to open the region "
         "near zero. Coupling is distinguished by colour and the positive-real-part samples use "
         "cross markers on the shaded side. "
-        "Right: the third Routh entry, twice the quantity ten minus k squared divided by "
+        "Panel B: the third Routh entry, twice the quantity ten minus k squared divided by "
         "the quantity k plus two, against the "
         f"coupling, crossing zero at {format_value(values['d_stability.routh_onset'])} and equal "
         f"to {format_value(values['d_stability.routh_k4_third'])} at k equal to four.",
@@ -684,7 +754,7 @@ def mediator_figure() -> Path:
     left.set_xlim(0, float(grid[-1]))
     left.set_xlabel(r"Mediator coupling $\varepsilon$")
     left.set_ylabel(r"Pairwise margin $3\varepsilon-1$")
-    left.set_title("Mediator feasibility", loc="left")
+    _panel_title(left, "A", "Mediator feasibility")
 
     reduction = controls.reduction_control()
     first = reduction["first_after"]
@@ -692,7 +762,8 @@ def mediator_figure() -> Path:
     floor = reduction["worst_case_error_lower_bound"]
     midpoint = (first + second) / 2
     right.axhline(0, color=GREY, linewidth=1)
-    for value, history, color in ((first, "History A", BLUE), (second, "History B", VERMILLION)):
+    for value, history, color in ((first, "First history", BLUE),
+                                  (second, "Second history", VERMILLION)):
         right.scatter(value, 0, s=110, marker="o", color=color, edgecolor="white",
                       linewidth=1.0, zorder=3)
         right.text(value, -0.18, history, color=color, ha="center", fontsize=10, weight="bold")
@@ -713,13 +784,13 @@ def mediator_figure() -> Path:
     right.spines["left"].set_visible(False)
     right.grid(False)
     right.set_xlabel("Response to the same intervention")
-    right.set_title("Two histories share one observation", loc="left")
+    _panel_title(right, "B", "Two histories share one observation")
     return _save(
         figure,
         "fig_mediator.png",
-        "Two panels. Left: the pairwise margin three epsilon minus one against epsilon, crossing "
+        "Two panels. Panel A: the pairwise margin three epsilon minus one against epsilon, crossing "
         f"zero at the threshold {fraction}, with the point at epsilon equal to {below:g} marked at "
-        f"{margin_below:.1f}. Right: a number line for the separate reduction control. Two "
+        f"{margin_below:.1f}. Panel B: a number line for the separate reduction control. Two "
         f"histories share an observation and produce responses {first:g} and {second:g} to the "
         f"same intervention. The best shared prediction lies at their midpoint and still "
         f"incurs absolute error {floor:g} on both histories.",
@@ -761,7 +832,7 @@ def blanket_figure() -> Path:
     left.set_ylim(2.55, -0.65)
     left.grid(False, axis="y")
     left.set_xlabel(f"Coefficient in internal drift at $q={q:g}$")
-    left.set_title("The exterior drives the interior", loc="left")
+    _panel_title(left, "A", "The exterior drives the interior")
 
     marks = [float(q) for q in bound["solenoidal.q_grid"]]
     grid = np.linspace(min(marks), max(marks), 200)
@@ -785,15 +856,15 @@ def blanket_figure() -> Path:
     right.set_ylim(-0.04 * max(marked), 1.13 * max(marked))
     right.set_xlabel("Solenoidal parameter $q$")
     right.set_ylabel(r"Entropy production $2q^2$")
-    right.set_title("Entropy production varies at fixed density", loc="left")
+    _panel_title(right, "B", "Entropy production varies at fixed density")
     return _save(
         figure,
         "fig_blanket.png",
-        f"Left: three signed coefficients of the internal drift at q equal to "
+        f"Panel A: three signed coefficients of the internal drift at q equal to "
         f"{format_value(bound['blanket.q'])}, namely {_enumerated(bound['blanket.drift'])}, "
         "in exterior, blanket and internal order. A diamond marks the direct exterior "
         "coefficient while the stationary law gives conditional independence of exterior "
-        "and interior. Right: entropy production against the solenoidal parameter q, "
+        "and interior. Panel B: entropy production against the solenoidal parameter q, "
         "rising as two q squared, with the marked values "
         f"{_enumerated(bound['solenoidal.entropy_production'])} at q equal to "
         f"{_enumerated(bound['solenoidal.q_grid'])}.",
@@ -851,7 +922,7 @@ def orbit_figure() -> Path:
     left.set_ylim(-1.17 * r_max, 1.17 * r_max)
     left.set_xlabel("x")
     left.set_ylabel("y")
-    left.set_title("Relaxation orbit in the phase plane", loc="left")
+    _panel_title(left, "A", "Relaxation orbit in the phase plane")
 
     times = np.arange(radius.size) * sample_dt
     keep = times <= window
@@ -873,7 +944,7 @@ def orbit_figure() -> Path:
     top.set_yticks([r_min, r_max], [f"{r_min:.3f}", f"{r_max:.3f}"])
     top.set_xlabel("Continuous time $t$")
     top.set_ylabel("Radius")
-    top.set_title("Continuous relaxation radius", loc="left")
+    _panel_title(top, "B", "Continuous relaxation radius")
 
     steps = np.arange(sync_radius.size)
     show = steps <= window
@@ -883,18 +954,20 @@ def orbit_figure() -> Path:
     bottom.set_xlim(-0.5, window + 0.5)
     bottom.set_xlabel("Discrete iteration $n$")
     bottom.set_ylabel("Radius")
-    bottom.set_title("Synchronous map radius", loc="left")
+    _panel_title(bottom, "C", "Synchronous map radius")
     bottom.text(0.98, 0.21, f"Post-transient floor {sync_floor:g}", transform=bottom.transAxes,
                 ha="right", color=INK, fontsize=10)
     return _save(
         figure,
         "fig_orbit.png",
-        "Three panels. Left: the sampled continuous relaxation traces a loop around the marked "
+        "Three panels. Panel A, left: the sampled continuous relaxation traces a loop around "
+        "the marked "
         "unstable fixed point at the origin. An arrow shows the direction of time. The shaded "
         "annulus for the sampled radii "
-        f"ranges from radius {r_min:.4f} to {r_max:.4f}. Top right: the continuous relaxation "
+        f"ranges from radius {r_min:.4f} to {r_max:.4f}. Panel B, top right: the continuous "
+        "relaxation "
         f"radius over five full phase-plane periods, with a return-time estimate of {period:.3f} "
-        "marked. The radius oscillates several times within each return. Bottom "
+        "marked. The radius oscillates several times within each return. Panel C, bottom "
         f"right: samples of the synchronous clipped map by discrete iteration, showing a radius "
         f"floor of {sync_floor:g} after the transient.",
     )
@@ -953,10 +1026,10 @@ def ivm_figure() -> Path:
             fontsize=10,
             color=INK,
         )
-    left.set_xticks(shells, [f"{k}\n{total:,}" for k, total in zip(shells, cumulative)])
+    left.set_xticks(shells, [f"{k}\n{_count_text(total)}" for k, total in zip(shells, cumulative)])
     left.set_xlabel("Shell $k$ and cumulative sites through $k$")
     left.set_ylabel("Sites in shell")
-    left.set_title(r"Coordination shells  ·  $10k^2+2$ for $k\geq 1$", loc="left")
+    _panel_title(left, "A", r"Coordination shells  ·  $10k^2+2$ for $k\geq 1$")
     left.set_ylim(0, max(counts) * 1.16)
     left.grid(False, axis="x")
     left.annotate(
@@ -967,13 +1040,15 @@ def ivm_figure() -> Path:
     )
 
     _plot_tetravolumes(right, geometry.derived_volume_ratios())
-    right.set_title("Volumes in IVM unit tetrahedra", loc="left")
+    _panel_title(right, "B", "Tetravolumes of IVM solids")
     return _save(
         figure,
         "fig_ivm.png",
-        "Two panels. Left: the site count of each IVM shell, ten k squared plus two for shells "
+        "Two panels. Panel A: the site count of each IVM shell, ten k squared plus two for "
+        "shells "
         "one onward, as bars for shells zero to eight, with the cumulative count printed under "
-        "each shell number. The first shell is highlighted as the twelve nearest neighbours. Right: tetravolume "
+        "each shell number. The first shell is highlighted as the twelve nearest neighbours. "
+        "Panel B: tetravolume "
         "ratios as dots on a logarithmic scale, with the tetrahedron at one, the cube at three, the "
         "octahedron at four, the rhombic dodecahedron at six, the cuboctahedron at twenty and "
         "the truncated octahedron at ninety-six.",
@@ -1008,7 +1083,7 @@ def subdivision_figure() -> Path:
     axis.set_yticks(np.arange(0, max(faces) * 1.12, 150))
     axis.set_xlabel("Subdivision frequency or IVM shell index $f$")
     axis.set_ylabel("Count")
-    axis.set_title("Geodesic and Goldberg counts exchange vertices and faces", loc="left")
+    _panel_title(axis, None, "Geodesic and Goldberg counts exchange vertices and faces")
     axis.grid(False, axis="x")
     axis.legend(loc="upper left", fontsize=10)
     return _save(
@@ -2045,12 +2120,7 @@ def pair_triangles_figure() -> Path:
         "FEP": (0.18, 0.48),
         "Synergetics": (0.82, 0.48),
     }
-    status_names = {
-        "exact": "exact",
-        "exact-on-domain": "exact on domain",
-        "obstructed": "obstructed",
-        "not-reproduced": "not reproduced",
-    }
+    status_names = {status: status for status in STATUS_ORDER}
     grouped = by_pair()
     descriptions = []
     for axis, pair in zip(axes, pairs):
@@ -2144,8 +2214,8 @@ def scope_matrix_figure() -> Path:
     scopes = ("OPH and FEP", "FEP and Synergetics", "Synergetics and OPH", "Three-way")
     statuses = (*STATUS_MARKERS, "not-reproduced")
     columns = (
-        "Isomorphism", "Disagreement", "Complemen-\ntarity", "Exact", "Exact on\ndomain",
-        "Obstructed", "Not\nreproduced",
+        "Isomorphism", "Disagreement", "Complemen-\ntarity", "Exact", "Exact-on-\ndomain",
+        "Obstructed", "Not-\nreproduced",
     )
     positions = (0.0, 1.27, 2.54, 4.0, 5.27, 6.54, 7.81)
     total_column = 9.05
@@ -2157,8 +2227,8 @@ def scope_matrix_figure() -> Path:
         )
         for pair in PAIRS
     ]
-    figure, axis = plt.subplots(figsize=(11.1, 3.6))
-    axis.set(xlim=(-3.0, 9.7), ylim=(-0.58, 5.05))
+    figure, axis = plt.subplots(figsize=(11.1, 4.15))
+    axis.set(xlim=(-3.0, 9.7), ylim=(-1.62, 5.05))
     axis.set_axis_off()
     axis.text(-2.95, 4.03, "Scope", ha="left", va="center", fontsize=12, fontweight="bold", color=INK)
     axis.text(positions[1], 4.74, "Claim kind", ha="center", va="center",
@@ -2194,12 +2264,33 @@ def scope_matrix_figure() -> Path:
         descriptions.append(
             f"{scope} has {total} claims, {kinds_text} by kind and {evidence_text} by status."
         )
+    # The registry totals, read from the registry itself rather than summed from the
+    # rows above, so that a claim outside the four scopes would show as a mismatch.
+    kinds = Counter(entry.kind for entry in CORRESPONDENCES)
+    evidence = Counter(entry.status for entry in CORRESPONDENCES)
+    if sum(row[2] for row in rows) != len(CORRESPONDENCES):
+        raise ValueError("every registered claim must belong to exactly one scope")
+    axis.hlines(-0.58, -2.95, 9.55, color="#CBD5E1", linewidth=0.9)
+    y = -1.08
+    axis.text(-2.95, y, "All scopes", ha="left", va="center", color=INK, fontsize=11.5,
+              fontweight="bold")
+    for x, count in zip(positions, [kinds[kind] for kind in KINDS]
+                        + [evidence[status] for status in statuses]):
+        axis.add_patch(plt.Rectangle((x - 0.58, y - 0.36), 1.16, 0.72, facecolor="white",
+                                     edgecolor="#A2AFBD", linewidth=0.9))
+        axis.text(x, y, str(count), ha="center", va="center", fontsize=14, color=INK,
+                  fontweight="bold" if count else "normal")
+    axis.text(total_column, y, str(len(CORRESPONDENCES)), ha="center", va="center",
+              fontsize=15, fontweight="bold", color=BLUE)
     return _save(
         figure,
         "fig_scope_matrix.png",
         f"One matrix groups the {len(CORRESPONDENCES)} claims by kind and evidence status, "
         "with counts and totals aligned to one row per scope. Every cell shows its count. "
-        + " ".join(descriptions),
+        + " ".join(descriptions)
+        + f" A final row gives the registry totals: {len(CORRESPONDENCES)} claims, "
+        + ", ".join(f"{kind} {kinds[kind]}" for kind in KINDS) + " by kind and "
+        + ", ".join(f"{status} {evidence[status]}" for status in statuses) + " by status.",
     )
 
 
@@ -2269,8 +2360,7 @@ def network_figure() -> Path:
     )
     ladder_axis.set_ylabel("Gaussian contrast variance", fontsize=11)
     ladder_axis.set_ylim(0.0, max(resistances) * 1.55)
-    ladder_axis.set_title(f"A  Contrast variance  ·  Kirchhoff index {kirchhoff}",
-                          loc="left", fontsize=12)
+    _panel_title(ladder_axis, "A", f"Contrast variance  ·  Kirchhoff index {kirchhoff}")
     ladder_axis.legend(loc="upper left", fontsize=10)
     ladder_axis.grid(False, axis="x")
 
@@ -2331,7 +2421,7 @@ def network_figure() -> Path:
         markerscale=0.6,
         columnspacing=0.75,
     )
-    shells_axis.set_title("B  Graph-distance shells from port 0", loc="left", fontsize=12)
+    _panel_title(shells_axis, "B", "Graph-distance shells of port 0")
 
     # --- panel 3: the subgraph census -------------------------------------
     census_names = {
@@ -2347,7 +2437,7 @@ def network_figure() -> Path:
                         edgecolor="white", linewidth=0.7)
     for position, count in zip(census_positions, census_values):
         census_axis.annotate(
-            f"{count:,}",
+            _count_text(count),
             (count, position),
             textcoords="offset points",
             xytext=(5, 0),
@@ -2371,12 +2461,12 @@ def network_figure() -> Path:
     census_axis.set_ylim(len(census) - 0.55, -0.45)
     census_axis.set_xlim(8.0, max(census_values) * 4.0)
     census_axis.set_xlabel("Count (log scale)", fontsize=11)
-    census_axis.set_title("C  Subgraph census", loc="left", fontsize=12)
+    _panel_title(census_axis, "C", "Subgraph census")
     census_axis.xaxis.set_minor_locator(matplotlib.ticker.NullLocator())
 
     # --- panel 4: the dual pair -------------------------------------------
     dual_axis.set_axis_off()
-    dual_axis.set_title("D  FCC Voronoi cell and its dual", loc="left", fontsize=12)
+    _panel_title(dual_axis, "D", "FCC Voronoi cell and its dual")
 
     cell_edges = set()
     for face in cell["faces"]:
@@ -2448,7 +2538,7 @@ def vertex_shells_figure() -> Path:
                 linewidth=1.5, zorder=2)
     for counts, marker, colour, alignment, offset, label in (
         (carrier_counts, "o", BLUE, "right", -8, "Carrier ports at graph distance $k$"),
-        (lattice_counts, "s", GREEN, "left", 8, "IVM lattice sites on shell $k$"),
+        (lattice_counts, "s", GREEN, "left", 8, "IVM sites on coordination shell $k$"),
     ):
         axis.scatter(counts, indices, marker=marker, color=colour, s=85,
                      edgecolor="white", linewidth=0.7, label=label, zorder=3)
@@ -2464,8 +2554,8 @@ def vertex_shells_figure() -> Path:
     axis.set_ylim(max(indices) + 0.51, min(indices) - 0.51)
     axis.set_xlabel("Number of ports or sites (log scale)")
     axis.grid(False, axis="y")
-    axis.set_title(f"Carrier intersection array  ·  $b={outward}$, $c={homing}$",
-                   fontsize=12, loc="left", pad=33)
+    _panel_title(axis, None, f"Carrier intersection array  ·  $b={outward}$, $c={homing}$",
+                 pad=33)
     axis.legend(loc="lower left", bbox_to_anchor=(0, 1.0), ncol=2, fontsize=10,
                 borderaxespad=0.2)
     return _save(
@@ -2510,7 +2600,7 @@ def conjugation_figure() -> Path:
     left.xaxis.set_minor_locator(matplotlib.ticker.NullLocator())
     for row, count in zip(positions, counts):
         left.annotate(
-            f"{count:,}",
+            _count_text(count),
             (count, row),
             textcoords="offset points",
             xytext=(5, 0),
@@ -2519,7 +2609,7 @@ def conjugation_figure() -> Path:
             fontsize=10.5,
         )
     left.set_xlabel("Integer count (log scale)")
-    left.set_title(r"Integer counts fixed by $\sqrt{5}\mapsto-\sqrt{5}$", loc="left")
+    _panel_title(left, "A", r"Integer counts fixed by $\sqrt{5}\mapsto-\sqrt{5}$")
     bars = right.barh(
         ("icosahedron", "conjugate"),
         (volume, conjugate),
@@ -2540,7 +2630,7 @@ def conjugation_figure() -> Path:
         )
     right.set_ylim(1.57, -0.53)
     right.set_xlabel("Tetravolume")
-    right.set_title("Tetravolume changes", loc="left")
+    _panel_title(right, "B", "Tetravolume changes")
     right.grid(False, axis="y")
     right.text(
         0.38,
@@ -2556,10 +2646,11 @@ def conjugation_figure() -> Path:
     return _save(
         figure,
         "fig_conjugation.png",
-        "Two panels. Left: points on a logarithmic axis for the counting invariants that "
+        "Two panels. Panel A: points on a logarithmic axis for the counting invariants that "
         f"conjugating the square root of five fixes: the spanning-tree count {counts[0]}, the "
         f"automorphism group order {counts[1]}, the {counts[2]} sheaf obstructions and the "
-        f"{counts[3]} triangles. Right: horizontal bars on a linear axis give the icosahedron's "
+        f"{counts[3]} triangles. Panel B: horizontal bars on a linear axis give the "
+        "icosahedron's "
         f"tetravolume approximately {volume:.5g} and its conjugate approximately "
         f"{conjugate:.5g}. Their product is annotated as the exact norm {norm}.",
     )
@@ -2611,7 +2702,7 @@ def families_figure() -> Path:
             left.text(x, y, str(value), color=INK, fontsize=11, va="center", ha="center")
     left.set(xlim=(0, 5.6), ylim=(0, 4.15), aspect="equal")
     left.set_axis_off()
-    left.set_title("Incidence and volume", loc="left", fontsize=12)
+    _panel_title(left, "A", "Incidence and volume")
 
     right.set_xscale("log")
     right.set_xlim(cubo_trees * 0.85, ico_trees * 1.8)
@@ -2620,8 +2711,8 @@ def families_figure() -> Path:
     right.set_xticks((3e5, 1e6, 3e6), ("300k", "1M", "3M"))
     right.xaxis.set_minor_locator(matplotlib.ticker.NullLocator())
     for value, label, row, colour, marker in (
-        (ico_trees, f"{ico_trees:,}", 0, colours[0], "o"),
-        (cubo_trees, f"{cubo_trees:,} = ${cubo_root}^2$", 1, colours[1], "s"),
+        (ico_trees, _count_text(ico_trees), 0, colours[0], "o"),
+        (cubo_trees, f"{_count_text(cubo_trees)} = ${cubo_root}^2$", 1, colours[1], "s"),
     ):
         right.scatter(value, row, color=colour, marker=marker, s=94,
                       linewidth=0.75, edgecolor="white", zorder=3)
@@ -2632,16 +2723,17 @@ def families_figure() -> Path:
     right.text(0.51, 0.52, f"Carrier / cuboctahedron = {tree_ratio}",
                transform=right.transAxes, ha="center", va="center", fontsize=11,
                color=INK, bbox={"facecolor": "white", "edgecolor": "none", "pad": 3})
-    right.set_title("Spanning trees of each graph", loc="left", fontsize=12)
+    _panel_title(right, "B", "Spanning trees of each graph")
     right.set_xlabel("Exact count (log scale)")
     return _save(
         figure,
         "fig_families.png",
-        "Two panels. Left: wireframes and aligned counts compare the cuboctahedron with the carrier's "
+        "Two panels. Panel A: wireframes and aligned counts compare the cuboctahedron with the "
+        "carrier's "
         f"icosahedron: degree {cubo_degree} against {ico_degree}, edges {cubo_edges} against "
         f"{ico_edges}, triangles {cubo_triangles} against {ico_triangles}, and squares "
         f"{cubo_squares} against zero. The tetravolumes are {cubo_volume} and approximately "
-        f"{ico_volume:.5g}, each in tetrahedral units at its own edge length. Right: the "
+        f"{ico_volume:.5g}, each in tetrahedral units at its own edge length. Panel B: the "
         f"spanning-tree counts are {ico_trees} for the carrier and {cubo_trees} for the "
         f"cuboctahedron, which is {cubo_root} squared, on a logarithmic axis. Their ratio "
         f"from carrier to cuboctahedron is {tree_ratio}.",
@@ -2672,7 +2764,7 @@ def sandwich_figure() -> Path:
     left.text(
         bayesian,
         0.36,
-        f"Record-change KL\n{signed(bayesian)}",
+        f"Bayesian surprise\n{signed(bayesian)}",
         ha="center",
         va="top",
         fontsize=10.5,
@@ -2694,7 +2786,7 @@ def sandwich_figure() -> Path:
     left.spines["left"].set_visible(False)
     left.grid(False)
     left.set_xlabel("Information (nats)")
-    left.set_title("Bounds on record-change surprise", loc="left")
+    _panel_title(left, "A", "Bounds on record-change surprise")
 
     entries = (
         ("normalised\nrecord surprisal", surprisal, GREEN),
@@ -2721,13 +2813,14 @@ def sandwich_figure() -> Path:
     right.set_ylim(len(entries) - 0.45, -0.5)
     right.grid(False, axis="y")
     right.set_xlabel("Value in the carrier model")
-    right.set_title("Three quantities at fixed records", loc="left")
+    _panel_title(right, "B", "Three quantities at fixed records")
     return _save(
         figure,
         "fig_sandwich.png",
-        "Two panels read from the executed probes. Left: the sandwich interval with "
-        f"its lower bound {lower:.7g} and upper bound {upper:.7g}, and the record-change KL "
-        f"{bayesian:.7g} marked inside it. Right: three values at fixed records on the carrier: "
+        "Two panels read from the executed probes. Panel A: the sandwich interval with "
+        f"its lower bound {lower:.7g} and upper bound {upper:.7g}, and the record-change "
+        f"Bayesian surprise {bayesian:.7g} marked inside it. Panel B: three values at fixed "
+        "records on the carrier: "
         f"minimum interface energy {interface:.7g}, unnormalised record potential "
         f"{raw_potential:.7g}, and normalised record surprisal {surprisal:.7g}.",
     )
@@ -2766,7 +2859,7 @@ def schedule_figure() -> Path:
     axis.grid(False, axis="x")
     axis.set_xlabel("Affine iteration step")
     axis.set_ylabel("Absolute contrast difference\n(log scale)")
-    axis.set_title("Full and half-damped schedules share a fixed point", loc="left")
+    _panel_title(axis, None, "Full and half-damped schedules share a fixed point")
     return _save(
         figure,
         "fig_schedule.png",
@@ -2860,7 +2953,7 @@ def shell_gauge_figure() -> Path:
     left.set_yticks(range(-window, window + 1, 2))
     left.set_xlabel("$u_1$")
     left.set_ylabel("$u_2$")
-    left.set_title("A  Shells and KL contours in the $u_3=0$ slice", loc="left")
+    _panel_title(left, "A", "Shells and KL contours in the $u_3=0$ slice")
     left.grid(False)
     left.legend(loc="upper center", bbox_to_anchor=(0.5, -0.14), ncol=2, fontsize=10,
                 handlelength=1.65, columnspacing=1.0)
@@ -2910,7 +3003,7 @@ def shell_gauge_figure() -> Path:
     right.set_xlim(0.45, shell_range[-1] + 0.60)
     right.set_xlabel("Coordination shell $k$")
     right.set_ylabel("Gaussian KL (nats)")
-    right.set_title("B  Divergence at each coordination shell", loc="left")
+    _panel_title(right, "B", "Divergence at each coordination shell")
     right.legend(loc="upper left", fontsize=10, ncol=2, handlelength=1.5, columnspacing=0.8,
                  handletextpad=0.5, borderaxespad=0.3)
     right.grid(False, axis="x")
@@ -2976,9 +3069,9 @@ def extended_claims_figure() -> Path:
     )
     repair_axis.set(
         xlim=(0, stationary_at + 0.75 * mean_wait), ylim=(0, 1),
-        xlabel="Native attempts", ylabel="Probability",
+        xlabel="Native repair attempts", ylabel="Probability",
     )
-    repair_axis.set_title("A  Repair from a doubled load", loc="left", fontweight="bold")
+    _panel_title(repair_axis, "A", "Repair from a doubled load")
     repair_axis.set_yticks((0, 0.25, 0.5, 0.75, 1))
     repair_axis.grid(False, axis="x")
     repair_axis.legend(loc="upper center", bbox_to_anchor=(0.5, -0.24), ncol=4, fontsize=10,
@@ -3003,32 +3096,33 @@ def extended_claims_figure() -> Path:
             colour, marker, suffix = VERMILLION, "D", "  best greedy"
         records_axis.scatter(value / 1e6, y, s=65, marker=marker, color=colour, zorder=3)
         records_axis.annotate(
-            f"{value:,}{suffix}", (value / 1e6, y), xytext=(8, 0),
+            f"{_count_text(value)}{suffix}", (value / 1e6, y), xytext=(8, 0),
             textcoords="offset points", va="center", fontsize=10, color=INK,
         )
     records_axis.invert_yaxis()
     records_axis.set(xlabel="Grounded determinant (millions)", ylabel="Distances · record sets")
-    records_axis.set_title("B  Which records reduce volume most?", loc="left", fontweight="bold")
+    _panel_title(records_axis, "B", "Which records reduce volume most?")
     records_axis.grid(False, axis="y")
 
     dual_census = planar_duality.planar_duality_census()
     for y, key in enumerate(("carrier", "ivm")):
         row = dual_census[key]
         (primal,), (dual,) = row["primal_resistances"], row["dual_resistances"]
-        for start, width, colour in ((0, primal, BLUE), (primal, dual, VERMILLION)):
+        # Primal and dual keep the colours of the other primal-dual figures.
+        for start, width, colour, ink in ((0, primal, BLUE, "white"), (primal, dual, ORANGE, INK)):
             dual_axis.barh(y, float(width), left=float(start), height=0.49, color=colour, zorder=2)
             dual_axis.text(
                 float(start + width / 2), y, str(width), va="center", ha="center",
-                color="white", fontsize=13, fontweight="bold", zorder=3,
+                color=ink, fontsize=13, fontweight="bold", zorder=3,
             )
     dual_axis.set_yticks((0, 1), labels=("Icosahedron and\ndodecahedron", "FCC shell and\nVoronoi cell"))
     dual_axis.set(xlim=(0, 1.02), ylim=(1.6, -0.6), xlabel="Variance across an edge")
     dual_axis.set_xticks((0, 0.25, 0.5, 0.75, 1))
-    dual_axis.set_title("C  Primal and dual edge variances", loc="left", fontweight="bold")
+    _panel_title(dual_axis, "C", "Primal and dual edge variances")
     dual_axis.grid(False, axis="y")
     dual_axis.legend(
         handles=[plt.Rectangle((0, 0), 1, 1, color=colour, label=label)
-                 for colour, label in ((BLUE, "Primal"), (VERMILLION, "Dual"))],
+                 for colour, label in ((BLUE, "Primal"), (ORANGE, "Dual"))],
         loc="upper center", bbox_to_anchor=(0.5, -0.24), ncol=2, fontsize=10,
     )
 
@@ -3056,7 +3150,7 @@ def extended_claims_figure() -> Path:
     shell_axis.set(xlim=(0, max(full) + 0.13), ylim=(len(classes) - 0.52, -0.48),
                    xlabel="Unit-precision contrast variance", ylabel="Steps · chord² (pairs)")
     shell_axis.grid(False, axis="y")
-    shell_axis.set_title("D  Cuboctahedral pair contrasts", loc="left", fontweight="bold")
+    _panel_title(shell_axis, "D", "Cuboctahedral pair contrasts")
     shell_axis.legend(loc="upper center", bbox_to_anchor=(0.5, -0.24), ncol=2, fontsize=10)
 
     pair_details = ", ".join(
@@ -3070,7 +3164,8 @@ def extended_claims_figure() -> Path:
     )
     return _save(
         figure, "fig_extensions.png",
-        f"Panel A shows distance probabilities over {steps[-1]} native attempts from a doubled "
+        f"Panel A shows distance probabilities over {steps[-1]} native repair attempts from a "
+        "doubled "
         "load, with the stationary distribution shown as a separate bar. First binary entry "
         "always occurs at distance one. The stationary law places positive mass on all three "
         f"binary distances, with masses {_enumerated(repair['stationary_class_masses'][1:])}. "
@@ -3110,7 +3205,7 @@ def three_way_figure() -> Path:
                            labels=("0", "2.5%", "5%", "7.5%", "10%"))
     repair_axis.set(xlim=(0, 0.107), ylim=(len(repair_rows) - 0.5, -0.5),
                     xlabel="Chance of adjacency in one attempt")
-    repair_axis.set_title("A  Repair from distance two", loc="left", fontweight="bold")
+    _panel_title(repair_axis, "A", "Repair from distance two")
     repair_axis.grid(False, axis="y")
 
     duality = weighted_duality.weighted_planar_duality_census()
@@ -3137,7 +3232,7 @@ def three_way_figure() -> Path:
     dual_axis.set_yticks(dual_positions, labels=[row[0] for row in dual_rows])
     dual_axis.set_xticks((0, 0.5, 1, 1.5))
     dual_axis.set(xlim=(0, 1.65), ylim=(3.85, -0.5), xlabel="Normalised variance at the changed seam")
-    dual_axis.set_title("B  Weighted primal–dual balance", loc="left", fontweight="bold")
+    _panel_title(dual_axis, "B", "Weighted primal–dual balance")
     dual_axis.grid(False, axis="y")
     dual_axis.legend(
         handles=[plt.Rectangle((0, 0), 1, 1, color=colour, label=label)
@@ -3161,7 +3256,7 @@ def three_way_figure() -> Path:
     mode_axis.set_yticks((0, 0.05, 0.10, 0.15))
     mode_axis.set(xlim=(-0.55, 1.55), ylim=(0, 0.194),
                   ylabel="Variance of a unit coefficient")
-    mode_axis.set_title("C  Gaussian quadratic modes", loc="left", fontweight="bold")
+    _panel_title(mode_axis, "C", "Gaussian quadratic modes")
     mode_axis.grid(False, axis="x")
     mode_axis.legend(loc="upper center", bbox_to_anchor=(0.5, -0.13), ncol=2)
 
@@ -3185,7 +3280,7 @@ def three_way_figure() -> Path:
     plane_axis.set_yticks(range(len(shells)), labels=shells)
     plane_axis.set_xticks((0, 5, 10, 15))
     plane_axis.set(xlim=(0, 22), ylim=(1.55, -0.55), xlabel="Vertex-spanned central planes")
-    plane_axis.set_title("D  Do central planes screen?", loc="left", fontweight="bold")
+    _panel_title(plane_axis, "D", "Do central planes screen?")
     plane_axis.grid(False, axis="y")
 
     repair_details = " and ".join(
@@ -3247,7 +3342,7 @@ def repair_transfer_figure() -> Path:
     cube_axis.set(xlim=(0.7, len(distances) + 0.3),
                   ylim=(float(min(variance)) - 0.04, float(max(variance)) + 0.06),
                   xlabel="Graph distance", ylabel="Gaussian contrast variance")
-    cube_axis.set_title("A  Distance fixes contrast on the 4-cube", loc="left", fontweight="bold")
+    _panel_title(cube_axis, "A", "Distance fixes contrast on the 4-cube")
 
     fcc = contrast_quotients.periodic_fcc_contrast_census()
     witness_rates = tuple(Fraction(row[-1]) for row in fcc["witnesses"])
@@ -3287,7 +3382,7 @@ def repair_transfer_figure() -> Path:
     )
     family_axis.set(xlim=(-0.3, len(family) - 0.7), ylim=(0.06, 0.20),
                     ylabel="Probability of larger-side pair")
-    family_axis.set_title("C  Previous contrast changes the next step", loc="left", fontweight="bold")
+    _panel_title(family_axis, "C", "Previous contrast changes the next step")
     family_axis.legend(loc="upper right", frameon=False, fontsize=10.5)
 
     lag = root_shells.root_shell_lag_census()
@@ -3300,7 +3395,7 @@ def repair_transfer_figure() -> Path:
     lag_axis.set_yticks((0, 1), ("Uniform seams", "One weighted seam"))
     lag_axis.set(xlim=(0, 1.37 * float(max(defects))), ylim=(1.5, -0.5),
                  xlabel=r"Lag-two covariance excess along the chord, $M_2-M_1^2$")
-    lag_axis.set_title("D  A weighted seam breaks closure", loc="left", fontweight="bold")
+    _panel_title(lag_axis, "D", "A weighted seam breaks closure")
 
     for axis in axes.ravel():
         axis.tick_params(axis="both", labelsize=11.5)
@@ -3354,7 +3449,7 @@ def centroid_memory_figure() -> Path:
                  ylabel="Lag covariance / variance")
     lag_axis.set_xticks((0, 15, 30, 45, 60))
     lag_axis.set_yticks((0, 0.25, 0.5, 0.75, 1))
-    lag_axis.set_title("A  Shared repair and Gaussian covariance", loc="left", fontweight="bold")
+    _panel_title(lag_axis, "A", "Shared repair and Gaussian covariance")
     lag_axis.legend(loc="upper right")
 
     histories = (
@@ -3372,7 +3467,7 @@ def centroid_memory_figure() -> Path:
     return_axis.set_xticks(range(len(shells)), labels=shells)
     return_axis.set_yticks((0, 0.01, 0.02), labels=("0", "1%", "2%"))
     return_axis.set(xlim=(-0.55, 1.55), ylim=(0, 0.0255), ylabel="Probability in one attempt")
-    return_axis.set_title("B  Return to the target centroid", loc="left", fontweight="bold")
+    _panel_title(return_axis, "B", "Return to the target centroid")
     return_axis.grid(False, axis="x")
     return_axis.legend(loc="upper center", bbox_to_anchor=(0.5, -0.16), ncol=2)
 
@@ -3434,7 +3529,7 @@ def geometry_transfer_figure() -> Path:
     torus_axis.axvline(1, color=GREY, linewidth=1.0, linestyle="--", zorder=1)
     torus_axis.set_xticks((-0.5, 0, 0.5, 1, 1.5))
     torus_axis.set(xlim=(-0.62, 1.62), ylim=(2.7, -0.63), xlabel="Normalised diagonal at the selected edge")
-    torus_axis.set_title("A  The torus leaves a remainder", loc="left", fontweight="bold")
+    _panel_title(torus_axis, "A", "The torus leaves a remainder")
     torus_axis.grid(False, axis="y")
     torus_axis.legend(
         handles=[plt.Rectangle((0, 0), 1, 1, color=colour, label=label)
@@ -3460,7 +3555,7 @@ def geometry_transfer_figure() -> Path:
     root_axis.set_yticks((0.5, 0.75, 1, 1.25))
     root_axis.set(xlim=(dimensions[0] - 0.38, dimensions[-1] + 0.38), ylim=(0.5, 1.46),
                   xlabel="Root shell", ylabel="Diagonal / mixed variance")
-    root_axis.set_title("B  Quadratic variance reverses order", loc="left", fontweight="bold")
+    _panel_title(root_axis, "B", "Quadratic variance reverses order")
     root_axis.grid(False, axis="x")
 
     screening = constraint_screening.fcc_sum_constraint_census()
@@ -3486,7 +3581,7 @@ def geometry_transfer_figure() -> Path:
     sum_axis.set_yticks((0, 0.25, 0.5, 0.75, 1), labels=("0", "25%", "50%", "75%", "100%"))
     sum_axis.set(xlim=(0.47, 2.53), ylim=(0, 1.08), xlabel="FCC boundary frequency and size",
                  ylabel="Squared canonical correlation")
-    sum_axis.set_title("C  A noisy global sum couples the sides", loc="left", fontweight="bold")
+    _panel_title(sum_axis, "C", "A noisy global sum couples the sides")
     sum_axis.grid(False, axis="x")
     sum_axis.legend(loc="upper center", bbox_to_anchor=(0.5, -0.22), ncol=2)
 
@@ -3507,7 +3602,7 @@ def geometry_transfer_figure() -> Path:
     record_axis.set_xticks((0, 0.15, 0.30, 0.45, 0.60), labels=("0", "15%", "30%", "45%", "60%"))
     record_axis.set(xlim=(0, 0.64), ylim=(3.85, -0.5), xlabel="Share of boundary sites on the plane",
                     ylabel="Frequency · plane")
-    record_axis.set_title("D  How many sites does the plane record?", loc="left", fontweight="bold")
+    _panel_title(record_axis, "D", "How many sites does the plane record?")
     record_axis.grid(False, axis="y")
 
     torus_details = ". ".join(
@@ -3559,6 +3654,7 @@ def jitterbug_figure() -> Path:
     # A common oblique view separates the vertices from unrelated projected
     # edges across all four landmarks. Every panel uses bar length two.
     rotation = _rotation(math.radians(45), math.radians(35))
+    pose_axes: list[plt.Axes] = []
     for column, (parameter, title, label) in enumerate(landmarks):
         axis = figure.add_subplot(layout[0, column])
         position = float(parameter)
@@ -3583,6 +3679,7 @@ def jitterbug_figure() -> Path:
         axis.set(xlim=(-2.04, 2.04), ylim=(-2.04, 2.04), aspect="equal")
         axis.set_title(f"{title}\n{label}", fontsize=11.5, linespacing=1.3, fontweight="bold")
         axis.set_axis_off()
+        pose_axes.append(axis)
 
     legend_axis = figure.add_subplot(layout[1, :])
     legend_axis.set_axis_off()
@@ -3599,6 +3696,15 @@ def jitterbug_figure() -> Path:
 
     length_axis = figure.add_subplot(layout[2, :2])
     weight_axis = figure.add_subplot(layout[2, 2:])
+    # The row of poses is panel A. Its letter stands above the letters of B and C,
+    # on the first line of the pose titles, wherever the layout moves the axes.
+    pose_axes[0].annotate(
+        "A", xy=(0.0, 1.0),
+        xycoords=matplotlib.transforms.blended_transform_factory(length_axis.transAxes,
+                                                                 pose_axes[0].transAxes),
+        xytext=(0.0, plt.rcParams["axes.titlepad"] + 1.3 * 11.5), textcoords="offset points",
+        ha="left", va="baseline", fontsize=PANEL_TITLE_SIZE, fontweight="bold", color=INK,
+    )
     t_values = np.linspace(0, 1, 121)
     bar_a, bar_b = bars[0]
     diag_a, diag_b = added[0]
@@ -3622,7 +3728,7 @@ def jitterbug_figure() -> Path:
     )
     length_axis.set_xticks((1, float(ico), float(half), 0), labels=("$1$", r"$1/\varphi$", "$1/2$", "$0$"))
     length_axis.set_yticks((0, 0.5, 1, math.sqrt(2)), labels=("$0$", "$0.5$", "$1$", r"$\sqrt{2}$"))
-    length_axis.set_title("Hull geometry", loc="left", fontweight="bold")
+    _panel_title(length_axis, "B", "Hull geometry")
     length_axis.grid(False, axis="x")
 
     # Truncate the visible curve before the pole and show its direction of growth.
@@ -3653,20 +3759,22 @@ def jitterbug_figure() -> Path:
     weight_axis.set_xticks(list(map(float, weight_parameters)),
                           labels=("$1$", r"$1/\varphi$", "$1/2$", "$1/4$"))
     weight_axis.set_yticks((0, 2, 4, 6, 8))
-    weight_axis.set_title("Gaussian inference model", loc="left", fontweight="bold")
+    _panel_title(weight_axis, "C", "Gaussian inference model")
     weight_axis.legend(loc="upper left", fontsize=10)
     weight_axis.grid(False, axis="x")
 
     return _save(
         figure, "fig_jitterbug.png",
-        "Four views share one rotation, projection and scale. The cuboctahedron at t=1, "
+        "Panel A: four views share one rotation, projection and scale. The cuboctahedron at t=1, "
         "regular icosahedral hull at t=1/phi, and post-icosahedral hull at t=1/2 each have "
         "twelve separate joints. At t=0 the joints meet in pairs at six octahedral vertices, "
         f"with two of the original {len(bars)} bars along each apparent octahedral edge. "
-        f"In the regular and post-icosahedral views, {len(added)} dashed orange lines show diagonal "
-        "edges added by the convex hull of the joints. Paler strokes lie behind the nearer ones. "
-        "The short diagonal divided by the fixed bar length falls from square root of two at t=1 "
-        "to one at t=1/phi and then to zero at t=0. With unit conductance on the bars, the "
+        f"In the regular and post-icosahedral views, {len(added)} dashed vermillion lines show "
+        "diagonal edges added by the convex hull of the joints. Paler strokes lie behind the nearer "
+        "ones. Panel B: the short diagonal divided by the fixed bar length falls from square root "
+        "of two at t=1 "
+        "to one at t=1/phi and then to zero at t=0. Panel C: with unit conductance on the bars, "
+        "the "
         "tuned matching conductance gives Gaussian Markov coordinate lag covariances for the "
         "weighted repair. The tuned conductance w equals "
         f"1/t minus t and takes the values {_enumerated(weights)} at t=1, 1/phi, 1/2 and 1/4, "
@@ -3715,7 +3823,7 @@ def _surd_text(value: object) -> str:
 
 def _grouped(number: int) -> str:
     """Group the digits of a long integer in threes with thin spaces."""
-    return f"{number:,}".replace(",", " ")
+    return _count_text(number)
 
 
 def _facing(direction: np.ndarray, up: np.ndarray) -> np.ndarray:
@@ -3897,13 +4005,19 @@ def federation_figure() -> Path:
         heading(0.10 if level == 0 else 3.40, f"{letter}  Level {level}: {row['cells']} cells")
         axis.text(0.5, -0.015, f"{row['cell_links']} links  ·  {faces}", transform=axis.transAxes,
                   ha="center", va="top", fontsize=10.5)
+    # The legend marks draw a face as the spheres do: an orange pentagon carries
+    # a white pentagon mark, and a hexagon is blue.
     level_axes[0].legend(
         handles=[
-            plt.Line2D([], [], marker="p", linestyle="", markersize=13, markerfacecolor="white",
-                       markeredgecolor=INK, label="pentagonal face"),
-            plt.Line2D([], [], marker="h", linestyle="", markersize=13, markerfacecolor=SKY,
-                       markeredgecolor="none", label="hexagonal face"),
+            (plt.Line2D([], [], marker="p", linestyle="", markersize=17, markerfacecolor=ORANGE,
+                        markeredgecolor="none", alpha=0.85),
+             plt.Line2D([], [], marker="p", linestyle="", markersize=8, markerfacecolor="white",
+                        markeredgecolor=INK, markeredgewidth=0.8)),
+            plt.Line2D([], [], marker="h", linestyle="", markersize=16, markerfacecolor=SKY,
+                       markeredgecolor="none", alpha=0.85),
         ],
+        labels=["pentagonal face", "hexagonal face"],
+        handler_map={tuple: matplotlib.legend_handler.HandlerTuple(ndivide=1)},
         loc="upper center", bbox_to_anchor=(0.5, -0.085), ncol=1, fontsize=10.5,
         handletextpad=0.4, borderaxespad=0.0,
     )
@@ -3980,14 +4094,15 @@ def federation_figure() -> Path:
                               va="top", fontsize=10.5, color=INK)
         extent = np.vstack((extent, local))
     interior = [port for port in range(carrier.port_count) if port not in gateways]
+    # Two-digit port numbers need the larger marks to stay inside them.
     blanket_axis.scatter(centre_points[interior, 0] * radius, centre_points[interior, 1] * radius,
-                         s=235, facecolor="white", edgecolor=INK, linewidth=1.1, zorder=4)
+                         s=290, facecolor="white", edgecolor=INK, linewidth=1.1, zorder=4)
     blanket_axis.scatter(centre_points[list(gateways), 0] * radius,
-                         centre_points[list(gateways), 1] * radius, marker="s", s=245,
+                         centre_points[list(gateways), 1] * radius, marker="s", s=265,
                          facecolor=VERMILLION, edgecolor=INK, linewidth=1.0, zorder=4)
     for port in range(carrier.port_count):
         blanket_axis.text(*(centre_points[port, :2] * radius), str(port), ha="center", va="center",
-                          fontsize=10, fontweight="bold",
+                          fontsize=9.7, fontweight="bold",
                           color="white" if port in gateways else INK, zorder=5)
     lowest = float(np.min(centre_points[:, 1])) * radius
     blanket_axis.text(0.0, lowest - 0.36, f"cell {highlight}", ha="center", va="center",
@@ -4045,9 +4160,17 @@ def federation_figure() -> Path:
             spanning = _grouped(pair["cell_graph"])
         else:
             spanning = "equal in float log-determinant"
-        rows.append((f"{level}  (f = {row['frequency']})", str(row["cells"]), str(row["cell_links"]),
-                     f"{face_sizes.get(5, 0)} + {face_sizes.get(6, 0)}", str(row["ports"]),
-                     str(row["seams"]), str(census["faces"]), spanning))
+        rows.append((f"{level}  ($f$ = {row['frequency']})", row["cells"], row["cell_links"],
+                     f"{face_sizes.get(5, 0)} + {face_sizes.get(6, 0)}", row["ports"],
+                     row["seams"], census["faces"], spanning))
+    # A column that reaches five digits groups every entry of four or more digits.
+    for index in (1, 2, 4, 5, 6):
+        grouped = max(values[index] for values in rows) >= 10_000
+        for position, values in enumerate(rows):
+            number = values[index]
+            text = (f"{number:,}".replace(",", "\u2009") if grouped and number >= 1000
+                    else str(number))
+            rows[position] = (*values[:index], text, *values[index + 1:])
     for name, x, align in columns:
         table_axis.text(x, 0.735, name, ha=align, va="bottom", fontsize=10.5, fontweight="bold",
                         color=INK, linespacing=1.15)
@@ -4131,8 +4254,8 @@ def laplacian_roles_figure() -> Path:
     role_axes[1].set_ylabel("Multiplicity")
     role_axes[-1].set_xticklabels([_surd_text(value) for value in eigenvalues])
     role_axes[-1].set_xlabel("Carrier Laplacian eigenvalue λ, one eigenbasis for every role")
-    figure.text(0.006, 0.955, "A  One Laplacian, three one-load roles", fontsize=12,
-                fontweight="bold", color=INK, ha="left", va="bottom")
+    figure.text(role_axes[0].get_position().x0, 0.955, "A  One Laplacian, three one-load roles",
+                fontsize=PANEL_TITLE_SIZE, fontweight="bold", color=INK, ha="left", va="bottom")
 
     # --- panel B: the bare-hopping first read against exchange time ---------
     times = np.linspace(0.0, 4.0, 1601)
@@ -4171,7 +4294,7 @@ def laplacian_roles_figure() -> Path:
     read_axis.set_xticks((0, 1, 2, 3, 4))
     read_axis.set_xlabel("Exchange time t")
     read_axis.set_ylabel("P(no seam reads a pair)")
-    read_axis.set_title("B  Bare-hopping first read", loc="left", fontweight="bold")
+    _panel_title(read_axis, "B", "Bare-hopping first read")
 
     # --- panel C: the scalar law's seam levels and the cage band -------------
     mass_squared = levels[0][1]
@@ -4208,6 +4331,7 @@ def laplacian_roles_figure() -> Path:
     top.tick_params(labelsize=10.5)
     top.set_xlabel("Seam Gram eigenvalue μ", fontsize=10.5, labelpad=3)
     cage_axis.set_title("C  Scalar seam levels and the cage band", loc="left", fontweight="bold",
+                        fontsize=PANEL_TITLE_SIZE, color=INK,
                         pad=36)
 
     spectrum_text = "; ".join(
