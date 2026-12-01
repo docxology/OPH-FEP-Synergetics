@@ -206,7 +206,7 @@ On the carrier with a proper Gaussian record prior, harmonic extension, a separa
 - OPH: A3: the least informative state relative to a reference under observer-visible constraints.
 - FEP: Perception as the descent of variational free energy in the means.
 - Synergetics: A minimal-energy configuration of the coordination framework.
-- Source: Mueller, 'Agreement and Surprise: Local Repair, Dynamics and the Limits of Equilibrium', preprint of 22 October 2026 (PhilPapers MUEAAS-2), Theorem 7 items 2 and 3
+- Source: Mueller, 'Agreement and Surprise: Local Repair, Dynamics and the Limits of Equilibrium', preprint of 22 October 2026 (PhilPapers MUEAAS-2), Theorem 7 items 2 and 3; FEP_Formal fep-001 for the variational bound and its equality at the posterior
 
 Probe values:
 
@@ -241,7 +241,7 @@ On the carrier with a Gaussian record prior, the update residual bounds Bayesian
 - OPH: Repair reduces disagreement; records survive comparison.
 - FEP: The variational bound, its gap, and Bayesian surprise.
 - Synergetics: No counterpart; the geometry supplies no probabilistic reading.
-- Source: Mueller, 'Agreement and Surprise: Local Repair, Dynamics and the Limits of Equilibrium', preprint of 22 October 2026 (PhilPapers MUEAAS-2), Theorem 7 item 5 and Table 7
+- Source: Mueller, 'Agreement and Surprise: Local Repair, Dynamics and the Limits of Equilibrium', preprint of 22 October 2026 (PhilPapers MUEAAS-2), Theorem 7 item 5 and Table 7; FEP_Formal fep-001 for the variational bound and its equality at the posterior
 
 Probe values:
 
@@ -275,7 +275,7 @@ Patch agreement is the global-section condition of a cellular sheaf over the car
 - OPH: Public records are the states that survive every comparison.
 - FEP: Message passing across a blanket; the sheaf Laplacian is the precision-weighted interface energy.
 - Synergetics: Heterogeneous local states agreeing through interface maps.
-- Source: Mueller, 'Agreement and Surprise: Local Repair, Dynamics and the Limits of Equilibrium', preprint of 22 October 2026 (PhilPapers MUEAAS-2), Section 7.2 and Theorem 7 (the cellular sheaf over the carrier complex)
+- Source: Mueller, 'Agreement and Surprise: Local Repair, Dynamics and the Limits of Equilibrium', preprint of 22 October 2026 (PhilPapers MUEAAS-2), Section 7.2 and Theorem 7 (the cellular sheaf over the carrier complex); FEP_Formal fep-086 for the scalar precision-weighted error of one seam
 
 Probe values:
 
@@ -469,7 +469,7 @@ Equal-covariance Gaussian KL is half the squared Mahalanobis distance. At unit c
 - OPH: The native law evaluates a different quantity, the change in quadratic load energy.
 - FEP: The linear-Gaussian KL of a mean shift at fixed covariance.
 - Synergetics: The IVM's squared distance in quadray coordinates.
-- Source: Mueller, 'Agreement and Surprise: Local Repair, Dynamics and the Limits of Equilibrium', preprint of 22 October 2026 (PhilPapers MUEAAS-2), Theorem 7 item 5; QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/manuscript/03_quadray_methods.md
+- Source: Mueller, 'Agreement and Surprise: Local Repair, Dynamics and the Limits of Equilibrium', preprint of 22 October 2026 (PhilPapers MUEAAS-2), Theorem 7 item 5; QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/chapters/03_quadray_methods.md
 
 Probe values:
 
@@ -542,7 +542,7 @@ Minimum interface energy, the negative log of the unnormalised interior integral
 - OPH: Minimum of the quadratic seam disagreement at fixed records.
 - FEP: Variational free energy bounds normalised record surprisal, with equality at the posterior.
 - Synergetics: No counterpart.
-- Source: Mueller, 'Agreement and Surprise: Local Repair, Dynamics and the Limits of Equilibrium', preprint of 22 October 2026 (PhilPapers MUEAAS-2), Section 7.1 and Theorem 7 item 3; review caution 1 on disambiguating 'free energy'
+- Source: Mueller, 'Agreement and Surprise: Local Repair, Dynamics and the Limits of Equilibrium', preprint of 22 October 2026 (PhilPapers MUEAAS-2), Section 7.1 and Theorem 7 item 3; review caution 1 on disambiguating 'free energy'; FEP_Formal fep-001 for the variational bound and its equality at the posterior
 
 Probe values:
 
@@ -600,7 +600,7 @@ A blanket visible in the stationary statistics need not bound the dynamics: with
 - OPH: Seam structure is declared before the law, so compatibility and dynamics are separated by construction.
 - FEP: The zero precision entry gives conditional independence at stationarity. The tested drift can still couple exterior and interior directly.
 - Synergetics: No counterpart.
-- Source: Mueller, 'Agreement and Surprise: Local Repair, Dynamics and the Limits of Equilibrium', preprint of 22 October 2026 (PhilPapers MUEAAS-2), Proposition 11; Da Costa et al., Bayesian Mechanics for Stationary Processes
+- Source: Mueller, 'Agreement and Surprise: Local Repair, Dynamics and the Limits of Equilibrium', preprint of 22 October 2026 (PhilPapers MUEAAS-2), Proposition 11; Da Costa et al., Bayesian Mechanics for Stationary Processes; FEP_Formal fep-141 for the finite discrete-time converse (factorised transitions preserve the blanket) and fep-163 for the constant skew solenoidal term
 
 Probe values:
 
@@ -621,7 +621,7 @@ One stationary density is shared by a family of laws: the diffusion dx = -(Gamma
 - OPH: The Gaussian example motivates checking whether the same reference law can support different native transition kernels.
 - FEP: A stationary law does not fix the law that preserves it; the solenoidal part is a free parameter.
 - Synergetics: No counterpart.
-- Source: Mueller, 'Agreement and Surprise: Local Repair, Dynamics and the Limits of Equilibrium', preprint of 22 October 2026 (PhilPapers MUEAAS-2), Proposition 9; Hwang, Hwang-Ma and Sheu (1993); Lelièvre, Nier and Pavliotis (2013)
+- Source: Mueller, 'Agreement and Surprise: Local Repair, Dynamics and the Limits of Equilibrium', preprint of 22 October 2026 (PhilPapers MUEAAS-2), Proposition 9; Hwang, Hwang-Ma and Sheu (1993); Lelièvre, Nier and Pavliotis (2013); FEP_Formal fep-163 for the constant skew solenoidal term and fep-160 for the finite-state reversible and circulation split
 
 Probe values:
 
@@ -778,7 +778,7 @@ The twelve-around-one shell and the carrier are not the same solid although each
 - OPH: The carrier is the icosahedron; its twenty faces are the faces the repair law uses.
 - FEP: No counterpart.
 - Synergetics: The vector equilibrium is the twelve-around-one cuboctahedron; the icosahedron is a different twelve-vertex solid.
-- Source: OPH evidence/observer_dynamics_20260925/oph-physics-sim (ORIENTED_BASE_FACES, seams, laplacian); QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/manuscript/03_quadray_methods.md
+- Source: OPH evidence/observer_dynamics_20260925/oph-physics-sim (ORIENTED_BASE_FACES, seams, laplacian); QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/chapters/03_quadray_methods.md
 
 Probe values:
 
@@ -806,7 +806,7 @@ The IVM shell index is not a function of the free energy: shell two spans three 
 - OPH: OPH's load shell is a level set of total load, a linear functional, unrelated to the lattice's graph-distance shells.
 - FEP: The free energy of a Gaussian mean is a quadratic form whose level sets cut across the coordination shells.
 - Synergetics: The shells are the 10 k^2 + 2 lattice points on the surface of the frequency-k vector equilibrium, at graph distance k from the centre.
-- Source: QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/manuscript/03_quadray_methods.md
+- Source: QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/chapters/03_quadray_methods.md
 
 Probe values:
 
@@ -879,7 +879,7 @@ For a symmetric payoff A, the replicator field is the Shahshahani gradient of F(
 - OPH: A comparison class, not a realization.
 - FEP: A comparison class, not a process theory.
 - Synergetics: No counterpart.
-- Source: Mueller, 'Agreement and Surprise: Local Repair, Dynamics and the Limits of Equilibrium', preprint of 22 October 2026 (PhilPapers MUEAAS-2), Section 6.3
+- Source: Mueller, 'Agreement and Surprise: Local Repair, Dynamics and the Limits of Equilibrium', preprint of 22 October 2026 (PhilPapers MUEAAS-2), Section 6.3; FEP_Formal fep-106 for the replicator field as a natural gradient
 
 Probe values:
 
@@ -927,7 +927,7 @@ Synergetics' tetravolume accounting extends to the carrier's own solid: the regu
 - OPH: The carrier's polytope: twelve ports, thirty seams, twenty faces.
 - FEP: No counterpart; the FEP assigns no volume to an interface.
 - Synergetics: The tetravolume of the regular icosahedron, measured against the equal-edge tetrahedron.
-- Source: QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/manuscript/03_quadray_methods.md
+- Source: QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/chapters/03_quadray_methods.md
 
 Probe values:
 
@@ -962,7 +962,7 @@ The IVM's Voronoi cell is a rhombic dodecahedron with fourteen vertices, twelve 
 - OPH: The IVM's cuboctahedral arrangement and the carrier's icosahedral arrangement share the kissing number. Their outer contacts differ.
 - FEP: No counterpart.
 - Synergetics: The rhombic dodecahedron's six tetravolumes, derived here from the cell rather than read from the table.
-- Source: QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/manuscript/03_quadray_methods.md
+- Source: QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/chapters/03_quadray_methods.md
 
 Probe values:
 
@@ -999,7 +999,7 @@ Under their stated conventions, the three calculations give distinct kinds of ex
 - OPH: Integer loads; spectral data in the quadratic field Q(sqrt 5).
 - FEP: Real-valued information costs in nats.
 - Synergetics: Tetravolumes of the prime vector: integral on the IVM, algebraic irrational on the icosahedron.
-- Source: OPH evidence/observer_dynamics_20260925/oph-physics-sim (ORIENTED_BASE_FACES, seams, laplacian); QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/manuscript/03_quadray_methods.md; Mueller, 'Agreement and Surprise: Local Repair, Dynamics and the Limits of Equilibrium', preprint of 22 October 2026 (PhilPapers MUEAAS-2), Section 6.2 (mean gap only); arithmetic comparison derived here
+- Source: OPH evidence/observer_dynamics_20260925/oph-physics-sim (ORIENTED_BASE_FACES, seams, laplacian); QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/chapters/03_quadray_methods.md; Mueller, 'Agreement and Surprise: Local Repair, Dynamics and the Limits of Equilibrium', preprint of 22 October 2026 (PhilPapers MUEAAS-2), Section 6.2 (mean gap only); arithmetic comparison derived here
 
 Probe values:
 
@@ -1071,7 +1071,7 @@ The shells of ports around a port are 5, 5 and 1, not the lattice's 12, 42 and 9
 - OPH: Neighbourhood shells of the port adjacency.
 - FEP: The same shells as conditional-independence distance in the precision.
 - Synergetics: IVM shells 10k^2 + 2 around a lattice site.
-- Source: OPH evidence/observer_dynamics_20260925/oph-physics-sim (ORIENTED_BASE_FACES, seams, laplacian); QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/manuscript/03_quadray_methods.md
+- Source: OPH evidence/observer_dynamics_20260925/oph-physics-sim (ORIENTED_BASE_FACES, seams, laplacian); QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/chapters/03_quadray_methods.md
 
 Probe values:
 
@@ -1092,7 +1092,7 @@ The carrier's subgraph census, computed from the derived graph alone, is asserte
 - OPH: The 20 triangles of the derived face set.
 - FEP: A census of the precision's underlying graph; the FEP reading inherits the counts and asserts nothing about them.
 - Synergetics: The icosahedron's twenty faces and the dodecahedron's twelve pentagonal faces.
-- Source: OPH evidence/observer_dynamics_20260925/oph-physics-sim (ORIENTED_BASE_FACES, seams, laplacian); QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/manuscript/03_quadray_methods.md
+- Source: OPH evidence/observer_dynamics_20260925/oph-physics-sim (ORIENTED_BASE_FACES, seams, laplacian); QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/chapters/03_quadray_methods.md
 
 Probe values:
 
@@ -1112,7 +1112,7 @@ OPH's derived chart is the icosahedron's triangulation, so Synergetics' angular-
 - OPH: The derived patch complex: five faces at every port, the very vertex figure the defect accounting measures.
 - FEP: Curvature of the shared complex; the FEP vocabulary adds no reading of a geometric defect, and none is claimed.
 - Synergetics: The icosahedron's five-fold vertex figures, whose angular accounting is the classical one.
-- Source: OPH evidence/observer_dynamics_20260925/oph-physics-sim (ORIENTED_BASE_FACES, seams, laplacian); QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/manuscript/03_quadray_methods.md
+- Source: OPH evidence/observer_dynamics_20260925/oph-physics-sim (ORIENTED_BASE_FACES, seams, laplacian); QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/chapters/03_quadray_methods.md
 
 Probe values:
 
@@ -1132,7 +1132,7 @@ Probe values:
 - OPH: The carrier is the icosahedron, so its count is 5184000.
 - FEP: Nothing: both graphs support the same Gaussian reading, and the count is what distinguishes them.
 - Synergetics: The vector equilibrium is the cuboctahedron, and its count is 576 squared.
-- Source: QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/manuscript/03_quadray_methods.md; OPH evidence/observer_dynamics_20260925/oph-physics-sim (ORIENTED_BASE_FACES, seams, laplacian)
+- Source: QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/chapters/03_quadray_methods.md; OPH evidence/observer_dynamics_20260925/oph-physics-sim (ORIENTED_BASE_FACES, seams, laplacian)
 
 Probe values:
 
@@ -1154,7 +1154,7 @@ The twelve-around-one cell and the cuboctahedron are duals edge for edge: 14 ver
 - OPH: No counterpart: the cell is the IVM's, built from the cuboctahedral neighbours; the carrier is the icosahedron, whose twelve sites would bound a different cell.
 - FEP: The cell's volume is not a free-energy quantity; the dual pair is geometry.
 - Synergetics: The rhombic dodecahedron's six and the cuboctahedron's twenty tetravolumes.
-- Source: QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/manuscript/03_quadray_methods.md; OPH evidence/observer_dynamics_20260925/oph-physics-sim (ORIENTED_BASE_FACES, seams, laplacian)
+- Source: QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/chapters/03_quadray_methods.md; OPH evidence/observer_dynamics_20260925/oph-physics-sim (ORIENTED_BASE_FACES, seams, laplacian)
 
 Probe values:
 
@@ -1180,7 +1180,7 @@ Conjugation of sqrt 5 (fixing sqrt 2) fixes the counting invariants and moves th
 - OPH: A count over the carrier, which is an integer and therefore conjugation-invariant.
 - FEP: A determinant over the same matrix, likewise rational.
 - Synergetics: Tetravolumes in sqrt 2 Q(sqrt 5), whose squares lie in Q(sqrt 5); the volume moves under the conjugation, which fixes sqrt 2.
-- Source: OPH evidence/observer_dynamics_20260925/oph-physics-sim (ORIENTED_BASE_FACES, seams, laplacian); QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/manuscript/03_quadray_methods.md; conjugation and norm derived here
+- Source: OPH evidence/observer_dynamics_20260925/oph-physics-sim (ORIENTED_BASE_FACES, seams, laplacian); QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/chapters/03_quadray_methods.md; conjugation and norm derived here
 
 Probe values:
 
@@ -1382,7 +1382,7 @@ With corresponding edge orientations and unit precision, the primal and dual int
 - OPH: The oriented carrier faces induce a dodecahedral dual with one matched edge per seam.
 - FEP: Gradient covariances are orthogonal projectors onto complementary subspaces in the common edge space.
 - Synergetics: The same identity holds for the cuboctahedral shell and its rhombic dodecahedral dual.
-- Source: OPH evidence/observer_dynamics_20260925/oph-physics-sim (ORIENTED_BASE_FACES, seams, laplacian); QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/manuscript/03_quadray_methods.md; Furrer, Hungerbühler and Jantschgi (2020) for dual resistance; exact full matrices derived here
+- Source: OPH evidence/observer_dynamics_20260925/oph-physics-sim (ORIENTED_BASE_FACES, seams, laplacian); QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/chapters/03_quadray_methods.md; Furrer, Hungerbühler and Jantschgi (2020) for dual resistance; exact full matrices derived here
 
 Probe values:
 
@@ -1400,7 +1400,7 @@ On the edge-length-two FCC first shell, squared chords equal 32 times the first 
 - OPH: The carrier supplies a comparison at the same edge scale, with factor 40.
 - FEP: The first nonzero covariance modes give an exact squared-distance embedding of the cuboctahedral chords.
 - Synergetics: The first coordination shell has an explicit integer quadray realisation.
-- Source: QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/manuscript/03_quadray_methods.md; Klein and Randić (1993) for effective resistance; exact projector and chord comparison derived here
+- Source: QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/chapters/03_quadray_methods.md; Klein and Randić (1993) for effective resistance; exact projector and chord comparison derived here
 
 Probe values:
 
@@ -1419,7 +1419,7 @@ On the FCC first shell, pairs two graph steps apart have squared chords 8 or 12 
 - OPH: The icosahedral carrier gives one resistance per distance class.
 - FEP: The Gaussian contrast variance separates two pair types at the same number of graph steps.
 - Synergetics: The geometry of the cuboctahedron distinguishes the two types.
-- Source: QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/manuscript/03_quadray_methods.md; all-pairs resistance comparison derived here
+- Source: QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/chapters/03_quadray_methods.md; all-pairs resistance comparison derived here
 
 Probe values:
 
@@ -1436,7 +1436,7 @@ The intrinsic Gaussian contrast variance of the loaded pair is a strongly lumpab
 - OPH: Fair binary repair is run with a uniform edge and a fair coin.
 - FEP: Unit intrinsic contrast variance gives a Markov record with an exact stationary measure.
 - Synergetics: The same local rule on the first IVM shell has four geometric pair classes.
-- Source: OPH evidence/observer_dynamics_20260925/oph-physics-sim (ORIENTED_BASE_FACES, seams, laplacian); QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/manuscript/03_quadray_methods.md; Kemeny and Snell (1976) for strong lumpability; native enumeration and hop comparison derived here
+- Source: OPH evidence/observer_dynamics_20260925/oph-physics-sim (ORIENTED_BASE_FACES, seams, laplacian); QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/chapters/03_quadray_methods.md; Kemeny and Snell (1976) for strong lumpability; native enumeration and hop comparison derived here
 
 Probe values:
 
@@ -1455,7 +1455,7 @@ Graph distance is a Markov record for fair binary repair on the OPH carrier. On 
 - OPH: The native one-attempt moves follow the same fair edge protocol on both graphs.
 - FEP: The two distinguishable contrast variances repair the failed distance-only reduction.
 - Synergetics: Two kinds of cuboctahedral pairs are two steps apart and have different common-neighbour counts.
-- Source: OPH evidence/observer_dynamics_20260925/oph-physics-sim (ORIENTED_BASE_FACES, seams, laplacian); QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/manuscript/03_quadray_methods.md; exact hop and variance enumeration derived here
+- Source: OPH evidence/observer_dynamics_20260925/oph-physics-sim (ORIENTED_BASE_FACES, seams, laplacian); QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/chapters/03_quadray_methods.md; exact hop and variance enumeration derived here
 
 Probe values:
 
@@ -1477,7 +1477,7 @@ For both matched spherical graph pairs, the conductance-normalised intrinsic edg
 - OPH: Opposite boundary incidences give signed edge coordinates for the carrier and its face dual.
 - FEP: Weighting edge differences by the square root of conductance makes their Gaussian covariance an orthogonal projector.
 - Synergetics: The first FCC shell and the rhombic dodecahedral Voronoi cell form the second matched graph pair.
-- Source: OPH evidence/observer_dynamics_20260925/oph-physics-sim (ORIENTED_BASE_FACES, seams, laplacian); QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/manuscript/03_quadray_methods.md; Furrer, Hungerbühler and Jantschgi (2020), weighted diagonal identity; full projector criterion and checks derived here
+- Source: OPH evidence/observer_dynamics_20260925/oph-physics-sim (ORIENTED_BASE_FACES, seams, laplacian); QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/chapters/03_quadray_methods.md; Furrer, Hungerbühler and Jantschgi (2020), weighted diagonal identity; full projector criterion and checks derived here
 
 Probe values:
 
@@ -1493,7 +1493,7 @@ Copying a nonuniform positive conductance pattern to the dual destroys Gaussian 
 - OPH: A single carrier seam has increased conductance in the test.
 - FEP: Copying that conductance onto its dual edge makes the sum of normalized diagonal variances exceed one.
 - Synergetics: The same obstruction occurs for the cuboctahedral shell and its Voronoi dual.
-- Source: OPH evidence/observer_dynamics_20260925/oph-physics-sim (ORIENTED_BASE_FACES, seams, laplacian); QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/manuscript/03_quadray_methods.md; nonuniform weight obstruction and exact witnesses derived here
+- Source: OPH evidence/observer_dynamics_20260925/oph-physics-sim (ORIENTED_BASE_FACES, seams, laplacian); QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/chapters/03_quadray_methods.md; nonuniform weight obstruction and exact witnesses derived here
 
 Probe values:
 
@@ -1511,7 +1511,7 @@ Evaluating trace-free quadratic forms at unit vertex directions identifies their
 - OPH: The antipodal pairs of the native icosahedral carrier define the even port fields.
 - FEP: The Laplacian quadratic pulls back to the Gaussian precision of the trace-free coefficients.
 - Synergetics: Quadratic evaluations at the unit directions of the first IVM shell provide the comparison.
-- Source: OPH evidence/observer_dynamics_20260925/oph-physics-sim (ORIENTED_BASE_FACES, seams, laplacian); QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/manuscript/03_quadray_methods.md; Delsarte, Goethals and Seidel (1977) for spherical designs; exact frames and precisions derived here
+- Source: OPH evidence/observer_dynamics_20260925/oph-physics-sim (ORIENTED_BASE_FACES, seams, laplacian); QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/chapters/03_quadray_methods.md; Delsarte, Goethals and Seidel (1977) for spherical designs; exact frames and precisions derived here
 
 Probe values:
 
@@ -1532,7 +1532,7 @@ The carrier and FCC shell both have isotropic linear evaluation frames. Quadrati
 - OPH: The carrier retains equal variance across all normalized trace-free forms.
 - FEP: An isotropic linear frame does not fix rotational invariance for the covariance of quadratic coefficients.
 - Synergetics: The fourth moments of the cuboctahedral directions distinguish Frobenius-unit forms related by a rotation.
-- Source: OPH evidence/observer_dynamics_20260925/oph-physics-sim (ORIENTED_BASE_FACES, seams, laplacian); QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/manuscript/03_quadray_methods.md; exact quadratic covariance comparison derived here
+- Source: OPH evidence/observer_dynamics_20260925/oph-physics-sim (ORIENTED_BASE_FACES, seams, laplacian); QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/chapters/03_quadray_methods.md; exact quadratic covariance comparison derived here
 
 Probe values:
 
@@ -1551,7 +1551,7 @@ No plane through the centre of the OPH carrier screens its strict halves in the 
 - OPH: The carrier's seam dependencies cross every vertex-spanned equator even when its ports are clamped.
 - FEP: A plane screens exactly when the conditional precision has no cross-block entries. An exact determinant ratio measures residual dependence.
 - Synergetics: Both coordinate and body-diagonal equators of the FCC first shell remove all cross-plane seams.
-- Source: OPH evidence/observer_dynamics_20260925/oph-physics-sim (ORIENTED_BASE_FACES, seams, laplacian); QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/manuscript/03_quadray_methods.md; Dempster (1972) for Gaussian precision zeros; plane and determinant censuses derived here
+- Source: OPH evidence/observer_dynamics_20260925/oph-physics-sim (ORIENTED_BASE_FACES, seams, laplacian); QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/chapters/03_quadray_methods.md; Dempster (1972) for Gaussian precision zeros; plane and determinant censuses derived here
 
 Probe values:
 
@@ -1572,7 +1572,7 @@ On both twelve-vertex shells, the stationary binary repair centroid has the same
 - OPH: The native transition counts give exact conditional mean retention and three-time event probabilities.
 - FEP: The matching linear Gaussian process reproduces equilibrium second-order statistics while missing memory in the observed process.
 - Synergetics: The geometric coordinate fields supply the slow modes on the carrier and the FCC shell. Opposite loaded pairs collapse to the same centroid.
-- Source: OPH evidence/observer_dynamics_20260925/oph-physics-sim (ORIENTED_BASE_FACES, seams, laplacian); QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/manuscript/03_quadray_methods.md; Uhlenbeck and Ornstein (1930) for the Gaussian process; exact centroid comparison derived here
+- Source: OPH evidence/observer_dynamics_20260925/oph-physics-sim (ORIENTED_BASE_FACES, seams, laplacian); QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/chapters/03_quadray_methods.md; Uhlenbeck and Ornstein (1930) for the Gaussian process; exact centroid comparison derived here
 
 Probe values:
 
@@ -1616,7 +1616,7 @@ In the family K_(m,m+1) for m at least two, small-part pairs and cross-part pair
 - OPH: Replaying the fair seam operation gives different escape rates from a merged observation.
 - FEP: Equal effective resistance can merge states whose reduced dynamics has memory.
 - Synergetics: The explicit two-part incidence geometry gives a family outside the nearest-neighbour shells.
-- Source: OPH evidence/observer_dynamics_20260925/oph-physics-sim (ORIENTED_BASE_FACES, seams, laplacian); QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/manuscript/03_quadray_methods.md for the baseline shell comparison; bipartite proof and exact checks derived here
+- Source: OPH evidence/observer_dynamics_20260925/oph-physics-sim (ORIENTED_BASE_FACES, seams, laplacian); QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/chapters/03_quadray_methods.md for the baseline shell comparison; bipartite proof and exact checks derived here
 
 Probe values:
 
@@ -1631,7 +1631,7 @@ On the periodic FCC graph modulo four, equal contrast variance, graph distance, 
 - OPH: Fair binary repair distinguishes the two layouts by its rate into a specified class.
 - FEP: The enlarged variance and distance record fails to give a Markov quotient.
 - Synergetics: The nearest-neighbour steps act on the even-parity periodic FCC lattice.
-- Source: OPH evidence/observer_dynamics_20260925/oph-physics-sim (ORIENTED_BASE_FACES, seams, laplacian); QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/manuscript/03_quadray_methods.md; periodic Fourier and move witnesses derived here
+- Source: OPH evidence/observer_dynamics_20260925/oph-physics-sim (ORIENTED_BASE_FACES, seams, laplacian); QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/chapters/03_quadray_methods.md; periodic Fourier and move witnesses derived here
 
 Probe values:
 
@@ -1754,7 +1754,7 @@ On nearest-neighbour D_d root shells for d at least three, the quadratic observa
 - OPH: The scalar seam Laplacian is applied to antipodally even vertex fields.
 - FEP: The pulled-back Gaussian precisions distinguish trace-free diagonal from off-diagonal coefficients.
 - Synergetics: The D3 cuboctahedral IVM shell starts the family, and the 24-cell is the unique isotropic case within it.
-- Source: OPH evidence/observer_dynamics_20260925/oph-physics-sim (ORIENTED_BASE_FACES, seams, laplacian); QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/manuscript/03_quadray_methods.md; Cohn et al. (2007) for the 24-cell; exact shell formulas derived here
+- Source: OPH evidence/observer_dynamics_20260925/oph-physics-sim (ORIENTED_BASE_FACES, seams, laplacian); QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/chapters/03_quadray_methods.md; Cohn et al. (2007) for the 24-cell; exact shell formulas derived here
 
 Probe values:
 
@@ -1771,7 +1771,7 @@ Coordinate and signed body-diagonal central planes separate the strict sides of 
 - OPH: Clamping the sites on a plane fixes a seam-supported interface record.
 - FEP: No cross block remains in the grounded scalar precision.
 - Synergetics: Even lattice parity rules out a seam crossing without touching one of these planes at every shell frequency.
-- Source: OPH evidence/observer_dynamics_20260925/oph-physics-sim (ORIENTED_BASE_FACES, seams, laplacian); QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/manuscript/03_quadray_methods.md; parity and plane-count argument derived here
+- Source: OPH evidence/observer_dynamics_20260925/oph-physics-sim (ORIENTED_BASE_FACES, seams, laplacian); QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/chapters/03_quadray_methods.md; parity and plane-count argument derived here
 
 Probe values:
 
@@ -1788,7 +1788,7 @@ Under a global zero-sum condition, a geometric seam separator still leaves a ran
 - OPH: The observed separator still isolates seams, while the separate total-field record constrains both interiors.
 - FEP: Linear Gaussian conditioning creates a cross block even when the grounded precision is block diagonal.
 - Synergetics: Frequency-one and frequency-two FCC boundaries supply exact coordinate and body-diagonal witnesses.
-- Source: OPH evidence/observer_dynamics_20260925/oph-physics-sim (ORIENTED_BASE_FACES, seams, laplacian); QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/manuscript/03_quadray_methods.md; Bolin and Wallin (2021) for Gaussian linear constraints; rank-one and FCC witnesses derived here
+- Source: OPH evidence/observer_dynamics_20260925/oph-physics-sim (ORIENTED_BASE_FACES, seams, laplacian); QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/chapters/03_quadray_methods.md; Bolin and Wallin (2021) for Gaussian linear constraints; rank-one and FCC witnesses derived here
 
 Probe values:
 

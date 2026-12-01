@@ -13,10 +13,13 @@ pentagonal faces -- which is the same dozen as the twelve IVM neighbours around
 one site.  The count coincidence is real; the frequency-one polyhedra are not
 the same solid as the cuboctahedral shell.
 
-Provenance: the icosahedron counts and the twelve-around-one correspondence
-follow ``docxology/QuadMath`` (Apache-2.0) and OPH's carrier at
-``Lean/Screen/PortFrameGram.lean``; the dual counts follow the standard
-geodesic/Goldberg duality and are recorded as declared, executable identities.
+Provenance: the IVM shell count ``10 k^2 + 2`` and the twelve-around-one
+shell follow ``docxology/QuadMath`` (Apache-2.0),
+``src/quadmath/lattice/omni_numbering.py``; QuadMath has no icosahedral
+material, so the icosahedron's twelve vertices follow OPH's carrier at
+``Lean/Screen/PortFrameGram.lean``, and the geodesic and Goldberg counts follow
+the standard subdivision and its duality.  All are recorded as declared,
+executable identities.
 """
 
 from __future__ import annotations

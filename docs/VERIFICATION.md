@@ -98,7 +98,7 @@ checks pushes made from that clone. Managed Dependabot operates on GitHub.
 .venv/bin/python -m pytest tests/ -q --cov --cov-report=term-missing
 ```
 
-486 tests. The suite runs offline from a fresh process and exercises the actual
+487 tests. The suite runs offline from a fresh process and exercises the actual
 scientific code paths.
 
 | file | what it pins down |

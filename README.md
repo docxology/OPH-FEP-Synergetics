@@ -300,7 +300,7 @@ scripts/make_figures.py              renders the 32 figures, standalone vector p
 scripts/build.py                     runs the four manuscript steps, ending in the render contract
 scripts/z_generate_manuscript_variables.py   resolves every token into output/manuscript/
 src/oph_fep_synergetics/             the package
-tests/                               the suite (486 tests)
+tests/                               the suite (487 tests)
 ```
 
 ## Tests and local CI
@@ -321,7 +321,7 @@ checks. During development you can run the suite directly.
 .venv/bin/python -m pytest tests/ -q --cov --cov-report=term-missing
 ```
 
-486 tests. The suite checks exact values rather than
+487 tests. The suite checks exact values rather than
 smoke behaviour: the 78-state shell and all 4680 transitions, the exact
 rational contrast, the closed-form Routh column, the Lyapunov determinant
 `115/27`, the mediator threshold at `epsilon = 1/3`, the IVM round-trip over
