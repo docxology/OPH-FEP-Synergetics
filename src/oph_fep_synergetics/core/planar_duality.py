@@ -15,7 +15,7 @@ import numpy as np
 
 from ..geometry.exact import convex_facets, ivm_solid_vertices
 from ..geometry.lattice import cuboctahedron_edges
-from .carrier import OPH_ORIENTED_BASE_FACES, icosahedral_carrier
+from .carrier import OPH_ORIENTED_FACES, icosahedral_carrier
 from .invariants import spanning_tree_number_of_adjacency
 from .network import _grounded_inverse
 
@@ -100,7 +100,7 @@ def _paired_covariances(
 def carrier_planar_duality() -> PlanarDuality:
     """Pair the carrier seams with the regular dodecahedral face graph."""
     carrier = icosahedral_carrier()
-    return _paired_covariances(carrier.port_count, carrier.edges, OPH_ORIENTED_BASE_FACES)
+    return _paired_covariances(carrier.port_count, carrier.edges, OPH_ORIENTED_FACES)
 
 
 @cache

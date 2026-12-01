@@ -12,7 +12,7 @@ Two further results belong to the same object:
 * the Laplacian's eigenspaces of dimensions ``3``, ``5`` and ``3`` are
   irreducible under the group, so the spectrum is an irreducible-group
   invariant rather than a numerical accident;
-* the native repair law is equivariant with respect to the whole group: the
+* the native seam event is equivariant with respect to the whole group: the
   multiset of descent outcomes out of a configuration is unchanged by every
   relabelling, so the census is a group invariant of the carrier.
 """
@@ -23,7 +23,7 @@ from itertools import product
 
 import numpy as np
 
-from .carrier import IcosahedralCarrier, OPH_ORIENTED_BASE_FACES, icosahedral_carrier
+from .carrier import IcosahedralCarrier, OPH_ORIENTED_FACES, icosahedral_carrier
 from .repair import classify_native_outcome
 
 __all__ = [
@@ -140,13 +140,13 @@ def rotation_subgroup(carrier: IcosahedralCarrier | None = None) -> tuple[tuple[
     oriented face set to itself or mirrors every face.
     """
     carrier = carrier or icosahedral_carrier()
-    oriented = _orientation(OPH_ORIENTED_BASE_FACES)
+    oriented = _orientation(OPH_ORIENTED_FACES)
     rotations: list[tuple[int, ...]] = []
     for permutation in carrier_automorphisms(carrier):
         image = _orientation(
             tuple(
                 (permutation[face[0]], permutation[face[1]], permutation[face[2]])
-                for face in OPH_ORIENTED_BASE_FACES
+                for face in OPH_ORIENTED_FACES
             )
         )
         if image == oriented:
@@ -158,14 +158,14 @@ def reflection_subgroup(carrier: IcosahedralCarrier | None = None) -> tuple[tupl
     """Return the orientation-reversing automorphisms, the mirror half of the group."""
     carrier = carrier or icosahedral_carrier()
     mirrored = _orientation(
-        tuple((face[0], face[2], face[1]) for face in OPH_ORIENTED_BASE_FACES)
+        tuple((face[0], face[2], face[1]) for face in OPH_ORIENTED_FACES)
     )
     reflections: list[tuple[int, ...]] = []
     for permutation in carrier_automorphisms(carrier):
         image = _orientation(
             tuple(
                 (permutation[face[0]], permutation[face[1]], permutation[face[2]])
-                for face in OPH_ORIENTED_BASE_FACES
+                for face in OPH_ORIENTED_FACES
             )
         )
         if image == mirrored:
@@ -359,7 +359,7 @@ def descent_outcome_multiset(configuration: tuple[int, ...]) -> dict[str, int]:
 
 
 def law_equivariance(carrier: IcosahedralCarrier | None = None) -> dict[str, object]:
-    """Whether the native law commutes with the whole automorphism group.
+    """Whether the native seam event commutes with the whole automorphism group.
 
     Every configuration's outcome multiset is compared against the multiset of
     every relabelled configuration, so a single symmetry-breaking witness would

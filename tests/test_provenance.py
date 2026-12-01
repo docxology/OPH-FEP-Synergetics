@@ -60,22 +60,17 @@ def test_every_cited_identifier_names_its_role():
             assert cited.path
             assert cited.symbol
             assert cited.role
-        # A later reading that leaves a pin in place says where it found every
-        # cited identifier, so a kept pin is a reading and not an oversight.
-        review = pin.raw.get("upstream_review")
-        if review is not None:
-            assert review["date"] and review["outcome"] and review["reason"]
-            assert re.fullmatch(r"[0-9a-f]{40}", review["commit"])
-            assert review["commit"] != pin.commit
-            assert all(item.get("at_review") for item in pin.raw["cited_identifiers"])
+            assert cited.lines and re.fullmatch(r"\d+(-\d+)?(, \d+(-\d+)?)*", cited.lines)
+        symbols = [cited.symbol for cited in pin.cited]
+        assert len(symbols) == len(set(symbols)), f"{pin.id} cites a symbol twice"
 
 
 def test_identifier_lookup_returns_the_named_entry():
     oph = {pin.id: pin for pin in load_sources()}["oph"]
-    entry = oph.identifier("native")
-    assert entry.path.endswith("native.py")
-    assert entry.lines == "45-52"
-    assert oph.raw["upstream_review"]["outcome"] == "pin kept"
+    entry = oph.identifier("native_event")
+    assert entry.path == "model/candidate_laws/contrast_memory_spherical_v1/law.py"
+    assert entry.lines == "29-33"
+    assert oph.identifier("CELL_SEAMS").path == "model/executable_model/carrier.py"
     with pytest.raises(KeyError):
         oph.identifier("not-a-symbol")
 

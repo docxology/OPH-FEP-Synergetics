@@ -38,18 +38,18 @@ volume [@sec:conjugation].
 
 ## Three source quantities and their protocols
 
-The source states three numbers for the native law [@mueller2026agreement]. Each
-is determined by a protocol in OPH's public model at the pinned revision [@oph],
-and the registry
-reproduces all three exactly ([@tbl:reproduced]).
+The source states three numbers for native repair [@mueller2026agreement]. OPH
+states each protocol as well [@oph], and the registry reproduces all three
+exactly ([@tbl:reproduced]).
 
-| Quantity | Protocol | Probe |
-|:---------|:---------|:------|
-| {{PR01_STAY_PROBABILITY}} and {{PR01_HOP_PROBABILITY}} | one attempt, a uniform seam and a fair coin, from the configuration with one unit on each of two adjacent ports: staying put, and one particular hop | `pr01-obstruction` |
-| {{FEEDBACK_PORT_ZERO_OCCUPATION}} | uniform binary source, two repair events, the second seam chosen from the first recorded current: the mean final load at port zero | `reduction-criterion` |
+| Quantity | Protocol | OPH statement | Probe |
+|:---------|:---------|:--------------|:------|
+| {{PR01_STAY_PROBABILITY}} and {{PR01_HOP_PROBABILITY}} | one attempt, a uniform seam and a fair coin, from the configuration with one unit on each of two adjacent ports: staying put, and one particular hop | the Mamenas–Visser native flight runs the same kernel; its test asserts the stay | `pr01-obstruction` |
+| {{FEEDBACK_PORT_ZERO_OCCUPATION}} | uniform binary source, two repair events, the second seam chosen from the first recorded current: the mean final load at port zero | the two-event observer of the OPH book | `reduction-criterion` |
 
-: The source quantities and the protocols that determine them. [@sec:pr01] and
-[@sec:mediator] report the values with their controls. {#tbl:reproduced}
+: The source quantities, the protocols that determine them and where OPH
+states each protocol. [@sec:pr01] and [@sec:mediator] report the values with
+their controls. {#tbl:reproduced}
 
 The status `not-reproduced` is reserved for a reported result whose derivation
 the package has yet to reproduce. The current ledger contains reproduced
@@ -70,27 +70,25 @@ none reduces to another.
 
 The results concern relations between the specified mathematical models.
 Empirical adequacy remains open. In particular, OPH's empirical status
-document at the pinned revision leaves the selection of a native record law by
-laboratory evidence undetermined, and later revisions still report no
-laboratory comparison for the model [@oph]. The contribution here is to bring
-established methods into one executable comparison and report both agreements
-and obstructions with their assumptions visible.
+document reports no laboratory dataset compared with the executable model's
+records [@oph]. The contribution here is to bring established methods into one
+executable comparison and report both agreements and obstructions with their
+assumptions visible.
 
-OPH has changed since the pinned revision. It has removed the executable
-observer, the premise register and the field notes cited here, treats the
-repair law as an open problem, and tests candidate laws on the same carrier,
-among them Interval Echo and the Mamenas–Visser law [@oph]. In those laws the
-native seam event is the classical update inside a coherent contrast-memory
-write rather than a stochastic repair law. The claims here concern the native
-law at the pinned revision; the candidate laws are not evaluated
+OPH treats the repair law as an open problem and tests candidate laws on the
+same carrier, with Interval Echo as the main candidate and the contrast-memory
+law as the reference for the shared seam dynamics [@oph]. The contrast-memory
+law writes the native seam event coherently into a seam memory. The claims
+here concern native repair, the classical stochastic application of that
+event; the coherent write and the candidate laws are not evaluated
 [@sec:reproducibility].
 
 ## What is not tested
 
 Several parts of the three programmes lie outside this comparison. Nothing
-here evaluates OPH's quantum event algebra or its continuum limit. OPH's
-consensus theorems concern its transactional and integer contracts, and this
-paper tests the native law instead [@sec:pr01]. On the FEP side the
+here evaluates OPH's quantum event algebra or its continuum limit. OPH scores
+its consensus premise for each candidate law, and this paper tests native
+repair instead [@sec:pr01]. On the FEP side the
 inference models are linear-Gaussian with quadratic energies, together with
 one non-Gaussian boundary control and the finite Bayesian examples on the
 binary shell. General nonlinear inference, path-integral formulations and
@@ -110,8 +108,9 @@ The source dossier states four cautions, and this paper adopts them
 energy, the unnormalised record potential, or the normalised record surprisal
 that bounds variational free energy [@sec:collision].
 
-**Repair rules.** At the pinned revision, OPH's PR-01 distinguishes the native implementation from the
-contracts with consensus theorems. The ungated and broken-seam relations
+**Repair rules.** OPH scores its PR-01 contract for each candidate law, and it
+remains open for the contrast-memory reference law; native repair has no
+consensus theorem of its own. The ungated and broken-seam relations
 have different reachability properties [@prop:native-rewrite].
 
 **Counting.** The cuboctahedron, rhombic dodecahedron, and icosahedron all have

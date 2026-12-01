@@ -42,7 +42,7 @@
           "limit": "The Gaussian state space uses the carrier's indexing. A choice of model specifies which ports are recorded.",
           "probes": ["carrier-port-chart", "gmrf-independence"],
           "citations": ["oph", "mueller2026agreement"],
-          "pinned_sources": [{"id": "oph", "symbol": "ORIENTED_BASE_FACES"}]
+          "pinned_sources": [{"id": "oph", "symbol": "ORIENTED_FACES"}]
         },
         {
           "id": "seam",
@@ -55,7 +55,7 @@
           "limit": "The same adjacency describes allowed local repairs and the conditional-dependence graph of the specified Gaussian.",
           "probes": ["native-repair-law", "gmrf-independence"],
           "citations": ["oph", "mueller2026agreement"],
-          "pinned_sources": [{"id": "oph", "symbol": "seams, laplacian"}]
+          "pinned_sources": [{"id": "oph", "symbol": "CELL_SEAMS"}]
         },
         {
           "id": "blanket",
@@ -73,7 +73,7 @@
           "id": "screen",
           "term": "Screen",
           "meanings": {
-            "oph": "The source constructs spherical screens by joining carriers.",
+            "oph": "The source joins carrier cells by external seams into spherical federations.",
             "fep": "The cited quantum formulation reads a Markov blanket as an information boundary."
           },
           "relation": "source-usage",
@@ -105,14 +105,14 @@
           "id": "repair",
           "term": "Native repair",
           "meanings": {
-            "oph": "A seam acts on the loads at its endpoints with an integer transfer.",
+            "oph": "The native seam event, applied at a uniformly chosen seam with a fair coin, moves integer load across that seam.",
             "fep": "On the binary shell its law is conditional resampling of the reference at the preserved datum."
           },
           "relation": "conditional-identity",
           "limit": "The conditioning reading uses a fair coin and uniform binary reference. A doubled load supplies a counterexample for the uniform full shell.",
           "probes": ["native-repair-law", "repair-is-conditioning", "binary-conditional-variance"],
           "citations": ["oph", "fepformal", "mueller2026agreement"],
-          "pinned_sources": [{"id": "oph", "symbol": "native"}, {"id": "oph", "symbol": "PR-07"}, {"id": "fep_formal", "symbol": "fep-001"}, {"id": "fep_formal", "symbol": "fep-058"}]
+          "pinned_sources": [{"id": "oph", "symbol": "native_event"}, {"id": "oph", "symbol": "fairSwap_eq_heatBath"}, {"id": "oph", "symbol": "PR-07"}, {"id": "fep_formal", "symbol": "fep-001"}, {"id": "fep_formal", "symbol": "fep-058"}]
         },
         {
           "id": "descent",
@@ -138,7 +138,7 @@
           "limit": "The datum depends on the protocol. The selector control uses a signed current as a different record that can affect the next repair.",
           "probes": ["repair-is-conditioning", "reduction-criterion"],
           "citations": ["oph", "mueller2026agreement"],
-          "pinned_sources": [{"id": "oph", "symbol": "selected_seam"}, {"id": "oph", "symbol": "PR-07"}]
+          "pinned_sources": [{"id": "oph", "symbol": "An observer on a laptop"}, {"id": "oph", "symbol": "PR-07"}]
         },
         {
           "id": "posterior",
@@ -164,7 +164,7 @@
           "limit": "Fixed-record interface minima, unnormalised record potentials and normalised surprisals carry different normalisation terms.",
           "probes": ["free-energy-name-collision", "free-energy-dictionary"],
           "citations": ["oph", "fepformal", "friston2010", "mueller2026agreement"],
-          "pinned_sources": [{"id": "oph", "symbol": "mean update"}, {"id": "fep_formal", "symbol": "fep-001"}]
+          "pinned_sources": [{"id": "oph", "symbol": "selected_thirty_seam_repair"}, {"id": "fep_formal", "symbol": "fep-001"}]
         },
         {
           "id": "mean-and-ensemble",
@@ -177,7 +177,7 @@
           "limit": "The two relaxation gaps agree under uniform seam attempts and a fair coin. The state spaces and their observables differ.",
           "probes": ["spectral-gap", "certificate-species", "pr01-obstruction"],
           "citations": ["oph", "mueller2026agreement"],
-          "pinned_sources": [{"id": "oph", "symbol": "mean update"}, {"id": "oph", "symbol": "conditional path surprisal"}]
+          "pinned_sources": [{"id": "oph", "symbol": "selected_thirty_seam_repair"}, {"id": "oph", "symbol": "exact_law"}]
         }
       ]
     },
@@ -196,7 +196,7 @@
           "limit": "Shell membership concerns a full load configuration. The binary subset adds an occupancy restriction at each port.",
           "probes": ["shell-counts", "repair-is-conditioning"],
           "citations": ["oph", "mueller2026agreement"],
-          "pinned_sources": [{"id": "oph", "symbol": "states"}]
+          "pinned_sources": [{"id": "oph", "symbol": "cell"}]
         },
         {
           "id": "port-distance-shell",
@@ -209,7 +209,7 @@
           "limit": "The carrier's port-distance counts differ from coordination counts on the IVM lattice.",
           "probes": ["vertex-shells"],
           "citations": ["oph", "quadmath"],
-          "pinned_sources": [{"id": "oph", "symbol": "seams, laplacian"}, {"id": "quadmath", "symbol": "MAX_SHELL, shell_count"}]
+          "pinned_sources": [{"id": "oph", "symbol": "CELL_SEAMS"}, {"id": "quadmath", "symbol": "MAX_SHELL, shell_count"}]
         },
         {
           "id": "coordination-shell",
@@ -247,7 +247,7 @@
           "limit": "Equal kissing counts allow different outer contacts and graph degrees. Geometric incidence distinguishes the solids.",
           "probes": ["kissing-twelve", "cuboctahedron-vs-icosahedron", "carrier-spectral-chords"],
           "citations": ["oph", "quadmath", "schutte1953dreizehn"],
-          "pinned_sources": [{"id": "oph", "symbol": "ORIENTED_BASE_FACES"}, {"id": "quadmath", "symbol": "volume ratios"}]
+          "pinned_sources": [{"id": "oph", "symbol": "ORIENTED_FACES"}, {"id": "quadmath", "symbol": "volume ratios"}]
         },
         {
           "id": "tetravolume",
@@ -361,7 +361,7 @@
           "id": "centroid-memory",
           "term": "Centroid memory",
           "meanings": {
-            "oph": "The local seam law evolves the occupied pair whose geometric centroid is observed.",
+            "oph": "Native repair evolves the occupied pair whose geometric centroid is observed.",
             "fep": "A sampled isotropic Gaussian diffusion matches all lag covariances. Three-time probabilities distinguish the repair process.",
             "synergetics": "Opposite loaded pairs collapse to the same centroid on both shells."
           },
