@@ -3,8 +3,9 @@
 from __future__ import annotations
 
 from .carrier import (
+    OPH_CELL_SEAMS,
     OPH_NEIGHBOURS,
-    OPH_ORIENTED_BASE_FACES,
+    OPH_ORIENTED_FACES,
     IcosahedralCarrier,
     carrier_isomorphism,
     geometric_carrier,
@@ -106,6 +107,7 @@ from .repair import (
     is_broken,
     mean_native_step,
     mismatch,
+    native_event,
     native_repair,
     predict_energy_decrease,
     relaxation_gap_from_laplacian,
@@ -140,8 +142,9 @@ __all__ = [
     "EdgeRestriction",
     "GaussianSheafModel",
     "IcosahedralCarrier",
+    "OPH_CELL_SEAMS",
     "OPH_NEIGHBOURS",
-    "OPH_ORIENTED_BASE_FACES",
+    "OPH_ORIENTED_FACES",
     "RepairStep",
     "SurpriseTriple",
     "affine_path_contrast_exact",
@@ -211,6 +214,7 @@ __all__ = [
     "mismatch_one_coin",
     "mismatch_one_excursion",
     "mismatch_one_moves",
+    "native_event",
     "native_repair",
     "native_transition_probabilities",
     "neighbours_from_faces",

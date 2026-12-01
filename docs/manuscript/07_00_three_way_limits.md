@@ -6,7 +6,7 @@ faces and symmetry groups [@oph; @fuller1975synergetics]. Below, *the two
 shells* means these two twelve-vertex graphs; neither is a load shell in the
 sense of [@def:shell], and only the second is a coordination shell. Here we hold an
 inference rule or a geometric operation fixed and ask which conclusions
-survive the change in graph. The FCC experiments apply OPH's local rule
+survive the change in graph. The FCC experiments apply native repair
 to a comparison graph under the specified protocol. [@fig:three-way]
 compares transition, duality, quadratic variance and screening results.
 [@tbl:ontology-three-way-transfer] gives the assumptions for each

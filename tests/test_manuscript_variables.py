@@ -627,4 +627,4 @@ def test_source_pin_counts_match_the_pin_file():
     for source in raw["sources"]:
         bound = _value(f"sources.{source['id']}.cited_identifiers").value
         assert bound == len(source["cited_identifiers"])
-    assert _value("sources.oph.cited_identifiers").value == 13
+    assert _value("sources.oph.cited_identifiers").value == 21

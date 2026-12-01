@@ -1,4 +1,4 @@
-"""SC3: the native repair law, its conservation law and its energy identity."""
+"""SC3: the native seam event, its conservation law and its energy identity."""
 
 from __future__ import annotations
 
@@ -17,6 +17,7 @@ from oph_fep_synergetics.core import (
     is_broken,
     mean_native_step,
     mismatch,
+    native_event,
     native_repair,
     predict_energy_decrease,
     relaxation_gap_from_laplacian,
@@ -75,6 +76,13 @@ def test_odd_mismatch_places_the_odd_unit_by_coin():
     assert abs(mismatch(low.after, 0, 1)) == 1
     assert abs(mismatch(high.after, 0, 1)) == 1
     assert low.energy_after == high.energy_after == 2.5
+    # OPH's own form of the event, from the seam total, agrees at every load
+    # pair up to nine and both coins.
+    for a in range(10):
+        for b in range(10):
+            for coin in (0, 1):
+                step = native_repair((a, b), (0, 1), coin=coin)
+                assert native_event(a, b, coin) == step.after
 
 
 def test_an_unbroken_seam_is_never_moved_by_the_coin():
@@ -139,6 +147,12 @@ def test_repair_rejects_bad_arguments():
         native_repair((1, -1), (0, 1), coin=0)
     with pytest.raises(ValueError):
         native_repair((1.5, 0), (0, 1), coin=0)
+    with pytest.raises(ValueError):
+        native_event(1, 0, coin=2)
+    with pytest.raises(ValueError):
+        native_event(1, -1, coin=0)
+    with pytest.raises(ValueError):
+        native_event(1.5, 0, coin=0)
 
 
 def test_broken_seams_keeps_carrier_order(carrier):
@@ -204,8 +218,8 @@ def test_gap_helpers_agree_with_the_carrier(carrier):
     assert abs(relaxation_gap_from_laplacian(carrier) - shell_gap()) < 1e-15
 
 
-def test_the_mean_of_the_native_law_is_one_laplacian_step():
-    """Averaging the integer rule over all sixty draws gives x - L x / 60 exactly.
+def test_the_mean_of_native_repair_is_one_laplacian_step():
+    """Averaging the native seam event over all sixty draws gives x - L x / 60 exactly.
 
     The expected value is built from neighbour sums, not from the carrier's
     Laplacian matrix, so the two sides share no arithmetic.

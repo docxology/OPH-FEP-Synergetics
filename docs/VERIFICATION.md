@@ -279,10 +279,12 @@ without changing a probe verdict.
 ## The three source quantities
 
 The `13/15` and `1/60` transition probabilities and the `35/264` port-zero
-occupation from *Agreement and Surprise* are reproduced exactly. The protocols
-are in OPH's public model: the one-attempt state kernel in
-`model/common_source/NATIVE_FIELDS.md` and the two-event observer in
-`model/observer/native.py`. `pr01-obstruction` enumerates the sixty draws out of
+occupation from *Agreement and Surprise* are reproduced exactly. OPH states
+both protocols: the one-attempt binary kernel is the Mamenas–Visser native
+flight at transposition rate one half, whose test
+(`model/candidate_laws/mamenas_visser/openwave/row_02/native_flight/test_native_flight.py`)
+asserts the `13/15` stay, and the two-event observer is described in chapter 19
+of the OPH book (`book/20-chapter-19.md`). `pr01-obstruction` enumerates the sixty draws out of
 `(1, 1, 0, ..., 0)` and checks them against a seam count; `reduction-criterion`
 enumerates the 264 paths and checks them against a case analysis.
 [docs/SCOPE.md](SCOPE.md) states both protocols.

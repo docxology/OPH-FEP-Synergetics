@@ -2,11 +2,18 @@
 
 ## Unreleased
 
-- Re-read OPH's upstream `main`. Upstream removed most of the files cited at
-  the OPH pin and now treats the repair law as open, so the pin stays where
-  every identifier was read. `data/sources.json` records the later reading and
-  where it found each identifier, and the prose states OPH's native law, PR-01,
-  PR-07 and empirical status at the pinned revision.
+- Pin OPH at the current upstream `main` and read every claim against it. The
+  carrier is one cell of OPH's executable model: the port chart is derived
+  from `ORIENTED_FACES` and checked against `CELL_SEAMS`, and OPH's sixty
+  rotations preserve the face orientation. The integer update is OPH's native
+  seam event, `native_event` of the contrast-memory reference law, which
+  `core.repair.native_event` reimplements as a second route checked on every
+  shell transition; native repair is this package's stochastic application of
+  it. The `13/15` stay is sourced to the Mamenas–Visser native flight, the mean
+  update `I - L/60` to `selected_thirty_seam_repair`, the conditioning identity
+  to OPH's fair-swap and conditional-repair Lean theorems, PR-01 and PR-07 to
+  the per-candidate premise register, and the two-event observer to the OPH
+  book and *Agreement and Surprise*. The OPH pin cites 21 identifiers.
 - Review the manuscript as scholarship. Shorten the abstract, add a roadmap,
   rewrite the related work, and move the scope chapter after the results.
   Merge a duplicated bibliography entry, correct and complete several entries,
@@ -75,9 +82,8 @@ Corrections (a claim was wrong):
   `cuboctahedron_is_rigid`, which remains a deprecated alias.
 - The `13/15` and `1/60` transition probabilities and the `35/264` port-zero
   occupation of *Agreement and Surprise* were recorded `not-reproduced`. All
-  three are determined by protocols in OPH's public model
-  (`model/common_source/NATIVE_FIELDS.md`, `model/observer/native.py`) and are
-  reproduced exactly: `pr01-obstruction` carries the two probabilities and
+  three are determined by protocols that OPH states and are reproduced
+  exactly: `pr01-obstruction` carries the two probabilities and
   `reduction-criterion` the occupation with both selector controls.
 - *Agreement and Surprise* is a public preprint (PhilPapers record MUEAAS-2);
   the citation, the registry source strings and the provenance notes said

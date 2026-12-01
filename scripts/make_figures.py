@@ -67,7 +67,7 @@ from oph_fep_synergetics.core import (  # noqa: E402
     weighted_duality,
 )
 from oph_fep_synergetics.core.carrier import (  # noqa: E402
-    OPH_ORIENTED_BASE_FACES,
+    OPH_ORIENTED_FACES,
     IcosahedralCarrier,
     icosahedral_carrier,
 )
@@ -165,7 +165,7 @@ def carrier_figure() -> Path:
     flat = view[:, :2]
     figure, (left, right) = plt.subplots(1, 2, figsize=(10.2, 4.4))
     front_edges: set[tuple[int, int]] = set()
-    for face in OPH_ORIENTED_BASE_FACES:
+    for face in OPH_ORIENTED_FACES:
         polygon = view[list(face)]
         normal = np.cross(polygon[1] - polygon[0], polygon[2] - polygon[0])
         if normal @ polygon.mean(axis=0) < 0:
