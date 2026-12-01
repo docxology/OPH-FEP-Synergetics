@@ -18,6 +18,7 @@ from dataclasses import dataclass
 from fractions import Fraction
 
 from ..analysis import registry as registry_module
+from ..analysis.provenance import load_sources
 from ..core import cohomology_dimensions, controls as control_module, icosahedral_carrier
 from ..core import invariants as invariant_module
 from ..core import network as network_module
@@ -432,6 +433,19 @@ def _jitterbug_values() -> tuple[BoundValue, ...]:
         entries.extend(BoundValue(f"jitterbug.{field}", evidence[field], f"probe:{probe}:{field}")
                        for field in fields)
     return tuple(entries)
+
+
+def _source_pin_values() -> tuple["BoundValue", ...]:
+    """The number of identifiers each source pin cites, read from the pin file."""
+    return tuple(
+        BoundValue(
+            f"sources.{pin.id}.cited_identifiers",
+            len(pin.cited),
+            f"data/sources.json, cited_identifiers of the {pin.name} pin",
+            note="each identifier names a file, a line range and a symbol at the pinned revision",
+        )
+        for pin in load_sources()
+    )
 
 
 MANUSCRIPT_VALUES: tuple[BoundValue, ...] = (
@@ -1597,6 +1611,7 @@ MANUSCRIPT_VALUES: tuple[BoundValue, ...] = (
     *_jitterbug_values(),
     *_readout_transfer_values(),
     *_chart_values(),
+    *_source_pin_values(),
 )
 
 MANUSCRIPT_TOKENS: dict[str, str] = as_tokens()

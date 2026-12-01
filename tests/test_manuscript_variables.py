@@ -141,6 +141,9 @@ EXPECTED_KEYS = {
     "feedback.paths",
     "feedback.port_zero_occupation",
     "fep_formal.topics",
+    "sources.oph.cited_identifiers",
+    "sources.fep_formal.cited_identifiers",
+    "sources.quadmath.cited_identifiers",
     "four_cycle.violations",
     "gmrf.blanket_size",
     "gmrf.marginal_variance",
@@ -614,3 +617,14 @@ def test_free_energy_and_kl_values_match_the_lattice():
     assert _value("shell.shared_free_energy_levels").value == shared == (36.0, 52.0)
     assert _value("kl.step_squared_distance").value == float(squared_norm(neighbor_moves()[0])) == 8.0
     assert _value("kl.one_step").value == 0.5 * _value("kl.step_squared_distance").value == 4.0
+
+
+def test_source_pin_counts_match_the_pin_file():
+    import json
+    from pathlib import Path
+
+    raw = json.loads((Path(__file__).resolve().parents[1] / "data" / "sources.json").read_text())
+    for source in raw["sources"]:
+        bound = _value(f"sources.{source['id']}.cited_identifiers").value
+        assert bound == len(source["cited_identifiers"])
+    assert _value("sources.oph.cited_identifiers").value == 13
