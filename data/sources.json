@@ -336,7 +336,7 @@
       "name": "FEP_Formal",
       "url": "https://github.com/ActiveInferenceInstitute/fep_formal",
       "checkout": "Username/ActiveInferenceInstitute/Public/fep_formal",
-      "commit": "3d3880b9a23ceabc6938a2cdf7d6a755fb246b23",
+      "commit": "ac26c7352c7bfb3bc4d9d929cadd6e390aaf4b64",
       "branch": "main",
       "license": {
         "spdx": "CC-BY-4.0",
