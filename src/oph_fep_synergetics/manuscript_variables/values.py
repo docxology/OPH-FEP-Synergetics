@@ -625,9 +625,13 @@ MANUSCRIPT_VALUES: tuple[BoundValue, ...] = (
     BoundValue(
         "two_node.relaxation_period_measured",
         float(_EX["relaxation_period"]),
-        "two_node_relaxation_orbit, measured in this package at dt = 1e-3",
+        "two_node_relaxation_orbit, measured in this package by RK4 at dt = 5e-4",
         None,
-        note="estimated time to return near the anchor point of the sampled trajectory",
+        note=(
+            "mean interval between interpolated upward crossings of the positive x axis after "
+            "40 time units of transient; within 1e-7 of the closed-form cycle of "
+            "two_node_relaxation_cycle"
+        ),
     ),
     BoundValue(
         "registry.entries",

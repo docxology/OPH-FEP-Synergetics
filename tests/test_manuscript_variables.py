@@ -456,6 +456,10 @@ def test_control_values_match_the_executed_controls():
     assert _value("d_stability.lyapunov_determinant").value == pytest.approx(
         d_stability_free_energy_form()["determinant"], abs=1e-12
     )
+    # The quoted source value is the nearest float to the exact determinant.
+    assert _value("d_stability.lyapunov_determinant").value == float(
+        d_stability_free_energy_form()["exact_determinant"]
+    )
     assert _value("mediator.threshold").value == 1.0 / 3.0
     assert tuple(_value("directed_gradient.direct").value) == (1.0, 0.0)
     assert tuple(_value("directed_gradient.adjoint").value) == (1.0, 2.0)
@@ -474,7 +478,9 @@ def test_orbit_values_separate_the_source_bound_from_the_measured():
     assert all(value.source.startswith("two_node_relaxation_orbit")
                for value in (radius_estimate, period_estimate))
     assert radius_estimate.value >= radius.value
-    assert period_estimate.value == pytest.approx(period.value, abs=0.05)
+    # The source states two decimals; the measurement rounds to them.
+    assert round(period_estimate.value, 2) == period.value
+    assert period_estimate.value == pytest.approx(7.575911, abs=1e-6)
     assert synchronous_sample.value == 1.0
     assert synchronous_sample.source == "two_node_orbit_min_radius"
 

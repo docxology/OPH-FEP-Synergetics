@@ -38,9 +38,9 @@ gives one; `Note` records what is measured rather than quoted.
 | `fep_formal.topics` | 168 | `168` | FEP_Formal config/catalogue_metadata.yaml, roster fep-001 .. fep-168 |  |
 | `paper.five_surprises` | (numerical, bayesian, surprisal, critic, meaningful) |  | 'Agreement and Surprise' Table 7 | the probe evaluates a residual norm, divergence between clamped posteriors, and absolute record surprisal |
 | `d_stability.routh_onset` | 3.16227766 | `sqrt(10)` | 'Agreement and Surprise' Section 4.1 characteristic polynomial, derived here | the third Routh entry is 2(10 - k^2)/(k + 2), so for k > 0 stability holds exactly when k < sqrt(10) |
-| `two_node.relaxation_min_radius_measured` | 0.840070783 |  | two_node_relaxation_orbit, measured in this package | minimum over the finite post-transient relaxation sample |
-| `two_node.relaxation_max_radius` | 1.05339122 |  | two_node_relaxation_orbit, measured in this package | maximum over the finite post-transient relaxation sample |
-| `two_node.relaxation_period_measured` | 7.575 |  | two_node_relaxation_orbit, measured in this package at dt = 1e-3 | estimated time to return near the anchor point of the sampled trajectory |
+| `two_node.relaxation_min_radius_measured` | 0.840070778 |  | two_node_relaxation_orbit, measured in this package | minimum over the finite post-transient relaxation sample |
+| `two_node.relaxation_max_radius` | 1.05339124 |  | two_node_relaxation_orbit, measured in this package | maximum over the finite post-transient relaxation sample |
+| `two_node.relaxation_period_measured` | 7.575911 |  | two_node_relaxation_orbit, measured in this package by RK4 at dt = 5e-4 | mean interval between interpolated upward crossings of the positive x axis after 40 time units of transient; within 1e-7 of the closed-form cycle of two_node_relaxation_cycle |
 | `registry.entries` | 89 | `89` | analysis/registry.py CORRESPONDENCES |  |
 | `registry.isomorphisms` | 42 | `42` | analysis/registry.py CORRESPONDENCES |  |
 | `registry.disagreements` | 37 | `37` | analysis/registry.py CORRESPONDENCES |  |
