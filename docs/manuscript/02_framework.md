@@ -44,8 +44,9 @@ invariants such as the Laplacian spectrum are invariant under relabelling.
 triangles and OPH's faces have the same vertex sets. {#tbl:adjacency}
 
 The carrier's Laplacian is the standard graph Laplacian
-$L = 5I - A$. Its spectrum is closed-form. The
-algebraic connectivity is $5-\sqrt{5}$ [@fiedler1973connectivity], and the gap
+$L = 5I - A$. Its spectrum is closed-form. We index its eigenvalues as
+$0=\lambda_0<\lambda_1\le\dots\le\lambda_{11}$. The
+algebraic connectivity is $\lambda_1=5-\sqrt{5}$ [@fiedler1973connectivity], and the gap
 normalised by the total degree $2\lvert E\rvert$ is $(5-\sqrt{5})/60$. A
 uniform seam and a fair coin give the *mean* repair operator
 $I - L/(2\lvert E\rvert)$ on port loads. The Laplacian also defines the
@@ -57,7 +58,7 @@ Individual repairs lower or preserve the load energy defined in [@eq:energy].
 The carrier Laplacian has spectrum
 $\{0,\ (5-\sqrt{5})^{\times 3},\ 6^{\times 5},\ (5+\sqrt{5})^{\times 3}\}$, so
 $\lambda_1 = 5-\sqrt{5} \approx {{CARRIER_LAMBDA1}}$ and
-$\lambda_1/(2\lvert E\rvert) = (5-\sqrt{5})/60 = {{CARRIER_SHELL_GAP}}$.
+$\lambda_1/(2\lvert E\rvert) = (5-\sqrt{5})/60 \approx {{CARRIER_SHELL_GAP}}$.
 :::
 
 The full icosahedral group acts on the ports through four pairwise inequivalent
@@ -124,7 +125,8 @@ $$ {#eq:vfe}
 
 so minimising $\mathcal{F}$ at fixed $o$ minimises the divergence to the
 posterior. The negative free energy is a lower bound on the log evidence
-[@friston2010; @friston2007synthese]. It is tight exactly at the posterior.
+[@friston2010; @friston2007synthese; @blei2017variational]. It is tight
+exactly at the posterior.
 If the recognition family excludes the posterior, the residual divergence
 measures the gap.
 

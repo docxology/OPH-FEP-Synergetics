@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- Review the manuscript as scholarship. Shorten the abstract, add a roadmap,
+  rewrite the related work, and move the scope chapter after the results.
+  Merge a duplicated bibliography entry, correct and complete several entries,
+  and cite the variational-inference, predictive-coding, Markov-blanket,
+  harmonic-extension, Kirchhoff-index, geodesic-dome and discrete Hodge
+  sources at the claims they support. Qualify domain-limited claims and
+  separate the Gaussian divergence from free-energy terms.
 - Generalise moving-readout and pair-projection tests to weighted squares,
   paths, and tetrahedral pairings. Add exact history and lumpability
   controls, a transfer figure and revised poster.
