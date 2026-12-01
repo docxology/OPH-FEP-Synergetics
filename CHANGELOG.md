@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+- Cite no unpublished work. Remove the working dossier and integration
+  proposal from the bibliography; the claims they carried are now stated as
+  this paper's own or attributed to the published sources that make them.
+  Cite both Mueller preprints as `@misc` entries through their PhilPapers
+  records.
+- Move the Jitterbug chapter into a full supplement after the main text and
+  the ontology concordance. The supplement adds the linkage definition, the
+  chord classes, the general lag-defect formula, a ledger of its registry
+  entries, a table of graph counts along the branch, the probe evidence for
+  every entry and its connections and limits. The main text keeps short
+  pointers, and the transfer chapter now states the Schur-correction bound
+  that the supplement uses.
 - Re-read OPH's upstream `main`. Upstream removed most of the files cited at
   the OPH pin and now treats the repair law as open, so the pin stays where
   every identifier was read. `data/sources.json` records the later reading and

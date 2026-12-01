@@ -354,6 +354,23 @@ EXPECTED_KEYS = {
     "jitterbug.sphere_contact_threshold_squared",
     "jitterbug.stationary_return_probabilities_half_pose",
     "jitterbug.unit_hull_half_defect",
+    "jitterbug.expanding_defect",
+    "jitterbug.incidences_contracted",
+    "jitterbug.incidences_cuboctahedron",
+    "jitterbug.incidences_icosahedron",
+    "jitterbug.incidences_intermediate",
+    "jitterbug.inverse_square_third_weight",
+    "jitterbug.lag_defect_rank",
+    "jitterbug.octahedral_limit_spectrum",
+    "jitterbug.pair_projection_weights",
+    "jitterbug.positive_rates",
+    "jitterbug.registry_entries",
+    "jitterbug.registry_identifications",
+    "jitterbug.registry_obstructions",
+    "jitterbug.sphere_overlap_counts",
+    "jitterbug.stationary_return_bias_factor",
+    "jitterbug.threshold_contact_count",
+    "jitterbug.witness_probabilities_half_pose",
 }
 
 
@@ -534,6 +551,19 @@ def test_registry_counts_are_derived_from_the_registry():
             "registry.complementarities",
         )
     ) == len(CORRESPONDENCES)
+    jitterbug = [entry for entry in CORRESPONDENCES if entry.key.startswith("jitterbug-")]
+    assert _value("jitterbug.registry_entries").value == len(jitterbug)
+    assert _value("jitterbug.registry_identifications").value == sum(
+        entry.kind == "isomorphism" for entry in jitterbug
+    )
+    assert _value("jitterbug.registry_obstructions").value == sum(
+        entry.kind == "disagreement" for entry in jitterbug
+    )
+    assert (
+        _value("jitterbug.registry_identifications").value
+        + _value("jitterbug.registry_obstructions").value
+        == len(jitterbug)
+    )
 
 
 def test_invariant_values_match_the_executed_invariants():
