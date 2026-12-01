@@ -4,7 +4,7 @@
 
 Observer Patch Holography (OPH) investigates discrete reconstruction from local
 patches. We use one cell of its carrier and its native seam event on integer loads
-[@oph; @mueller2026observers; @dossier2026]. The Free Energy Principle (FEP)
+[@oph; @mueller2026observers]. The Free Energy Principle (FEP)
 motivates a variational description of inference and a statistical account of
 boundaries. We use a recognition density to bound record surprisal in a specified
 generative model [@friston2010; @friston2013life; @parr2022active]. From
@@ -67,9 +67,10 @@ arithmetic from numerical corroboration at a stated tolerance.
 5. **Transfer and limits.** We compare binary repair on the carrier and FCC
    shell, where matching Gaussian lag covariances can coexist with observable
    memory [@sec:three-way-limits]. We derive transfer conditions for larger graphs
-   and cellulations [@sec:transfer-criteria]. On the Jitterbug branch, the
-   constrained Gaussian and accelerated repair lead to different limits at the
-   same octahedral pose [@sec:jitterbug].
+   and cellulations [@sec:transfer-criteria]. A supplement follows Fuller's
+   Jitterbug from the FCC shell through the carrier to the octahedron, where
+   the constrained Gaussian and accelerated repair reach different limits
+   [@sec:jitterbug].
 6. **Executable provenance.** The registry links each comparison to its
    probe. The source register records software commits and the identifiers
    used in each reimplementation [@sec:reproducibility].
@@ -82,16 +83,18 @@ complementarities on the carrier and the first lattice shell.
 [@sec:finite-extensions] derives exact consequences for first passage,
 coarse-graining, record placement and dual geometry. [@sec:three-way-limits]
 and [@sec:transfer-criteria] compare the carrier with the FCC first shell and
-with larger graphs and cellulations. [@sec:jitterbug] follows Fuller's
-Jitterbug from the cuboctahedron through the carrier to the octahedron.
-[@sec:scope] states the limits of the comparison, and
-[@sec:reproducibility] describes how to rerun it.
+with larger graphs and cellulations. [@sec:scope] states the limits of the
+comparison, and [@sec:reproducibility] describes how to rerun it. Two
+supplements follow the main text. [@sec:ontology-concordance] compares what
+shared terms name in each model, and [@sec:jitterbug] follows Fuller's
+Jitterbug from the cuboctahedron through the carrier to the octahedron, with
+a statement and proof for each of its registry entries.
 
 ## Scope of the comparison
 
-The scope is mathematical verification of finite models motivated by the
-integration proposals and the controls developed in *Agreement and Surprise*
-[@dossier2026; @proposal2026; @mueller2026agreement]. We reproduce the source's
+The scope is mathematical verification of finite models. The identifications
+under test are proposed here, and the dynamical controls follow
+*Agreement and Surprise* [@mueller2026agreement]. We reproduce the source's
 quantities for native repair, whose protocols OPH also states [@sec:scope].
 OPH treats the choice of repair law as open and compares no laboratory dataset
 with its model's records [@oph]; the empirical adequacy of the programmes is

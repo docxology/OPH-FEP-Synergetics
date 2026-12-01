@@ -94,15 +94,17 @@ one non-Gaussian boundary control and the finite Bayesian examples on the
 binary shell. General nonlinear inference, path-integral formulations and
 stochastic thermodynamics beyond the stated diffusion families are not
 treated. From Synergetics the comparison uses quadray coordinates, the IVM,
-the vector-equilibrium shell, the tetravolume table, subdivision counts and
-the fixed-bar Jitterbug branch to octahedral coalescence. Other Jitterbug
-continuations are not followed [@stachel1994heureka]. Equilibrium
-propagation enters as a scalar identity, and no learning is implemented.
+the vector-equilibrium shell, the tetravolume table, subdivision counts and,
+in the supplement in [@sec:jitterbug], the fixed-bar Jitterbug branch to
+octahedral coalescence. Other Jitterbug continuations are not followed
+[@stachel1994heureka], and [@sec:jitterbug-limits] states the limits of the
+Jitterbug results. Equilibrium propagation enters as a scalar identity, and
+no learning is implemented.
 
 ## Distinctions used in the comparisons
 
-The source dossier states four cautions, and this paper adopts them
-[@dossier2026].
+Four distinctions recur in the comparisons, and each result depends on
+keeping them apart.
 
 **Free energy.** At fixed records, name the minimum interface
 energy, the unnormalised record potential, or the normalised record surprisal

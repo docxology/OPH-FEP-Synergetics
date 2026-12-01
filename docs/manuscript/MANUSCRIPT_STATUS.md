@@ -243,7 +243,14 @@ The moving square tests all recorded splits. Paired paths separate the
 precision sign and lag tests. A square and a tetrahedron distinguish
 fixed-pair linear agreement, full count lumpability and switching memory.
 
-## Fuller's Jitterbug and the carrier graph
+## Supplement: Fuller's Jitterbug and the carrier graph
+
+`91_supplement_jitterbug.md` follows the main text and the ontology
+concordance and precedes the references. It gives every entry below a formal
+statement, a proof or proof sketch and an account of its probe, and adds the
+linkage definition, the chord classes and the general lag-defect formula.
+The abstract, introduction, method, three-way, transfer and scope chapters
+state the conclusions in a sentence or two and point to it.
 
 **Entries:** `jitterbug-rigid-motion`, `jitterbug-graph-obstruction`,
 `jitterbug-weighted-precision`, `jitterbug-coordinate-closure`,

@@ -14,6 +14,18 @@
   to OPH's fair-swap and conditional-repair Lean theorems, PR-01 and PR-07 to
   the per-candidate premise register, and the two-event observer to the OPH
   book and *Agreement and Surprise*. The OPH pin cites 21 identifiers.
+- Cite no unpublished work. Remove the working dossier and integration
+  proposal from the bibliography; the claims they carried are now stated as
+  this paper's own or attributed to the published sources that make them.
+  Cite both Mueller preprints as `@misc` entries through their PhilPapers
+  records.
+- Move the Jitterbug chapter into a full supplement after the main text and
+  the ontology concordance. The supplement adds the linkage definition, the
+  chord classes, the general lag-defect formula, a ledger of its registry
+  entries, a table of graph counts along the branch, the probe evidence for
+  every entry and its connections and limits. The main text keeps short
+  pointers, and the transfer chapter now states the Schur-correction bound
+  that the supplement uses.
 - Review the manuscript as scholarship. Shorten the abstract, add a roadmap,
   rewrite the related work, and move the scope chapter after the results.
   Merge a duplicated bibliography entry, correct and complete several entries,

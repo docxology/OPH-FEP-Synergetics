@@ -163,6 +163,10 @@ what the probes found; it does not add claims the probes do not carry.
 [@fig:scope-matrix] summarises the same {{REGISTRY_ENTRIES}} entries by
 scope, kind and evidence status. [@fig:ga-triangle] locates examples on the
 edges between the programmes. [@tbl:registry] lists individual entries.
+The {{JITTERBUG_REGISTRY_ENTRIES}} entries whose keys begin with
+`jitterbug-` follow Fuller's Jitterbug between the two twelve-vertex shells.
+The supplement in [@sec:jitterbug] states, proves and checks each of them,
+and the main text uses only their conclusions.
 
 ![Correspondence counts by scope. Each row aligns counts by claim kind with
 counts by evidence status and a shared scope total. The matrix labels zeros
