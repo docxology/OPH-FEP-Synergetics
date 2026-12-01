@@ -70,7 +70,8 @@ are distinct, so its eigenspaces are exactly the four subspaces
 
 ## OPH: a repair law on the seams
 
-OPH's native dynamics is a local rule that moves integer load across a seam. On a
+At the pinned revision [@sec:reproducibility], OPH's native dynamics is a local
+rule that moves integer load across a seam. On a
 seam joining ports $a$ and $b$, with $d = x_a - x_b$ and a coin
 $c\in\{0,1\}$, the amount moved is
 

@@ -7,8 +7,8 @@ and shared counts from geometric identity.
 
 ## The ungated native relation admits cycles {#sec:pr01}
 
-OPH's PR-01 distinguishes its native seam rule from the integer and
-transactional contracts that carry its consensus theorems [@oph]. In the Lean
+At the pinned revision, OPH's PR-01 distinguishes its native seam rule from the
+integer and transactional contracts that carry its consensus theorems [@oph]. In the Lean
 library, `demoCarrier_not_confluent` and `demoCarrier_terminates` concern a
 separate Boolean copy-repair example. The native rule instead fails termination
 on the carrier's total-load-two shell. At mismatch one a native attempt waits or
@@ -42,8 +42,8 @@ probability {{PR01_STAY_PROBABILITY}} and moves to each of {{PR01_HOP_TARGETS}}
 neighbouring configurations with probability {{PR01_HOP_PROBABILITY}}, and every
 draw leaves [@eq:energy] unchanged. Two transitions with the same energy decrease
 differ in surprisal, so no coefficient converts the path surprisal of the native
-law into its energy decrease. OPH's model states the kernel and both values
-[@oph]; the probe enumerates the draws and checks the result against a count of
+law into its energy decrease. OPH's model at the pinned revision states the
+kernel and both values [@oph]; the probe enumerates the draws and checks the result against a count of
 the seams that meet exactly one of the two occupied ports.
 
 ![The descent census and a mismatch-one excursion. Left: the
@@ -288,8 +288,8 @@ schedule path has to name the schedule [@mueller2026agreement].
 [@fig:schedule] shows how the trajectories separate before converging. Registered as
 `mediator-obstruction`, with `reduction-criterion` and `schedule-path` beside it.
 
-OPH's executable observer runs the reduction test on the native law itself
-[@oph; @mueller2026agreement]. The source is uniform over the binary
+At the pinned revision, OPH's executable observer runs the reduction test on
+the native law itself [@oph; @mueller2026agreement]. The source is uniform over the binary
 configurations. The observer repairs one seam, records the signed current, and
 chooses its second seam from that record alone. Over {{FEEDBACK_PATHS}} equally
 weighted paths the final occupation of port zero is

@@ -58,8 +58,9 @@ The chain is also what the integer rule does on average, and the probe checks
 that on the rule itself. Averaging [@eq:repair] over every seam and both coins,
 from each of the {{SHELL_TOTAL_TWO}} configurations, returns
 $x - Lx/(2\lvert E\rvert)$ in exact rationals: the mean current across a seam is
-half its mismatch for either parity. OPH states the same identity as one gradient
-step of the seam-disagreement energy under its uniform calibration [@oph], so
+half its mismatch for either parity. At the pinned revision OPH states the same
+identity as one gradient step of the seam-disagreement energy under its uniform
+calibration [@oph], so
 [@eq:chain] is derived from the law and the Laplacian is the law's own mean
 generator.
 
@@ -80,8 +81,10 @@ and checks it over all {{SHELL_TRANSITIONS}} transitions of the
 {{SHELL_TOTAL_TWO}}-state shell. For [@eq:repair], the energy decrease
 $E(x)-E(x')$ is $\bigl(d^{2} - (\lvert d\rvert \bmod 2)\bigr)/4$.
 The probe compares that formula with the energy computed before and after the
-update. OPH records the selection of a native record law by laboratory
-comparison as an open empirical question [@oph].
+update. At the pinned revision OPH records the selection of a native record law
+by laboratory comparison as an open empirical question. Later revisions treat
+the repair law itself as open and test candidate laws on the same carrier
+[@oph].
 
 ::: {#prop:ve .proposition}
 Let $L$ be the carrier Laplacian partitioned into recorded ports $o$ and free
@@ -167,7 +170,8 @@ $D(p\,\|\,u) = D(p\,\|\,pK_e) + D(pK_e\,\|\,u)$.
 Within each fibre, $pK_e$ has the probability mass of $p$ and the
 conditional distribution of $u$. Splitting the logarithm of $p/u$
 proves the identity. The probe checks it on a mixed state for every seam.
-The conditioning interpretation is recorded as OPH premise `PR-07` [@oph].
+At the pinned revision the conditioning interpretation is recorded as OPH
+premise `PR-07` [@oph].
 
 The probe also uses the uniform law on all {{SHELL_TOTAL_TWO}} total-two
 configurations as the reference. Of {{CONDITIONING_OFF_SHELL_CASES}}

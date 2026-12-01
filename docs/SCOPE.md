@@ -47,7 +47,13 @@ its probe.
   through octahedral coalescence.
 - **OPH's transactional and integer consensus contracts.** OPH's consensus
   theorems hold for those contracts, not for the native law. This package tests
-  the native law, which is the one the carrier actually runs.
+  the native law, which is the one OPH's executable observer ran at the pinned
+  revision.
+- **OPH's later candidate repair laws.** After the pinned revision OPH removed
+  that observer, treats the repair law as open, and tests candidate laws such
+  as Interval Echo and the Mamenas–Visser law on the same carrier. No probe
+  here evaluates them; [PROVENANCE.md](PROVENANCE.md#re-reading-the-pins)
+  records where the later reading found each cited identifier.
 - **Equilibrium propagation as a training method.** It appears here as a
   complementarity from energy-based learning, which the FEP reaches through
   predictive coding: it supplies the parameter gradient that the native repair
@@ -61,15 +67,17 @@ its probe.
 ## Three source quantities and their protocols
 
 *Agreement and Surprise* states three numbers for the native law. Each is
-determined by a protocol in OPH's public model, and each is reproduced exactly
-by a probe:
+determined by a protocol in OPH's public model at the pinned revision, and each
+is reproduced exactly by a probe:
 
 | quantity | protocol | OPH source | probe |
 | --- | --- | --- | --- |
 | `13/15` and `1/60` | one attempt, a uniform seam and a fair coin (sixty equally likely draws), from `(1, 1, 0, ..., 0)`; `13/15` is the self-transition and `1/60` is one particular hop, both at zero quadratic decrease | `model/common_source/NATIVE_FIELDS.md` | `pr01-obstruction` |
 | `35/264` | uniform over the 66 binary configurations; event one repairs `(0, 1)` and records the signed current; event two repairs `(0, 5)` when that current is positive and `(0, 1)` otherwise; the readout is the mean final load at port zero over the 264 paths; `1/6` with the selector disconnected or independent | `model/observer/native.py` | `reduction-criterion` |
 
-The cited lines are recorded in `data/sources.json`. The status `not-reproduced`
+The cited lines are recorded in `data/sources.json`. Both OPH files were
+removed upstream after the pin; the pinned revision remains the source of these
+protocols. The status `not-reproduced`
 stays in the vocabulary for a quantity whose protocol no source states; no entry
 carries it.
 
