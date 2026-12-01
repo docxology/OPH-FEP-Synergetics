@@ -8,8 +8,8 @@ its probe.
 
 | subject | how |
 | --- | --- |
-| OPH's twelve-port carrier | adjacency is derived from OPH's `ORIENTED_BASE_FACES`. The 20 graph triangles recover the face vertex sets. |
-| OPH's native seam law | reimplemented on exact Python integers; conservation and the energy identity are checked on every one of the 4680 shell transitions |
+| OPH's twelve-port carrier | adjacency is derived from OPH's `ORIENTED_FACES`. The 20 graph triangles recover the face vertex sets, and the derived seams equal OPH's `CELL_SEAMS`. |
+| OPH's native seam event | reimplemented on exact Python integers by two routes, the current across the mismatch and OPH's split of the seam total; conservation, the energy identity and the agreement of the routes are checked on every one of the 4680 shell transitions |
 | binary repair as inference | fair repair resamples the uniform binary reference conditioned on the preserved seam record. Uniformly sampled seams give a repair Dirichlet form equal to the mean conditional variance. |
 | PR-01 | the obstruction is reproduced exhaustively: 120 strict descents, 600 zero-descent mismatch-one moves, 3960 no-ops |
 | patch agreement as a sheaf condition | a cellular sheaf over the carrier whose Laplacian is asserted equal to the carrier Laplacian |
@@ -34,8 +34,13 @@ its probe.
 
 ## Cited but not implemented
 
-- **OPH's quantum event algebra and its continuum limit.** Nothing here
-  evaluates them, and `data/sources.json` records no identifier for either.
+- **OPH's candidate laws and its coherent seam dynamics.** OPH fixes the
+  carrier and tests candidate laws on it, with Interval Echo as the main
+  candidate and the contrast-memory law as the reference for the shared seam
+  dynamics. The contrast-memory law writes the native seam event coherently;
+  this package applies the same event as a classical stochastic repair. No
+  probe here evaluates a candidate law, a coherent write, a federation of
+  cells, OPH's quantum event algebra or a continuum limit.
 - **General FEP methods.** The Gaussian inference model is linear with
   quadratic energies. An asymmetric seam gives a non-Gaussian control and the
   binary shell gives a finite Bayesian example. General nonlinear inference,
@@ -45,19 +50,16 @@ its probe.
   needs are here: quadray coordinates, the IVM, the vector-equilibrium shell,
   volume ratios, subdivision counts, and the fixed-bar Jitterbug branch
   through octahedral coalescence.
-- **OPH's transactional and integer consensus contracts.** OPH's consensus
-  theorems hold for those contracts, not for the native law. This package tests
-  the native law, which is the one OPH's executable observer ran at the pinned
-  revision.
-- **OPH's later candidate repair laws.** After the pinned revision OPH removed
-  that observer, treats the repair law as open, and tests candidate laws such
-  as Interval Echo and the Mamenas–Visser law on the same carrier. No probe
-  here evaluates them; [PROVENANCE.md](PROVENANCE.md#re-reading-the-pins)
-  records where the later reading found each cited identifier.
+- **OPH's consensus contracts.** PR-01, OPH's confluent terminating repair
+  contract, is scored per candidate law, and the Lean library proves
+  confluence for moves that commute whenever both fire. This package tests
+  native repair itself: on the total-two shell its ungated relation is
+  confluent without terminating, and its gated relation terminates without
+  unique normal forms ([PROVENANCE.md](PROVENANCE.md#how-oph-is-read)).
 - **Equilibrium propagation as a training method.** It appears here as a
   complementarity from energy-based learning, which the FEP reaches through
-  predictive coding: it supplies the parameter gradient that the native repair
-  law does not define. No learning is implemented, and the probe is a scalar
+  predictive coding: it supplies the parameter gradient that native repair
+  does not define. No learning is implemented, and the probe is a scalar
   energy model.
 - **Other Jitterbug motion branches.** Fuller and Stachel describe a separate
   continuation from the octahedron toward a tetrahedral configuration. The
@@ -66,20 +68,19 @@ its probe.
 
 ## Three source quantities and their protocols
 
-*Agreement and Surprise* states three numbers for the native law. Each is
-determined by a protocol in OPH's public model at the pinned revision, and each
-is reproduced exactly by a probe:
+*Agreement and Surprise* states three numbers for native repair. Each protocol
+is also stated by OPH, and each number is reproduced exactly by a probe:
 
 | quantity | protocol | OPH source | probe |
 | --- | --- | --- | --- |
-| `13/15` and `1/60` | one attempt, a uniform seam and a fair coin (sixty equally likely draws), from `(1, 1, 0, ..., 0)`; `13/15` is the self-transition and `1/60` is one particular hop, both at zero quadratic decrease | `model/common_source/NATIVE_FIELDS.md` | `pr01-obstruction` |
-| `35/264` | uniform over the 66 binary configurations; event one repairs `(0, 1)` and records the signed current; event two repairs `(0, 5)` when that current is positive and `(0, 1)` otherwise; the readout is the mean final load at port zero over the 264 paths; `1/6` with the selector disconnected or independent | `model/observer/native.py` | `reduction-criterion` |
+| `13/15` and `1/60` | one attempt, a uniform seam and a fair coin (sixty equally likely draws), from `(1, 1, 0, ..., 0)`; `13/15` is the self-transition and `1/60` is one particular hop, both at zero quadratic decrease | the Mamenas–Visser native flight: `exact_law` at transposition rate one half is the same binary kernel, and `test_single_marker_harmonics_and_adjacent_pair` asserts the `13/15` stay from two adjacent markers | `pr01-obstruction` |
+| `35/264` | uniform over the 66 binary configurations; event one repairs `(0, 1)` and records the signed current; event two repairs `(0, 5)` when that current is positive and `(0, 1)` otherwise; the readout is the mean final load at port zero over the 264 paths; `1/6` with the selector disconnected or independent | the OPH book, `book/20-chapter-19.md:157-163`, which states the protocol and both values; no OPH code runs it | `reduction-criterion` |
 
-The cited lines are recorded in `data/sources.json`. Both OPH files were
-removed upstream after the pin; the pinned revision remains the source of these
-protocols. The status `not-reproduced`
-stays in the vocabulary for a quantity whose protocol no source states; no entry
-carries it.
+The cited lines are recorded in `data/sources.json`. The `1/60` hop is not
+asserted by OPH's test; it follows from the same kernel, and the probe derives
+it from a count of the seams that meet exactly one occupied port. The status
+`not-reproduced` stays in the vocabulary for a quantity whose protocol no source
+states; no entry carries it.
 
 ## Four cautions that shape the results
 
@@ -91,10 +92,10 @@ carries it.
    and the same record prior give equal normalised record densities and
    different interior posterior divergences under the same record change.
 2. **Respect OPH's premise discipline.** On the total-load-two shell the ungated
-   native rule is confluent without termination. Gating at broken seams gives
-   termination with several normal forms reachable from each doubled state.
-   The separate Lean copy-repair example does not characterize the native
-   rule. The `pr01-obstruction` probe distinguishes constant pathwise load
+   native-repair relation is confluent without termination. Gating at broken
+   seams gives termination with several normal forms reachable from each
+   doubled state. The separate Lean copy-repair example does not characterize
+   native repair. The `pr01-obstruction` probe distinguishes constant pathwise load
    energy from the binary ensemble's nonincreasing relative entropy.
 3. **Specify the objects being counted.** The IVM shell count, Goldberg face
    count, and geodesic vertex count each give `10k^2 + 2` on the stated

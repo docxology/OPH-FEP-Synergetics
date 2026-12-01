@@ -397,7 +397,7 @@ def test_relaxation_orbit_needs_two_section_crossings():
 
 
 # ---------------------------------------------------------------------------
-# 6. Carrier invariants of the native law
+# 6. Carrier invariants of native repair
 # ---------------------------------------------------------------------------
 
 

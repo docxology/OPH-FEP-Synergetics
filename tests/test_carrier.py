@@ -8,8 +8,9 @@ import numpy as np
 import pytest
 
 from oph_fep_synergetics.core import (
+    OPH_CELL_SEAMS,
     OPH_NEIGHBOURS,
-    OPH_ORIENTED_BASE_FACES,
+    OPH_ORIENTED_FACES,
     IcosahedralCarrier,
     all_shell_configurations,
     binary_shell_configurations,
@@ -44,15 +45,17 @@ def test_every_port_meets_five_seams_and_five_faces(carrier):
 
 
 def test_adjacency_is_derived_from_ophs_oriented_faces(carrier):
-    declared = neighbours_from_faces(OPH_ORIENTED_BASE_FACES)
+    declared = neighbours_from_faces(OPH_ORIENTED_FACES)
     assert declared == OPH_NEIGHBOURS
     assert [carrier.neighbours(port) for port in range(12)] == list(OPH_NEIGHBOURS)
-    # OPH's chart, not the ``0 ~ {1, 2, 3, 4, 6}`` labelling of an earlier draft.
+    # The derived seams are OPH's second table, CELL_SEAMS, in the same labels.
+    assert carrier.edges == OPH_CELL_SEAMS
+    # OPH's chart, not the ``0 ~ {1, 2, 3, 4, 6}`` labelling of its Lean axioms.
     assert carrier.neighbours(0) == (1, 5, 7, 10, 11)
 
 
 def test_faces_are_exactly_the_oph_oriented_faces(carrier):
-    expected = tuple(sorted(tuple(sorted(face)) for face in OPH_ORIENTED_BASE_FACES))
+    expected = tuple(sorted(tuple(sorted(face)) for face in OPH_ORIENTED_FACES))
     assert len(set(expected)) == 20
     assert carrier.faces == expected
 

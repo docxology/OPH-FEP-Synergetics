@@ -66,11 +66,12 @@ for a different commit, `absent` for a path without Git metadata, and
 `unavailable` for an unreadable checkout or HEAD. Without a vault root the
 command reports the recorded pins and leaves the live checks unavailable.
 
-A pin moves only when every cited identifier still exists at the new commit.
-A later reading of OPH's `main` found most of the cited files removed, so the
-OPH pin stays at the revision where all its identifiers were read, the live
-check reports `moved`, and the pin file records the later reading and where it
-found each identifier.
+A pin moves only when every cited identifier has been read again at the new
+commit. The OPH identifiers name the carrier and rotations of OPH's executable
+model, the native seam event of its contrast-memory reference law, the
+Mamenas–Visser comparison channel, the Lean theorems on mean repair,
+confluence and conditional resampling, the premise register and the book
+chapter that describes the two-event observer [@oph].
 
 ## The commands
 

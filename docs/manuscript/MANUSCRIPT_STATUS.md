@@ -31,7 +31,8 @@ The carrier is a fixed finite object: `carrier.ports` ports, `carrier.seams`
 seams, `carrier.faces` faces, every port meeting `carrier.degree` triangles.
 Its port chart is not taken on trust — the adjacency is derived from OPH's own
 twenty oriented faces, and the derivation is asserted against its consequence
-(the triangles of the derived graph are exactly those faces).
+(the triangles of the derived graph are exactly those faces) and against OPH's
+seam table `CELL_SEAMS`.
 
 Patch agreement — the requirement that neighbouring patches agree on their
 overlap — is the global-section condition of a cellular sheaf on that complex.
@@ -143,11 +144,11 @@ identification that looks natural in prose fails as stated.
 `icosahedron-tetravolume`, `packing-density`, `tetravolume-arithmetic`,
 `dual-cells`, `conjugation-norm`.
 
-- **OPH** supplies a concrete, finite, conserving law on a fixed carrier, with
+- **OPH** supplies a concrete, finite, conserving seam event on a fixed carrier, with
   an exact energy identity and a sharp certificate — a spectral gap, not a
   sup-norm contraction.
 - **Energy-based learning**, which the FEP reaches through predictive coding,
-  supplies the parameter gradient the repair law does not define. The
+  supplies the parameter gradient native repair does not define. The
   two-settle contrast is exactly `(theta - target) / (1 + beta)` and tends to
   the exact loss gradient as the nudge vanishes. This is a complementarity, not
   an equivalence: it extends the family rather than identifying a member.
@@ -186,7 +187,6 @@ forest counts, and test spectral geometry and planar duality on two solids.
 
 - The isomorphism claims are `exact-on-domain` where a domain restriction
   applies, and the domain is stated in the entry itself.
-- OPH's quantum event algebra and continuum limit are cited, not implemented.
 - The inference results concern the stated Gaussian models, the asymmetric
   seam control and finite conditional repair. The treatment of general
   nonlinear variational dynamics remains open.
@@ -194,9 +194,12 @@ forest counts, and test spectral geometry and planar duality on two solids.
 - Scale separation is not addressed: OPH's patches and an FEP blanket are not
   mapped onto one another here.
 - The `35/264` port-zero occupation and the `13/15` and `1/60` transition
-  probabilities are reproduced exactly from the protocols in OPH's public model
-  at the pinned revision (`reduction-criterion`, `pr01-obstruction`). Upstream
-  later removed those files; see [docs/PROVENANCE.md](../PROVENANCE.md).
+  probabilities are reproduced exactly (`reduction-criterion`,
+  `pr01-obstruction`); [docs/SCOPE.md](../SCOPE.md) names the OPH source that
+  states each protocol.
+- OPH's candidate laws, the coherent contrast-memory write, the federations
+  of cells, the quantum event algebra and the continuum limit are cited, not
+  evaluated.
 
 See [docs/SCOPE.md](../SCOPE.md) for the full statement.
 
@@ -265,37 +268,3 @@ departure-pose updates. A fixed six-slot readout restores the covariance
 match for arbitrary nonnegative weight schedules. Finite pair means and
 pair totals expose the same hidden coupling in Gaussian precision and
 repair lag covariances. The new figure and revised poster show these tests.
-
-## Agenda for the next OPH re-pin
-
-The OPH pin stays at the revision where all thirteen cited identifiers were
-read (see [docs/PROVENANCE.md](../PROVENANCE.md)). Upstream `main` now tests
-candidate repair laws on the same twelve-port carrier. The 2026-12-01 reading
-found the following candidates for new registry entries. None is registered,
-because each cites code or Lean theorems that exist only after the pinned
-revision; they become admissible once a re-pin can re-read every identifier.
-
-- **Comparison channel and native binary kernel** (`oph-fep`, isomorphism,
-  `exact-on-domain`): on the 66-state binary shell, the fair native kernel over
-  sixty seam-and-coin draws equals the average of `(I + S_e) / 2` over the thirty
-  seam swaps, the Mamenas–Visser comparison channel; the one-mark restriction is
-  `I - L / 60`.
-- **Classical reduction of the contrast-memory write** (`oph-fep`,
-  isomorphism, `exact-on-domain`): on diagonal inputs the write's Kraus
-  reduction reproduces the fair-coin native law on every state and seam of the
-  load-two shell, so `repair-is-conditioning` carries over to that reduction.
-- **The free exchange generator conserves load energy** (`oph-fep`,
-  disagreement, `obstructed`): the swap generator commutes with the sum of
-  squared loads, whereas the native law lowers the native repair energy on some
-  branches.
-- **The carrier Laplacian as a Hamiltonian** (`oph-fep`, complementarity,
-  `exact`): on one load the exchange generator is `L / 2`, so the same `L` is a
-  Hamiltonian in Interval Echo and the mean repair operator in the native law.
-- **Commuting enabled moves fail on the shell** (`oph-fep`, disagreement,
-  `obstructed`): the hypothesis of upstream's new confluence theorem fails for
-  the native moves, consistently with `pr01-obstruction`.
-- **Sector-freezing service** (`oph-fep`, disagreement, `obstructed`): the
-  Mamenas–Visser service terms are block-diagonal in the load sectors.
-
-Upstream's new finite conditional-repair theorems would also give
-`repair-is-conditioning` a Lean citation once they can be pinned.
