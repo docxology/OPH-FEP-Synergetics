@@ -57,6 +57,17 @@ checks for all its entries.
 
 ## What the comparisons establish
 
+Three patterns recur. Identities hold where the programmes are given the same
+finite object and the same quadratic or counting structure: the carrier
+Laplacian with its spectrum and determinants, Gaussian conditioning in
+[@prop:ve], and exact conditioning on the binary shell in
+[@prop:conditioning]. Identifications fail where a shared count or a shared
+stationary law is taken to fix a richer structure. A vertex count does not
+fix a solid, a stationary blanket does not fix the drift, and matched lag
+covariances do not make an observed record Markov. Where the programmes
+complement one another, each supplies a construction the others lack, and
+none reduces to another.
+
 The results concern relations between the specified mathematical models.
 Empirical adequacy remains open. In particular, OPH's empirical status
 document at the pinned revision leaves the selection of a native record law by
@@ -73,6 +84,22 @@ native seam event is the classical update inside a coherent contrast-memory
 write rather than a stochastic repair law. The claims here concern the native
 law at the pinned revision; the candidate laws are not evaluated
 [@sec:reproducibility].
+
+## What is not tested
+
+Several parts of the three programmes lie outside this comparison. Nothing
+here evaluates OPH's quantum event algebra or its continuum limit. OPH's
+consensus theorems concern its transactional and integer contracts, and this
+paper tests the native law instead [@sec:pr01]. On the FEP side the
+inference models are linear-Gaussian with quadratic energies, together with
+one non-Gaussian boundary control and the finite Bayesian examples on the
+binary shell. General nonlinear inference, path-integral formulations and
+stochastic thermodynamics beyond the stated diffusion families are not
+treated. From Synergetics the comparison uses quadray coordinates, the IVM,
+the vector-equilibrium shell, the tetravolume table, subdivision counts and
+the fixed-bar Jitterbug branch to octahedral coalescence. Other Jitterbug
+continuations are not followed [@stachel1994heureka]. Equilibrium
+propagation enters as a scalar identity, and no learning is implemented.
 
 ## Distinctions used in the comparisons
 

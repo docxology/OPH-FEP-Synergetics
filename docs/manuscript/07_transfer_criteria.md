@@ -96,7 +96,7 @@ Consider a fixed number $k$ of binary loads, with $0<k<n$ on a connected
 $n$-vertex graph. Sample seam $e$ with probability $w_e/W$ for positive
 weights and $W=\sum_e w_e$, then use a fair coin. Each update is an equal
 mixture of identity and the transposition of the two endpoints. This is
-a discrete version of the symmetric exclusion rule [@caputo2010aldous].
+a discrete version of the symmetric exclusion rule [@caputo2010proof].
 Uniform binary configurations are stationary. Their centred load
 covariance is $\tfrac{k(n-k)}{n(n-1)}(I-J/n)$. The mean vertex operator
 is $P=I-L_w/(2W)$, with $L_w$ the weighted Laplacian.
@@ -126,7 +126,7 @@ Gaussian match even in the invariant case.
 
 The `linear-lag-closure` probe checks [@prop:lag-closure-transfer] using
 the geometric coordinates of the $D_4$ root shell, the regular
-twenty-four-cell [@cohn2007d4]. Its unit seam weights give coordinate
+twenty-four-cell [@coxeter1973regular; @cohn2007d4]. Its unit seam weights give coordinate
 retention {{TRANSFER_24CELL_UNIT_LAG}}. The `single-seam-lag-obstruction`
 probe changes only one weight to {{TRANSFER_24CELL_WEIGHT}}. Along
 that seam's chord direction, the observed lag-two covariance is
@@ -367,7 +367,7 @@ $\dim\operatorname{im}P=|V|-1$, $\dim\operatorname{im}Q=|F|-1$, and
 $|E|-\dim\operatorname{im}P-\dim\operatorname{im}Q=2g$.
 For $x$ in the primal row space, $x^\top Hx=-\|Qx\|^2$. Thus positivity
 forces orthogonality. The orthogonal complement of the two row spaces
-is the space of harmonic edge forms [@degoes2016exterior].
+is the space of harmonic edge forms [@eckmann1944harmonische; @degoes2016exterior].
 
 In the general case, $Hx=0$ implies $x=Px+Qx$, and applying the two
 projectors again gives $PQx=QPx=0$. The kernel is the direct sum of
@@ -453,8 +453,8 @@ Let $K_A,K_B$ be the two grounded precision blocks,
 $u_A=K_A^{-1}\mathbf 1$, $u_B=K_B^{-1}\mathbf 1$, and
 $a=\mathbf 1^\top u_A$, $b=\mathbf 1^\top u_B$. The zero-sum intrinsic
 field conditioned on the records is the grounded field subject to
-the remaining sum constraint. Gaussian linear conditioning
-[@bolin2021sparse] gives the cross covariance
+the remaining sum constraint. Gaussian conditioning on a linear constraint
+[@rue2005gaussian; @bolin2021sparse] gives the cross covariance
 $-u_Au_B^\top/(a+b+\tau^2)$ for sum-noise variance $\tau^2$.
 For $\tau^2>0$ the mutual information is
 $$

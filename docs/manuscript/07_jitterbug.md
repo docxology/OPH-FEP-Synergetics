@@ -12,7 +12,9 @@ centred coordinate chart for the same branch. The locations of the
 joints, the bars, and the edges of the convex hull give three
 different ways to read the assembly. [@fig:jitterbug] compares the bars and
 hull across poses at a common bar length. [@tbl:ontology-jitterbug-linkage]
-states the scope of the geometric, Gaussian and repair comparisons.
+states the scope of the geometric, Gaussian and repair comparisons. The
+covariance tests below use the lag-closure criterion proved in
+[@sec:lag-closure-transfer].
 
 ## One linkage, three landmark shapes {#sec:jitterbug-rigid-path}
 
@@ -144,17 +146,18 @@ repair statistics still require their own comparisons.
 
 ## Past the regular icosahedron {#sec:jitterbug-after-icosahedron}
 
-Write $\tau=(\sqrt{5}-1)/2$. Below $\tau$ the twelve joints are still
+Write $\varphi^{-1}=(\sqrt{5}-1)/2$ for the reciprocal of the golden ratio
+$\varphi$ of [@sec:tetravolume]. Below $\varphi^{-1}$ the twelve joints are still
 distinct and the hull retains the carrier incidence. The six short
 diagonals, which used to compete with the rigid bars for shortest
 distance, now form the entire nearest-pair graph.
 
 ::: {.proposition #prop:jitterbug-nearest-only-obstruction}
-For $0<t<\tau$, the numbers of hull and nearest-pair edges are
+For $0<t<\varphi^{-1}$, the numbers of hull and nearest-pair edges are
 {{JITTERBUG_CONTRACTED_EDGE_COUNTS}}, respectively. The nearest-pair
 graph consists of disjoint dimers. Fair repair on those seams preserves
 each pair total, and a Gaussian using those seams leaves
-{{JITTERBUG_CENTRED_NULLITY}} null directions after global centering.
+{{JITTERBUG_CENTRED_NULLITY}} null directions after global centring.
 Collapsing the nearest pairs and rebuilding nearest pairs after collapsing
 give edge counts {{JITTERBUG_METRIC_FIRST_VS_COLLAPSE_FIRST_EDGES}},
 respectively.
@@ -166,7 +169,7 @@ chords $\bigl(4,\,4(1+t^2)\bigr)$.
 For different zero coordinates, the shared nonzero slot has signs that
 either agree or disagree, giving $2(1+t^2-t)$ and $2(1+t^2+t)$.
 These cases exhaust all pairs. The bars realise the smaller of the
-cross-plane chords. This proves the switch to the matching at $t<\tau$.
+cross-plane chords. This proves the switch to the matching at $t<\varphi^{-1}$.
 The matching Laplacian has one zero mode per dimer. Coalescing the dimer
 edges sends each of them to a loop, while recomputing distances on the
 distinct sites finds the octahedral edges.
