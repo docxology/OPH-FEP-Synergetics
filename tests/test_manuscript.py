@@ -71,6 +71,7 @@ def test_the_section_files_are_the_ones_the_renderer_discovers():
         "08_00_scope.md",
         "07_00_three_way_limits.md",
         "07_01_transfer_criteria.md",
+        "07_03_candidate_laws.md",
         "08_reproducibility.md",
         "90_ontology_concordance.md",
         "91_supplement_jitterbug.md",

@@ -14,7 +14,7 @@ contracts.
 .venv/bin/oph-fep-synergetics verify --kind <kind>
 ```
 
-Each of the 89 entries carries an executable probe. Its return value
+Each of the 103 entries carries an executable probe. Its return value
 `(passed, values)` records both the verdict and the quantities checked.
 
 Exit codes:
@@ -98,7 +98,7 @@ checks pushes made from that clone. Managed Dependabot operates on GitHub.
 .venv/bin/python -m pytest tests/ -q --cov --cov-report=term-missing
 ```
 
-535 tests. The suite runs offline from a fresh process and exercises the actual
+589 tests. The suite runs offline from a fresh process and exercises the actual
 scientific code paths.
 
 | file | what it pins down |

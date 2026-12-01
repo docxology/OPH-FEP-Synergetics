@@ -275,3 +275,21 @@ departure-pose updates. A fixed six-slot readout restores the covariance
 match for arbitrary nonnegative weight schedules. Finite pair means and
 pair totals expose the same hidden coupling in Gaussian precision and
 repair lag covariances. The new figure and revised poster show these tests.
+
+## Candidate laws and federations of the executable model
+
+**Entries:** `comparison-native-kernel`, `contrast-write-classical-reduction`,
+`free-exchange-load-energy`, `exchange-laplacian-roles`,
+`commuting-moves-obstruction`, `sector-service-freeze`,
+`bare-hopping-first-read`, `cage-flat-band-clock`, `comparison-green-coulomb`,
+`federation-geodesic-dual`, `federation-cell-blanket`,
+`federation-dual-tree-number`, `gateway-labelling-obstruction`,
+`federation-seam-orbits`.
+
+The chapter reads OPH's current candidate laws on one cell and its
+federations. The native kernel and the contrast write reduce to comparison
+and conditioning on the binary shell; the free exchange and the
+Mamenas–Visser service conserve what repair would have to lower. Two
+published example numbers are derived and compared only at the end. The
+federations are Goldberg duals of geodesic spheres, with nested blankets,
+and their labelled gateways change the Gaussian normaliser.
