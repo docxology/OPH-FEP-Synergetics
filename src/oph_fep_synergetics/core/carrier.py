@@ -1,11 +1,11 @@
 """The twelve-port icosahedral carrier.
 
 The carrier is the graph of the regular icosahedron: twelve ports (vertices),
-thirty seams (edges) and twenty faces.  It is the geometric object shared by
-Observer Patch Holography's executable observer and the kissing-number-12
-configuration of the face-centred-cubic / A3 lattice.  The module exposes the
-graph, its Laplacian, and the finite shell of load configurations used by the
-native repair law.
+thirty seams (edges) and twenty faces.  It is one cell of Observer Patch
+Holography's executable model, whose federations join such cells by external
+seams, and it is compared here with the kissing-number-12 configuration of the
+face-centred-cubic / A3 lattice.  The module exposes the graph, its Laplacian,
+and the finite shell of load configurations on which native repair runs.
 
 Everything here is exact geometry on the unit sphere up to floating-point
 rounding; the combinatorial counts (12, 30, 20, 5-regular) are asserted by the
@@ -25,21 +25,20 @@ from .network import _isomorphism_backtrack
 
 PHI = (1.0 + math.sqrt(5.0)) / 2.0
 
-#: OPH's twenty oriented faces of the twelve-port carrier, transcribed from
-#: ``evidence/observer_dynamics_20260925/oph-physics-sim/oph_fpe/dynamics/
-#: self_readback_repair_closure.py`` (``ORIENTED_BASE_FACES``) at the commit
-#: pinned in ``data/sources.json``.  At that revision OPH pinned the file by
-#: SHA-256 in ``evidence/native_geometric_source_20260925/spec.json``.  Upstream
-#: later removed both files; the review recorded in ``data/sources.json`` found
-#: the same ordered faces in another OPH file and the same thirty seams, in the
-#: same port labels, as ``CELL_SEAMS`` in OPH's ``model/executable_model``.
+#: OPH's twenty oriented faces of one twelve-port cell, transcribed from
+#: ``ORIENTED_FACES`` in OPH's ``evidence/source_net_causal_poset/
+#: build_causal_poset.py`` at the commit recorded in ``data/sources.json``.  The
+#: list is coherently oriented: every seam is traversed once in each direction,
+#: and each of the sixty rotations of OPH's ``model/executable_model/symmetry.py``
+#: maps it onto itself with the same cyclic orientation.
 #:
 #: The adjacency below is *derived* from these faces rather than transcribed, so
 #: this package uses OPH's own port chart and the derivation is checkable: the
-#: triangles of the derived graph are exactly these twenty triples.  OPH's
-#: antipodal involution is not ``i <-> 11 - i``; the graph-distance-three pairs
-#: are ``0-3, 1-2, 4-7, 5-6, 8-11, 9-10``.
-OPH_ORIENTED_BASE_FACES: tuple[tuple[int, int, int], ...] = (
+#: triangles of the derived graph are exactly these twenty triples, and the
+#: derived seams are exactly OPH's ``CELL_SEAMS``.  OPH's antipodal involution
+#: is not ``i <-> 11 - i``; the graph-distance-three pairs are
+#: ``0-3, 1-2, 4-7, 5-6, 8-11, 9-10``.
+OPH_ORIENTED_FACES: tuple[tuple[int, int, int], ...] = (
     (0, 11, 5),
     (0, 5, 1),
     (0, 1, 7),
@@ -77,9 +76,20 @@ def neighbours_from_faces(
     return tuple(tuple(sorted(row)) for row in adjacency)
 
 
-#: Port adjacency of OPH's executable carrier, derived from the oriented faces
-#: above.  Every port has degree five.
-OPH_NEIGHBOURS: tuple[tuple[int, ...], ...] = neighbours_from_faces(OPH_ORIENTED_BASE_FACES)
+#: Port adjacency of OPH's cell, derived from the oriented faces above.  Every
+#: port has degree five.
+OPH_NEIGHBOURS: tuple[tuple[int, ...], ...] = neighbours_from_faces(OPH_ORIENTED_FACES)
+
+
+#: OPH's thirty seams of one cell, transcribed from ``CELL_SEAMS`` in
+#: ``model/executable_model/carrier.py`` at the same commit.  It is a second
+#: OPH table, kept only to check the derivation above: the seams of
+#: :data:`OPH_NEIGHBOURS` must equal it.
+OPH_CELL_SEAMS: tuple[tuple[int, int], ...] = (
+    (0, 1), (0, 5), (0, 7), (0, 10), (0, 11), (1, 5), (1, 7), (1, 8), (1, 9), (2, 3),
+    (2, 4), (2, 6), (2, 10), (2, 11), (3, 4), (3, 6), (3, 8), (3, 9), (4, 5), (4, 9),
+    (4, 11), (5, 9), (5, 11), (6, 7), (6, 8), (6, 10), (7, 8), (7, 10), (8, 9), (10, 11),
+)
 
 
 def _icosahedron_vertices() -> tuple[tuple[float, float, float], ...]:
@@ -181,8 +191,9 @@ class IcosahedralCarrier:
     def shell_configurations(self, total: int = 2) -> tuple[tuple[int, ...], ...]:
         """All nonnegative integer load vectors of the given total.
 
-        For ``total=2`` there are ``C(13, 11) = 78`` configurations; the 66 with
-        every load in ``{0, 1}`` are the binary shell used by OPH.
+        For ``total=2`` there are ``C(13, 11) = 78`` configurations, OPH's
+        total-two sector of one cell; the 66 with every load in ``{0, 1}`` are
+        the binary shell.
         """
         if total < 0:
             raise ValueError("total load must be nonnegative")
@@ -209,11 +220,11 @@ def _compositions(width: int, total: int) -> Iterator[tuple[int, ...]]:
 
 
 def icosahedral_carrier() -> IcosahedralCarrier:
-    """Construct OPH's labelled carrier from its canonical adjacency list.
+    """Construct OPH's labelled cell from the adjacency derived from its faces.
 
-    The faces are the triangles of the adjacency graph.  The result is the
-    combinatorial carrier used by OPH; :func:`geometric_carrier` supplies the
-    Euclidean realisation used for the kissing/geometry checks.
+    The faces are the triangles of the adjacency graph.  The result is OPH's
+    combinatorial cell; :func:`geometric_carrier` supplies the Euclidean
+    realisation used for the kissing/geometry checks.
     """
     vertices = _icosahedron_vertices()
     edges = tuple(

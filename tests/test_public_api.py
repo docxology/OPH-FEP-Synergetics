@@ -37,7 +37,7 @@ def test_core_exposes_the_correspondence_surface():
     for name in (
         "IcosahedralCarrier",
         "OPH_NEIGHBOURS",
-        "OPH_ORIENTED_BASE_FACES",
+        "OPH_ORIENTED_FACES",
         "RepairStep",
         "CellularSheaf",
         "GaussianSheafModel",

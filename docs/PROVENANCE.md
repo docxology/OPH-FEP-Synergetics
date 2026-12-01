@@ -15,10 +15,6 @@ relicensed, and no source prose or data is copied.
 - `reuse_policy` — what this project may and may not take
 - `cited_identifiers` — every symbol this package relies on, as
   `kind` / `path` / `lines` / `symbol` / `role`
-- `upstream_review` (optional) — a later reading of upstream `main` that left
-  the pin in place: its date, branch and commit, the outcome and the reason.
-  When it is present, every cited identifier carries an `at_review` field that
-  says where that reading found it, or that it was removed
 
 | id | source | licence |
 | --- | --- | --- |
@@ -34,10 +30,12 @@ OPH's licence is a genuine split and is recorded as one:
   evidenced at `LICENSE`.
 
 That means: reimplement the software with attribution, do not copy paper, book,
-documentation or figure text, and do not reuse the data or the ledgers. The
-review of 2026-12-01 re-read `LICENSE` and `code/LICENSE` and found the split
-unchanged; the CC BY-NC-SA scope no longer lists the `tracking/` ledgers, which
-upstream removed.
+documentation or figure text, and do not reuse the data or the ledgers.
+`LICENSE` places `Lean/`, `code/`, `tools/`, `model/`, `schemas/` and every
+other script and test suite under Apache-2.0, wherever it lives, and
+`code/LICENSE`, `Lean/LICENSE` and `tools/LICENSE` carry the identical text. The
+CC BY-NC-SA scope covers the papers, the book, `docs/`, the figures in `assets/`
+and the evidence data in `evidence/`.
 
 FEP_Formal is CC BY 4.0: attribution is required, and the DOI and the exact
 topic identifiers used must be cited.
@@ -78,12 +76,15 @@ with the repository's `stdin` closed.
 Each `cited_identifiers` entry names where in the source a convention came from
 and what role it plays here. Examples from all three sources:
 
-- `oph` / `model/observer/native.py:45-52` / `native` — the native seam law this
-  package reimplements on exact integers.
-- `oph` / `.../self_readback_repair_closure.py:93` / `ORIENTED_BASE_FACES` — the
-  twenty oriented faces from which the carrier adjacency is *derived*, with the
-  derivation asserted against its own consequence (the derived graph's triangles
-  must be exactly those faces).
+- `oph` / `model/candidate_laws/contrast_memory_spherical_v1/law.py:29-33` /
+  `native_event` — the native seam event this package reimplements on exact
+  integers, by a second route that is checked against the first on every
+  transition of the total-two shell.
+- `oph` / `evidence/source_net_causal_poset/build_causal_poset.py:76-81` /
+  `ORIENTED_FACES` — the twenty oriented faces from which the carrier adjacency
+  is *derived*, with the derivation asserted against its own consequence (the
+  derived graph's triangles must be exactly those faces) and against a second
+  OPH table, `CELL_SEAMS` in `model/executable_model/carrier.py:22-26`.
 - `fep_formal` / `config/catalogue_metadata.yaml:3-6` / `schema_version, roster`
   — the metadata schema and topic range of the FEP reference catalogue.
 - `fep_formal` / `config/theorem_maturity.yaml:11-27` / `fep-001` — the reviewed
@@ -103,11 +104,7 @@ The commit actually read is deliberately **not** restated in code or prose. It
 lives in `data/sources.json`, is printed by `sources`, and a test fails if any
 prefix of seven or more hex digits of a pinned commit appears anywhere in the
 package. That prevents the drift that a hand-copied hash, full or abbreviated,
-invites. Where a source content-addresses a file itself, as OPH did at the
-pinned revision for the oriented faces in
-`evidence/native_geometric_source_20260925/spec.json`, the code cites that
-address rather than a commit. A content address fixes the bytes, not their
-presence: upstream later deleted both that file and the file it addressed.
+invites.
 
 ## Re-reading the pins
 
@@ -115,55 +112,63 @@ The pins are re-read against current upstream rather than remembered. Each
 re-pin resolves the upstream `main` with `git ls-remote`, brings the local
 checkout to it, and re-reads every cited identifier at the new commit: the file,
 the line range, the symbol and the paraphrased role. A pin moves only when every
-identifier still says what the package relies on, and the line ranges move with
-it. The pins in `data/sources.json` were last moved this way on 2026-11-13; at
-that reading every OPH file the package cites was unchanged except
-`model/PREMISES.md`, whose PR-01 row was byte-identical, and the Lean citation
-was corrected from three comment lines to the theorem itself
-(`Primitives.lean:1198`).
+identifier says what the package relies on, and the line ranges move with it.
+All three pins were read this way on 2026-12-01.
 
-The OPH pin was re-read against upstream `main` on 2026-12-01 and kept. The
-pinned code was run again and agrees with this package: the native law on every
-load vector of total at most four, the 78- and 66-state shells, the two-event
-observer's `35/264` and `1/6`, and the oriented faces as an ordered list. Upstream
-had since removed `model/observer/native.py`, `model/PREMISES.md`,
-`model/common_source/NATIVE_FIELDS.md` and the `oph-physics-sim` evidence tree
-with its `spec.json`, and had rewritten `docs/EMPIRICAL_STATUS.md`. Only
-`demoCarrier_not_confluent` remains at its cited path. Four identifiers have
-behaviourally identical successors elsewhere: the native seam event is
-`native_event` in `model/candidate_laws/contrast_memory_spherical_v1/law.py`,
-the oriented faces appear unchanged in
-`evidence/source_net_causal_poset/build_causal_poset.py`, the thirty seams and
-`L = 5I - A` are `CELL_SEAMS` and `Carrier.laplacian` in
-`model/executable_model/carrier.py`, and the contrast-memory replay enumerates
-the same two-load shell. The premise register, the field notes, the two-event
-observer and the cited empirical-status line have none. A pin moves only when
-every identifier still says what the package relies on, so the pin stays at the
-revision where all thirteen were read. Its `upstream_review` block and the
-`at_review` fields record the later reading, and `sources --vault-root` reports
-the live checkout as `moved`.
+### How OPH is read
 
-OPH's framing changed with those removals. Upstream now treats the repair law
-as the open problem and tests candidate laws on the same twelve-port carrier,
-with Interval Echo as the main candidate and the Mamenas–Visser law beside it.
-In those laws the native seam event is no longer a stochastic repair law: it is
-the classical update inside a coherent contrast-memory write. The package's
-claims about "the native law" are claims about the law at the pinned revision.
+OPH's executable model fixes the carrier and leaves the native repair law open
+(`model/README.md:12-14`). One cell has twelve ports, thirty seams and twenty
+faces; the federations of 20, 80 and 320 cells join complete cells by external
+seams (`model/executable_model/carrier.py`). Candidate laws run on that carrier:
+Interval Echo is the main candidate, and the contrast-memory law is the
+reference for the shared seam dynamics (`model/candidate_laws/CANDIDATE.md:12-13`).
+The contrast-memory law writes the *native seam event*, `native_event`,
+coherently into a seam memory. This package applies the same classical event as
+a stochastic repair, at a uniformly chosen seam with a fair coin, and calls that
+dynamics *native repair*. It evaluates neither the coherent write nor the
+candidate laws.
 
-The FEP_Formal and QuadMath pins were re-read the same way on 2026-12-01. In
-FEP_Formal the catalogue metadata and the semantic review file were unchanged,
-the cited `AGENTS.md` sections were unchanged because every edit to that file
-falls below them, and the licence and its concept DOI were unchanged. Ten topics that ground FEP readings
-were added, each by its review record. In QuadMath the cited Python was
-unchanged, and running it at the new commit reproduced the package's moves,
-embedding, unit determinant, shell and cumulative counts and the six volumes.
-The polyhedra table is now cited from the canonical chapter
+The OPH code that is pure Python was run from a scratch copy at the pinned
+commit and compared with this package:
+
+- `CELL_SEAMS` equals the seams this package derives from `ORIENTED_FACES`, the
+  twenty faces equal the triangles of `Carrier.faces`, `Carrier.laplacian` is
+  `5I - A`, and `cell_checks` reports twelve ports, thirty seams, twenty faces
+  and 120 automorphisms;
+- every one of the sixty `rotations` maps `ORIENTED_FACES` onto itself with the
+  same cyclic orientation;
+- `native_event` and this package's `native_repair` give the same endpoint loads
+  for every pair of loads up to six and both coins;
+- the Mamenas–Visser native flight `exact_law` at transposition rate one half
+  reproduces this package's binary kernel on all 66 two-marker words to
+  rounding, including the `13/15` stay from two adjacent markers that its test
+  asserts, and its one-marker step is `I - L/60`.
+
+The Lean statements cited are read rather than rebuilt:
+`selected_thirty_seam_repair` (the mean update `I - L/60` for uniformly selected
+pair averaging), `confluence_of_commuting_enabled_moves` and
+`demoCarrier_not_confluent` (confluence from commuting moves, and a
+nonconfluent Boolean demonstration), and `fairSwap_eq_heatBath` with the
+`FiniteConditionalRepair` bridge (a fair hold-or-exchange coin is conditional
+resampling and does not raise relative entropy). Premises PR-01 and PR-07 are
+read from the premise register and scored per candidate law in
+`model/evaluation/EVIDENCE.md`. The two-event observer is stated in the OPH book
+(`book/20-chapter-19.md:157-163`) and in *Agreement and Surprise*; the
+package's enumeration is the evidence for its `35/264` and `1/6`.
+
+### FEP_Formal and QuadMath
+
+In FEP_Formal the catalogue metadata, the semantic review file, the cited
+`AGENTS.md` sections, the licence and its concept DOI were read at the pinned
+commit, and each topic that grounds an FEP reading is cited by its review
+record. In QuadMath, running the cited Python at the pinned commit reproduced
+the package's moves, embedding, unit determinant, shell and cumulative counts
+and the six volumes. The polyhedra table is cited from the canonical chapter
 `docs/chapters/03_quadray_methods.md`, because QuadMath declares
-`docs/manuscript/` a generated projection, and the table now includes the
-truncated octahedron row. Two QuadMath identifiers were added:
-`cumulative_count`, which a manuscript value already named, and the Lean shell
-enumeration `shellSites_card_target`, which checks the shell count through
-shell eight and proves no general count.
+`docs/manuscript/` a generated projection; the table includes the truncated
+octahedron row. The Lean shell enumeration `shellSites_card_target` checks the
+shell count through shell eight and proves no general count.
 
 ## What this package does not take
 
@@ -190,8 +195,8 @@ additional checks performed here. The registry source field credits Mueller's
 preprint where a probe reproduces one of its results or uses one of its
 examples. The manuscript also cites Da Costa et al. for the stationary blanket
 example and Hwang et al. and Lelièvre et al. for Gaussian diffusions with a common
-stationary law. Three quantities that Mueller reports for the native law are
-reproduced from OPH's public model at the pinned revision ([SCOPE.md](SCOPE.md)).
+stationary law. Three quantities that Mueller reports for native repair are
+reproduced exactly; [SCOPE.md](SCOPE.md) names the source that states each protocol.
 
 The unpublished texts are the author's own working dossier and integration
 proposal (`dossier2026`, `proposal2026`).
