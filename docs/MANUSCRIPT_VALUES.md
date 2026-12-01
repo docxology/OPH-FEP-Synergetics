@@ -28,10 +28,10 @@ gives one; `Note` records what is measured rather than quoted.
 | `two_node.relaxation_period` | 7.58 |  | 'Agreement and Surprise' Proposition 15: 'period 7.58 in units of the relaxation time' | the package estimates the return time from a separate numerical trajectory |
 | `two_node.sync_min_radius` | 1 |  | two_node_orbit_min_radius | minimum over the synchronous sample after the discarded transient |
 | `ivm.neighbor_moves` | 12 | `the distinct permutations of (2, 1, 1, 0)` | QuadMath src/quadmath/core/quadray.py: IVM_NEIGHBOR_MOVES |  |
-| `ivm.neighbor_squared_distance` | 8 |  | QuadMath src/quadmath/lattice/omni_numbering.py | center-to-neighbor distance 2*sqrt(2) in the scale-one embedding |
+| `ivm.neighbor_squared_distance` | 8 |  | QuadMath src/quadmath/core/quadray.py: IVM_NEIGHBOR_MOVES under DEFAULT_EMBEDDING | center-to-neighbor distance 2*sqrt(2) in the scale-one embedding |
 | `ivm.shell_counts` | (1, 12, 42, 92, 162) | `10k^2 + 2` | QuadMath shell_count(k) = 10k^2 + 2 |  |
-| `ivm.cumulative_counts` | (1, 13, 55, 147, 309) |  | QuadMath cumulative_count |  |
-| `ivm.volume_ratios` | tetrahedron=1, cube=3, octahedron=4, rhombic_dodecahedron=6, cuboctahedron=20, truncated_octahedron=96 |  | QuadMath docs/manuscript/03_quadray_methods.md | unit IVM tetrahedron = 1 |
+| `ivm.cumulative_counts` | (1, 13, 55, 147, 309) |  | QuadMath src/quadmath/lattice/omni_numbering.py: cumulative_count |  |
+| `ivm.volume_ratios` | tetrahedron=1, cube=3, octahedron=4, rhombic_dodecahedron=6, cuboctahedron=20, truncated_octahedron=96 |  | QuadMath docs/chapters/03_quadray_methods.md, polyhedra table | unit IVM tetrahedron = 1 |
 | `mediator.threshold` | 0.333333333 | `1/3` | 'Agreement and Surprise' Proposition 8 | a pairwise representation of the reduced boundary exists exactly when epsilon >= 1/3 |
 | `directed_gradient.direct` | (1, 0) | `-J^{-1} c` | 'Agreement and Surprise' Appendix B |  |
 | `directed_gradient.adjoint` | (1, 2) | `-J^{-T} c` | 'Agreement and Surprise' Appendix B |  |
