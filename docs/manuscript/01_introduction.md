@@ -77,9 +77,9 @@ arithmetic from numerical corroboration at a stated tolerance.
 The scope is mathematical verification of finite models motivated by the
 integration proposals and the controls developed in *Agreement and Surprise*
 [@dossier2026; @proposal2026; @mueller2026agreement]. We reproduce the source's
-native-law quantities from the protocols in OPH's public model [@sec:scope].
-The empirical adequacy of the programmes and the selection of a native record
-law by laboratory data remain open [@oph].
+native-law quantities from the protocols in OPH's public model at the pinned
+revision [@sec:scope]. The empirical adequacy of the programmes and the
+selection of a repair law by laboratory data remain open [@oph].
 
 ## Related work and positioning
 

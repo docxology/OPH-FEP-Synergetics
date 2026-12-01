@@ -65,6 +65,12 @@ for a different commit, `absent` for a path without Git metadata, and
 `unavailable` for an unreadable checkout or HEAD. Without a vault root the
 command reports the recorded pins and leaves the live checks unavailable.
 
+A pin moves only when every cited identifier still exists at the new commit.
+A later reading of OPH's `main` found most of the cited files removed, so the
+OPH pin stays at the revision where all its identifiers were read, the live
+check reports `moved`, and the pin file records the later reading and where it
+found each identifier.
+
 ## The commands
 
 Run the commands in [@tbl:commands] from the project root. File paths for
