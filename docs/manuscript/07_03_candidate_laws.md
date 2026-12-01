@@ -1,0 +1,342 @@
+# Candidate laws and federations of the executable model {#sec:candidate-laws}
+
+OPH's executable model fixes one cell and three federations, and lets
+several candidate laws act on them [@oph]. The cell is the carrier of
+[@sec:framework] with the same thirty seams, now listed in OPH's own
+labelling. The federations have {{FEDERATION_CELLS}} cells. This chapter
+registers the parts of that model whose one-cell generators or federation
+structure are finite and exactly computable. [@tbl:candidate-coverage]
+lists the nine registered candidates and how each enters the registry.
+Every computation is reimplemented from OPH's Apache-licensed code. OPH's
+federation arrays, result files and ledgers are not read.
+[@tbl:ontology-candidate-laws] compares the terms the chapter uses.
+
+| Candidate | OPH role | Finite object used here | Registry entries |
+|:--------------------------|:--------------|:--------------------------------------|:---------------------------------|
+| Interval Echo | main | the free exchange it inherits from contrast memory | `free-exchange-load-energy`, `exchange-laplacian-roles` |
+| Contrast memory | reference | the seam write, the free exchange and the pair sector | `contrast-write-classical-reduction`, `free-exchange-load-energy` |
+| Interval Echo with partition repair | experimental | none: its repair acts on surveyed regions of a federation | none |
+| Interval Echo with published records | experimental | none: its archive and spherical material are supplied services | none |
+| Mamenas–Visser law | experimental | the seam service and the comparison lemmas | `sector-service-freeze`, `comparison-native-kernel`, `comparison-green-coulomb` |
+| Bare hopping | control | the pair sector at zero agreement energy | `bare-hopping-first-read` |
+| Private record walk | experimental | none: its sign aperture is defined on the smallest federation | none |
+| Reciprocal Seam | experimental | none: its example runs on a refined cosmological slice | none |
+| Scalar channel | second | the seam–wedge law and its cages | `cage-flat-band-clock` |
+
+: The candidate laws in OPH's register and the finite objects this package
+takes from each. The federation entries `federation-geodesic-dual`,
+`federation-cell-blanket`, `federation-dual-tree-number`,
+`gateway-labelling-obstruction` and `federation-seam-orbits` apply to every
+law that runs on a federation, and `commuting-moves-obstruction` tests a
+hypothesis of OPH's Lean confluence theorem on the moves of native repair.
+{#tbl:candidate-coverage}
+
+## Native repair is the averaged SWAP comparison {#sec:comparison-kernel}
+
+::: {#prop:comparison-kernel .proposition}
+On the binary shell, native repair, the native seam event at one uniformly
+drawn seam with a fair coin, has the kernel $K=\lvert E\rvert^{-1}\sum_e\tfrac12(I+S_e)$, where
+$S_e$ exchanges the loads at the two ends of $e$. All
+{{CANDIDATE_KERNEL_ENTRIES}} entries agree. The kernel is symmetric and
+doubly stochastic. It keeps an adjacent pair with probability
+{{CANDIDATE_STAY_ADJACENT}}, keeps a separated pair with probability
+{{CANDIDATE_STAY_SEPARATED}}, and moves to each reachable pair with
+probability {{CANDIDATE_MOVE_PROBABILITY}}. On one load the same draw has
+mean operator $I-L/(2\lvert E\rvert)$, with eigenvalue multiplicities
+{{CANDIDATE_ONE_LOAD_MULTIPLICITIES}} in the order of [@prop:spectrum].
+:::
+
+A seam with one occupied end moves the unit on one coin and keeps it on the
+other. A seam with zero or two units leaves the configuration alone. The
+fair draw is therefore the lazy interchange on each seam. This is OPH's
+Mamenas–Visser comparison lemma read on classical states: the two sharp
+SWAP branches $(1\pm S)/2$ average an input $X$ to $\tfrac12(X+SXS)$
+[@oph]. The `comparison-native-kernel` probe builds the native side from
+the native seam event and the comparison side from port permutations alone. It
+checks the one-load spectrum by exact nullities over $\mathbb{Q}(\sqrt5)$
+and separately with a floating-point eigensolver. On the
+{{CANDIDATE_DOUBLED_ROWS}} doubled configurations native repair splits the
+double and an exchange cannot, so the identification holds on the binary
+shell only. The FEP reading is the one of [@prop:conditioning]: the uniform
+binary reference is stationary, and each draw resamples within the fibre
+of its seam record.
+
+## The contrast write records a prediction error {#sec:contrast-write}
+
+OPH's reference law, contrast memory, stores loads in $\{0,1,2\}$ on the
+ports and an eleven-state memory on each seam. Its write is the isometry
+$W\lvert a,b\rangle=2^{-1/2}\sum_c\lvert c,a-b\rangle\lvert y_c\rangle$,
+where $y_c$ is the outcome of the native seam event for coin $c$ [@oph].
+
+::: {#prop:contrast-write .proposition}
+Let $K_\ell=(\langle\ell\rvert\otimes I)W$ for the memory labels $\ell$.
+The channel $\rho\mapsto\sum_\ell K_\ell\rho K_\ell^{\dagger}$ maps each
+diagonal two-port input to the distribution of native repair on that seam. It maps
+$\lvert x\rangle\langle x'\rvert$ to zero unless the load pairs $x$ and $x'$
+have the same signed contrast.
+:::
+
+The `contrast-write-classical-reduction` probe finds
+{{CANDIDATE_KRAUS_NONZERO}} nonzero Kraus operators. All
+{{CANDIDATE_WRITE_BASIS_MATCHES}} basis inputs and all
+{{CANDIDATE_WRITE_STATE_SEAM_PAIRS}} state–seam pairs of the total-two
+shell agree with this package's native repair. Of the
+{{CANDIDATE_INPUT_COHERENCES}} input coherences,
+{{CANDIDATE_SURVIVING_COHERENCES}} survive, exactly those between load pairs
+of equal contrast. [@prop:contrast-write] is the classical shadow of the
+reference law: once the record is marginalised, native repair remains. The
+FEP reading treats the signed contrast as the seam's prediction error. The
+memory keeps that error, and coherence survives only within one value of
+it.
+
+## The free exchange conserves the load energy {#sec:free-exchange}
+
+Contrast memory, Interval Echo and the bare-hopping control share the free
+generator $\tfrac12\sum_e(I-S_e)$ and add an agreement energy $\kappa$
+times $\sum_e(n_a-n_b)^2$ with a degree correction [@oph].
+
+::: {#prop:free-exchange .proposition}
+The free exchange $X=\sum_e(I-S_e)$ commutes with every symmetric function
+of the loads, in particular with $\sum_v n_v^2$. On one load $X=L$. The
+agreement term satisfies $\sum_e(n_a-n_b)^2=n^{\top}Ln$.
+:::
+
+On the total-two cell the `free-exchange-load-energy` probe checks
+[@prop:free-exchange] for the commutator as an integer matrix and, separately, all
+{{CANDIDATE_EXCHANGE_SWAPS}} swaps. Native repair lowers
+$\tfrac12\sum_v n_v^2$ by one on {{CANDIDATE_STRICT_BRANCHES}} of its
+{{CANDIDATE_NATIVE_BRANCHES}} branches, each of which splits a doubled
+port. The free exchange is therefore not a descent of the native repair
+energy. In the terms of a Helmholtz decomposition it acts within level
+sets of the load energy, like a solenoidal flow, and the dissipative part is
+native repair [@ao2004potential]. The agreement term takes the values
+{{CANDIDATE_AGREEMENT_VALUES}} on {{CANDIDATE_AGREEMENT_COUNTS}} states.
+
+The one-load case gives the complementarity `exchange-laplacian-roles`.
+The same matrix $L$ is the free Hamiltonian $L/2$, with eigenvalue
+multiplicities {{CANDIDATE_HAMILTONIAN_MULTIPLICITIES}}, the mean operator
+of native repair in [@prop:comparison-kernel], and the interface precision of
+[@sec:gmrf]. OPH's degree correction makes the agreement energy
+{{CANDIDATE_ONE_LOAD_AGREEMENT}} on every one-load state, so it shifts the
+one-load spectrum and leaves its eigenvectors alone. On two loads the
+exchange is the symmetric exclusion process of the carrier graph, a
+projection of its interchange process [@caputo2010proof].
+
+## Enabled moves of native repair do not commute {#sec:commuting-moves}
+
+OPH's Lean theorem `confluence_of_commuting_enabled_moves` joins two
+accepted schedules when every two enabled updates commute at every common
+firing state [@oph]. Take a move to be a seam with a coin, enabled when it
+changes the configuration.
+
+::: {#prop:commuting-moves .proposition}
+On the total-two shell, gated native repair has {{CANDIDATE_GATED_PAIRS}}
+pairs of distinct moves that are enabled together, and
+{{CANDIDATE_GATED_NONCOMMUTING}} of them do not commute. Without the gate
+there are {{CANDIDATE_UNGATED_PAIRS}} such pairs, of which
+{{CANDIDATE_UNGATED_NONCOMMUTING}} do not commute.
+:::
+
+With the gate, only a doubled port enables moves, on both coins of each of
+its seams. Repairing one seam leaves the other seams at mismatch one, below
+the gate, so every pair on distinct seams fails to commute. Without the
+gate, two moves fail to commute when they move the same unit or move both
+units onto a common neighbour, and at a doubled port only the coin pair
+that sends both units outward commutes. The `commuting-moves-obstruction`
+probe runs every pair and compares with these closed forms. By
+[@prop:commuting-moves] the hypothesis of the Lean theorem fails on both rules, in line with the
+nonconfluence of the gated rule in [@sec:pr01]. Bayesian updates on
+conditionally independent data commute. Repairs that share a port do not,
+so the attempt order is part of the model.
+
+## The Mamenas–Visser service fixes sector labels {#sec:sector-service}
+
+In the Mamenas–Visser law each port carries a six-level register split into
+two rank-three sectors. The port generator places the golden icosahedral
+frame in the first sector and its Galois conjugate in the second, and a
+seam service applies the same two-sector Kraus family at both ends [@oph].
+
+::: {#prop:sector-service .proposition}
+On every seam, both seam terms of the service commute with the sector
+projectors. A service of any contrast therefore keeps each endpoint's
+sector label, and an opposite-sector pair stays opposite with probability
+one.
+:::
+
+The `sector-service-freeze` probe checks [@prop:sector-service] through the
+block structure on all
+{{CANDIDATE_SERVICE_SEAMS}} seams exactly over $\mathbb{Q}(\sqrt5)$ and
+measures the survival probability on {{CANDIDATE_SERVICE_RUNS}} seam and
+contrast runs. The service still rotates states inside each sector. OPH
+itself records PR-01 as failing for this law. The FEP reading is that the
+sector is a conserved label: no service outcome moves a belief about it,
+so disagreement between endpoints cannot be repaired.
+
+The same comparison lemmas state Green numbers on the cell [@oph].
+
+::: {#prop:comparison-green .proposition}
+The pseudo-inverse $L^{+}$, the covariance of the centred intrinsic
+Gaussian field, takes one value per graph distance $d$, namely
+{{CANDIDATE_GREEN_VALUES}} for $d$ from zero to three. For $d\ge1$ the value
+is $1/(10d)-4/45$.
+:::
+
+The `comparison-green-coulomb` probe computes $L^{+}$ by an exact shifted
+inversion and again from Lagrange eigenprojectors over $\mathbb{Q}(\sqrt5)$.
+The distance shells have sizes {{CANDIDATE_DISTANCE_SHELLS}}, and the cuts
+between consecutive shells carry {{CANDIDATE_CUT_MULTIPLICITIES}} seams.
+Each cut carries one unit of current from an antipodal source to its sink.
+The resistances of [@prop:resistance] are twice the differences between the
+diagonal value and the off-diagonal values in [@prop:comparison-green].
+
+## Two published example numbers {#sec:example-numbers}
+
+OPH's candidate register gives one example number per law [@oph]. Two of
+them are one-cell computations from the stated generators. This package
+derives both and compares with the printed values only at the end.
+
+::: {#prop:bare-hopping .proposition}
+At zero agreement energy, put one unit at each end of the cell's emitter
+seam with every memory blank. After one unit of exchange time under
+$\tfrac12\sum_e(I-S_e)$ on the {{CANDIDATE_PAIR_STATES}} binary pairs, the
+probability that no seam reads both its ends occupied is
+{{CANDIDATE_BARE_HOPPING_READ}}, within a certified radius of
+{{CANDIDATE_BARE_HOPPING_RADIUS}}.
+:::
+
+The `bare-hopping-first-read` probe establishes [@prop:bare-hopping] by
+summing the Taylor series of the evolution in rationals and bounds the tail by the generator's largest row sum. A
+float spectral route agrees. OPH prints {{CANDIDATE_BARE_HOPPING_PUBLISHED}}.
+At the reference law's agreement energy the same computation gives
+{{CANDIDATE_REFERENCE_READ}}, and OPH prints
+{{CANDIDATE_REFERENCE_PUBLISHED}}. The control's spectrum is not golden.
+Twice the generator has a characteristic polynomial whose quadratic factors
+have discriminants {{CANDIDATE_PAIR_DISCRIMINANTS}}, together with an
+irreducible cubic. Only the first discriminant is five times a square, so
+part of the pair spectrum leaves $\mathbb{Q}(\sqrt5)$ although the one-load
+spectrum lies in it. The exact route is therefore a certified rational
+enclosure rather than an exact sum over golden eigenvalues.
+
+::: {#prop:cage-clock .proposition}
+Let $C$ be the signed seam–wedge incidence of the cell with its
+{{CANDIDATE_CAGE_WEDGES}} wedges, and $Q$ the unsigned port–seam incidence.
+The cell has {{CANDIDATE_CAGE_RINGS}} four-port rings, each made of two
+faces that share a seam. Their alternating profiles satisfy $Qe=0$ and
+$CC^{\top}e=10e$, and they span the kernel of $Q$, of dimension
+{{CANDIDATE_CAGE_FLAT_DIMENSION}}. For the scalar law with $m^2=1$ and
+$c^2=1/2$ the seam level $m^2+10c^2$ is {{CANDIDATE_CAGE_FLAT_LEVEL}} on
+this band. The squared clock frequency is {{CANDIDATE_CAGE_CLOCK_SQUARED}},
+so the cage clock swings at {{CANDIDATE_CAGE_CLOCK}}.
+:::
+
+The identity $CC^{\top}=\operatorname{diag}(d_a+d_b)-Q^{\top}Q$ holds in
+integers on any graph, and $Q$ has full rank on the non-bipartite carrier,
+so the band has the dimension of [@prop:cage-clock]. The
+`cage-flat-band-clock` probe checks these facts exactly and diagonalises
+the full seam–wedge law as a float route. OPH's register prints
+{{CANDIDATE_CAGE_PUBLISHED}}, a sampled mean, and its cage documentation
+states the law value $2\sqrt6$ [@oph]. The rings are indexed by seams, as
+the rhombic triacontahedron has one rhombus per icosahedron edge
+[@fuller1975synergetics]. In the FEP reading the flat band is the null
+space of the port-load readout, so no port observation informs it.
+
+The other example numbers are not attempted. Interval Echo's reunion ratio,
+the Mamenas–Visser click fraction and the published-records ratio are
+sampled measurements on supplied apparatus. Contrast memory's adjacency
+loss and the private record walk run on the smallest federation, whose
+labelled gateways are OPH data. [@prop:gateway-labelling] below shows that
+such numbers depend on that labelling. The partition-repair slope and the
+Reciprocal Seam count need regional surveys and refined slices. None of
+them is fitted.
+
+## Federations are Goldberg duals of geodesic spheres {#sec:federations}
+
+OPH places one cell on each triangle of a midpoint-refined icosahedral
+sphere, and its tests check that each released federation's cell graph is
+the dual of that triangulation [@oph]. This package rebuilds the
+construction from the carrier's own twenty faces.
+
+::: {#prop:federation-dual .proposition}
+At refinement level $k$, the cell graph is the Goldberg dual of the
+frequency-$2^k$ geodesic icosahedron [@goldberg1937multisymmetric]. Its
+cells, links and faces number {{FEDERATION_CELLS}},
+{{FEDERATION_LINKS}} and {{FEDERATION_FACES}}. The faces are
+{{FEDERATION_PENTAGONS}} pentagons and {{FEDERATION_HEXAGONS}} hexagons,
+and each cell graph has {{FEDERATION_AUTOMORPHISMS}} automorphisms. The
+port graphs have {{FEDERATION_PORTS}} ports, {{FEDERATION_SEAMS}} seams and
+{{FEDERATION_PORT_FACES}} triangles, and they satisfy every local hypothesis
+that OPH's federation checks count.
+:::
+
+The counts in [@prop:federation-dual] are those of [@prop:subdivision] at
+frequencies one, two and four. The face counts are the IVM shell counts at the same frequencies,
+and the level-zero cell graph is the dodecahedron dual to the cell itself.
+The `federation-geodesic-dual` probe enumerates both graphs, counts their
+automorphisms by search and compares with the closed forms.
+
+::: {#prop:federation-blanket .proposition}
+In the proper Gaussian with precision $L_F+I/n$ on a federation's port
+graph, each cell's Markov blanket consists of its {{FEDERATION_BLANKET_SIZE}}
+external partner ports, one in each of the cell's Goldberg neighbours. The
+cell's own gateways screen its remaining ports from the rest of the
+federation.
+:::
+
+[@prop:federation-blanket] follows because external seams form a matching
+with three ports per cell. The `federation-cell-blanket` probe reads it from the precision's
+support and measures the conditional cross-covariance with a float route,
+on {{FEDERATION_BLANKET_CELLS}} cells in three runs. Blankets nest: twelve
+ports per cell are screened by three ports, which lie in the three cells
+across the triangle's sides.
+
+::: {#prop:federation-trees .proposition}
+The cell graph at each level has the spanning-tree number of its geodesic
+triangulation. At the first two levels the common values are
+{{FEDERATION_TREE_NUMBERS}}.
+:::
+
+Complementary edge sets match the spanning trees of a plane graph with
+those of its dual, and Kirchhoff's theorem counts both as grounded
+determinants [@kirchhoff1847auflosung]. The
+first value is the carrier's own tree number from [@prop:tree], since the
+dodecahedron and the icosahedron are dual. The `federation-dual-tree-number`
+probe checks [@prop:federation-trees] by computing both counts exactly at the first two levels and compares
+float log determinants at the third. In the FEP reading the grounded
+Gaussian normalisers of the cell graph and the triangulation agree.
+
+## The cell graph does not fix the port graph {#sec:gateway-labelling}
+
+Which three ports of a cell carry external seams is a labelling choice. OPH
+registers its labelled seam lists by digest, and its own tests swap two
+gateway partners without changing any counted hypothesis [@oph].
+
+::: {#prop:gateway-labelling .proposition}
+Let one gateway rule use three ports of a cell at mutual distance two and
+another the corners of one face. On the smallest federation both rules
+give identical censuses and the same cell graph. The spanning-tree
+numbers of their port graphs, each with {{FEDERATION_TREE_DIGITS}} digits,
+stand in the ratio {{FEDERATION_TREE_RATIO}}. Their Kron-reduced cell
+conductances are {{FEDERATION_KRON_CONDUCTANCES}}.
+:::
+
+The `gateway-labelling-obstruction` probe eliminates each cell's interior
+ports exactly and assembles the gateway Schur complement
+[@dorfler2013kron]. A float log determinant of the full grounded Laplacian
+gives the second route. The Gaussian normaliser, and with it the model
+evidence, therefore depends on data that neither the geodesic description
+nor OPH's counted hypotheses fix.
+
+::: {#prop:seam-orbits .proposition}
+On every federation, under either rule, external seams lie on no triangle
+and internal seams lie on two, so the seams do not form one symmetry
+orbit. The cell-graph links already split into orbits of sizes
+{{FEDERATION_LINK_ORBITS}} at the three levels.
+:::
+
+OPH's equal-seam selection theorem selects the uniform seam choice from a
+transitive action on the moves [@oph]. [@prop:seam-orbits] shows that the
+hypothesis fails on every federation. The `federation-seam-orbits` probe
+counts common neighbours and triangles per seam, and computes the link
+orbits from the enumerated automorphisms. On federations the uniform
+attempt prior is therefore a supplied reference rather than a consequence
+of symmetry. OPH's theorem states the same alternative.
