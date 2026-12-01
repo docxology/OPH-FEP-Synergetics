@@ -148,7 +148,7 @@ Selected results follow.
 | Icosahedral chords recover the lowest-mode contribution to Gaussian contrast variance | exact | at edge length two and unit intrinsic precision, squared chords equal 40 times the contribution from the first positive Laplacian eigenspace. The full variance and the chords have embedding ranks 11 and 3, respectively. | Exact spectral comparison of the carrier and its regular-icosahedral embedding |
 | **Eliminating an interior mediator is not free** | **obstructed** | the reduced precision is `(1/3) v v^T + epsilon I`; a sum of pairwise semidefinite terms reproduces it iff `epsilon >= 1/3` | [Agreement and Surprise][agreement-and-surprise], Proposition 8; rank-one construction here |
 | **Distinct drifts preserve the same stationary blanket** | **obstructed** | with a zero precision entry the internal drift is `2q eta + (q - 1) b - 2 mu`, which varies with `q` at fixed stationary covariance | [Agreement and Surprise][agreement-and-surprise], Proposition 11; Da Costa et al.’s stationary blanket example |
-| **Agreement can exist and be unreachable** | **obstructed** | The clipped map has a unique fixed point at the origin and an exact synchronous cycle on the clipping boundary. The continuous relaxation has an unstable origin, a measured post-transient minimum radius of about `0.8401`, and an estimated period of `7.575`. The source reports a lower bound of `0.84` and a period of `7.58`. | [Agreement and Surprise][agreement-and-surprise], Proposition 15 |
+| **Agreement can exist and be unreachable** | **obstructed** | The clipped map has a unique fixed point at the origin and an exact synchronous cycle on the clipping boundary. The continuous relaxation has an unstable origin, a measured post-transient minimum radius of about `0.8401` and a period of `7.5759`, on which RK4 and a closed-form integration of each clipping regime agree to `1e-8`. The source reports a lower bound of `0.84` and a period of `7.58`. | [Agreement and Surprise][agreement-and-surprise], Proposition 15 |
 | **D-stability is not free** | **obstructed** | Lyapunov form `P = (1/3)[[11,4,-8],[4,5,-2],[-8,-2,9]]`, `det P = 115/27`; at `k = 4` the Routh first column is `(1, 6, -2, 24)` and the scaled matrix has two right-half-plane roots | [Agreement and Surprise][agreement-and-surprise], §4.1 and Proposition 10; general Routh column here |
 | **Finite phases are path functions** | **obstructed** | full and half-damped iteration share every answer, yet their centered contrasts after twelve steps differ by exactly `921633999 / 40000000000` | [Agreement and Surprise][agreement-and-surprise], Proposition 6 and §4.4; exact contrast here |
 | Quadray coordinates give exact IVM geometry | exact | 12 neighbour moves at squared distance 8, shells `10k^2 + 2`, and rational volumes `1, 3, 4, 6, 20, 96`. The coordinate sum modulo four classifies FCC sites and tetrahedral and octahedral interstices. | QuadMath conventions and the lattice and volume derivations here |
@@ -300,7 +300,7 @@ scripts/make_figures.py              renders the 32 figures, standalone vector p
 scripts/build.py                     runs the four manuscript steps, ending in the render contract
 scripts/z_generate_manuscript_variables.py   resolves every token into output/manuscript/
 src/oph_fep_synergetics/             the package
-tests/                               the suite (487 tests)
+tests/                               the suite (533 tests)
 ```
 
 ## Tests and local CI
@@ -321,7 +321,7 @@ checks. During development you can run the suite directly.
 .venv/bin/python -m pytest tests/ -q --cov --cov-report=term-missing
 ```
 
-487 tests. The suite checks exact values rather than
+533 tests. The suite checks exact values rather than
 smoke behaviour: the 78-state shell and all 4680 transitions, the exact
 rational contrast, the closed-form Routh column, the Lyapunov determinant
 `115/27`, the mediator threshold at `epsilon = 1/3`, the IVM round-trip over

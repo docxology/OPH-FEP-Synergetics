@@ -100,7 +100,11 @@ class Correspondence:
     probe: Callable[[], tuple[bool, dict]] = field(repr=False, compare=False)
 
     def run(self) -> "CorrespondenceResult":
-        passed, values = self.probe()
+        """Run the probe; a probe that raises has failed, and its values say why."""
+        try:
+            passed, values = self.probe()
+        except Exception as error:  # noqa: BLE001 - reported as a failed probe, not hidden
+            passed, values = False, {"error": f"{type(error).__name__}: {error}"}
         return CorrespondenceResult(
             key=self.key,
             kind=self.kind,
@@ -177,10 +181,26 @@ def _probe_spectral_gap() -> tuple[bool, dict]:
         ),
         "spectrum": tuple(round(float(x), 9) for x in carrier.laplacian_spectrum()),
     }
+    # The exact route: the integer annihilating polynomial confines the
+    # spectrum to Q(sqrt 5), the projector traces give the multiplicities, and
+    # the least positive eigenvalue is chosen by exact sign comparison.
+    spectrum = symmetry_module.eigenspace_characters(carrier)["spectrum"]
+    positive = [value for value, _ in spectrum if value.sign() > 0]
+    least = positive[0]
+    for value in positive[1:]:
+        if (value - least).sign() < 0:
+            least = value
+    values["exact_spectrum"] = tuple((str(value), dim) for value, dim in spectrum)
+    values["exact_lambda_1"] = str(least)
+    values["exact_shell_gap"] = str(least / 60)
     passed = (
         abs(values["lambda_1"] - expected) < 1e-12
         and abs(values["shell_gap"] - expected / 60.0) < 1e-15
         and values["laplacian_is_5I_minus_A"]
+        and least == geometry.Surd5(5, -1)
+        and abs(float(least) - values["lambda_1"]) < 1e-12
+        and abs(float(least / 60) - values["shell_gap"]) < 1e-15
+        and sum(dim for _, dim in spectrum) == carrier.port_count
     )
     return passed, values
 
@@ -211,8 +231,9 @@ def _probe_shell_counts() -> tuple[bool, dict]:
 def _probe_native_law() -> tuple[bool, dict]:
     """Load conservation and the closed-form energy decrease on every transition."""
     carrier = _carrier()
+    states = carrier.shell_configurations(total=2)
     transitions = 0
-    for state in carrier.shell_configurations(total=2):
+    for state in states:
         for a, b in carrier.edges:
             for coin in (0, 1):
                 step = repair_module.native_repair(state, (a, b), coin)
@@ -222,7 +243,14 @@ def _probe_native_law() -> tuple[bool, dict]:
                 if step.energy_decrease != predicted:
                     return False, {"failure": "energy decrease", "seam": (a, b)}
                 transitions += 1
-    return True, {"transitions": transitions, "states": 78, "closed_form": "(d^2 - (|d| mod 2)) / 4"}
+    values = {
+        "transitions": transitions,
+        "states": len(states),
+        "closed_form": "(d^2 - (|d| mod 2)) / 4",
+    }
+    # An empty or short enumeration must not pass vacuously.
+    passed = len(states) == 78 and transitions == len(states) * carrier.seam_count * 2 == 4680
+    return passed, values
 
 
 _RECORD_PRIOR_PRECISION = 0.5
@@ -253,7 +281,9 @@ def _probe_variational_equivalence() -> tuple[bool, dict]:
     expected_mean = (0.5 - 1.0) / (math.sqrt(math.pi / 2) * (1.0 + 1.0 / math.sqrt(2)))
     candidates = np.append(midpoints, 0.0)
     minimiser = float(candidates[np.argmin(free_energy_module.asymmetric_seam_energy(candidates))])
-    diverges = abs(mean - expected_mean) < 1e-6 and abs(mean - minimiser) > 0.1
+    # The kink sits on a cell boundary, so the midpoint rule is accurate to
+    # about 2e-15 here (4e-13 at dx = 0.004); the tolerance reflects that.
+    diverges = abs(mean - expected_mean) < 1e-12 and abs(mean - minimiser) > 0.1
     values.update({
         "chain_control_passes": bool(chain_passed),
         "chain_control_interior_dimension": chain["interior_dimension"],
@@ -614,7 +644,23 @@ def _probe_sheaf_cohomology() -> tuple[bool, dict]:
         np.allclose(sheaf.laplacian(), carrier.laplacian())
     )
     values["global_section_basis_columns"] = int(sheaf.global_section_basis().shape[1])
-    values["coboundary_rank_direct"] = sheaf_module.coboundary_rank(sheaf)
+    # Two routes to the rank that share no code with the singular-value
+    # threshold above: rational elimination, and n minus the number of
+    # connected components, which is the rank of a scalar identity sheaf.
+    values["coboundary_rank_exact"] = sheaf_module.exact_coboundary_rank(sheaf)
+    parent = list(range(carrier.port_count))
+
+    def root(port: int) -> int:
+        while parent[port] != port:
+            parent[port] = parent[parent[port]]
+            port = parent[port]
+        return port
+
+    for a, b in carrier.edges:
+        parent[root(a)] = root(b)
+    components = len({root(port) for port in range(carrier.port_count)})
+    values["connected_components"] = components
+    values["coboundary_rank_from_components"] = carrier.port_count - components
     surface = sheaf_module.surface_cohomology(carrier, carrier_module.OPH_ORIENTED_BASE_FACES)
     values["surface_betti"] = surface["betti"]
     values["surface_euler_characteristic"] = surface["euler_characteristic"]
@@ -624,7 +670,9 @@ def _probe_sheaf_cohomology() -> tuple[bool, dict]:
     values["cochain_complex"] = surface["delta1_after_delta0_vanishes"]
     passed = (
         values["coboundary_rank"] == 11
-        and values["coboundary_rank_direct"] == 11
+        and values["coboundary_rank_exact"] == 11
+        and values["coboundary_rank_from_components"] == 11
+        and values["connected_components"] == values["h0"]
         and values["h0"] == 1
         and values["h1"] == 19
         and values["euler_characteristic"] == -18
@@ -687,12 +735,30 @@ def _probe_eigenspace_irreducibility() -> tuple[bool, dict]:
         "irreducible": all(bool(value["irreducible"]) for value in report.values()),
         "eigenvalue_count": len(report),
     }
+    # The exact route: spectral projectors in Q(sqrt 5) and character norms,
+    # against the floating commutant and orbit ranks above.
+    characters = symmetry_module.eigenspace_characters(carrier)
+    values["exact_eigenspace_dimensions"] = {
+        key: entry["dim"] for key, entry in characters["eigenspaces"].items()
+    }
+    values["character_norms"] = tuple(
+        str(entry["character_norm"]) for entry in characters["eigenspaces"].values()
+    )
+    values["permutation_character_norm"] = str(characters["permutation_character_norm"])
+    values["characters_sum_to_permutation_character"] = characters[
+        "characters_sum_to_permutation_character"
+    ]
     passed = (
         values["dimensions"] == [1, 3, 3, 5]
         and values["orbit_ranks"] == [1, 3, 3, 5]
         and values["commutant_dims"] == [1, 1, 1]
         and values["irreducible"] is True
         and values["eigenvalue_count"] == 4
+        and sorted(values["exact_eigenspace_dimensions"].values()) == values["dimensions"]
+        and values["character_norms"] == ("1",) * 4
+        and characters["permutation_character_norm"] == characters["irreducible_constituents"] == 4
+        and characters["projector_traces_sum_to_ports"] is True
+        and values["characters_sum_to_permutation_character"] is True
     )
     return passed, values
 
@@ -1017,12 +1083,63 @@ def _probe_mediator() -> tuple[bool, dict]:
         values["decomposition_matches_target"] = bool(
             np.allclose(at_threshold, control_module.mediator_expected(threshold), atol=1e-12)
         )
+    # Exact routes that share no code with the float functions above: the
+    # Schur complement by rational elimination from the seam incidence vectors,
+    # a separating certificate for the "only if" direction whose root gives
+    # the threshold, and an exact decomposition for the "if" direction.
+    exact_below, exact_threshold = Fraction(1, 5), Fraction(1, 3)
+    closed_form = {
+        epsilon: tuple(
+            tuple(Fraction(sign_i * sign_j, 3) + epsilon * (i == j) for j, sign_j in enumerate((1, 1, -1)))
+            for i, sign_i in enumerate((1, 1, -1))
+        )
+        for epsilon in (Fraction(0), exact_below, exact_threshold, Fraction(1, 2))
+    }
+    values["exact_schur_matches_closed_form"] = all(
+        control_module.mediator_schur_exact(epsilon) == matrix for epsilon, matrix in closed_form.items()
+    )
+    below_certificate = control_module.mediator_pairwise_certificate(exact_below)
+    threshold = control_module.mediator_threshold_from_certificate()
+    exact_decomposition = control_module.mediator_pairwise_decomposition_exact(threshold)
+    values["certificate_blocks_psd"] = below_certificate["certificate_blocks_psd"]
+    values["certificate_pairing_below"] = str(below_certificate["pairing"])
+    values["certificate_pairing_matches_margin"] = all(
+        abs(
+            float(control_module.mediator_pairwise_certificate(epsilon)["pairing"])  # type: ignore[arg-type]
+            - control_module.mediator_pairwise_margin(float(epsilon))
+        )
+        < 1e-15
+        for epsilon in closed_form
+    )
+    values["threshold_from_certificate"] = str(threshold)
+    values["exact_decomposition_at_threshold"] = bool(
+        exact_decomposition is not None
+        and exact_decomposition["blocks_psd"]
+        and exact_decomposition["reconstructs"]
+        and min(exact_decomposition["unary"]) == 0
+    )
+    values["exact_decomposition_below_exists"] = (
+        control_module.mediator_pairwise_decomposition_exact(exact_below) is not None
+    )
     values["pairwise_representation_exists_iff_epsilon_ge_one_third"] = (
         values["decomposition_below_is_none"]
         and values["decomposition_at_threshold_exists"]
         and abs(values["margin_at_threshold"]) < 1e-15
+        and threshold == exact_threshold
+        and below_certificate["certificate_blocks_psd"] is True
+        and below_certificate["pairing"] < 0
+        and values["exact_decomposition_at_threshold"]
+        and not values["exact_decomposition_below_exists"]
     )
-    passed = bool(values["pairwise_representation_exists_iff_epsilon_ge_one_third"])
+    passed = bool(
+        values["pairwise_representation_exists_iff_epsilon_ge_one_third"]
+        and values["exact_schur_matches_closed_form"]
+        and values["certificate_pairing_matches_margin"]
+        and values["schur_matches_expected_below"]
+        and values["schur_matches_expected_above"]
+        and values.get("decomposition_is_positive_semidefinite") is True
+        and values.get("decomposition_matches_target") is True
+    )
     return passed, values
 
 
@@ -1034,6 +1151,7 @@ def _probe_stationary_blanket() -> tuple[bool, dict]:
     values["expected_mu_drift"] = (2.0 * q, q - 1.0, -2.0)
     passed = (
         values["conditional_independence"] is True
+        and values["stationary_precision_is_h"] is True
         and abs(values["mu_drift_external"] - 1.5) < 1e-12
         and abs(values["mu_drift_blanket"] + 0.25) < 1e-12
         and abs(values["mu_drift_internal"] + 2.0) < 1e-12
@@ -1110,9 +1228,42 @@ def _probe_d_stability() -> tuple[bool, dict]:
         ),
         "logistic_embedding": control_module.logistic_embedding_checks(),
     }
+    # Exact routes: the Lyapunov solve over the rationals, minors by cofactor
+    # expansion, and the characteristic polynomial of D_k A from its trace,
+    # principal minors and determinant, against the closed form and the Routh
+    # column read off those computed coefficients.
+    exact_samples = tuple(Fraction(k) for k in sampled)
+    exact_charpolys = {
+        k: control_module.exact_charpoly_3x3(control_module.d_stability_exact_matrix(k))
+        for k in exact_samples
+    }
+    values["exact_P_matches_source"] = form["exact_P_matches_source"]
+    values["exact_Q_matches_source"] = form["exact_Q_matches_source"]
+    values["exact_Q_is_antisymmetric"] = all(
+        form["exact_Q"][i][j] == -form["exact_Q"][j][i] for i in range(3) for j in range(3)
+    )
+    values["exact_leading_minors"] = tuple(str(value) for value in form["exact_leading_minors"])
+    values["exact_determinant"] = str(form["exact_determinant"])
+    values["exact_charpoly_matches_closed_form"] = all(
+        coefficients == (1, k + 2, 10 - 2 * k, 6 * k) for k, coefficients in exact_charpolys.items()
+    )
+    exact_routh = control_module.routh_column_from_coefficients(exact_charpolys[Fraction(4)])
+    values["exact_routh_first_column_at_k4"] = tuple(str(value) for value in exact_routh)
+    values["exact_routh_matches_closed_form"] = all(
+        control_module.routh_column_from_coefficients(coefficients)
+        == control_module.routh_first_column(k)
+        for k, coefficients in exact_charpolys.items()
+    )
     passed = (
         form["P_matches_source"]
         and form["Q_matches_source"]
+        and form["exact_P_matches_source"]
+        and form["exact_Q_matches_source"]
+        and values["exact_Q_is_antisymmetric"]
+        and form["exact_leading_minors"] == (Fraction(11, 3), Fraction(13, 3), Fraction(115, 27))
+        and values["exact_charpoly_matches_closed_form"]
+        and values["exact_routh_matches_closed_form"]
+        and exact_routh == (1, 6, -2, 24)
         and form["residual"] < 1e-12
         and form["Q_is_antisymmetric"]
         and form["scaled_is_unstable"]
@@ -1145,7 +1296,10 @@ def _probe_schedule_path() -> tuple[bool, dict]:
 def _probe_reduction() -> tuple[bool, dict]:
     """Proposition 4: a summary of the present can omit what an intervention reveals."""
     values = dict(control_module.reduction_control())
-    values["retaining_the_record_is_exact"] = True
+    # Computed, not asserted: grouping the histories by the full retained state
+    # leaves no response ambiguity, while grouping by the observation alone
+    # reproduces the half-distance floor by a minimax route.
+    values["retaining_the_record_is_exact"] = values["retained_record_minimax_error"] == 0.0
     # The same test on the native law: OPH's two-event observer chooses its second
     # seam from the first record.  The enumeration over all paths and a case
     # analysis that enumerates nothing must agree.
@@ -1164,6 +1318,8 @@ def _probe_reduction() -> tuple[bool, dict]:
         and values["same_observation"] == 1.0
         and values["response_distance"] == 2.0
         and values["worst_case_error_lower_bound"] == 1.0
+        and values["dropped_record_minimax_error"] == values["worst_case_error_lower_bound"]
+        and values["retaining_the_record_is_exact"]
     )
     return passed, values
 
@@ -1171,7 +1327,11 @@ def _probe_reduction() -> tuple[bool, dict]:
 def _probe_existence_without_reachability() -> tuple[bool, dict]:
     """Proposition 15: an agreement can exist and be unreachable."""
     eigenvalues = np.linalg.eigvals(control_module.two_node_relaxation_jacobian())
+    # Two routes to the relaxation cycle that share no integration code: an RK4
+    # measurement with interpolated section crossings, and the closed-form flow
+    # of each clipping regime followed from switching line to switching line.
     orbit = control_module.two_node_relaxation_orbit()
+    cycle = control_module.two_node_relaxation_cycle()
     sync_radius = control_module.two_node_orbit_min_radius(steps=300, skip=60)
     boundary_states = set(product((-1, 0, 1), repeat=2)) - {(0, 0)}
     boundary_orbit = control_module.two_node_sync_orbit(
@@ -1188,6 +1348,20 @@ def _probe_existence_without_reachability() -> tuple[bool, dict]:
         "relaxation_min_radius": orbit["min_radius"],
         "relaxation_max_radius": orbit["max_radius"],
         "relaxation_period": orbit["period"],
+        "relaxation_period_spread": orbit["period_spread"],
+        "relaxation_section_crossings": orbit["section_crossings"],
+        "relaxation_step": control_module.RELAXATION_DT,
+        "relaxation_transient_time": control_module.RELAXATION_SKIP * control_module.RELAXATION_DT,
+        "cycle_min_radius": cycle["min_radius"],
+        "cycle_max_radius": cycle["max_radius"],
+        "cycle_period": cycle["period"],
+        "cycle_section_radius": cycle["section_radius"],
+        "cycle_closure_residual": cycle["closure_residual"],
+        "cycle_quarter_time_spread": cycle["quarter_time_spread"],
+        "cycle_return_map_slope": cycle["return_map_slope"],
+        "routes_period_difference": abs(orbit["period"] - float(cycle["period"])),
+        "routes_min_radius_difference": abs(orbit["min_radius"] - float(cycle["min_radius"])),
+        "routes_max_radius_difference": abs(orbit["max_radius"] - float(cycle["max_radius"])),
         "sync_map_min_radius": sync_radius,
         "sync_boundary_cycle_verified": boundary_cycle_verified,
         "source_relaxation_min_radius": 0.84,
@@ -1195,9 +1369,17 @@ def _probe_existence_without_reachability() -> tuple[bool, dict]:
     }
     values["fixed_points"] = control_module.two_node_fixed_points()
     values["sync_transient_steps_skipped"] = 60
+    # The source states the period to two decimals, so agreement means lying
+    # within half a unit of the last stated digit; the radius is a lower bound.
     passed = (
-        values["relaxation_min_radius"] >= 0.84
-        and abs(values["relaxation_period"] - 7.58) < 0.05
+        min(values["relaxation_min_radius"], float(cycle["min_radius"])) >= 0.84
+        and abs(float(cycle["period"]) - 7.58) <= 0.005
+        and values["routes_period_difference"] < 1e-7
+        and values["routes_min_radius_difference"] < 1e-7
+        and values["routes_max_radius_difference"] < 1e-7
+        and values["cycle_closure_residual"] < 1e-12
+        and values["cycle_quarter_time_spread"] < 1e-12
+        and 0.0 < values["cycle_return_map_slope"] < 0.01
         and sync_radius >= 1.0 - 1e-12
         and values["sync_boundary_cycle_verified"]
         and all(real > 0.0 for real, _ in values["relaxation_jacobian_eigenvalues"])
@@ -1391,7 +1573,8 @@ def _probe_equilibrium_propagation() -> tuple[bool, dict]:
     """Theorem 21: two settled states supply the parameter gradient the repair law lacks."""
     values = control_module.equilibrium_propagation_identity()
     passed = (
-        values["closed_form_error"] < 1e-9
+        values["exact_contrast_matches_closed_form"] is True
+        and values["closed_form_error"] < 1e-9
         and abs(values["distance_to_gradient"] - values["expected_distance_to_gradient"]) < 1e-12
         and values["distance_to_gradient"] > 0.0
     )
@@ -1405,8 +1588,13 @@ def _probe_replicator() -> tuple[bool, dict]:
     values["symmetric_payoff_points_checked"] = control["symmetric_points"]
     values["symmetric_payoffs_are_gradients"] = control["symmetric_all_gradient"]
     values["asymmetric_payoff_is_not_a_gradient"] = control["asymmetric_not_gradient"]
+    values["exact_rational_points_checked"] = control["exact_points"]
+    values["exact_symmetric_payoff_is_a_gradient"] = control["exact_symmetric_all_gradient"]
+    values["exact_asymmetric_payoff_is_not_a_gradient"] = control["exact_asymmetric_not_gradient"]
     passed = (
-        values["symmetric_payoffs_are_gradients"] is True
+        values["exact_symmetric_payoff_is_a_gradient"] is True
+        and values["exact_asymmetric_payoff_is_not_a_gradient"] is True
+        and values["symmetric_payoffs_are_gradients"] is True
         and values["asymmetric_payoff_is_not_a_gradient"] is True
         and values["field_equals_mobility_gradient"] is True
         and values["rates_agree"] is True
@@ -1755,6 +1943,10 @@ def _probe_dual_cells() -> tuple[bool, dict]:
         "cell_faces": cell["face_count"],
         "cell_edges": cell["edge_count"],
         "cell_tetravolume": geometry.voronoi_cell_tetravolume(),
+        "cell_tetravolume_exact": str(
+            Fraction(geometry.convex_volume(geometry.ivm_solid_vertices()["rhombic_dodecahedron"]))
+            / geometry.IVM_TETRA_UNIT
+        ),
         "cell_euler_characteristic": cell["euler_characteristic"],
         "cuboctahedron_vertices": len(cuboctahedron),
         "cuboctahedron_faces": cuboctahedron_faces,
@@ -1774,7 +1966,8 @@ def _probe_dual_cells() -> tuple[bool, dict]:
         and values["cuboctahedron_vertices"] == 12
         and values["cuboctahedron_faces"] == 14
         and cuboctahedron_edges == 24
-        and abs(values["cell_tetravolume"] - 6.0) < 1e-6
+        and abs(values["cell_tetravolume"] - 6.0) < 1e-12
+        and values["cell_tetravolume_exact"] == "6"
         and values["cuboctahedron_tetravolume"] == "20"
         and values["volume_ratio"] == "10/3"
         and values["is_line_graph_of_cube"] is True
@@ -3078,7 +3271,7 @@ CORRESPONDENCES: tuple[Correspondence, ...] = (
         key="existence-without-reachability",
         kind=DISAGREEMENT,
         pair=OPH_FEP,
-        claim="Exact case analysis gives the origin as the only fixed point of the clipped two-node map. It is a source for the associated continuous relaxation, for which the probe estimates a radius range and period from a finite integration window. The synchronous map has an exact cycle on the clipping boundary and can therefore fail to reach the fixed point.",
+        claim="Exact case analysis gives the origin as the only fixed point of the clipped two-node map. It is a source for the associated continuous relaxation, for which the probe measures a radius range and period by RK4 over a finite window and checks them against a closed-form integration of each clipping regime; both are numerical, not proofs. The synchronous map has an exact cycle on the clipping boundary and can therefore fail to reach the fixed point.",
         oph="Existence of a public fixed point is not reachability by the repair dynamics.",
         fep="Existence of a fixed point is not convergence of the process theory.",
         synergetics="No counterpart.",

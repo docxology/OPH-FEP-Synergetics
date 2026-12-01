@@ -116,6 +116,10 @@ def test_the_replicator_potential_needs_a_symmetric_payoff():
     assert report["symmetric_points"] == 25
     assert report["symmetric_all_gradient"] is True
     assert report["asymmetric_not_gradient"] is True
+    # The same decision at rational interior points, without a tolerance.
+    assert report["exact_points"] == 4
+    assert report["exact_symmetric_all_gradient"] is True
+    assert report["exact_asymmetric_not_gradient"] is True
 
 
 def test_the_reciprocal_spectrum_sum_needs_no_spectrum():

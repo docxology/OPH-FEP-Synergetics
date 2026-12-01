@@ -30,6 +30,7 @@ __all__ = [
     "automorphism_group_is_closed",
     "carrier_automorphisms",
     "descent_outcome_multiset",
+    "eigenspace_characters",
     "eigenspace_irreducibility",
     "law_equivariance",
     "orbit_sizes",
@@ -243,6 +244,102 @@ def eigenspace_irreducibility(
             "irreducible": bool(commutant_dim == 1 and max(ranks) == dimension),
         }
     return report
+
+
+def eigenspace_characters(carrier: IcosahedralCarrier | None = None) -> dict[str, object]:
+    """Decide irreducibility of each Laplacian eigenspace exactly, by characters.
+
+    The integer Laplacian is checked to satisfy ``L (L - 6) (L^2 - 10 L + 20) = 0``,
+    so its eigenvalues lie among ``0``, ``6`` and the roots ``5 +/- sqrt 5`` of the
+    quadratic factor, which are checked in ``Q(sqrt 5)``.  The spectral projector
+    onto each is the Lagrange polynomial ``prod (L - mu) / (lambda - mu)``
+    evaluated exactly in that field, so its trace is the eigenspace dimension
+    and ``chi(g) = trace(P_lambda Pi_g)`` is its character.  A real character
+    belongs to an irreducible representation exactly when
+    ``(1 / |G|) sum_g chi(g)^2 = 1``.
+
+    The permutation character ``fix(g)`` gives a second, purely combinatorial
+    count: ``(1 / |G|) sum_g fix(g)^2`` is the number of orbits on ordered
+    port pairs, and it equals the number of irreducible constituents exactly
+    when the permutation representation is multiplicity-free.  No floating
+    point or singular-value threshold enters, unlike
+    :func:`eigenspace_irreducibility`.
+    """
+    from fractions import Fraction
+
+    from ..geometry.exact import Surd5
+
+    carrier = carrier or icosahedral_carrier()
+    size = carrier.port_count
+    adjacency = carrier.adjacency_matrix().astype(int).tolist()
+    laplacian = [
+        [(sum(adjacency[i]) if i == j else 0) - adjacency[i][j] for j in range(size)]
+        for i in range(size)
+    ]
+
+    def multiply(left: list[list], right: list[list]) -> list[list]:
+        return [
+            [sum((left[i][k] * right[k][j] for k in range(size) if left[i][k] != 0), 0 * right[0][0])
+             for j in range(size)]
+            for i in range(size)
+        ]
+
+    def shifted(value: object) -> list[list]:
+        return [[laplacian[i][j] - (value if i == j else 0) for j in range(size)] for i in range(size)]
+
+    square = multiply(laplacian, laplacian)
+    quadratic = [
+        [square[i][j] - 10 * laplacian[i][j] + (20 if i == j else 0) for j in range(size)]
+        for i in range(size)
+    ]
+    annihilator = multiply(multiply(laplacian, shifted(6)), quadratic)
+    if any(value != 0 for row in annihilator for value in row):
+        raise AssertionError("the carrier Laplacian must satisfy its spectral polynomial")
+    eigenvalues = (Surd5(0), Surd5(5, -1), Surd5(6), Surd5(5, 1))
+    if any(value * value - 10 * value + 20 != 0 for value in eigenvalues[1::2]):
+        raise AssertionError("5 +/- sqrt 5 must be the roots of the quadratic factor")  # pragma: no cover
+    group = carrier_automorphisms(carrier)
+    identity_trace = Surd5(0)
+    characters: dict[str, tuple[Surd5, ...]] = {}
+    report: dict[str, dict[str, object]] = {}
+    for value in eigenvalues:
+        others = [mu for mu in eigenvalues if mu != value]
+        projector = [[Surd5(int(i == j)) for j in range(size)] for i in range(size)]
+        scale = Surd5(1)
+        for mu in others:
+            projector = multiply(projector, [[Surd5.of(entry) for entry in row] for row in shifted(mu)])
+            scale = scale * (value - mu)
+        projector = [[entry / scale for entry in row] for row in projector]
+        dimension = sum((projector[i][i] for i in range(size)), Surd5(0))
+        identity_trace = identity_trace + dimension
+        character = tuple(
+            sum((projector[i][permutation[i]] for i in range(size)), Surd5(0)) for permutation in group
+        )
+        characters[str(value)] = character
+        norm = sum((entry * entry for entry in character), Surd5(0)) / len(group)
+        if not (dimension.is_rational() and dimension.a.denominator == 1 and norm.is_rational()):
+            raise AssertionError("a projector trace and a character norm must be rational")  # pragma: no cover
+        report[str(value)] = {
+            "dim": int(dimension.a),
+            "character_norm": norm.a,
+            "irreducible": norm == 1,
+        }
+    fixed = [sum(1 for i in range(size) if permutation[i] == i) for permutation in group]
+    return {
+        "spectrum": tuple(
+            (value, report[str(value)]["dim"]) for value in eigenvalues if report[str(value)]["dim"]
+        ),
+        "eigenspaces": report,
+        "dimensions": tuple(entry["dim"] for entry in report.values()),
+        "projector_traces_sum_to_ports": identity_trace == size,
+        "characters_sum_to_permutation_character": all(
+            sum((characters[key][index] for key in characters), Surd5(0)) == fixed[index]
+            for index in range(len(group))
+        ),
+        "permutation_character_norm": Fraction(sum(count * count for count in fixed), len(group)),
+        "irreducible_constituents": len(report),
+        "group_order": len(group),
+    }
 
 
 def descent_outcome_multiset(configuration: tuple[int, ...]) -> dict[str, int]:
