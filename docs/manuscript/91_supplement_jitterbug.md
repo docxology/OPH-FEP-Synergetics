@@ -303,11 +303,11 @@ diagonals, confirms the squared diagonal length $4t^2$, and checks that the
 bar and diagonal lengths agree exactly in $\mathbb{Q}(\sqrt5)$ at the
 regular pose.
 
-![Fuller's Jitterbug at a common bar length. The bars keep their incidences,
+![Fuller's Jitterbug at a common bar length. A: the bars keep their incidences,
 and dashed lines mark the hull diagonals. Beyond the regular icosahedron the
-diagonals are shorter than the bars. The lower plots show the length ratio
-and compare the conductance that preserves coordinate lag covariance with
-inverse-square weighting and the dotted unit baseline.](../../output/figures/fig_jitterbug.png){#fig:jitterbug width=100%}
+diagonals are shorter than the bars. B: the length ratio. C: the conductance
+that preserves coordinate lag covariance against inverse-square weighting and
+the dotted unit baseline.](../../output/figures/fig_jitterbug.png){#fig:jitterbug width=100%}
 
 ## Which seam precision follows the motion? {#sec:jitterbug-inference}
 
@@ -866,7 +866,7 @@ closing weight, while the one-attempt clock lag defect decays with inverse
 weight squared. The separate finite pair-load memory result is tested in
 [@prop:jitterbug-pair-load-memory].
 
-![Two tests of Jitterbug readouts. Left, with the two departure poses fixed, contraction gives a negative residual in the Gaussian Markov covariance identity. A hold gives zero, and reversal gives a positive residual. Right, the finite pair-mean precision has a positive opposite-site entry and the pair-total lag covariance has a positive defect on odd opposite-site modes and zero on even modes. The highlighted conductance is the tuned weight at the middle pose.](../../output/figures/fig_jitterbug_observation_limits.png){#fig:jitterbug-observation-limits width=100%}
+![Two tests of Jitterbug readouts. A: with the two departure poses fixed, contraction gives a negative residual in the Gaussian Markov covariance identity. A hold gives zero, and reversal gives a positive residual. B: the finite pair-mean precision has a positive opposite-site entry and the pair-total lag covariance has a positive defect on odd opposite-site modes and zero on even modes. The highlighted conductance is the tuned weight at the middle pose.](../../output/figures/fig_jitterbug_observation_limits.png){#fig:jitterbug-observation-limits width=100%}
 
 ## Connections to the main text {#sec:jitterbug-connections}
 
