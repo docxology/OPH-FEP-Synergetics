@@ -142,6 +142,10 @@ defect with the distance and resistance tests on the other graphs.
 
 ## Moving observations require the whole recorded past {#sec:moving-readout-transfer}
 
+The Jitterbug supplement observes the coordinates of one linkage while it
+moves and finds a signed covariance residual [@sec:jitterbug-moving]. This
+section asks the same question for any graph and schedule.
+
 The fair repair model can change its seam weights between attempts while
 keeping the same vertex labels and total binary load. The schedule is
 prescribed independently of the repair outcomes. Each update is a
@@ -229,6 +233,10 @@ observation schedule and the residuals.
 
 ## Balanced pairs and the stronger count criterion {#sec:pair-readout-transfer}
 
+The coalescing joint pairs of the Jitterbug are one instance of a pairing
+[@sec:jitterbug-finite-projection]. Here the graph, its weights and the
+pairing are arbitrary.
+
 Partition a connected weighted graph into disjoint pairs of vertices
 and use the orthonormal pair sums $U$ and differences $V$. The Gaussian
 is centred over all vertices. In the mean coordinates keep the centred
@@ -258,8 +266,17 @@ and the diagonal follows from zero row sums. Thus $B=0$ is exactly
 external equitability. Connectedness gives $H\succ0$. By
 [@prop:lag-closure-transfer], the pair-total lag-two defect is
 $\Delta=B^{\mathsf T}B/(4W^2)$. Both corrections vanish exactly with
-$B$ and have kernel $\ker B$. The relative spectral bounds in
-[@sec:jitterbug-finite-projection] require only $H\succ0$ and apply here.
+$B$ and have kernel $\ker B$. Since $A-S=B^{\mathsf T}H^{-1}B$ and $H$ lies
+between its extreme eigenvalues times the identity, they are also
+comparable in positive semidefinite order:
+$$
+\frac{4W^2}{\lambda_{\max}(H)}\,\Delta
+\preceq A-S \preceq
+\frac{4W^2}{\lambda_{\min}(H)}\,\Delta .
+$$
+The static Schur correction and the dynamic lag defect therefore measure
+the same hidden coupling, and the bounds coincide when $H$ is scalar, as
+at the Jitterbug pairs of [@sec:jitterbug-finite-projection].
 The `balanced-pair-transfer` probe checks the coupling, the independently
 inverted marginal and the enumerated repair lags on both paths, the square
 and the tetrahedral graph.

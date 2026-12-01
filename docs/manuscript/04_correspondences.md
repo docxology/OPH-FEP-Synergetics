@@ -292,8 +292,9 @@ The carrier's Laplacian is the coboundary Laplacian of this scalar identity
 sheaf. With other restriction maps the same construction produces other
 precision operators. On the carrier, harmonic extension in [@prop:ve] solves
 the Dirichlet problem for the sheaf Laplacian
-[@hansen2019sheaves; @robinson2014topological]. This instantiates the bridge
-proposed in [@proposal2026].
+[@hansen2019sheaves; @robinson2014topological]. The sheaf reading of
+agreement and the Gaussian reading of inference therefore solve one
+Dirichlet problem on the carrier.
 
 ## The carrier counts its own spanning trees {#sec:tree-number}
 

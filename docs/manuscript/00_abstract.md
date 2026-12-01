@@ -35,12 +35,12 @@ fair binary repair, yet the repair centroid retains memory while matching
 every lag covariance of a Gaussian process. On a regular graph, graph
 distance gives an exact quotient of binary repair if and only if the graph
 is distance-regular. Whether a central plane screens the two half-fields
-depends on the graph and on global constraints. Fuller's Jitterbug carries
-the cuboctahedral shell through the regular icosahedral carrier to the
-octahedron. Along it, a tuned matching conductance preserves Gaussian lag
-covariances at each fixed pose, while moving observations, finite pair
-weights and the octahedral limit separate static Gaussian reductions from
-repair dynamics.
+depends on the graph and on global constraints. A supplement follows
+Fuller's Jitterbug, which carries the cuboctahedral shell through the regular
+icosahedral carrier to the octahedron. A tuned matching conductance preserves
+Gaussian lag covariances at each fixed pose, while moving observations,
+finite pair weights and the octahedral limit separate static Gaussian
+reductions from repair dynamics.
 
 All results concern specified finite models in declared regimes. The
 registry, source pins and manuscript bindings allow each comparison to be
