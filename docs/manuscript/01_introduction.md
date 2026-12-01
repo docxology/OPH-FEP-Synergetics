@@ -3,7 +3,7 @@
 ## Three programmes, one comparison
 
 Observer Patch Holography (OPH) investigates discrete reconstruction from local
-patches. We use its finite carrier and seam repair rule on integer loads
+patches. We use one cell of its carrier and its native seam event on integer loads
 [@oph; @mueller2026observers; @dossier2026]. The Free Energy Principle (FEP)
 motivates a variational description of inference and a statistical account of
 boundaries. We use a recognition density to bound record surprisal in a specified
@@ -74,7 +74,7 @@ arithmetic from numerical corroboration at a stated tolerance.
    probe. The source register records software commits and the identifiers
    used in each reimplementation [@sec:reproducibility].
 
-[@sec:framework] defines the carrier, the repair law, the Gaussian model and
+[@sec:framework] defines the carrier, native repair, the Gaussian model and
 the lattice conventions, and [@sec:method] defines a correspondence and its
 statuses. [@sec:correspondences], [@sec:disagreements] and
 [@sec:complementarities] report the identifications, obstructions and
@@ -92,9 +92,10 @@ Jitterbug from the cuboctahedron through the carrier to the octahedron.
 The scope is mathematical verification of finite models motivated by the
 integration proposals and the controls developed in *Agreement and Surprise*
 [@dossier2026; @proposal2026; @mueller2026agreement]. We reproduce the source's
-native-law quantities from the protocols in OPH's public model at the pinned
-revision [@sec:scope]. The empirical adequacy of the programmes and the
-selection of a repair law by laboratory data remain open [@oph].
+quantities for native repair, whose protocols OPH also states [@sec:scope].
+OPH treats the choice of repair law as open and compares no laboratory dataset
+with its model's records [@oph]; the empirical adequacy of the programmes is
+not assessed here.
 
 ## Related work and positioning
 

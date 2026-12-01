@@ -1,16 +1,22 @@
-"""The native seam-repair law on an integer-load carrier.
+"""Native repair: OPH's native seam event on an integer-load carrier.
 
-Observer Patch Holography's executable observer stores a nonnegative integer
-load on each of twelve ports.  A seam ``(a, b)`` is *broken* when the two loads
-differ by at least two.  Repairing a seam moves whole units across it so that
-the two loads differ by at most one; an odd unit is placed by a fair coin.  The
-law conserves total load and decreases the quadratic energy ``sum(x_i^2)/2`` by
-``(d^2 - (|d| mod 2)) / 4`` for a seam whose load difference is ``d``.
+In Observer Patch Holography's contrast-memory reference law each port of a
+cell holds a load of 0, 1 or 2, and the native seam event on a seam ``(a, b)``
+splits the seam's total load as evenly as the integers allow, a coin placing an
+odd unit; the law writes this classical event coherently into a seam memory.
+This package applies the event to nonnegative integer loads as a classical
+stochastic repair, at a seam chosen uniformly with a fair coin, and calls that
+dynamics *native repair*.  A seam is *broken* when its two loads differ by at
+least two.  Each
+event conserves total load and decreases the native repair energy
+``sum(x_i^2)/2`` by ``(d^2 - (|d| mod 2)) / 4`` for a seam whose load
+difference is ``d``.
 
-This module implements the law exactly on Python integers, exposes the finite
+This module implements the event exactly on Python integers, exposes the finite
 shell of configurations with total load two, and records the spectral gap of
-the carrier's classical relaxation.  It does not implement OPH's quantum event
-algebra or its continuum limit; those are cited, not reimplemented.
+the carrier's classical relaxation.  It does not implement OPH's coherent
+contrast-memory write, its candidate laws or a continuum limit; those are
+cited, not reimplemented.
 """
 
 from __future__ import annotations
@@ -27,9 +33,9 @@ from .carrier import IcosahedralCarrier, icosahedral_carrier
 
 @dataclass(frozen=True)
 class RepairStep:
-    """One accepted native repair.
+    """One native seam event applied by native repair.
 
-    ``current`` is the signed integer current ``j`` in OPH's notation:
+    ``current`` is the signed integer current ``j`` across the seam:
     ``y = x + j(e_b - e_a)``.  A positive current moves load from port ``a``
     to port ``b``.
     """
@@ -73,7 +79,12 @@ def native_repair(
     seam: tuple[int, int],
     coin: int,
 ) -> RepairStep:
-    """Apply the native repair law to one seam.
+    """Apply the native seam event to one seam, through its current.
+
+    The current is half the mismatch, with the parity correction
+    ``(2 coin - 1)(|d| mod 2)`` keeping it integral when the mismatch ``d`` is
+    odd.  :func:`native_event` computes the same endpoint loads from the seam
+    total instead, as OPH writes the event; the two routes share no code.
 
     Parameters
     ----------
@@ -110,6 +121,23 @@ def native_repair(
         energy_before=energy(before),
         energy_after=energy(after),
     )
+
+
+def native_event(a: int, b: int, coin: int) -> tuple[int, int]:
+    """OPH's native seam event on the endpoint loads ``(a, b)``.
+
+    Reimplements ``native_event`` of OPH's contrast-memory reference law (cited
+    in ``data/sources.json``): with ``s = a + b`` and ``p = s mod 2`` the loads
+    become ``(s // 2 + coin * p, s // 2 + (1 - coin) * p)``, so the coin places
+    the odd unit.  It is the second route to :func:`native_repair`.
+    """
+    if coin not in (0, 1):
+        raise ValueError("coin must be 0 or 1")
+    if int(a) != a or int(b) != b or a < 0 or b < 0:
+        raise ValueError("loads must be nonnegative integers")
+    total = int(a) + int(b)
+    odd = total % 2
+    return (total // 2 + int(coin) * odd, total // 2 + (1 - int(coin)) * odd)
 
 
 def predict_energy_decrease(loads: Sequence[int], a: int, b: int) -> int:
@@ -225,8 +253,8 @@ def binary_shell_configurations(
     """The 66 binary load vectors with two unit loads on distinct ports.
 
     This is the module-level convenience wrapper around
-    :meth:`IcosahedralCarrier.binary_shell_configurations`, matching the
-    binary shell of OPH's ``model/observer/native.py`` at the pinned revision.
+    :meth:`IcosahedralCarrier.binary_shell_configurations`: the binary part of
+    OPH's total-two sector of one cell.
     """
     graph = carrier if carrier is not None else icosahedral_carrier()
     return graph.binary_shell_configurations()

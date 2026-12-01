@@ -14,8 +14,8 @@ gives one; `Note` records what is measured rather than quoted.
 | `carrier.degree` | 5 | `five` | OPH carrier: 'Every port meets five triangles' (book/44-appendix-a.md:45) |  |
 | `carrier.lambda1` | 2.76393202 | `5 - sqrt(5)` | OPH carrier Laplacian spectrum |  |
 | `carrier.shell_gap` | 0.0460655337 | `(5 - sqrt(5)) / 60` | 'Agreement and Surprise' Section 6.2: the spectral gap on the shell and the full carrier |  |
-| `shell.total_two` | 78 | `C(13, 11)` | OPH model/observer/native.py (states) and the paper Section 6.2 |  |
-| `shell.binary` | 66 |  | OPH model/observer/native.py (states) |  |
+| `shell.total_two` | 78 | `C(13, 11)` | OPH model/candidate_laws/contrast_memory_spherical_v1/replay.py:48-53 (cell) and the paper Section 6.2 |  |
+| `shell.binary` | 66 |  | OPH model/candidate_laws/contrast_memory_spherical_v1/replay.py:48-53 (cell) |  |
 | `shell.transitions` | 4680 | `78 * 30 * 2` | 78 configurations x 30 seams x 2 coins |  |
 | `shell.strict_descent` | 120 |  | gated_descent_census over the 78-state shell | broken-seam repairs that strictly lower the quadratic energy |
 | `shell.zero_descent` | 600 |  | gated_descent_census over the 78-state shell | mismatch-one moves that leave the quadratic energy unchanged; the executable content of PR-01 |
@@ -176,13 +176,13 @@ gives one; `Note` records what is measured rather than quoted.
 | `replicator.field_norm` | 0.211962261 |  | probe:replicator-potential:field_norm |  |
 | `gmrf.ordered_pairs` | 60 |  | probe:gmrf-independence:pairwise_precision_entries |  |
 | `symmetry.eigenspace_dimensions` | (3, 3, 5) |  | probe:eigenspace-irreducibility:dimensions:sortedtail | the non-trivial eigenspace dimensions beside the trivial one |
-| `pr01.stay_probability` | 13/15 |  | probe:pr01-obstruction:stay_probability | one attempt (uniform seam, fair coin) from (1, 1, 0, ..., 0); 'Agreement and Surprise' Section 6.2 and OPH model/common_source/NATIVE_FIELDS.md |
+| `pr01.stay_probability` | 13/15 |  | probe:pr01-obstruction:stay_probability | one attempt (uniform seam, fair coin) from (1, 1, 0, ..., 0); 'Agreement and Surprise' Section 6.2 and OPH test_native_flight.py:52-77, the Mamenas-Visser native flight |
 | `pr01.hop_probability` | 1/60 |  | probe:pr01-obstruction:hop_probability | each neighbouring configuration, same attempt law |
 | `pr01.ungated_normal_forms` | 0 |  | probe:pr01-obstruction:ungated_normal_forms |  |
 | `pr01.gated_normal_forms` | 66 |  | probe:pr01-obstruction:gated_normal_forms |  |
 | `pr01.gated_normal_forms_per_doubled_state` | 5 |  | probe:pr01-obstruction:gated_normal_forms_per_doubled_state |  |
 | `pr01.hop_targets` | 8 |  | probe:pr01-obstruction:hop_targets |  |
-| `feedback.port_zero_occupation` | 35/264 |  | probe:reduction-criterion:record_feedback_occupation | OPH's two-event record-controlled observer, model/observer/native.py; 'Agreement and Surprise' Section 6.2 |
+| `feedback.port_zero_occupation` | 35/264 |  | probe:reduction-criterion:record_feedback_occupation | OPH's two-event record-controlled observer, book/20-chapter-19.md:157-163; 'Agreement and Surprise' Section 6.2 |
 | `feedback.control_occupation` | 1/6 |  | probe:reduction-criterion:selector_disconnected_occupation | selector disconnected; the independent selector with the same seam frequency gives the same value |
 | `feedback.paths` | 264 |  | probe:reduction-criterion:record_feedback_paths |  |
 | `conditioning.cases` | 3960 |  | probe:repair-is-conditioning:cases | 66 binary configurations, both orientations of thirty seams |
@@ -307,18 +307,18 @@ gives one; `Note` records what is measured rather than quoted.
 | `readout.cycle4_history` | (1/8, 1/16) |  | probe:pair-count-lumpability-obstruction:cycle4_history |  |
 | `readout.switch_lag_defect` | 4/9 |  | probe:switching-pair-obstruction:switch_lag_defect |  |
 | `readout.switch_history` | (11/20, 5/24) |  | probe:switching-pair-obstruction:switch_history |  |
-| `carrier.chart_0` | 1, 5, 7, 10, 11 |  | core/carrier.py OPH_NEIGHBOURS: the port chart derived from OPH_ORIENTED_BASE_FACES | the five neighbours of port 0 |
-| `carrier.chart_1` | 0, 5, 7, 8, 9 |  | core/carrier.py OPH_NEIGHBOURS: the port chart derived from OPH_ORIENTED_BASE_FACES | the five neighbours of port 1 |
-| `carrier.chart_2` | 3, 4, 6, 10, 11 |  | core/carrier.py OPH_NEIGHBOURS: the port chart derived from OPH_ORIENTED_BASE_FACES | the five neighbours of port 2 |
-| `carrier.chart_3` | 2, 4, 6, 8, 9 |  | core/carrier.py OPH_NEIGHBOURS: the port chart derived from OPH_ORIENTED_BASE_FACES | the five neighbours of port 3 |
-| `carrier.chart_4` | 2, 3, 5, 9, 11 |  | core/carrier.py OPH_NEIGHBOURS: the port chart derived from OPH_ORIENTED_BASE_FACES | the five neighbours of port 4 |
-| `carrier.chart_5` | 0, 1, 4, 9, 11 |  | core/carrier.py OPH_NEIGHBOURS: the port chart derived from OPH_ORIENTED_BASE_FACES | the five neighbours of port 5 |
-| `carrier.chart_6` | 2, 3, 7, 8, 10 |  | core/carrier.py OPH_NEIGHBOURS: the port chart derived from OPH_ORIENTED_BASE_FACES | the five neighbours of port 6 |
-| `carrier.chart_7` | 0, 1, 6, 8, 10 |  | core/carrier.py OPH_NEIGHBOURS: the port chart derived from OPH_ORIENTED_BASE_FACES | the five neighbours of port 7 |
-| `carrier.chart_8` | 1, 3, 6, 7, 9 |  | core/carrier.py OPH_NEIGHBOURS: the port chart derived from OPH_ORIENTED_BASE_FACES | the five neighbours of port 8 |
-| `carrier.chart_9` | 1, 3, 4, 5, 8 |  | core/carrier.py OPH_NEIGHBOURS: the port chart derived from OPH_ORIENTED_BASE_FACES | the five neighbours of port 9 |
-| `carrier.chart_10` | 0, 2, 6, 7, 11 |  | core/carrier.py OPH_NEIGHBOURS: the port chart derived from OPH_ORIENTED_BASE_FACES | the five neighbours of port 10 |
-| `carrier.chart_11` | 0, 2, 4, 5, 10 |  | core/carrier.py OPH_NEIGHBOURS: the port chart derived from OPH_ORIENTED_BASE_FACES | the five neighbours of port 11 |
-| `sources.oph.cited_identifiers` | 13 |  | data/sources.json, cited_identifiers of the Observer Patch Holography pin | each identifier names a file, a line range and a symbol at the pinned revision |
-| `sources.fep_formal.cited_identifiers` | 14 |  | data/sources.json, cited_identifiers of the FEP_Formal pin | each identifier names a file, a line range and a symbol at the pinned revision |
-| `sources.quadmath.cited_identifiers` | 7 |  | data/sources.json, cited_identifiers of the QuadMath (Synergetics) pin | each identifier names a file, a line range and a symbol at the pinned revision |
+| `carrier.chart_0` | 1, 5, 7, 10, 11 |  | core/carrier.py OPH_NEIGHBOURS: the port chart derived from OPH's ORIENTED_FACES | the five neighbours of port 0 |
+| `carrier.chart_1` | 0, 5, 7, 8, 9 |  | core/carrier.py OPH_NEIGHBOURS: the port chart derived from OPH's ORIENTED_FACES | the five neighbours of port 1 |
+| `carrier.chart_2` | 3, 4, 6, 10, 11 |  | core/carrier.py OPH_NEIGHBOURS: the port chart derived from OPH's ORIENTED_FACES | the five neighbours of port 2 |
+| `carrier.chart_3` | 2, 4, 6, 8, 9 |  | core/carrier.py OPH_NEIGHBOURS: the port chart derived from OPH's ORIENTED_FACES | the five neighbours of port 3 |
+| `carrier.chart_4` | 2, 3, 5, 9, 11 |  | core/carrier.py OPH_NEIGHBOURS: the port chart derived from OPH's ORIENTED_FACES | the five neighbours of port 4 |
+| `carrier.chart_5` | 0, 1, 4, 9, 11 |  | core/carrier.py OPH_NEIGHBOURS: the port chart derived from OPH's ORIENTED_FACES | the five neighbours of port 5 |
+| `carrier.chart_6` | 2, 3, 7, 8, 10 |  | core/carrier.py OPH_NEIGHBOURS: the port chart derived from OPH's ORIENTED_FACES | the five neighbours of port 6 |
+| `carrier.chart_7` | 0, 1, 6, 8, 10 |  | core/carrier.py OPH_NEIGHBOURS: the port chart derived from OPH's ORIENTED_FACES | the five neighbours of port 7 |
+| `carrier.chart_8` | 1, 3, 6, 7, 9 |  | core/carrier.py OPH_NEIGHBOURS: the port chart derived from OPH's ORIENTED_FACES | the five neighbours of port 8 |
+| `carrier.chart_9` | 1, 3, 4, 5, 8 |  | core/carrier.py OPH_NEIGHBOURS: the port chart derived from OPH's ORIENTED_FACES | the five neighbours of port 9 |
+| `carrier.chart_10` | 0, 2, 6, 7, 11 |  | core/carrier.py OPH_NEIGHBOURS: the port chart derived from OPH's ORIENTED_FACES | the five neighbours of port 10 |
+| `carrier.chart_11` | 0, 2, 4, 5, 10 |  | core/carrier.py OPH_NEIGHBOURS: the port chart derived from OPH's ORIENTED_FACES | the five neighbours of port 11 |
+| `sources.oph.cited_identifiers` | 21 |  | data/sources.json, cited_identifiers of the Observer Patch Holography pin | each identifier names a file, a line range and a symbol at the pinned commit |
+| `sources.fep_formal.cited_identifiers` | 14 |  | data/sources.json, cited_identifiers of the FEP_Formal pin | each identifier names a file, a line range and a symbol at the pinned commit |
+| `sources.quadmath.cited_identifiers` | 7 |  | data/sources.json, cited_identifiers of the QuadMath (Synergetics) pin | each identifier names a file, a line range and a symbol at the pinned commit |

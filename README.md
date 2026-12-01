@@ -5,10 +5,14 @@ inference, and Fuller's lattice geometry. Its executable registry reports
 which correspondences hold, where a proposed identification fails, and which
 constructions can be used together.
 
-- **Observer Patch Holography** (OPH) — at the pinned revision, an executable
-  observer on a twelve-port icosahedral carrier with a native integer repair
-  law. OPH now treats the repair law as an open question and tests candidate
-  laws on the same carrier ([provenance](docs/PROVENANCE.md#re-reading-the-pins)).
+- **Observer Patch Holography** (OPH) — an executable model whose carrier is
+  fixed: one icosahedral cell has twelve ports, thirty seams and twenty faces,
+  and federations join such cells by external seams. The repair law is the
+  open question, and candidate laws are tested on the same carrier, with
+  Interval Echo as the main candidate and the contrast-memory law as the
+  reference for the shared seam dynamics. This package runs the native seam
+  event, which the contrast-memory law writes coherently, as a classical
+  stochastic repair ([how OPH is read](docs/PROVENANCE.md#how-oph-is-read)).
 - **The Free Energy Principle** (FEP) — variational inference and the
   conditional-independence structure of a Markov blanket.
 - **Fuller's Synergetics** — the isotropic vector matrix, its cuboctahedral
@@ -69,7 +73,7 @@ python3 -m venv .venv
 | layer | module | what it holds |
 | --- | --- | --- |
 | `core` | `core/carrier.py` | OPH's twelve-port carrier, its port chart, Laplacian, spectrum and load shell |
-| | `core/repair.py` | the native seam-repair law, its conservation law and its exact energy decrease |
+| | `core/repair.py` | OPH's native seam event by two routes, native repair, its conservation law and its exact energy decrease |
 | | `core/native_dynamics.py` | ungated and gated rewrite relations, the binary attempt kernel, ensemble relaxation and the conditional-variance identity |
 | | `core/sheaf.py` | cellular sheaves, agreement energy, harmonic extension, record injectivity, cohomology dimensions |
 | | `core/free_energy.py` | the linear-Gaussian free-energy dictionary and the three named surprises |
@@ -136,15 +140,15 @@ Selected results follow.
 
 | claim | status | evidence | source or derivation |
 | --- | --- | --- | --- |
-| OPH's carrier port chart is derived from its oriented faces | exact | 12 ports, 30 seams and 20 faces. Each port has five neighbours, and the graph triangles recover the face vertex sets. | OPH’s oriented faces, with the adjacency derived here |
+| OPH's carrier port chart is derived from its oriented faces | exact | 12 ports, 30 seams and 20 faces. Each port has five neighbours, the graph triangles recover the face vertex sets, and the derived seams equal OPH's `CELL_SEAMS`. | OPH’s oriented faces and seam table, with the adjacency derived here |
 | The icosahedral Laplacian determines the mean port relaxation gap | exact | `lambda_1 = 5 - sqrt(5)`. With uniform seam selection and a fair coin, the mean repair operator is `I - L / (2\|E\|)`, with gap `(5 - sqrt(5)) / 60`. The same `L` supplies the blocks of the Gaussian model. | [Agreement and Surprise][agreement-and-surprise], §6.2, for the mean gap |
-| The native repair law conserves load and changes `sum(x^2)/2` by `-(d^2 - (\|d\| mod 2)) / 4` | exact | checked on all 4680 transitions on the shell of total load two | [OPH][oph-source], native repair law |
-| On the binary shell each native repair is exact Bayesian conditioning and a variational step | exact on that domain | all 3,960 cases agree with the uniform binary reference conditioned on the preserved seam record. The minimum variational free energy on the fibre is the datum's surprisal, `log 33` or `log 66`. The uniform full-shell reference gives 60 failures across doubled-state and incident-seam pairs. | [Agreement and Surprise][agreement-and-surprise], §§6.2 and 7.3, and the [OPH synthesis][oph-synthesis] |
+| The native seam event conserves load and changes `sum(x^2)/2` by `-(d^2 - (\|d\| mod 2)) / 4` | exact | checked on all 4680 transitions on the shell of total load two, where the current across the mismatch and OPH's split of the seam total give the same loads | [OPH][oph-source], `native_event` of the contrast-memory law |
+| On the binary shell each native repair is exact Bayesian conditioning and a variational step | exact on that domain | all 3,960 cases agree with the uniform binary reference conditioned on the preserved seam record. The minimum variational free energy on the fibre is the datum's surprisal, `log 33` or `log 66`. The uniform full-shell reference gives 60 failures across doubled-state and incident-seam pairs. | [Agreement and Surprise][agreement-and-surprise], §§6.2 and 7.3; [OPH][oph-source]'s Lean theorem that a fair hold-or-exchange coin is conditional resampling; the [OPH synthesis][oph-synthesis] |
 | The binary repair Dirichlet form equals the mean conditional variance | exact on that domain | the two forms have identical coefficients on all 66 states. The probe checks all 30 seams and 300 two-state fibres under uniform seam choice and fair repair. | Exact finite-shell comparison using conditional-expectation operators |
-| The mean of the native law is one step of the carrier Laplacian | exact | averaging the integer rule over the 60 seam-and-coin draws gives `x - L x / 60` in exact rationals on all 78 configurations | [OPH][oph-source], native fields; exact enumeration here |
+| The mean of native repair is one step of the carrier Laplacian | exact | averaging the native seam event over the 60 seam-and-coin draws gives `x - L x / 60` in exact rationals on all 78 configurations | [OPH][oph-source], `selected_thirty_seam_repair` for uniformly selected pair averaging; exact enumeration here |
 | Patch agreement is the global-section condition of a cellular sheaf, and the sheaf Laplacian is the carrier Laplacian | exact | `carrier_sheaf(carrier).laplacian() == carrier.laplacian()` | [Agreement and Surprise][agreement-and-surprise], §7.2 |
 | On the linear-Gaussian carrier, constrained relative-entropy minimisation and predictive-coding perception give the posterior mean | exact on that domain | harmonic extension, a separate KKT solve and perception flow agree. With a proper record prior, variational free energy equals normalised surprisal at the posterior. An asymmetric seam separates its energy minimum from its posterior mean. | [Agreement and Surprise][agreement-and-surprise], Theorem 7, items 2–3; carrier, chain and asymmetric spring checks here |
-| **PR-01**. Ungated repair is confluent and can cycle. The broken-seam gate terminates and admits multiple reachable normal forms. | **obstructed** | 78 states, no ungated normal forms, 66 gated normal forms and 5 reachable from each doubled state. The binary attempt kernel separately has the same computed gap as the mean port operator. Individual binary paths preserve load energy and ensemble relative entropy is nonincreasing. | [OPH][oph-source], PR-01; exhaustive reachability and kernel checks here |
+| **PR-01**. Ungated repair is confluent and can cycle. The broken-seam gate terminates and admits multiple reachable normal forms. | **obstructed** | 78 states, no ungated normal forms, 66 gated normal forms and 5 reachable from each doubled state. The binary attempt kernel separately has the same computed gap as the mean port operator. Individual binary paths preserve load energy and ensemble relative entropy is nonincreasing. | [OPH][oph-source], PR-01 as scored per candidate law; exhaustive reachability and kernel checks here |
 | **Three distinct values at fixed records** | **obstructed** | minimum interface energy, the unnormalised record potential and normalised surprisal differ. Two chains with equal normalised record densities give interior posterior divergences of 1/3 and 0 under the same record change. | [Agreement and Surprise][agreement-and-surprise], Theorem 7, item 3, and the equal-Schur chain control here |
 | Two-record Gaussian marginals are determined by effective resistance and the record prior | exact | all 66 carrier pairs satisfy the Schur identity; seam, distance-two and antipodal resistance are 11/30, 7/15 and 1/2 | Schur elimination and an independent rational network solve |
 | Icosahedral chords recover the lowest-mode contribution to Gaussian contrast variance | exact | at edge length two and unit intrinsic precision, squared chords equal 40 times the contribution from the first positive Laplacian eigenspace. The full variance and the chords have embedding ranks 11 and 3, respectively. | Exact spectral comparison of the carrier and its regular-icosahedral embedding |
@@ -154,11 +158,11 @@ Selected results follow.
 | **D-stability is not free** | **obstructed** | Lyapunov form `P = (1/3)[[11,4,-8],[4,5,-2],[-8,-2,9]]`, `det P = 115/27`; at `k = 4` the Routh first column is `(1, 6, -2, 24)` and the scaled matrix has two right-half-plane roots | [Agreement and Surprise][agreement-and-surprise], §4.1 and Proposition 10; general Routh column here |
 | **Finite phases are path functions** | **obstructed** | full and half-damped iteration share every answer, yet their centered contrasts after twelve steps differ by exactly `921633999 / 40000000000` | [Agreement and Surprise][agreement-and-surprise], Proposition 6 and §4.4; exact contrast here |
 | Quadray coordinates give exact IVM geometry | exact | 12 neighbour moves at squared distance 8, shells `10k^2 + 2`, and rational volumes `1, 3, 4, 6, 20, 96`. The coordinate sum modulo four classifies FCC sites and tetrahedral and octahedral interstices. | QuadMath conventions and the lattice and volume derivations here |
-| Equilibrium propagation supplies the parameter gradient the repair law does not define | exact | the two-settle contrast is `(theta - target) / (1 + beta)` exactly and tends to the exact gradient | [Agreement and Surprise][agreement-and-surprise], Theorem 21; Scellier and Bengio |
+| Equilibrium propagation supplies the parameter gradient native repair does not define | exact | the two-settle contrast is `(theta - target) / (1 + beta)` exactly and tends to the exact gradient | [Agreement and Surprise][agreement-and-surprise], Theorem 21; Scellier and Bengio |
 | The carrier's reduced Laplacian counts its spanning trees | exact | The grounded determinant equals `5184000`, also the product of the nonzero eigenvalues divided by `12`. In the Gaussian model with one pinned port, the integral is proportional to `5184000^(-1/2)`. | Kirchhoff’s matrix-tree theorem and the grounded Gaussian integral |
 | A proper Gaussian with precision `L + I/n` has the seam graph's conditional dependencies | exact | seam precision is `-1` and each port's blanket is its five neighbours. The centered intrinsic field separately gives port variance `7/36` | Carrier Gaussian precisions and intrinsic variance calculated here |
 | The faces fill the cycle space of the carrier graph | exact | For the scalar sheaf, the graph has a one-dimensional space of global sections and `dim H^1 = 19`. Adding the faces gives Betti numbers `(1, 0, 1)`. The oriented faces sum to a fundamental cycle. | Cellular sheaf construction from [Agreement and Surprise][agreement-and-surprise], §7.2; carrier cohomology calculated here |
-| The symmetry group preserves the native repair law | exact | The group has 120 elements, with 60 rotations and 60 orientation-reversing symmetries. Equivariance is checked over 1123200 combinations of group element, configuration, oriented seam and coin. The shell has 4 configuration orbits and 3 outcome multisets. | Carrier automorphisms and native transitions enumerated here |
+| The symmetry group preserves the native seam event | exact | The group has 120 elements, with 60 rotations and 60 orientation-reversing symmetries. Equivariance is checked over 1123200 combinations of group element, configuration, oriented seam and coin. The shell has 4 configuration orbits and 3 outcome multisets. | Carrier automorphisms and native transitions enumerated here |
 | Gaussian divergence measures half the squared Euclidean displacement | exact | At unit covariance, one IVM neighbour displacement gives 4 nats. Displacement `k m` along a neighbour direction `m` gives `4k^2` nats from the origin. | Equal-covariance Gaussian divergence applied to QuadMath’s embedding |
 | **Twelve vertices is not one solid** | **obstructed** | the neighbour graph is four-regular with tetravolume 20; the carrier is five-regular with tetravolume `18.512295868219...` | [OPH][oph-source] and QuadMath geometry compared here |
 | **The shell index and the free energy determine neither each other** | **obstructed** | the coordination shell is the cuboctahedral gauge `max(\|u\|_inf, \|u\|_1 / 2)`, a polyhedral norm, checked against every breadth-first shell through 12; the free energy on shell `k` ranges from `2k^2` (`2k^2 + 2` for odd `k`) to `4k^2`, attained only at the twelve vertices, and the levels 36 and 52 are each shared by two shells | The Gaussian cost and cuboctahedral gauge compared here |
@@ -180,22 +184,22 @@ schedule where those assumptions enter the proof. Extensions to nonlinear
 inference, continuum OPH, and empirical comparisons remain open. See the
 [scope and limits](docs/SCOPE.md).
 
-Three quantities that *Agreement and Surprise* states for the native law are
-reproduced exactly from the protocols in OPH's public model at the pinned
-revision. One attempt is a
+Three quantities that *Agreement and Surprise* states for native repair are
+reproduced exactly. One attempt is a
 uniform seam and a fair coin: from `(1, 1, 0, ..., 0)` the configuration stays
 with probability `13/15` and reaches each of eight neighbouring configurations with probability
-`1/60` (`pr01-obstruction`). The two-event observer that chooses its second
-seam from its first record ends with a port-zero occupation of `35/264`,
-against `1/6` with the selector disconnected (`reduction-criterion`).
+`1/60` (`pr01-obstruction`); OPH's Mamenas–Visser native flight runs the same
+binary kernel and its test asserts the `13/15` stay. The two-event observer that
+chooses its second seam from its first record, as the OPH book describes it,
+ends with a port-zero occupation of `35/264`, against `1/6` with the selector
+disconnected (`reduction-criterion`).
 
 ## Provenance and licences
 
 Three source programs are pinned by commit in [data/sources.json](data/sources.json)
 and reported by `oph-fep-synergetics sources`. Nothing here is relicensed.
-Upstream OPH later removed most of the files cited at its pin, so the OPH pin
-stays where every identifier was read. Its `upstream_review` and `at_review`
-fields record the later reading and where it found each identifier.
+Each pin is a point-in-time reading of upstream `main`, and every cited
+identifier names a file, a line range and a symbol at the pinned commit.
 
 | source | licence | reuse |
 | --- | --- | --- |
@@ -204,8 +208,9 @@ fields record the later reading and where it found each identifier.
 | [QuadMath](https://github.com/docxology/QuadMath) | Apache-2.0 | reuse with notice and attribution |
 
 The conventions, the embedding, the neighbour moves and the tetra-volume rule
-follow QuadMath. The port chart follows OPH's `ORIENTED_BASE_FACES` and is
-*derived* from it rather than transcribed, so the derivation is checkable. The
+follow QuadMath. The port chart follows OPH's `ORIENTED_FACES` and is
+*derived* from it rather than transcribed, so the derivation is checkable
+against the faces and against OPH's `CELL_SEAMS`. The
 comments in this repository record the commit actually read only in
 `data/sources.json`; the package's own `sources` command is the single place a
 commit is reported, and a test fails if any prefix of seven or more hex digits
@@ -213,7 +218,7 @@ of a pinned commit appears in the package.
 
 ### Third-party notice
 
-The carrier and native seam-repair law reimplement OPH's Apache-2.0 software.
+The carrier and the native seam event reimplement OPH's Apache-2.0 software.
 The linear-Gaussian dictionary follows [Agreement and Surprise][agreement-and-surprise].
 The FEP_Formal catalogue provides topic references under CC BY 4.0 (DOI
 `10.5281/zenodo.19699233`). The quadray conventions and lattice arithmetic

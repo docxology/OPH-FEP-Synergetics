@@ -14,7 +14,7 @@ argue by key.
 | `carrier-port-chart` | isomorphism | exact | synergetics-oph | `02_framework.md` | yes |
 | `spectral-gap` | isomorphism | exact | oph-fep | `00_00_graphical_abstract.md`, `02_framework.md` | yes |
 | `shell-counts` | isomorphism | exact | oph-fep | `02_framework.md` | yes |
-| `native-repair-law` | isomorphism | exact | oph-fep | `04_correspondences.md` | yes |
+| `native-repair-law` | isomorphism | exact | oph-fep | `02_framework.md`, `04_correspondences.md` | yes |
 | `variational-equivalence` | isomorphism | exact-on-domain | oph-fep | `02_framework.md` | yes |
 | `free-energy-dictionary` | isomorphism | exact-on-domain | oph-fep | `04_correspondences.md` | yes |
 | `sheaf-agreement` | isomorphism | exact | oph-fep | `02_framework.md`, `04_correspondences.md` | yes |
@@ -110,7 +110,7 @@ argue by key.
 | `00_00_graphical_abstract.md` | `spectral-gap`, `cuboctahedral-distance-split`, `jitterbug-rigid-motion` |
 | `00_abstract.md` | *none* |
 | `01_introduction.md` | *none* |
-| `02_framework.md` | `carrier-port-chart`, `spectral-gap`, `shell-counts`, `variational-equivalence`, `sheaf-agreement`, `gmrf-independence`, `sheaf-cohomology`, `kl-lattice-metric`, `cuboctahedron-vs-icosahedron`, `kissing-twelve`, `icosahedron-tetravolume`, `packing-density`, `tetravolume-arithmetic`, `repair-is-conditioning`, `jitterbug-rigid-motion` |
+| `02_framework.md` | `carrier-port-chart`, `spectral-gap`, `shell-counts`, `native-repair-law`, `variational-equivalence`, `sheaf-agreement`, `gmrf-independence`, `sheaf-cohomology`, `kl-lattice-metric`, `cuboctahedron-vs-icosahedron`, `kissing-twelve`, `icosahedron-tetravolume`, `packing-density`, `tetravolume-arithmetic`, `repair-is-conditioning`, `jitterbug-rigid-motion` |
 | `03_method.md` | *none* |
 | `04_correspondences.md` | `native-repair-law`, `free-energy-dictionary`, `sheaf-agreement`, `certificate-species`, `tree-number`, `icosahedral-symmetry`, `eigenspace-irreducibility`, `law-equivariance`, `subgraph-census`, `angle-defect`, `repair-is-conditioning`, `binary-conditional-variance`, `carrier-spectral-chords` |
 | `05_disagreements.md` | `pr01-obstruction`, `free-energy-name-collision`, `mediator-obstruction`, `stationary-blanket`, `solenoidal-freedom`, `d-stability`, `schedule-path`, `reduction-criterion`, `existence-without-reachability`, `directed-gradient`, `four-cycle-local-minimum`, `cuboctahedron-vs-icosahedron`, `shell-vs-free-energy`, `vertex-shells`, `twelve-around-one-families` |

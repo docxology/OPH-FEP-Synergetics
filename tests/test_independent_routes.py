@@ -16,12 +16,12 @@ import numpy as np
 import pytest
 
 from oph_fep_synergetics.core import controls, free_energy, invariants, sheaf, symmetry
-from oph_fep_synergetics.core.carrier import OPH_ORIENTED_BASE_FACES, icosahedral_carrier
+from oph_fep_synergetics.core.carrier import OPH_ORIENTED_FACES, icosahedral_carrier
 from oph_fep_synergetics.geometry import cuboctahedral_gauge, generate_shell, squared_norm
 
 
 def test_the_carrier_surface_is_a_sphere():
-    report = sheaf.surface_cohomology(icosahedral_carrier(), OPH_ORIENTED_BASE_FACES)
+    report = sheaf.surface_cohomology(icosahedral_carrier(), OPH_ORIENTED_FACES)
     assert report["cells"] == (12, 30, 20)
     assert report["delta0_rank"] == 11
     assert report["delta1_rank"] == 19

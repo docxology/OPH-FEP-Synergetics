@@ -143,17 +143,16 @@ def _carrier_adjacency(carrier: carrier_module.IcosahedralCarrier) -> list[list[
 
 def _probe_port_chart() -> tuple[bool, dict]:
     carrier = _carrier()
-    faces = {tuple(sorted(face)) for face in carrier_module.OPH_ORIENTED_BASE_FACES}
+    faces = {tuple(sorted(face)) for face in carrier_module.OPH_ORIENTED_FACES}
     values = {
         "ports": carrier.port_count,
         "seams": carrier.seam_count,
         "faces": carrier.face_count,
         "degrees": sorted({carrier.degree(port) for port in range(carrier.port_count)}),
         "faces_equal_graph_triangles": faces == set(carrier.faces),
-        "derived_equals_declared": carrier_module.neighbours_from_faces(
-            carrier_module.OPH_ORIENTED_BASE_FACES
-        )
-        == carrier_module.OPH_NEIGHBOURS,
+        # The seams derived from OPH's oriented faces against OPH's separate
+        # seam table: two source tables, compared rather than assumed equal.
+        "derived_seams_equal_cell_seams": carrier.edges == carrier_module.OPH_CELL_SEAMS,
     }
     passed = (
         values["ports"] == 12
@@ -161,7 +160,7 @@ def _probe_port_chart() -> tuple[bool, dict]:
         and values["faces"] == 20
         and values["degrees"] == [5]
         and values["faces_equal_graph_triangles"]
-        and values["derived_equals_declared"]
+        and values["derived_seams_equal_cell_seams"]
     )
     return passed, values
 
@@ -229,10 +228,16 @@ def _probe_shell_counts() -> tuple[bool, dict]:
 
 
 def _probe_native_law() -> tuple[bool, dict]:
-    """Load conservation and the closed-form energy decrease on every transition."""
+    """Load conservation and the closed-form energy decrease on every transition.
+
+    Each transition is also compared with OPH's form of the native seam event,
+    which computes the endpoint loads from the seam total rather than moving a
+    current across the mismatch.
+    """
     carrier = _carrier()
     states = carrier.shell_configurations(total=2)
     transitions = 0
+    event_form_agreements = 0
     for state in states:
         for a, b in carrier.edges:
             for coin in (0, 1):
@@ -242,14 +247,22 @@ def _probe_native_law() -> tuple[bool, dict]:
                 predicted = repair_module.predict_energy_decrease(state, a, b)
                 if step.energy_decrease != predicted:
                     return False, {"failure": "energy decrease", "seam": (a, b)}
+                event_form_agreements += (step.after[a], step.after[b]) == repair_module.native_event(
+                    state[a], state[b], coin
+                )
                 transitions += 1
     values = {
         "transitions": transitions,
         "states": len(states),
         "closed_form": "(d^2 - (|d| mod 2)) / 4",
+        "event_form_agreements": event_form_agreements,
     }
     # An empty or short enumeration must not pass vacuously.
-    passed = len(states) == 78 and transitions == len(states) * carrier.seam_count * 2 == 4680
+    passed = (
+        len(states) == 78
+        and transitions == len(states) * carrier.seam_count * 2 == 4680
+        and event_form_agreements == transitions
+    )
     return passed, values
 
 
@@ -503,7 +516,7 @@ def _probe_sheaf_agreement() -> tuple[bool, dict]:
 
 
 def _probe_certificate_species() -> tuple[bool, dict]:
-    """The native law's certificate is a spectral gap, and not a sup-norm contraction."""
+    """Native repair's certificate is a spectral gap, and not a sup-norm contraction."""
     carrier = _carrier()
     mean = np.eye(12) - carrier.laplacian() / 60.0
     spectrum = np.sort(np.linalg.eigvalsh(mean))[::-1]
@@ -516,7 +529,7 @@ def _probe_certificate_species() -> tuple[bool, dict]:
         "expected_second_eigenvalue": expected,
         "induced_infinity_norm": float(np.max(np.abs(mean).sum(axis=1))),
     }
-    # The matrix above is built from the Laplacian.  The native law itself,
+    # The matrix above is built from the Laplacian.  Native repair itself,
     # averaged over every seam and both coins, must give the same operator:
     # x - L x / 60 in exact rationals on each of the 78 configurations.
     laplacian = [[int(round(entry)) for entry in row] for row in carrier.laplacian()]
@@ -661,7 +674,7 @@ def _probe_sheaf_cohomology() -> tuple[bool, dict]:
     components = len({root(port) for port in range(carrier.port_count)})
     values["connected_components"] = components
     values["coboundary_rank_from_components"] = carrier.port_count - components
-    surface = sheaf_module.surface_cohomology(carrier, carrier_module.OPH_ORIENTED_BASE_FACES)
+    surface = sheaf_module.surface_cohomology(carrier, carrier_module.OPH_ORIENTED_FACES)
     values["surface_betti"] = surface["betti"]
     values["surface_euler_characteristic"] = surface["euler_characteristic"]
     values["face_coboundary_rank"] = surface["delta1_rank"]
@@ -764,7 +777,7 @@ def _probe_eigenspace_irreducibility() -> tuple[bool, dict]:
 
 
 def _probe_law_equivariance() -> tuple[bool, dict]:
-    """The native law commutes with the whole icosahedral group."""
+    """The native seam event commutes with the whole icosahedral group."""
     carrier = _carrier()
     report = dict(symmetry_module.law_equivariance(carrier))
     sample = tuple(carrier.shell_configurations(total=2)[0])
@@ -1300,7 +1313,7 @@ def _probe_reduction() -> tuple[bool, dict]:
     # leaves no response ambiguity, while grouping by the observation alone
     # reproduces the half-distance floor by a minimax route.
     values["retaining_the_record_is_exact"] = values["retained_record_minimax_error"] == 0.0
-    # The same test on the native law: OPH's two-event observer chooses its second
+    # The same test under native repair: OPH's two-event observer chooses its second
     # seam from the first record.  The enumeration over all paths and a case
     # analysis that enumerates nothing must agree.
     feedback = control_module.record_feedback_occupation()
@@ -2016,7 +2029,7 @@ def _probe_conjugation_norm() -> tuple[bool, dict]:
 def _probe_repair_is_conditioning() -> tuple[bool, dict]:
     """On the binary shell each native repair is exact conditioning, and a variational step.
 
-    Route one is the integer rule under its fair coin.  Route two is the uniform
+    Route one is the native seam event under its fair coin.  Route two is the uniform
     binary reference conditioned on the datum the repair leaves visible, built
     without the rule.  The free energy over a fibre is then evaluated at the
     repair's law, at biased coins and at the two deterministic rules, and
@@ -2078,8 +2091,18 @@ def _probe_repair_is_conditioning() -> tuple[bool, dict]:
     return passed, values
 
 
-_CARRIER_SOURCE = "OPH evidence/observer_dynamics_20260925/oph-physics-sim (ORIENTED_BASE_FACES, seams, laplacian)"
-_LAW_SOURCE = "OPH model/observer/native.py:45-52 and the 'Agreement and Surprise' paper, Section 6.2"
+#: OPH identifiers are cited identifiers of the ``oph`` pin in ``data/sources.json``.
+_CARRIER_SOURCE = (
+    "OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py "
+    "(rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py"
+)
+_LAW_SOURCE = (
+    "OPH model/candidate_laws/contrast_memory_spherical_v1/law.py:29-33 (native_event) "
+    "and the 'Agreement and Surprise' paper, Section 6.2"
+)
+_MEAN_UPDATE_SOURCE = (
+    "OPH Lean/ObserverPatchHolography/EqualSeamSelection.lean:362-372 (selected_thirty_seam_repair)"
+)
 _PAPER_SOURCE = "Mueller, 'Agreement and Surprise: Local Repair, Dynamics and the Limits of Equilibrium', preprint of 22 October 2026 (PhilPapers MUEAAS-2)"
 _QUADRAY_SOURCE = (
     "QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and "
@@ -2987,8 +3010,8 @@ CORRESPONDENCES: tuple[Correspondence, ...] = (
         key="carrier-port-chart",
         kind=ISOMORPHISM,
         pair=SYNERGETICS_OPH,
-        claim="OPH's twelve-port carrier has twelve ports, thirty seams and twenty faces, is five-regular, and its port chart is the one OPH declares.",
-        oph="The executable observer's twelve-port carrier.",
+        claim="OPH's twelve-port carrier has twelve ports, thirty seams and twenty faces and is five-regular. The port chart derived from OPH's oriented faces has exactly the seams of OPH's own seam table, and its graph triangles are exactly those faces.",
+        oph="One cell of the executable model, the fixed carrier on which OPH's candidate laws run.",
         fep="No fixed carrier; the FEP leaves the graph to the model.",
         synergetics="Icosahedron: twelve vertices, thirty edges, twenty faces.",
         status="exact",
@@ -3000,31 +3023,31 @@ CORRESPONDENCES: tuple[Correspondence, ...] = (
         kind=ISOMORPHISM,
         pair=OPH_FEP,
         claim="The carrier Laplacian L = 5I - A defines the seam-disagreement energy and the mean port-load operator I - L / 60. In the Gaussian reading, L is an intrinsic precision and is positive definite on the zero-sum subspace. Its first positive eigenvalue is 5 - sqrt(5). The mean port-load operator has gap (5 - sqrt(5)) / 60 under uniform seam sampling and a fair coin.",
-        oph="The Laplacian gives the rate of relaxation of mean port loads under the uniform attempt protocol.",
+        oph="The Laplacian gives the rate of relaxation of mean port loads under the uniform attempt protocol; OPH proves the mean update I - L / 60 for pair averaging selected uniformly over the thirty seams.",
         fep="The scalar sheaf Laplacian gives the Gaussian quadratic form. The centred intrinsic model restricts that form to the zero-sum subspace.",
         synergetics="The icosahedron's graph: a twelve-vertex kissing arrangement, but not the A3 coordination shell, which is the cuboctahedron.",
         status="exact",
-        source=_CARRIER_SOURCE,
+        source=f"{_CARRIER_SOURCE}; {_MEAN_UPDATE_SOURCE}",
         probe=_probe_spectral_gap,
     ),
     Correspondence(
         key="shell-counts",
         kind=ISOMORPHISM,
         pair=OPH_FEP,
-        claim="The total-two load shell contains 78 configurations, of which 66 are binary. Enumeration agrees with C(13, 2) = 78 by stars and bars and C(12, 2) = 66 by choice of occupied ports. These states define the native-rule transition census and its binary conditioning subset.",
-        oph="The finite shell the executable observer runs on.",
+        claim="The total-two load shell contains 78 configurations, of which 66 are binary. Enumeration agrees with C(13, 2) = 78 by stars and bars and C(12, 2) = 66 by choice of occupied ports. These states define the native-repair transition census and its binary conditioning subset.",
+        oph="The total-two sector of one cell, which OPH's contrast-memory replay enumerates with its twelve double occupancies.",
         fep="No independent FEP count is claimed: the entry fixes the finite domain on which the oph-fep comparisons run, and its second reading is that domain, not a number.",
         synergetics="No counterpart: a load shell, a level set of total load, is not a coordination shell of the lattice.",
         status="exact",
-        source="OPH model/observer/native.py (states) and the paper, Section 6.2",
+        source="OPH model/candidate_laws/contrast_memory_spherical_v1/replay.py:48-53 (cell) and the paper, Section 6.2",
         probe=_probe_shell_counts,
     ),
     Correspondence(
         key="native-repair-law",
         kind=ISOMORPHISM,
         pair=OPH_FEP,
-        claim="The native seam law conserves total load on every transition and lowers the quadratic energy by exactly (d^2 - (|d| mod 2)) / 4.",
-        oph="The native repair law.",
+        claim="The native seam event conserves total load on every transition and lowers the quadratic energy by exactly (d^2 - (|d| mod 2)) / 4. Moving the integer current across the mismatch and splitting the seam total as OPH writes the event give the same loads on all transitions.",
+        oph="The native seam event, the classical event that OPH's contrast-memory reference law writes coherently; native repair applies it at a uniformly chosen seam with a fair coin.",
         fep="A local update on a bounded interface.",
         synergetics="A minimal-energy local readjustment of the honeycomb.",
         status="exact",
@@ -3071,12 +3094,12 @@ CORRESPONDENCES: tuple[Correspondence, ...] = (
         key="certificate-species",
         kind=ISOMORPHISM,
         pair=OPH_FEP,
-        claim="The native law's sharp certificate is a spectral gap: the mean repair operator is symmetric, nonnegative and doubly stochastic by construction from the five-regular Laplacian, with second eigenvalue 1 - (5 - sqrt(5)) / 60, and its induced infinity norm is exactly one, so no sup-norm contraction certifies it.",
+        claim="Native repair's sharp certificate is a spectral gap: the mean repair operator is symmetric, nonnegative and doubly stochastic by construction from the five-regular Laplacian, with second eigenvalue 1 - (5 - sqrt(5)) / 60, and its induced infinity norm is exactly one, so no sup-norm contraction certifies it.",
         oph="The capacity-weighted two-norm spectral certificate.",
         fep="Precision-weighted quadratic norms for the linearised update.",
         synergetics="No counterpart.",
         status="exact",
-        source=f"{_PAPER_SOURCE}, Section 6.2 ('which certificate a law admits')",
+        source=f"{_PAPER_SOURCE}, Section 6.2 ('which certificate a law admits'); {_MEAN_UPDATE_SOURCE}",
         probe=_probe_certificate_species,
     ),
     Correspondence(
@@ -3143,8 +3166,8 @@ CORRESPONDENCES: tuple[Correspondence, ...] = (
         key="law-equivariance",
         kind=ISOMORPHISM,
         pair=SYNERGETICS_OPH,
-        claim="The native repair law is equivariant transition by transition: for all 120 automorphisms, all 78 total-two configurations, both orientations of all thirty seams and both coins, repairing the relabelled configuration on the relabelled seam gives the relabelled result, so the multiset of strict, zero and no-op outcomes is a group invariant, with four configuration orbits and three distinct outcome multisets.",
-        oph="The repair law commutes with any relabelling of the carrier's ports.",
+        claim="The native seam event is equivariant transition by transition: for all 120 automorphisms, all 78 total-two configurations, both orientations of all thirty seams and both coins, repairing the relabelled configuration on the relabelled seam gives the relabelled result, so the multiset of strict, zero and no-op outcomes is a group invariant, with four configuration orbits and three distinct outcome multisets.",
+        oph="Native repair commutes with any relabelling of the carrier's ports.",
         fep="A local update whose outcome statistics a relabelling cannot change.",
         synergetics="The icosahedral group acting on the coordination structure.",
         status="exact",
@@ -3156,7 +3179,7 @@ CORRESPONDENCES: tuple[Correspondence, ...] = (
         kind=ISOMORPHISM,
         pair=FEP_SYNERGETICS,
         claim="Equal-covariance Gaussian KL is half the squared Mahalanobis distance. At unit covariance in the integer quadray embedding, the IVM's first shell is at squared distance eight, giving four nats of divergence. Displacements k m along a neighbour direction have squared norm 8 k^2 and divergence 4 k^2. The calculation compares endpoints under the chosen covariance.",
-        oph="The native law evaluates a different quantity, the change in quadratic load energy.",
+        oph="The native seam event changes a different quantity, the quadratic load energy.",
         fep="The linear-Gaussian KL of a mean shift at fixed covariance.",
         synergetics="The IVM's squared distance in quadray coordinates.",
         status="exact",
@@ -3167,12 +3190,18 @@ CORRESPONDENCES: tuple[Correspondence, ...] = (
         key="pr01-obstruction",
         kind=DISAGREEMENT,
         pair=OPH_FEP,
-        claim="On the total-load-two shell the ungated native rule is confluent but does not terminate: mismatch-one moves preserve load energy. Gating at broken seams terminates but does not give unique normal forms.",
-        oph="The native law has no normal form on this shell. The terminating, nonconfluent Lean demonstration is a separate rule. OPH's consensus theorems apply to the integer and transactional contracts.",
+        claim="On the total-load-two shell the ungated native-repair relation is confluent but does not terminate: mismatch-one moves preserve load energy. Gating at broken seams terminates but does not give unique normal forms.",
+        oph="PR-01 asks for a confluent terminating repair contract and is scored per candidate law; for the contrast-memory reference law, whose classical event is the native seam event, termination of accepted transactions is open. Native repair has no normal form on this shell. The Lean library's commuting-moves confluence theorem and its nonconfluent Boolean demonstration concern other rules.",
         fep="A load-energy plateau along a path is compatible with exact conditioning on the binary shell and with decreasing ensemble relative entropy. Under the uniform attempt schedule, the binary chain has a unique uniform stationary law and the port relaxation gap.",
         synergetics="No counterpart.",
         status="obstructed",
-        source="OPH model/PREMISES.md:95 (PR-01) and Lean/ObserverPatchHolography/Primitives.lean:1198 (demoCarrier_not_confluent)",
+        source=(
+            "OPH model/evaluation/EVIDENCE.md:183 and :1808 (PR-01); "
+            "Lean/ObserverPatchHolography/Primitives.lean:1045-1050 (confluence_of_commuting_enabled_moves) "
+            "and :1193-1194 (demoCarrier_not_confluent); "
+            "model/candidate_laws/mamenas_visser/openwave/row_02/native_flight/test_native_flight.py:52-77 "
+            "(the one-step stay from an adjacent pair)"
+        ),
         probe=_probe_pr01,
     ),
     Correspondence(
@@ -3260,11 +3289,11 @@ CORRESPONDENCES: tuple[Correspondence, ...] = (
         kind=DISAGREEMENT,
         pair=OPH_FEP,
         claim="Two histories can share the present observation and need different futures, so a summary that drops the record must err by at least half the response distance on one of them: here the worst-case error floor is exactly one.",
-        oph="In the two-event native observer, the first signed seam current selects the second seam.",
+        oph="In the two-event observer under native repair, the first signed seam current selects the second seam.",
         fep="An observation-only state can fail the response criterion while every solve converges.",
         synergetics="No counterpart.",
         status="obstructed",
-        source=f"{_PAPER_SOURCE}, Proposition 4 and Section 4.2; OPH model/observer/native.py (record-controlled selector)",
+        source=f"{_PAPER_SOURCE}, Proposition 4 and Section 4.2; OPH book/20-chapter-19.md:157-163 (the two-event observer)",
         probe=_probe_reduction,
     ),
     Correspondence(
@@ -3308,7 +3337,7 @@ CORRESPONDENCES: tuple[Correspondence, ...] = (
         kind=DISAGREEMENT,
         pair=SYNERGETICS_OPH,
         claim="The twelve-around-one shell and the carrier are not the same solid although each has twelve vertices: the cuboctahedron is four-regular with eight triangles and six squares and tetravolume 20, while the carrier is the icosahedron, five-regular with twenty triangles and tetravolume 18.512295868219..., so a count coincidence of twelve is not an identification.",
-        oph="The carrier is the icosahedron; its twenty faces are the faces the repair law uses.",
+        oph="The carrier is OPH's icosahedral cell, with twenty triangular faces.",
         fep="No counterpart.",
         synergetics="The vector equilibrium is the twelve-around-one cuboctahedron; the icosahedron is a different twelve-vertex solid.",
         status="obstructed",
@@ -3344,7 +3373,7 @@ CORRESPONDENCES: tuple[Correspondence, ...] = (
         kind=COMPLEMENTARITY,
         pair=OPH_FEP,
         claim="For the scalar energy in the probe, the contrast between parameter derivatives at the free and nudged equilibria equals (theta - target) / (1 + beta). It converges to the loss gradient as the nudge vanishes. The contrast illustrates how an energy-based learning method can obtain a parameter gradient from equilibria.",
-        oph="The native law repairs; it does not learn its law.",
+        oph="Native repair settles seams; nothing in it learns the law it applies.",
         fep="Learning is a descent of free energy in parameters, which needs a gradient the settling rule alone does not give.",
         synergetics="No counterpart.",
         status="exact",
@@ -3512,11 +3541,17 @@ CORRESPONDENCES: tuple[Correspondence, ...] = (
         kind=ISOMORPHISM,
         pair=OPH_FEP,
         claim="On the binary shell each native repair, under its fair coin, is exact Bayesian conditioning: its law is the uniform reference conditioned on the datum the repair leaves visible (the seam's total load and every load off the seam), in all 3960 cases over the 66 configurations and both orientations of the thirty seams. That law is the unique minimiser of the variational free energy F[q] = E_q[ln q(s) - ln pi(s, o)] over the fibre of the datum, and the minimum is the surprisal -ln pi(o): log 33 on a seam that holds one unit, log 66 otherwise. A biased coin pays exactly its divergence from the fair one and a rule that always waits or always swaps pays log 2. Under a repair K the relative entropy to the reference falls by exactly D(p || pK). The identity belongs to the shell: with the uniform law on all 78 configurations as reference it fails in sixty state-and-seam cases, one for each doubled port and incident seam. The repair then moves one unit across with certainty.",
-        oph="On the binary shell each native repair resamples the seam within the fibre of its repaired visible datum for the uniform reference, and each seam preserves that reference (PR-07).",
+        oph="OPH proves that a fair hold-or-exchange coin on a binary carrier of fixed particle number is conditional resampling from counting measure on its orbits and does not raise relative entropy, and PR-07 asks that transitions resample among the states agreeing with the repaired visible record. On the binary shell the native seam event at a seam holding one unit is that coin.",
         fep="A variational step with the uniform reference as prior and the repaired datum as observation: the recognition density is the exact posterior, so the bound is tight and its value is the surprisal of the datum.",
         synergetics="No counterpart.",
         status="exact-on-domain",
-        source=f"{_PAPER_SOURCE}, Sections 6.2 and 7.3; OPH model/PREMISES.md:100 (PR-07) and the synthesis paper's section on entropy and thermodynamic laws from repair",
+        source=(
+            f"{_PAPER_SOURCE}, Sections 6.2 and 7.3; "
+            "OPH Lean/Thermodynamics/NativeBinaryThermodynamics.lean:104-111 (fairSwap_eq_heatBath), "
+            "Lean/ObserverPatchHolography/Bridges/FiniteConditionalRepair.lean:44-65 "
+            "(heatBathKernel_eq_conditionalResamplingKernel) and docs/registers/OBSERVABLES.json:8841-8875 (PR-07); "
+            "the synthesis paper's section on entropy and thermodynamic laws from repair"
+        ),
         probe=_probe_repair_is_conditioning,
     ),
     Correspondence(
@@ -3776,7 +3811,7 @@ CORRESPONDENCES: tuple[Correspondence, ...] = (
         kind=DISAGREEMENT,
         pair=THREE_WAY,
         claim="Strengthening one seam of the 24-cell leaves its geometric coordinate frame unchanged but creates a rank-one covariance semigroup defect of trace 11/576 under weighted fair binary repair.",
-        oph="The native rule remains fair on the chosen seam, with changes only to seam sampling.",
+        oph="The native seam event remains fair on the chosen seam, with changes only to seam sampling.",
         fep="The observed lag-two covariance cannot equal the square of the lag-one covariance in a Gaussian Markov readout of that dimension.",
         synergetics="A single weighted chord breaks the coordinate-space invariance of the original root-shell geometry.",
         status="obstructed",

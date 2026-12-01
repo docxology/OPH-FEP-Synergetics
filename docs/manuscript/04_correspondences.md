@@ -57,15 +57,15 @@ update is the spectral gap on the zero-sum subspace, in the Euclidean norm
 binary-shell Markov kernel acts on distributions over configurations, and
 [@sec:pr01] checks its gap separately.
 
-The chain is also what the integer rule does on average, and the probe checks
-that on the rule itself. Averaging [@eq:repair] over every seam and both coins,
+The chain is also what native repair does on average, and the probe checks
+that on the integer event itself. Averaging [@eq:repair] over every seam and both coins,
 from each of the {{SHELL_TOTAL_TWO}} configurations, returns
 $x - Lx/(2\lvert E\rvert)$ in exact rationals: the mean current across a seam is
-half its mismatch for either parity. At the pinned revision OPH states the same
-identity as one gradient step of the seam-disagreement energy under its uniform
-calibration [@oph], so
-[@eq:chain] is derived from the law and the Laplacian is the law's own mean
-generator.
+half its mismatch for either parity. OPH proves the same operator for pair
+averaging selected uniformly over the seams of one cell
+(`selected_thirty_seam_repair`), and its Mamenas–Visser comparison channel
+realises it on a single marker [@oph]. So [@eq:chain] is derived from the
+event, and the Laplacian is the generator of the mean of native repair.
 
 ## The shell is counted exactly {#sec:shell}
 
@@ -77,17 +77,18 @@ $\binom{12}{2}$ (two occupied ports out of twelve), which share no code with it.
 The check is worth having because the enumerated set is the one that the repair
 census below partitions.
 
-## The exact integer repair law {#sec:repair-law}
+## The exact native seam event {#sec:repair-law}
 
-The `native-repair-law` correspondence reimplements OPH's rule on exact integers
-and checks it over all {{SHELL_TRANSITIONS}} transitions of the
+The `native-repair-law` correspondence reimplements OPH's native seam event on
+exact integers and checks it over all {{SHELL_TRANSITIONS}} transitions of the
 {{SHELL_TOTAL_TWO}}-state shell. For [@eq:repair], the energy decrease
 $E(x)-E(x')$ is $\bigl(d^{2} - (\lvert d\rvert \bmod 2)\bigr)/4$.
 The probe compares that formula with the energy computed before and after the
-update. At the pinned revision OPH records the selection of a native record law
-by laboratory comparison as an open empirical question. Later revisions treat
-the repair law itself as open and test candidate laws on the same carrier
-[@oph].
+update, and compares the current form of [@eq:repair] with OPH's split of the
+seam total on every transition. OPH runs this event inside its contrast-memory
+reference law and tests candidate laws on the same carrier; which law is
+correct, and how a law would be selected by laboratory comparison, are open
+there [@oph].
 
 ::: {#prop:ve .proposition}
 Let $L$ be the carrier Laplacian partitioned into recorded ports $o$ and free
@@ -137,7 +138,7 @@ depends on the Gaussian assumption.
 ## On the binary shell, native repair is exact conditioning {#sec:conditioning}
 
 The identifications above read one object in two vocabularies. This one relates
-the native law itself to a free-energy functional. It is exact on the binary
+native repair itself to a free-energy functional. It is exact on the binary
 load shell with a uniform reference and a fair coin
 [@mueller2026agreement; @mueller2026observers].
 
@@ -163,7 +164,7 @@ the datum.
 
 The probe compares the two sides of [@prop:conditioning] in all
 {{CONDITIONING_CASES}} cases, both orientations of every seam from every binary
-configuration, by routes that share no code: the integer rule on one side, the
+configuration, by routes that share no code: the integer event on one side, the
 reference and the datum on the other. A seam that holds one unit has a fibre of
 two configurations and the repair resamples the unit's side with equal weights,
 which happens in {{CONDITIONING_ONE_UNIT_CASES}} cases; every other seam has a
@@ -178,8 +179,15 @@ $D(p\,\|\,u) = D(p\,\|\,pK_e) + D(pK_e\,\|\,u)$.
 Within each fibre, $pK_e$ has the probability mass of $p$ and the
 conditional distribution of $u$. Splitting the logarithm of $p/u$
 proves the identity. The probe checks it on a mixed state for every seam.
-At the pinned revision the conditioning interpretation is recorded as OPH
-premise `PR-07` [@oph].
+OPH proves the general form in Lean: a fair hold-or-exchange coin on a binary
+carrier of fixed particle number is conditional resampling from counting
+measure on its orbits, and conditional resampling does not raise the relative
+entropy to its reference (`fairSwap_eq_heatBath`,
+`conditionalResamplingKernel_secondLaw`). Its premise `PR-07` asks that state
+and transition selection share one reference, with transitions resampling
+among the states that agree with the repaired visible record [@oph]. At a seam
+holding one unit, the native seam event under a fair coin is that hold-or-exchange
+coin, and the probe checks the identification case by case.
 
 The probe also uses the uniform law on all {{SHELL_TOTAL_TWO}} total-two
 configurations as the reference. Of {{CONDITIONING_OFF_SHELL_CASES}}
