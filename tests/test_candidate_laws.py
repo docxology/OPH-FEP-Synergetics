@@ -71,6 +71,23 @@ def test_one_laplacian_serves_as_hamiltonian_repair_generator_and_precision():
     assert values["one_load_agreement_values"] == (6,)
 
 
+def test_the_three_one_load_roles_share_the_laplacian_eigenspaces():
+    spectra = cl.one_load_role_spectra()
+    laplacian = (Surd5(0), Surd5(5, -1), Surd5(6), Surd5(5, 1))
+    assert [value for value, _ in spectra["precision"]] == list(laplacian)
+    assert [value for value, _ in spectra["hamiltonian"]] == [value * Fraction(1, 2) for value in laplacian]
+    assert [value for value, _ in spectra["repair"]] == [1 - value * Fraction(1, 60) for value in laplacian]
+    for role, rows in spectra.items():
+        assert tuple(count for _, count in rows) == (1, 3, 5, 3), role
+    # The figure's multiplicities are the probes' own, read from separate matrices.
+    assert tuple(count for _, count in spectra["hamiltonian"]) == (
+        cl.exchange_role_census()["hamiltonian_multiplicity_sequence"]
+    )
+    assert tuple(count for _, count in spectra["repair"]) == (
+        cl.comparison_native_kernel_census()["one_load_multiplicity_sequence"]
+    )
+
+
 def test_native_moves_violate_the_commuting_moves_hypothesis():
     values = cl.commuting_moves_census()
     observed = {key: values[key] for key in values["closed_forms"]}
@@ -122,6 +139,20 @@ def test_the_bare_hopping_first_read_reproduces_the_published_table():
         assert read["float_route"] == pytest.approx(read["exact_enclosure"], abs=1e-12)
 
 
+def test_the_first_read_curve_starts_on_the_seam_and_meets_the_certified_value():
+    times = (0.0, 0.5, 1.0, 2.0, 3.5)
+    curve = cl.bare_hopping_read_curve(times)
+    assert curve[0] == pytest.approx(0.0, abs=1e-12)  # the pair starts on one seam
+    assert all(-1e-12 <= value <= 1.0 for value in curve)
+    certified = cl.null_hopping_census()
+    assert curve[2] == pytest.approx(certified["kappa_0"]["exact_enclosure"], abs=1e-12)
+    assert curve[2] == certified["kappa_0"]["float_route"]
+    (reference,) = cl.bare_hopping_read_curve((1.0,), kappa=8)
+    assert reference == pytest.approx(certified["kappa_8"]["exact_enclosure"], abs=1e-12)
+    # The agreement energy holds the pair together at every sampled time.
+    assert max(cl.bare_hopping_read_curve(times, kappa=8)) < 0.02 < min(curve[1:])
+
+
 def test_the_pair_spectrum_leaves_the_golden_field():
     values = cl.null_hopping_census()
     assert values["charpoly_degree"] == values["pair_states"] == 66
@@ -153,6 +184,22 @@ def test_the_cage_flat_band_gives_the_clock_frequency():
     assert values["float_clock_frequency"] == pytest.approx(values["clock_frequency"], abs=1e-12)
     assert values["float_levels_carried"] == (-2.449489742783, 2.449489742783)
     assert values["published_matches_to_its_digits"] is True
+
+
+def test_the_cage_seam_levels_are_the_laplacian_spectrum_and_the_flat_band():
+    rows = cl.cage_seam_levels()
+    assert [(mu, level, count) for mu, level, count in rows] == [
+        (Surd5(0), Surd5(1), 1),
+        (Surd5(5, -1), Surd5(Fraction(7, 2), Fraction(-1, 2)), 3),
+        (Surd5(6), Surd5(4), 5),
+        (Surd5(5, 1), Surd5(Fraction(7, 2), Fraction(1, 2)), 3),
+        (Surd5(10), Surd5(6), 18),
+    ]
+    assert sum(count for _, _, count in rows) == 30
+    census = cl.cage_flat_band_census()
+    assert str(rows[-1][1]) == census["flat_level_squared"]
+    assert rows[-1][2] == census["ring_profile_rank"]
+    assert cl.cage_seam_levels(Fraction(2), Fraction(1))[-1][1] == Surd5(12)
 
 
 def test_the_comparison_green_numbers_are_the_centred_gaussian_covariance():

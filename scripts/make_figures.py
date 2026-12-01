@@ -47,6 +47,7 @@ from oph_fep_synergetics.analysis.registry import (  # noqa: E402
     by_pair,
 )
 from oph_fep_synergetics.core import (  # noqa: E402
+    candidate_laws,
     centroid_dynamics,
     contrast_quotients,
     constraint_screening,
@@ -66,6 +67,7 @@ from oph_fep_synergetics.core import (  # noqa: E402
     symmetry,
     weighted_duality,
 )
+from oph_fep_synergetics.core import federation as federation_model  # noqa: E402
 from oph_fep_synergetics.core.carrier import (  # noqa: E402
     OPH_ORIENTED_FACES,
     IcosahedralCarrier,
@@ -3292,6 +3294,545 @@ def readout_transfer_figure() -> Path:
     return _save(figure, "fig_readout_transfer.png", alt)
 
 
+def _surd_text(value: object) -> str:
+    """Write an element of Q(sqrt 5) as plain text with a true minus sign."""
+    whole, surd = value.parts()
+    if surd == 0:
+        return str(whole).replace("-", "−")
+    denominator = math.lcm(whole.denominator, surd.denominator)
+    rational, root = int(whole * denominator), int(surd * denominator)
+    radical = "√5" if abs(root) == 1 else f"{abs(root)}√5"
+    if rational:
+        body = f"{rational} {'−' if root < 0 else '+'} {radical}"
+    else:
+        body = ("−" if root < 0 else "") + radical
+    return body if denominator == 1 else f"({body})/{denominator}"
+
+
+def _grouped(number: int) -> str:
+    """Group the digits of a long integer in threes with thin spaces."""
+    return f"{number:,}".replace(",", " ")
+
+
+def _facing(direction: np.ndarray, up: np.ndarray) -> np.ndarray:
+    """A rotation that turns ``direction`` towards the viewer and ``up`` to the top."""
+    depth = np.asarray(direction, dtype=float)
+    depth = depth / np.linalg.norm(depth)
+    vertical = np.asarray(up, dtype=float) - (np.asarray(up, dtype=float) @ depth) * depth
+    vertical = vertical / np.linalg.norm(vertical)
+    return np.vstack((np.cross(vertical, depth), vertical, depth))
+
+
+def _cell_centres(level: int, rotation: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """Rotated triangulation vertices and the normalised centroids of its faces."""
+    _, faces = federation_model.triangulation(level)
+    points = np.array(federation_model.triangulation_points(level)) @ rotation.T
+    centres = np.array([points[list(face)].sum(axis=0) for face in faces])
+    return points, centres / np.linalg.norm(centres, axis=1)[:, None]
+
+
+def _draw_goldberg_sphere(axis: plt.Axes, level: int, highlight: int, rotation: np.ndarray) -> Counter:
+    """Draw the front faces of one cell graph and one cell with its Goldberg neighbours.
+
+    A Goldberg face is drawn when its centre, a triangulation vertex, faces the
+    viewer; its boundary links and cells are drawn with it, so the picture is
+    the front half of the Goldberg polyhedron. The returned census counts every
+    face by its number of sides, front and back.
+    """
+    points, cells = _cell_centres(level, rotation)
+    boundaries = federation_model.goldberg_faces(level)
+    graph = federation_model.cell_graph(level)
+    axis.add_patch(plt.Circle((0, 0), 1.0, facecolor="#F3F6F9", edgecolor="#A2AFBD",
+                              linewidth=0.8, zorder=0))
+    links: set[tuple[int, int]] = set()
+    shown: set[int] = set()
+    for vertex in range(len(boundaries)):
+        if points[vertex, 2] <= 0.0:
+            continue
+        boundary = boundaries[vertex]
+        outline = cells[list(boundary)]
+        pentagon = len(boundary) == 5
+        axis.fill(outline[:, 0], outline[:, 1], facecolor=ORANGE if pentagon else SKY,
+                  alpha=0.30 + 0.55 * points[vertex, 2], edgecolor="none", zorder=1)
+        if pentagon:
+            axis.scatter(points[vertex, 0], points[vertex, 1], marker="p", s=70 if level else 85,
+                         facecolor="white", edgecolor=INK, linewidth=0.8, zorder=3)
+        shown.update(boundary)
+        links.update((min(a, b), max(a, b)) for a, b in zip(boundary, boundary[1:] + boundary[:1]))
+    for a, b in sorted(links):
+        axis.plot(cells[[a, b], 0], cells[[a, b], 1], color=INK, linewidth=1.1 if level == 0 else 0.8,
+                  zorder=2)
+    front = sorted(shown)
+    axis.scatter(cells[front, 0], cells[front, 1], s=18 if level == 0 else 8, color=INK, zorder=3)
+    neighbours = [other for _, other in graph[highlight]]
+    for other in neighbours:
+        axis.plot(cells[[highlight, other], 0], cells[[highlight, other], 1], color=GREEN,
+                  linewidth=3.4 if level == 0 else 2.8, solid_capstyle="round", zorder=4)
+    axis.scatter(cells[neighbours, 0], cells[neighbours, 1], marker="D", s=100 if level == 0 else 66,
+                 facecolor=GREEN, edgecolor=INK, linewidth=0.9, zorder=5)
+    axis.scatter(cells[highlight, 0], cells[highlight, 1], marker="o", s=165 if level == 0 else 105,
+                 facecolor=VERMILLION, edgecolor=INK, linewidth=1.0, zorder=6)
+    axis.set_xlim(-1.03, 1.03)
+    axis.set_ylim(-1.03, 1.03)
+    axis.set_aspect("equal")
+    axis.set_axis_off()
+    return Counter(len(boundary) for boundary in boundaries)
+
+
+def _perpendicular_basis(direction: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """Two unit vectors completing ``direction`` to an orthonormal frame."""
+    seed = np.array([1.0, 0.0, 0.0]) if abs(direction[0]) < 0.9 else np.array([0.0, 1.0, 0.0])
+    first = np.cross(direction, seed)
+    first /= np.linalg.norm(first)
+    return first, np.cross(direction, first)
+
+
+def _in_plane_turn(angle: float) -> np.ndarray:
+    return np.array([[math.cos(angle), -math.sin(angle), 0.0],
+                     [math.sin(angle), math.cos(angle), 0.0],
+                     [0.0, 0.0, 1.0]])
+
+
+def _view_of_port(port: np.ndarray, target: np.ndarray, edges: np.ndarray,
+                  points: np.ndarray) -> np.ndarray:
+    """Turn a carrier so ``port`` lies on its outline in the image direction ``target``.
+
+    Among the viewing directions perpendicular to the port, the one that keeps
+    projected ports clearest of unrelated seams is used.
+    """
+    first, second = _perpendicular_basis(port)
+    turn = _in_plane_turn(math.atan2(target[1], target[0]) - math.pi / 2.0)
+    best, best_score = np.eye(3), -1.0
+    for phi in np.linspace(0.0, math.pi, 24, endpoint=False):
+        rotation = turn @ _facing(math.cos(phi) * first + math.sin(phi) * second, port)
+        score = _edge_clearance((points @ rotation.T)[:, :2], edges)
+        if score > best_score:
+            best, best_score = rotation, score
+    return best
+
+
+def _gateway_view(ports: np.ndarray, gateways: tuple[int, ...], edges: np.ndarray,
+                  turning: float) -> np.ndarray:
+    """View a cell near the axis of its gateway triangle, gateway zero at the top.
+
+    The gateways lie on the outline when the cell is seen along that axis, but
+    inner ports then hide behind outer ones, so the view tilts by up to thirty
+    degrees to the clearest picture. ``turning`` is the sign of the turn from
+    the first gateway to the second that the drawing must keep; a mirror image
+    fixes it, since the drawing shows only the graph.
+    """
+    centre = ports[list(gateways)].sum(axis=0)
+    centre /= np.linalg.norm(centre)
+    first, second = _perpendicular_basis(centre)
+    best, best_score = np.eye(3), -1.0
+    for tilt in np.radians(np.arange(0.0, 31.0, 3.0)):
+        for azimuth in np.radians(np.arange(0.0, 360.0, 10.0)):
+            direction = math.cos(tilt) * centre + math.sin(tilt) * (
+                math.cos(azimuth) * first + math.sin(azimuth) * second)
+            view = _facing(direction, ports[gateways[0]])
+            placed = (ports @ view.T)[:, :2]
+            score = _edge_clearance(placed, edges)
+            if score > best_score:
+                best, best_score = view, score
+    placed = (ports @ best.T)[:, :2]
+    angles = [math.atan2(placed[gateway, 1], placed[gateway, 0]) for gateway in gateways[:2]]
+    if math.copysign(1.0, math.sin(angles[1] - angles[0])) != math.copysign(1.0, turning):
+        best = np.diag([-1.0, 1.0, 1.0]) @ best
+    return best
+
+
+def federation_figure() -> Path:
+    """Draw the first two cell graphs as Goldberg spheres and one cell's port-level blanket."""
+    dual = federation_model.geodesic_dual_census()["levels"]
+    trees = federation_model.federation_tree_census()
+    rule = "spread"
+    blanket = federation_model.cell_blanket_census(0, rule)
+    gateways = federation_model.GATEWAY_RULES[rule]
+    board = federation_model.federation(0, rule)
+    per_cell = federation_model.PORTS_PER_CELL
+    carrier = icosahedral_carrier()
+    highlight = 0
+    neighbours = [other for _, other in federation_model.cell_graph(0)[highlight]]
+    centre_child = 4 * highlight + 3  # the central triangle of the refined face
+    if sorted(other for _, other in federation_model.cell_graph(1)[centre_child]) != [
+        4 * highlight + corner for corner in range(3)
+    ]:
+        raise ValueError("the central child's neighbours must be its three corner siblings")
+
+    _, unrotated = _cell_centres(0, np.eye(3))
+    rotation = _facing(unrotated[highlight], unrotated[neighbours[0]])
+
+    width, height = 10.4, 5.78
+    figure = plt.figure(figsize=(width, height))
+
+    def place(left: float, bottom: float, across: float, up: float) -> plt.Axes:
+        return figure.add_axes((left / width, bottom / height, across / width, up / height))
+
+    def heading(left: float, text: str) -> None:
+        figure.text(left / width, 5.58 / height, text, ha="left", va="bottom", fontsize=12,
+                    fontweight="bold", color=INK)
+
+    sphere_size, sphere_bottom = 2.95, 2.50
+    level_axes = (place(0.10, sphere_bottom, sphere_size, sphere_size),
+                  place(3.40, sphere_bottom, sphere_size, sphere_size))
+    blanket_axis = place(6.66, 2.16, 3.66, 3.36)
+    table_axis = place(0.02, 0.02, 10.36, 1.40)
+
+    sizes = {}
+    for letter, level, axis, cell in (("A", 0, level_axes[0], highlight),
+                                      ("B", 1, level_axes[1], centre_child)):
+        sizes[level] = _draw_goldberg_sphere(axis, level, cell, rotation)
+        row = dual[level]
+        if dict(sorted(sizes[level].items())) != row["goldberg_face_sizes"]:
+            raise ValueError("the drawn Goldberg faces must be the census faces")
+        faces = " + ".join(
+            _counted(count, "pentagon" if size == 5 else "hexagon",
+                     "pentagons" if size == 5 else "hexagons")
+            for size, count in sorted(sizes[level].items())
+        )
+        heading(0.10 if level == 0 else 3.40, f"{letter}  Level {level}: {row['cells']} cells")
+        axis.text(0.5, -0.015, f"{row['cell_links']} links  ·  {faces}", transform=axis.transAxes,
+                  ha="center", va="top", fontsize=10.5)
+    level_axes[0].legend(
+        handles=[
+            plt.Line2D([], [], marker="p", linestyle="", markersize=13, markerfacecolor="white",
+                       markeredgecolor=INK, label="pentagonal face"),
+            plt.Line2D([], [], marker="h", linestyle="", markersize=13, markerfacecolor=SKY,
+                       markeredgecolor="none", label="hexagonal face"),
+        ],
+        loc="upper center", bbox_to_anchor=(0.5, -0.085), ncol=1, fontsize=10.5,
+        handletextpad=0.4, borderaxespad=0.0,
+    )
+    level_axes[1].legend(
+        handles=[
+            plt.Line2D([], [], marker="o", linestyle="", markersize=11, markerfacecolor=VERMILLION,
+                       markeredgecolor=INK, label="chosen cell"),
+            plt.Line2D([], [], marker="D", color=GREEN, linewidth=2.6, markersize=8,
+                       markerfacecolor=GREEN, markeredgecolor=INK, label="its Goldberg neighbours"),
+        ],
+        loc="upper center", bbox_to_anchor=(0.5, -0.085), ncol=1, fontsize=10.5,
+        handletextpad=0.4, borderaxespad=0.0,
+    )
+
+    # --- panel C: one cell's ports, gateways and blanket --------------------
+    ports = np.array(federation_model.triangulation_points(0))
+    edges = np.array(carrier.edges)
+    _, centres = _cell_centres(0, rotation)
+    offsets = [centres[other, :2] - centres[highlight, :2] for other in neighbours]
+    turning = offsets[0][0] * offsets[1][1] - offsets[0][1] * offsets[1][0]
+    centre_view = _gateway_view(ports, gateways, edges, turning)
+    centre_points = ports @ centre_view.T
+    partners = []
+    for side, other in enumerate(neighbours):
+        gateway = per_cell * highlight + gateways[side]
+        (seam,) = [seam for seam in board.external if gateway in seam]
+        partner = seam[0] if seam[1] == gateway else seam[1]
+        if partner // per_cell != other:
+            raise ValueError("each external seam must end in the neighbour on its side")
+        partners.append(partner % per_cell)
+    blanket_sizes = set(blanket["cell_blanket_sizes"])
+    if blanket_sizes != {len(partners)}:
+        raise ValueError("the drawn blanket must be the census blanket")
+    (blanket_size,) = blanket_sizes
+
+    radius, spacing, small = 1.36, 2.62, 0.46
+    extent = np.zeros((0, 2))
+    front: set[tuple[int, int]] = set()
+    for face in carrier.faces:
+        corners = centre_points[list(face)]
+        normal = np.cross(corners[1] - corners[0], corners[2] - corners[0])
+        if normal @ corners.mean(axis=0) < 0.0:
+            normal = -normal
+        if normal[2] > 0.0:
+            front.update((min(a, b), max(a, b)) for a, b in ((face[0], face[1]), (face[1], face[2]),
+                                                             (face[0], face[2])))
+    for a, b in carrier.edges:
+        seen = (a, b) in front
+        blanket_axis.plot(centre_points[[a, b], 0] * radius, centre_points[[a, b], 1] * radius,
+                          color=INK if seen else GREY, linewidth=1.2 if seen else 0.8,
+                          linestyle="-" if seen else (0, (3, 2)), zorder=2)
+    for side, (other, partner) in enumerate(zip(neighbours, partners, strict=True)):
+        start = centre_points[gateways[side], :2] * radius
+        direction = start / np.linalg.norm(start)
+        view = _view_of_port(ports[partner], -direction, edges, ports)
+        local = (ports @ view.T)[:, :2] * small + direction * spacing
+        for a, b in carrier.edges:
+            blanket_axis.plot(local[[a, b], 0], local[[a, b], 1], color="#AEB9C4", linewidth=0.75,
+                              zorder=1)
+        others = [port for port in range(carrier.port_count) if port != partner]
+        blanket_axis.scatter(local[others, 0], local[others, 1], s=11, color="#8C99A6", zorder=2)
+        blanket_axis.plot([start[0], local[partner, 0]], [start[1], local[partner, 1]],
+                          color=GREEN, linewidth=2.6, linestyle=(0, (4, 2)), zorder=3)
+        blanket_axis.scatter(*local[partner], marker="D", s=250, facecolor=GREEN, edgecolor=INK,
+                             linewidth=1.0, zorder=5)
+        blanket_axis.text(*local[partner], str(partner), ha="center", va="center", fontsize=10,
+                          fontweight="bold", color="white", zorder=6)
+        middle = direction * spacing
+        if direction[1] > 0.5:  # the upper neighbour is named beside its carrier
+            blanket_axis.text(middle[0] + small + 0.12, middle[1], f"cell {other}", ha="left",
+                              va="center", fontsize=10.5, color=INK)
+        else:  # the lower neighbours are named beneath theirs
+            blanket_axis.text(middle[0], middle[1] - small - 0.12, f"cell {other}", ha="center",
+                              va="top", fontsize=10.5, color=INK)
+        extent = np.vstack((extent, local))
+    interior = [port for port in range(carrier.port_count) if port not in gateways]
+    blanket_axis.scatter(centre_points[interior, 0] * radius, centre_points[interior, 1] * radius,
+                         s=235, facecolor="white", edgecolor=INK, linewidth=1.1, zorder=4)
+    blanket_axis.scatter(centre_points[list(gateways), 0] * radius,
+                         centre_points[list(gateways), 1] * radius, marker="s", s=245,
+                         facecolor=VERMILLION, edgecolor=INK, linewidth=1.0, zorder=4)
+    for port in range(carrier.port_count):
+        blanket_axis.text(*(centre_points[port, :2] * radius), str(port), ha="center", va="center",
+                          fontsize=10, fontweight="bold",
+                          color="white" if port in gateways else INK, zorder=5)
+    lowest = float(np.min(centre_points[:, 1])) * radius
+    blanket_axis.text(0.0, lowest - 0.36, f"cell {highlight}", ha="center", va="center",
+                      fontsize=10.5, color=VERMILLION, fontweight="bold")
+    # Equal data units on both axes: the box is filled across, centred upright.
+    # Equal data units on both axes: the drawing and its labels fill the box.
+    left_edge, right_edge = float(extent[:, 0].min()) - 0.12, float(extent[:, 0].max()) + 0.12
+    bottom_edge, top_edge = float(extent[:, 1].min()) - 0.42, float(extent[:, 1].max()) + 0.06
+    scale = max((right_edge - left_edge) / 3.66, (top_edge - bottom_edge) / 3.36)
+    middle_x = (left_edge + right_edge) / 2.0
+    blanket_axis.set_xlim(middle_x - 1.83 * scale, middle_x + 1.83 * scale)
+    blanket_axis.set_ylim(top_edge - 3.36 * scale, top_edge)
+    blanket_axis.set_aspect("equal", adjustable="box")
+    blanket_axis.set_axis_off()
+    heading(6.66, "C  One cell's Markov blanket")
+    blanket_axis.legend(
+        handles=[
+            plt.Line2D([], [], marker="o", linestyle="", markersize=10, markerfacecolor="white",
+                       markeredgecolor=INK, label=f"{len(interior)} interior ports"),
+            plt.Line2D([], [], marker="D", linestyle="", markersize=9, markerfacecolor=GREEN,
+                       markeredgecolor=INK, label=f"blanket: {blanket_size} partners"),
+            plt.Line2D([], [], marker="s", linestyle="", markersize=10, markerfacecolor=VERMILLION,
+                       markeredgecolor=INK, label=f"{len(gateways)} own gateways"),
+            plt.Line2D([], [], color=GREEN, linewidth=2.4, linestyle=(0, (4, 2)),
+                       label="external seam"),
+        ],
+        loc="upper center", bbox_to_anchor=(0.5, 0.0), ncol=2, fontsize=10.5,
+        handletextpad=0.4, columnspacing=0.9, borderaxespad=0.0,
+    )
+
+    # --- panel D: the exact counts by level -----------------------------------
+    table_axis.set_axis_off()
+    table_axis.set_xlim(0, 10.36)
+    table_axis.set_ylim(0, 1.40)
+    table_axis.text(0.08, 1.30, "D  Exact counts by refinement level", ha="left", va="center",
+                    fontsize=12, fontweight="bold", color=INK)
+    columns = (  # header, x in inches, alignment
+        ("Level\n(frequency)", 0.10, "left"),
+        ("Cells", 1.70, "right"),
+        ("Links", 2.55, "right"),
+        ("Pentagons\n+ hexagons", 3.90, "right"),
+        ("Ports", 4.80, "right"),
+        ("Seams", 5.75, "right"),
+        ("Port\ntriangles", 6.75, "right"),
+        ("Spanning trees\ncell graph = triangulation", 10.30, "right"),
+    )
+    rows = []
+    for level, row in sorted(dual.items()):
+        census = federation_model.federation_census(federation_model.federation(level, rule))
+        face_sizes = row["goldberg_face_sizes"]
+        if level in trees["exact"]:
+            pair = trees["exact"][level]
+            if pair["cell_graph"] != pair["triangulation"]:
+                raise ValueError("planar duality must give equal spanning-tree numbers")
+            spanning = _grouped(pair["cell_graph"])
+        else:
+            spanning = "equal in float log-determinant"
+        rows.append((f"{level}  (f = {row['frequency']})", str(row["cells"]), str(row["cell_links"]),
+                     f"{face_sizes.get(5, 0)} + {face_sizes.get(6, 0)}", str(row["ports"]),
+                     str(row["seams"]), str(census["faces"]), spanning))
+    for name, x, align in columns:
+        table_axis.text(x, 0.735, name, ha=align, va="bottom", fontsize=10.5, fontweight="bold",
+                        color=INK, linespacing=1.15)
+    table_axis.plot([0.05, 10.32], [0.70, 0.70], color=GREY, linewidth=0.8)
+    for y, values in zip((0.56, 0.34, 0.12), rows, strict=True):
+        for (_, x, align), value in zip(columns, values, strict=True):
+            table_axis.text(x, y, value, ha=align, va="center", fontsize=10.5, color=INK)
+    tree_text = " and ".join(str(trees["exact"][level]["cell_graph"]) for level in sorted(trees["exact"]))
+    return _save(
+        figure,
+        "fig_federations.png",
+        f"Panels A and B draw the front halves of the federation cell graphs at refinement levels "
+        f"zero and one as Goldberg polyhedra on the sphere: {dual[0]['cells']} and "
+        f"{dual[1]['cells']} cells, shown as dots, joined by {dual[0]['cell_links']} and "
+        f"{dual[1]['cell_links']} links. Pentagonal faces are orange with a white pentagon at their "
+        f"centre and hexagonal faces are blue: {sizes[0][5]} pentagons at level zero, and "
+        f"{sizes[1][5]} pentagons with {sizes[1][6]} hexagons at level one. One cell is a vermillion "
+        "circle and its three Goldberg neighbours are green diamonds joined to it by thick green "
+        "links; at level one the chosen cell is the central triangle of the level-zero cell. Panel C "
+        f"opens that level-zero cell at the port level: its {len(interior)} interior ports are white "
+        f"circles, its {len(gateways)} gateway ports are vermillion squares, and dashed green "
+        "external seams run from each gateway to one partner port, a green diamond, in each of the "
+        "three neighbouring cells, which are drawn as faint complete carriers. These "
+        f"{blanket_size} partner ports are the cell's Markov blanket. Panel D tabulates, for levels "
+        "zero, one and two, the cells, links, pentagonal and hexagonal faces, ports, seams and port "
+        f"triangles, and the spanning-tree numbers {tree_text} shared by each cell graph and its "
+        "geodesic triangulation at the first two levels; at level two the two log-determinants "
+        "agree in floating point.",
+        tight=False,
+    )
+
+
+def laplacian_roles_figure() -> Path:
+    """Show the carrier Laplacian as a Hamiltonian, a repair update, a precision and a cage law."""
+    spectra = candidate_laws.one_load_role_spectra()
+    roles = candidate_laws.exchange_role_census()
+    kernel = candidate_laws.comparison_native_kernel_census()
+    hopping = candidate_laws.null_hopping_census()
+    cage = candidate_laws.cage_flat_band_census()
+    levels = candidate_laws.cage_seam_levels()
+    if tuple(count for _, count in spectra["hamiltonian"]) != roles["hamiltonian_multiplicity_sequence"]:
+        raise ValueError("the drawn Hamiltonian spectrum must be the probe's")
+    if tuple(count for _, count in spectra["repair"]) != kernel["one_load_multiplicity_sequence"]:
+        raise ValueError("the drawn repair spectrum must be the probe's")
+    flat_mu, flat_level, flat_count = levels[-1]
+    if flat_count != cage["ring_profile_rank"] or str(flat_level) != cage["flat_level_squared"]:
+        raise ValueError("the drawn cage band must be the probe's")
+
+    styles = ((BLACK, "o"), (BLUE, "^"), (GREEN, "s"), (VERMILLION, "D"))
+    eigenvalues = [value for value, _ in spectra["precision"]]
+    positions = [float(value) for value in eigenvalues]
+
+    figure = plt.figure(figsize=(10.4, 5.85))
+    outer = figure.add_gridspec(1, 2, width_ratios=(1.0, 1.0), left=0.062, right=0.985,
+                                top=0.895, bottom=0.095, wspace=0.17)
+    left = outer[0].subgridspec(3, 1, hspace=0.66)
+    right = outer[1].subgridspec(2, 1, hspace=0.86)
+    role_axes = [figure.add_subplot(left[row]) for row in range(3)]
+    read_axis = figure.add_subplot(right[0])
+    cage_axis = figure.add_subplot(right[1])
+
+    rows = (
+        ("hamiltonian", "L/2: free-exchange Hamiltonian"),
+        ("repair", "I − L/60: mean native repair update = SWAP comparison"),
+        ("precision", "L: interface precision of the proper Gaussian"),
+    )
+    for axis, (role, title) in zip(role_axes, rows, strict=True):
+        for (value, count), x, (colour, marker) in zip(spectra[role], positions, styles, strict=True):
+            axis.vlines(x, 0, count, color=colour, linewidth=3.0, zorder=2)
+            axis.scatter(x, count, marker=marker, s=64, color=colour, edgecolor="white",
+                         linewidth=0.8, zorder=3)
+            axis.annotate(_surd_text(value), (x, count), xytext=(0, 6), textcoords="offset points",
+                          ha="center", va="bottom", fontsize=10.5, color=INK)
+        axis.set_xlim(-0.9, 8.4)
+        axis.set_ylim(0, 7.7)
+        axis.set_yticks((1, 3, 5))
+        axis.set_xticks(positions)
+        axis.tick_params(axis="x", labelbottom=role == "precision")
+        axis.grid(False, axis="x")
+        axis.set_title(title, loc="left", fontsize=11)
+    role_axes[1].set_ylabel("Multiplicity")
+    role_axes[-1].set_xticklabels([_surd_text(value) for value in eigenvalues])
+    role_axes[-1].set_xlabel("Carrier Laplacian eigenvalue λ, one eigenbasis for every role")
+    figure.text(0.006, 0.955, "A  One Laplacian, three one-load roles", fontsize=12,
+                fontweight="bold", color=INK, ha="left", va="bottom")
+
+    # --- panel B: the bare-hopping first read against exchange time ---------
+    times = np.linspace(0.0, 4.0, 1601)
+    kappas = sorted(candidate_laws.BARE_HOPPING_PUBLISHED)
+    lines = ((BLUE, "-", 2.2), (VERMILLION, (0, (5, 2)), 1.7))
+    for kappa, (colour, style, linewidth) in zip(kappas, lines, strict=True):
+        curve = np.clip(candidate_laws.bare_hopping_read_curve(times, kappa), 0.0, 1.0)
+        read_axis.plot(times, curve, color=colour, linestyle=style, linewidth=linewidth, zorder=2)
+        row = hopping[f"kappa_{kappa}"]
+        read_axis.scatter([1.0], [row["exact_enclosure"]], s=40, color=colour, edgecolor=INK,
+                          linewidth=0.7, zorder=5)
+        read_axis.scatter([1.0], [float(row["published"])], marker="s", s=125, facecolor="none",
+                          edgecolor=INK, linewidth=1.2, zorder=4)
+    zero = hopping[f"kappa_{kappas[0]}"]
+    read_axis.annotate(
+        f"t = 1: {hopping['separated_read']}\nOPH prints {zero['published']}",
+        (1.0, zero["exact_enclosure"]), xytext=(0.06, 0.635), textcoords="data", ha="left",
+        va="top", fontsize=10.5, color=INK,
+        arrowprops={"arrowstyle": "-", "color": GREY, "linewidth": 0.9, "shrinkB": 6},
+    )
+    read_axis.text(1.55, 0.315, f"κ = {kappas[0]}: bare hopping", color=BLUE, fontsize=10.5,
+                   ha="left", va="center")
+    read_axis.text(1.18, 0.075, f"κ = {kappas[1]}: {hopping['reference_read']} at t = 1",
+                   color=VERMILLION, fontsize=10.5, ha="left", va="center")
+    read_axis.legend(
+        handles=[
+            plt.Line2D([], [], marker="o", linestyle="", markersize=7, markerfacecolor=GREY,
+                       markeredgecolor=INK, label="certified here"),
+            plt.Line2D([], [], marker="s", linestyle="", markersize=10, markerfacecolor="none",
+                       markeredgecolor=INK, label="OPH's printed value"),
+        ],
+        loc="upper right", fontsize=10.5, handletextpad=0.3, borderaxespad=0.2,
+    )
+    read_axis.set_xlim(0, 4.0)
+    read_axis.set_ylim(0, 0.66)
+    read_axis.set_xticks((0, 1, 2, 3, 4))
+    read_axis.set_xlabel("Exchange time t")
+    read_axis.set_ylabel("P(no seam reads a pair)")
+    read_axis.set_title("B  Bare-hopping first read", loc="left", fontweight="bold")
+
+    # --- panel C: the scalar law's seam levels and the cage band -------------
+    mass_squared = levels[0][1]
+    hop_squared = (flat_level - mass_squared) / flat_mu
+    cage_styles = styles + ((ORANGE, "h"),)
+    for (_, level, count), (colour, marker) in zip(levels, cage_styles, strict=True):
+        x = float(level)
+        cage_axis.vlines(x, 0, count, color=colour, linewidth=3.0, zorder=2)
+        cage_axis.scatter(x, count, marker=marker, s=90 if marker == "h" else 64, color=colour,
+                          edgecolor="white", linewidth=0.8, zorder=3)
+    cage_axis.text(
+        float(flat_level) - 0.30, 13.5,
+        f"cage band: {cage['rings']} rings span {flat_count} modes\n"
+        f"clock 2√{_surd_text(flat_level)} = {cage['clock_frequency']:.6f}\n"
+        f"OPH's register: {cage['published']}",
+        ha="right", va="center", fontsize=10.5, color=INK,
+    )
+    cage_axis.set_xlim(0.45, 6.6)
+    cage_axis.set_ylim(0, 21)
+    cage_axis.set_yticks((0, 5, 10, 15, 20))
+    cage_axis.set_xticks(range(1, 7))
+    cage_axis.grid(False, axis="x")
+    cage_axis.set_xlabel(
+        f"Squared seam level m² + c²μ  (m² = {_surd_text(mass_squared)}, c² = {_surd_text(hop_squared)})"
+    )
+    cage_axis.set_ylabel("Multiplicity")
+    top = cage_axis.secondary_xaxis(
+        "top",
+        functions=(lambda x: (x - float(mass_squared)) / float(hop_squared),
+                   lambda mu: float(mass_squared) + float(hop_squared) * mu),
+    )
+    top.set_xticks([float(mu) for mu, _, _ in levels])
+    top.set_xticklabels([_surd_text(mu) for mu, _, _ in levels])
+    top.tick_params(labelsize=10.5)
+    top.set_xlabel("Seam Gram eigenvalue μ", fontsize=10.5, labelpad=3)
+    cage_axis.set_title("C  Scalar seam levels and the cage band", loc="left", fontweight="bold",
+                        pad=36)
+
+    spectrum_text = "; ".join(
+        f"{name} has " + ", ".join(f"{_surd_text(value)} ({count})" for value, count in spectra[role])
+        for role, name in (("hamiltonian", "L over 2"), ("repair", "I minus L over 60"),
+                           ("precision", "L"))
+    )
+    level_text = ", ".join(f"{_surd_text(level)} ({count})" for _, level, count in levels)
+    reference = hopping[f"kappa_{kappas[1]}"]
+    return _save(
+        figure,
+        "fig_laplacian_roles.png",
+        "Panel A stacks three stem plots of one-load spectra over a shared axis of carrier Laplacian "
+        "eigenvalues, each eigenspace drawn with its own colour and marker and the stem height "
+        f"giving its multiplicity. Eigenvalues with multiplicities: {spectrum_text}. "
+        "Panel B plots, against exchange time from zero to four, the probability that no seam reads "
+        "both its ends occupied for two units started on the emitter seam: a solid blue curve at zero "
+        f"agreement energy and a dashed vermillion curve near zero at kappa {kappas[1]}. At unit time "
+        f"filled dots mark this package's certified values {hopping['separated_read']} and "
+        f"{hopping['reference_read']}, and open squares mark OPH's printed values {zero['published']} "
+        f"and {reference['published']}, which coincide with them. Panel C plots the scalar law's "
+        f"squared seam levels with multiplicities, {level_text}, with a top axis of seam Gram "
+        f"eigenvalues; the {flat_count}-fold orange band at {_surd_text(flat_level)} is spanned by the "
+        f"{cage['rings']} cage rings and gives the clock {cage['clock_frequency']:.6f}, against OPH's "
+        f"printed {cage['published']}.",
+        tight=False,
+    )
+
+
 def jitterbug_poster_figure() -> Path:
     """Write the manuscript image and a standalone vector poster."""
     if __package__:
@@ -3376,6 +3917,8 @@ def main() -> int:
         jitterbug_figure,
         jitterbug_observation_figure,
         readout_transfer_figure,
+        laplacian_roles_figure,
+        federation_figure,
     )
     unrendered = {
         name
