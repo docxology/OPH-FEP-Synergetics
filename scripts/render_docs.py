@@ -61,8 +61,18 @@ def format_registry_measurement(name: str, value: object) -> str:
         })
         if diagnostic and abs(value) < 1e-9:
             return "abs < 1e-9"
+        roundoff_diagnostic = name in {
+            "opposite_sector_survival_deviation",
+            "conditional_cross_covariance_max",
+            "float_log_differences",
+        }
+        if roundoff_diagnostic and abs(value) < 1e-12:
+            return "abs < 1e-12"
         if value == 0:
             return "0"
+        if name == "routes_max_radius_difference":
+            # Subtracting two radii near one exposes float64 roundoff.
+            return format(value, ".5g")
         return format(value, ".9g")
     if isinstance(value, dict):
         return ", ".join(f"{key}={format_registry_measurement(str(key), item)}"
@@ -87,8 +97,12 @@ def render_registry() -> str:
         "claim is made across. Most claims are pairwise; `three-way` marks the few that",
         "no pair of readings captures.",
         "",
-        "Measured floats are shown to nine significant digits; numerical error",
-        "diagnostics below `1e-9` in magnitude are reported as such.",
+        "Measured floats are shown to nine significant digits. The",
+        "`routes_max_radius_difference` subtracts radii near one and is shown to",
+        "five significant digits (`1e-13` resolution here) to account for float64",
+        "roundoff. Numerical error diagnostics smaller than `1e-9` in magnitude",
+        "are reported as bounds. The sector survival deviation, conditional cross",
+        "covariance and federation log differences use a `1e-12` reporting bound.",
         "`verify --json` retains raw values; probe tolerances are unchanged.",
         "",
         "| pair | kind | status | entry | claim |",
