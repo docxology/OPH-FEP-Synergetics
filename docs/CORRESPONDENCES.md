@@ -9,8 +9,12 @@ together with the status the probe establishes and the pair of programmes the
 claim is made across. Most claims are pairwise; `three-way` marks the few that
 no pair of readings captures.
 
-Measured floats are shown to nine significant digits; numerical error
-diagnostics below `1e-9` in magnitude are reported as such.
+Measured floats are shown to nine significant digits. The
+`routes_max_radius_difference` subtracts radii near one and is shown to
+five significant digits (`1e-13` resolution here) to account for float64
+roundoff. Numerical error diagnostics smaller than `1e-9` in magnitude
+are reported as bounds. The sector survival deviation, conditional cross
+covariance and federation log differences use a `1e-12` reporting bound.
 `verify --json` retains raw values; probe tolerances are unchanged.
 
 | pair | kind | status | entry | claim |
@@ -779,7 +783,7 @@ Probe values:
 - `cycle_return_map_slope` = 0.00172431791
 - `routes_period_difference` = 1.96085015e-09
 - `routes_min_radius_difference` = 9.67538161e-10
-- `routes_max_radius_difference` = 8.29928659e-09
+- `routes_max_radius_difference` = 8.2993e-09
 - `sync_map_min_radius` = 1
 - `sync_boundary_cycle_verified` = True
 - `source_relaxation_min_radius` = 0.84
@@ -2338,7 +2342,7 @@ Probe values:
 - `seams_with_block_diagonal_terms` = 30
 - `seams_acting_in_both_sectors` = 30
 - `service_runs` = 120
-- `opposite_sector_survival_deviation` = 2.88657986e-15
+- `opposite_sector_survival_deviation` = abs < 1e-12
 - `within_sector_motion_min` = 0.000257048262
 
 ## `bare-hopping-first-read`
@@ -2472,7 +2476,7 @@ Probe values:
 - `cell_blanket_sizes` = (3=20, 3=20, 3=80)
 - `blankets_in_goldberg_neighbours` = (20, 20, 80)
 - `interiors_screened_by_own_gateways` = (20, 20, 80)
-- `conditional_cross_covariance_max` = 1.11022302e-15
+- `conditional_cross_covariance_max` = abs < 1e-12
 - `blanket_sizes_seen` = (3)
 
 ## `federation-dual-tree-number`
@@ -2491,7 +2495,7 @@ Probe values:
 - `cell_graph_tree_numbers` = (5184000, 3497104100935210106880000000)
 - `triangulation_tree_numbers` = (5184000, 3497104100935210106880000000)
 - `carrier_tree_number` = 5184000
-- `float_log_differences` = (1.77635684e-15, 0, 1.13686838e-13)
+- `float_log_differences` = (abs < 1e-12, abs < 1e-12, abs < 1e-12)
 
 ## `gateway-labelling-obstruction`
 

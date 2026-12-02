@@ -144,6 +144,16 @@ def test_registry_measurements_hide_only_insignificant_float_differences():
     assert fmt("pseudoinverse_diagonal", 0.1944444444444445) == "0.194444444"
     assert fmt("residual", 2e-8) == "2e-08"
     assert fmt("probability", 2.78e-17) == "2.78e-17"
+    name = "routes_max_radius_difference"
+    assert fmt(name, 8.29928593e-9) == fmt(name, 8.29928659e-9) == "8.2993e-09"
+    assert fmt(name, 8.30028659e-9) == "8.3003e-09"
+    assert fmt("routes_min_radius_difference", 9.67538161e-10) == "9.67538161e-10"
+    for name in ("opposite_sector_survival_deviation", "conditional_cross_covariance_max"):
+        assert fmt(name, 2.9e-15) == fmt(name, 1.3e-15) == "abs < 1e-12"
+        assert fmt(name, 1e-12) == "1e-12"
+    assert fmt("float_log_differences", (0.0, 1.14e-13, 2e-12)) == (
+        "(abs < 1e-12, abs < 1e-12, 2e-12)"
+    )
 
 
 def test_every_relative_link_in_the_guides_resolves():
