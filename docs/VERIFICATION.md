@@ -264,8 +264,12 @@ uv run --no-sync python scripts/build.py --template-root /path/to/template
 The build computes the figures, resolves the numeric bindings, renders the
 configured PDF and HTML, and runs the project PDF contract. Hydration writes
 the exact formula components used by the method table to
-`output/data/exact_formula_evidence.json` for Stage 04. Prepare the
-Template environment first with `uv sync --locked`. The renderer needs
+`output/data/exact_formula_evidence.json` and the internal formal anchors to
+`output/data/formal_claim_ledger.json` for Stage 04. Each ledger entry records
+the declaration in its authored section. Hydration fails on unresolved
+references or duplicate declarations before writing the ledger.
+
+Prepare the Template environment first with `uv sync --locked`. The renderer needs
 compatible Pandoc and pandoc-crossref, Poppler, and TeX with LuaLaTeX and
 support for tagged PDFs.
 
