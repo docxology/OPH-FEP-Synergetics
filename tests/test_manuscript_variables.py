@@ -25,9 +25,9 @@ from oph_fep_synergetics.core import (
 )
 from oph_fep_synergetics.core.sheaf import carrier_sheaf
 from oph_fep_synergetics.geometry import (
-    VOLUME_RATIOS,
     cuboctahedron_adjacency,
     cumulative_count,
+    derived_volume_ratios,
     generate_shell,
     icosahedron_tetravolume,
     neighbor_moves,
@@ -37,6 +37,7 @@ from oph_fep_synergetics.geometry import (
     voronoi_cell,
 )
 from oph_fep_synergetics.manuscript_variables import MANUSCRIPT_VALUES, as_dict
+from oph_fep_synergetics.manuscript_variables import values as manuscript_values
 from oph_fep_synergetics.manuscript_variables.values import _value
 
 EXPECTED_KEYS = {
@@ -497,6 +498,21 @@ def test_as_dict_projects_the_same_values():
     assert as_dict() == {entry.key: entry.value for entry in MANUSCRIPT_VALUES}
 
 
+def test_as_tokens_reports_both_keys_that_normalize_to_the_same_name(monkeypatch):
+    monkeypatch.setattr(
+        manuscript_values,
+        "MANUSCRIPT_VALUES",
+        (
+            manuscript_values.BoundValue("ivm.shell_count", 1, "first source"),
+            manuscript_values.BoundValue("ivm_shell_COUNT", 2, "second source"),
+        ),
+    )
+    with pytest.raises(
+        ValueError, match=r"'IVM_SHELL_COUNT'.*'ivm\.shell_count'.*'ivm_shell_COUNT'"
+    ):
+        manuscript_values.as_tokens()
+
+
 def test_value_lookup_by_key():
     assert _value("carrier.ports").value == 12
     with pytest.raises(KeyError):
@@ -569,9 +585,7 @@ def test_ivm_values_match_the_geometry_module():
     assert tuple(_value("ivm.cumulative_counts").value) == tuple(
         cumulative_count(k) for k in range(5)
     )
-    assert _value("ivm.volume_ratios").value == {
-        str(name): int(value) for name, value in VOLUME_RATIOS.items()
-    }
+    assert _value("ivm.volume_ratios").value == derived_volume_ratios()
 
 
 def test_paper_values_are_the_cited_ones():
@@ -668,11 +682,12 @@ def test_geometry_values_match_the_executed_solids_and_cell():
     assert _value("icosahedron.faces_reoriented").value == ico["faces_reoriented"] == 10
     assert _value("icosahedron.degree").value == icosahedral_carrier().degree(0) == 5
     assert _value("cuboctahedron.degree").value == max(sum(row) for row in cuboctahedron_adjacency()) == 4
-    assert _value("cuboctahedron.tetravolume").value == float(VOLUME_RATIOS["cuboctahedron"]) == 20.0
-    assert all(float(value).is_integer() for value in VOLUME_RATIOS.values())
+    volumes = derived_volume_ratios()
+    assert _value("cuboctahedron.tetravolume").value == volumes["cuboctahedron"] == 20
     assert not float(ico["tetravolume"]).is_integer()
-    assert _value("tetravolume.integral_solids").value == tuple(
-        int(value) for value in VOLUME_RATIOS.values()
+    assert _value("tetravolume.integral_solids").value == tuple(volumes.values())
+    assert _value("dual.volume_ratio").value == str(
+        volumes["cuboctahedron"] / volumes["rhombic_dodecahedron"]
     )
 
 

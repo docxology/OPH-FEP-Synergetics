@@ -10,8 +10,9 @@ really writes non-trivial PNG files.
 from __future__ import annotations
 
 import json
+import runpy
+import sys
 from fractions import Fraction
-from pathlib import Path
 
 import pytest
 
@@ -20,40 +21,20 @@ pytest.importorskip("matplotlib", reason="the figures extra is not installed")
 import scripts.make_figures as make_figures  # noqa: E402
 from oph_fep_synergetics.geometry.exact import Surd5  # noqa: E402
 
-EXPECTED_BUILDERS = (
-    "carrier_figure",
-    "registry_figure",
-    "descent_figure",
-    "dstability_figure",
-    "mediator_figure",
-    "blanket_figure",
-    "orbit_figure",
-    "ivm_figure",
-    "subdivision_figure",
-    "cover_figure",
-    "ga_triangle_figure",
-    "ga_carrier_figure",
-    "ga_descent_figure",
-    "ga_synergetics_figure",
-    "jitterbug_poster_figure",
-    "readout_transfer_figure",
-    "pair_triangles_figure",
-    "scope_matrix_figure",
-    "network_figure",
-    "shell_gauge_figure",
-    "extended_claims_figure",
-    "laplacian_roles_figure",
-    "federation_figure",
-)
-
-
-def test_the_generator_has_every_builder_and_orchestrates_them():
-    source = (Path(make_figures.__file__)).read_text(encoding="utf-8")
-    for name in EXPECTED_BUILDERS:
-        assert f"def {name}(" in source
-    main_body = source.split("def main() -> int:")[1]
-    for name in EXPECTED_BUILDERS:
-        assert name in main_body
+def test_help_and_invalid_flags_exit_without_initializing_matplotlib(monkeypatch, capsys):
+    # Run the actual script entry point, even without the optional figure dependency.
+    monkeypatch.setitem(sys.modules, "matplotlib", None)
+    for flag, status in (("--help", 0), ("--unknown", 2)):
+        monkeypatch.setattr(sys, "argv", [make_figures.__file__, flag])
+        with pytest.raises(SystemExit) as exit_info:
+            runpy.run_path(make_figures.__file__, run_name="__main__")
+        assert exit_info.value.code == status
+        output = capsys.readouterr()
+        if status == 0:
+            assert "usage:" in output.out
+            assert not output.err
+        else:
+            assert "unrecognized arguments: --unknown" in output.err
 
 
 def test_a_sample_of_builders_writes_figures_and_the_registry(tmp_path, monkeypatch):

@@ -33,7 +33,6 @@ if _TEMPLATE_ROOT:
     sys.path.insert(0, _TEMPLATE_ROOT)
 
 TOKEN_RE = re.compile(r"\{\{([A-Z][A-Z0-9_]*)\}\}")
-CODE_SPAN_RE = re.compile(r"`[^`\n]*`")
 
 
 def main() -> int:
@@ -88,10 +87,7 @@ def main() -> int:
 
     leftovers: dict[str, list[str]] = {}
     for section in sorted(Path(resolved_root).glob("*.md")):
-        # A token inside a backtick code span documents the syntax rather than
-        # asking for a value, so it is stripped before the scan.  This matches
-        # the infrastructure's own config.yaml rule.
-        text = CODE_SPAN_RE.sub("", section.read_text(encoding="utf-8"))
+        text = section.read_text(encoding="utf-8")
         found = sorted(set(TOKEN_RE.findall(text)))
         if found:
             leftovers[section.name] = found

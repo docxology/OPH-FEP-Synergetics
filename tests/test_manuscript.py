@@ -13,6 +13,7 @@ from pathlib import Path
 from oph_fep_synergetics.analysis.registry import CORRESPONDENCES
 from oph_fep_synergetics.manuscript_variables import MANUSCRIPT_TOKENS
 from scripts.manuscript_refs import index_references, read_sections
+from scripts.render_docs import render_concordance
 
 PROJECT = Path(__file__).resolve().parents[1]
 MANUSCRIPT = PROJECT / "docs/manuscript"
@@ -223,17 +224,33 @@ def test_config_is_token_free_and_enables_pdf_html():
         assert f"{fmt}: false" in text
 
 
-def test_the_registry_table_lists_exactly_the_registered_keys():
+def test_the_registry_table_matches_the_registry_in_order():
     lines = (MANUSCRIPT / "03_method.md").read_text(encoding="utf-8").splitlines()
     header = next(
-        index for index, line in enumerate(lines) if line.startswith("| Key | Kind | Status |")
+        index
+        for index, line in enumerate(lines)
+        if line.startswith("| Key | Kind | Status | Pair |")
     )
-    rows: list[str] = []
+    rows: list[tuple[str, ...]] = []
     for line in lines[header + 2 :]:
         if not line.startswith("|"):
             break
-        rows.append(line.split("|")[1].strip().strip("`"))
-    assert rows == [entry.key for entry in CORRESPONDENCES]
+        rows.append(tuple(cell.strip().strip("`") for cell in line.split("|")[1:5]))
+    assert rows == [(entry.key, entry.kind, entry.status, entry.pair) for entry in CORRESPONDENCES]
+
+
+def test_concordance_reports_provenance_for_each_caption_token():
+    report = render_concordance().splitlines()
+    figure = next(line for line in report if line.startswith("| `fig:laplacian-roles` |"))
+    assert "`{{CANDIDATE_BARE_HOPPING_READ}}`: probe:bare-hopping-first-read:separated_read" in figure
+    citation = "OPH model/candidate_laws/null_hopping/README.md (two-load discriminator table)"
+    assert f"`{{{{CANDIDATE_BARE_HOPPING_PUBLISHED}}}}`: {citation}" in figure
+    assert f"`{{{{CANDIDATE_REFERENCE_PUBLISHED}}}}`: {citation}" in figure
+    table_caption_token = next(line for line in report if line.startswith("| `{{CARRIER_DEGREE}}` |"))
+    assert "`02_framework.md`" in table_caption_token
+    assert "book/44-appendix-a.md:45" in table_caption_token
+    computed = next(line for line in report if line.startswith("| `{{SHELL_STRICT_DESCENT}}` |"))
+    assert "gated_descent_census over the 78-state shell" in computed
 
 
 def test_figure_links_match_the_accessibility_registry():

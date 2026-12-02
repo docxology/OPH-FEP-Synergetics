@@ -26,12 +26,12 @@ from ..core import symmetry as symmetry_module
 from ..core.carrier import OPH_NEIGHBOURS
 from ..core.sheaf import carrier_sheaf
 from ..geometry import (
-    VOLUME_RATIOS,
     angle_defects,
     cuboctahedron_adjacency,
     cuboctahedron_edges,
     cuboctahedron_faces,
-    cuboctahedron_volume,
+    cumulative_count,
+    derived_volume_ratios,
     generate_shell,
     icosahedron_tetravolume,
     neighbor_moves,
@@ -70,10 +70,10 @@ def as_dict() -> dict[str, object]:
 def format_value(value: object) -> str:
     """Format a bound value so that it reads naturally inside a sentence.
 
-    Integers stay integers, floats keep six significant digits, sequences become
-    parenthesised tuples, and mappings become ``name value`` pairs.  The point is
-    that the manuscript never formats a number itself: it injects a token and the
-    token carries this formatting.
+    Integers stay integers, floats use up to seven significant digits, sequences
+    become parenthesised tuples, and mappings become ``name value`` pairs.
+    The manuscript injects the formatted token rather than formatting numbers
+    itself.
     """
     if isinstance(value, bool):
         return "yes" if value else "no"
@@ -96,8 +96,15 @@ def token_for(key: str) -> str:
 
 
 def as_tokens() -> dict[str, str]:
-    """Return the manuscript token mapping, keyed by ``TOKEN`` name."""
-    return {token_for(entry.key): format_value(entry.value) for entry in MANUSCRIPT_VALUES}
+    """Return the manuscript token mapping, rejecting ambiguous token names."""
+    entries_by_token: dict[str, BoundValue] = {}
+    for entry in MANUSCRIPT_VALUES:
+        token = token_for(entry.key)
+        if token in entries_by_token:
+            previous = entries_by_token[token].key
+            raise ValueError(f"Manuscript token {token!r} collides for {previous!r} and {entry.key!r}")
+        entries_by_token[token] = entry
+    return {token: format_value(entry.value) for token, entry in entries_by_token.items()}
 
 
 def _carrier() -> object:
@@ -188,16 +195,6 @@ def _cuboctahedron_readings() -> dict[str, object]:
     }
 
 
-def _volume_ratio() -> str:
-    """Return the dual pair's tetravolume ratio, exactly.
-
-    The cell is the rhombic dodecahedron, whose tetravolume the declared table
-    gives as six, so the ratio against the cuboctahedron's twenty is 10/3 and is
-    read from the table rather than transcribed.
-    """
-    return str(Fraction(cuboctahedron_volume()) / VOLUME_RATIOS["rhombic_dodecahedron"])
-
-
 def _conjugate_tetravolume() -> float:
     """Return the tetravolume of the solid whose squared volume is the conjugate.
 
@@ -216,6 +213,7 @@ _EQUIVARIANCE = symmetry_module.law_equivariance()
 _ICOSAHEDRON = icosahedron_tetravolume()
 _DENSITY = packing_density()
 _CELL = voronoi_cell()
+_IVM_VOLUMES = derived_volume_ratios()
 _SHELL_LEVELS = _shell_free_energy_levels()
 _SHARED_LEVELS = _shared_free_energy_levels()
 #: The network readings each solve exact rational systems, so they are read once.
@@ -711,20 +709,20 @@ MANUSCRIPT_VALUES: tuple[BoundValue, ...] = (
     ),
     BoundValue(
         "ivm.shell_counts",
-        (1, 12, 42, 92, 162),
-        "QuadMath shell_count(k) = 10k^2 + 2",
-        "10k^2 + 2",
+        tuple(shell_count(k) for k in range(5)),
+        "geometry/lattice.py shell_count",
+        "1 for k = 0; 10k^2 + 2 for k >= 1",
     ),
     BoundValue(
         "ivm.cumulative_counts",
-        (1, 13, 55, 147, 309),
-        "QuadMath src/quadmath/lattice/omni_numbering.py: cumulative_count",
+        tuple(cumulative_count(k) for k in range(5)),
+        "geometry/lattice.py cumulative_count",
         None,
     ),
     BoundValue(
         "ivm.volume_ratios",
-        {"tetrahedron": 1, "cube": 3, "octahedron": 4, "rhombic_dodecahedron": 6, "cuboctahedron": 20, "truncated_octahedron": 96},
-        "QuadMath docs/chapters/03_quadray_methods.md, polyhedra table",
+        {name: int(volume) for name, volume in _IVM_VOLUMES.items()},
+        "geometry/exact.py derived_volume_ratios: exact volumes from explicit vertex sets",
         None,
         note="unit IVM tetrahedron = 1",
     ),
@@ -1002,14 +1000,14 @@ MANUSCRIPT_VALUES: tuple[BoundValue, ...] = (
     ),
     BoundValue(
         "cuboctahedron.tetravolume",
-        float(VOLUME_RATIOS["cuboctahedron"]),
-        "QuadMath polyhedra table read through geometry.VOLUME_RATIOS",
+        float(_IVM_VOLUMES["cuboctahedron"]),
+        "geometry/exact.py derived_volume_ratios: cuboctahedron",
         "20",
     ),
     BoundValue(
         "tetravolume.integral_solids",
-        tuple(int(value) for value in VOLUME_RATIOS.values()),
-        "geometry.VOLUME_RATIOS: the tetravolumes of the IVM's integral solids",
+        tuple(int(volume) for volume in _IVM_VOLUMES.values()),
+        "geometry/exact.py derived_volume_ratios: the tetravolumes of the IVM's integral solids",
         "1, 3, 4, 6, 20, 96",
     ),
     BoundValue(
@@ -1224,8 +1222,8 @@ MANUSCRIPT_VALUES: tuple[BoundValue, ...] = (
     ),
     BoundValue(
         "dual.volume_ratio",
-        _volume_ratio(),
-        "geometry.VOLUME_RATIOS: the cuboctahedron's twenty against the cell's six",
+        str(_IVM_VOLUMES["cuboctahedron"] / _IVM_VOLUMES["rhombic_dodecahedron"]),
+        "geometry/exact.py derived_volume_ratios: cuboctahedron divided by rhombic dodecahedron",
         "10/3",
     ),
     BoundValue(

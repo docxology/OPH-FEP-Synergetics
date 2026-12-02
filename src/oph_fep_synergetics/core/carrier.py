@@ -68,7 +68,9 @@ def neighbours_from_faces(
     """Derive sorted port adjacency from an oriented face list."""
     adjacency = [set() for _ in range(port_count)]
     for face in faces:
-        if len(set(face)) != 3 or any(not 0 <= port < port_count for port in face):
+        if len(face) != 3 or len(set(face)) != 3 or any(
+            not 0 <= port < port_count for port in face
+        ):
             raise ValueError("a face must be three distinct in-range ports")
         for u, v in zip(face, face[1:] + face[:1]):
             adjacency[u].add(v)

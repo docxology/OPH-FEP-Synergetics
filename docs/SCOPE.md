@@ -11,6 +11,9 @@ its probe.
 | OPH's twelve-port carrier | adjacency is derived from OPH's `ORIENTED_FACES`. The 20 graph triangles recover the face vertex sets, and the derived seams equal OPH's `CELL_SEAMS`. |
 | OPH's native seam event | reimplemented on exact Python integers by two routes, the current across the mismatch and OPH's split of the seam total; conservation, the energy identity and the agreement of the routes are checked on every one of the 4680 shell transitions |
 | binary repair as inference | fair repair resamples the uniform binary reference conditioned on the preserved seam record. Uniformly sampled seams give a repair Dirichlet form equal to the mean conditional variance. |
+| finite pieces of OPH's candidate laws | compare native repair with the averaged SWAP kernel on the binary shell; check free exchange, the Mamenas–Visser sector service and Green function, the bare-hopping first read, and the scalar cage clock on one cell |
+| the classical shadow of the contrast-memory write | reimplement the finite seam channel, check that tracing out its memory recovers native repair on diagonal inputs on the total-two shell, and identify which equal-contrast coherences survive |
+| finite federation graphs and Gaussian blankets | rebuild the 20-, 80- and 320-cell Goldberg duals from the carrier faces; check graph counts, spanning trees and seam orbits, derive cell blankets for specified gateway rules, and compare the resulting Gaussian normalisers |
 | PR-01 | the obstruction is reproduced exhaustively: 120 strict descents, 600 zero-descent mismatch-one moves, 3960 no-ops |
 | patch agreement as a sheaf condition | a cellular sheaf over the carrier whose Laplacian is asserted equal to the carrier Laplacian |
 | the free-energy dictionary | on the carrier with a Gaussian record prior, and on a chain control: harmonic extension, a separate KKT solve, Schur complement, three surprises, and two routes to variational free energy |
@@ -32,15 +35,18 @@ its probe.
 | transfer to larger graphs and cellulations | compare two-token repair on a four-cube, complete bipartite graphs and periodic FCC. Test covariance closure by Laplacian invariance, toroidal harmonic covariance, quadratic precision on nearest-neighbour root shells and screening on larger FCC boundaries. |
 | Fuller’s Jitterbug | track the fixed bars through the regular icosahedron to octahedral joint coincidences. Compare hull, bar and nearest-pair graphs, then test conductance policies, the constrained Gaussian and the accelerated limit of fair binary repair. |
 
-## Cited but not implemented
+## Outside the executable scope
 
-- **OPH's candidate laws and its coherent seam dynamics.** OPH fixes the
-  carrier and tests candidate laws on it, with Interval Echo as the main
-  candidate and the contrast-memory law as the reference for the shared seam
-  dynamics. The contrast-memory law writes the native seam event coherently;
-  this package applies the same event as a classical stochastic repair. No
-  probe here evaluates a candidate law, a coherent write, a federation of
-  cells, OPH's quantum event algebra or a continuum limit.
+- **Full OPH candidate-law dynamics and quantum event algebra.** The one-cell
+  component calculations and the contrast-write shadow do not reproduce the
+  full laws, on one cell or on a federation. The federation probes test graph
+  structure and specified Gaussian models, not candidate-law evolution on
+  a federation. The finite channel calculation does not test the full
+  quantum event algebra.
+- **Continuum OPH and empirical comparisons.** No continuum limit is taken
+  and no comparison against empirical observations is performed. Comparing
+  computed finite examples with OPH's published numerical values is not
+  empirical validation.
 - **General FEP methods.** The Gaussian inference model is linear with
   quadratic energies. An asymmetric seam gives a non-Gaussian control and the
   binary shell gives a finite Bayesian example. General nonlinear inference,
@@ -107,10 +113,9 @@ states; no entry carries it.
    representation of one (`docs/INTERPRETATION_AND_TERMS.md` in the OPH
    repository). The twelve ports of this package are the boundary ports of one
    local carrier. An FEP blanket is a conditional-independence structure in a
-   chosen probability model. The probes compare a finite carrier graph and
-   precisions constructed from it. A correspondence between OPH patch
-   boundaries and FEP blankets or a continuum extension requires further
-   assumptions.
+   chosen probability model. The carrier and federation probes derive blankets
+   in specified finite Gaussian models; they do not identify arbitrary OPH
+   patch boundaries with FEP blankets or extend those models to a continuum.
 
 ## Domain limits on the isomorphism claims
 
