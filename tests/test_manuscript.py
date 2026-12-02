@@ -10,9 +10,11 @@ import json
 import re
 from pathlib import Path
 
+import pytest
+
 from oph_fep_synergetics.analysis.registry import CORRESPONDENCES
 from oph_fep_synergetics.manuscript_variables import MANUSCRIPT_TOKENS
-from scripts.manuscript_refs import index_references, read_sections
+from scripts.manuscript_refs import formal_claim_ledger, index_references, read_sections
 from scripts.render_docs import render_concordance
 
 PROJECT = Path(__file__).resolve().parents[1]
@@ -280,7 +282,7 @@ def test_every_numbered_object_has_a_resolving_reference():
     assert not references.problems(), "\n".join(references.problems())
 
 
-def test_reference_index_handles_attribute_order_and_excludes_examples():
+def test_reference_index_handles_attribute_order_and_excludes_examples(tmp_path):
     sections = {
         "01_intro.md": """
 # Introduction {#sec:intro}
@@ -291,10 +293,10 @@ The proposition.
 
 ![Caption [@fig:picture; @prop:real].](../../output/figures/fig_picture.png){#fig:picture}
 
-`[@fig:inline-example]` and <!-- [@prop:comment] -->
+`[@fig:inline-example] {#prop:inline-example}` and <!-- [@prop:comment] {#prop:comment} -->
 
 ```markdown
-[@fig:fenced-example] {#fig:fenced-example}
+[@fig:fenced-example] {#fig:fenced-example} {#prop:fenced-example}
 ```
 """,
         "02_results.md": "See [@sec:intro; @fig:picture].",
@@ -304,8 +306,25 @@ The proposition.
     assert references.figures[0].caption == "Caption [@fig:picture; @prop:real]."
     assert references.cited_by == {"prop:real": ("01_intro.md",), "sec:intro": ("02_results.md",),
                                    "fig:picture": ("02_results.md",)}
-    broken = index_references({**sections, "02_results.md": 'Another anchor {#prop:real}. See [@fig:missing].'})
-    assert len(broken.problems()) == 3
+    manuscript = tmp_path / "docs" / "manuscript"
+    manuscript.mkdir(parents=True)
+    for filename, text in sections.items():
+        (manuscript / filename).write_text(text, encoding="utf-8")
+    assert formal_claim_ledger(tmp_path) == {"claims": [{
+        "claim_id": "prop:real",
+        "kind": "citation",
+        "value": "prop:real",
+        "source": "docs/manuscript/01_intro.md#prop:real",
+        "artifact_path": "docs/manuscript/01_intro.md",
+        "source_tier": "authored_formal_label",
+    }]}
+
+    invalid = "Another anchor {#prop:real}. See [@fig:missing; @prop:missing]."
+    broken = index_references({**sections, "02_results.md": invalid})
+    assert len(broken.problems()) == 4
     assert any(problem.startswith("duplicate label prop:real") for problem in broken.problems())
     assert any(problem.startswith("no target for fig:missing") for problem in broken.problems())
     assert any(problem.startswith("no in-text reference to fig:picture") for problem in broken.problems())
+    (manuscript / "02_results.md").write_text(invalid, encoding="utf-8")
+    with pytest.raises(ValueError, match=r"(?s)duplicate label prop:real.*no target for prop:missing"):
+        formal_claim_ledger(tmp_path)
