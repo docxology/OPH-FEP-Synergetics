@@ -7,7 +7,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Mapping
 
-_LABEL = r"(?:sec|fig|tbl|eq|def|prop|thm|lem|cor|rmk|exa):[a-z0-9_-]+"
+_FORMAL_KINDS = ("def", "prop", "thm", "lem", "cor", "rmk", "exa")
+_LABEL = rf"(?:sec|fig|tbl|eq|{'|'.join(_FORMAL_KINDS)}):[a-z0-9_-]+"
 _ATTRIBUTES = re.compile(r"\{([^{}\n]+)\}")
 _ANCHOR = re.compile(rf"(?<!\S)#({_LABEL})(?=\s|$)")
 _CITATION_GROUP = re.compile(r"\[(-?@[^\[\]]+)\]")
@@ -58,6 +59,31 @@ class ManuscriptReferences:
 def read_sections(manuscript: Path) -> dict[str, str]:
     """Read numbered sections in render order, including the ontology supplement."""
     return {path.name: path.read_text(encoding="utf-8") for path in sorted(manuscript.glob("[0-9]*.md"))}
+
+
+def formal_claim_ledger(project_root: Path) -> dict[str, list[dict[str, str]]]:
+    """Bind formal cross-references to their authored declarations for Stage 04."""
+    manuscript = Path("docs/manuscript")
+    references = index_references(read_sections(project_root / manuscript))
+    problems = references.problems()
+    if problems:
+        raise ValueError("\n".join(problems))
+
+    claims = []
+    for label, sections in sorted(references.declared.items()):
+        if label.partition(":")[0] not in _FORMAL_KINDS:
+            continue
+        (section,) = sections
+        path = (manuscript / section).as_posix()
+        claims.append({
+            "claim_id": label,
+            "kind": "citation",
+            "value": label,
+            "source": f"{path}#{label}",
+            "artifact_path": path,
+            "source_tier": "authored_formal_label",
+        })
+    return {"claims": claims}
 
 
 def _citations(text: str) -> list[str]:
