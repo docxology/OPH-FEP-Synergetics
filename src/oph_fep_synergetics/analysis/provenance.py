@@ -16,7 +16,7 @@ import json
 import os
 import subprocess
 from dataclasses import dataclass, field
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 
 #: Environment variable that overrides the committed pin file.
 SOURCES_ENV = "OPH_FEP_SYNERGETICS_SOURCES"
@@ -31,11 +31,11 @@ def _default_sources() -> Path:
     override = os.environ.get(SOURCES_ENV)
     if override:
         return Path(override)
-    for parent in Path(__file__).resolve().parents:
-        candidate = parent / "data" / "sources.json"
-        if candidate.is_file():
-            return candidate
-    return Path(__file__).resolve().parents[2] / "data" / "sources.json"
+    package = Path(__file__).resolve().parents[1]
+    packaged = package / "data" / "sources.json"
+    if not packaged.is_file() and package.parent.name == "src":
+        return package.parent.parent / "data" / "sources.json"
+    return packaged
 
 
 #: The committed pin file, resolved at import time.
@@ -105,38 +105,74 @@ class PinCheck:
         return self.status == "match"
 
 
+def _source_records(record: dict, field: str, *, optional: bool = False) -> list[dict] | tuple[()]:
+    if optional and field not in record:
+        return ()
+    value = record[field]
+    if not isinstance(value, list) or not all(isinstance(item, dict) for item in value):
+        raise TypeError(f"{field!r} must be an array of objects")
+    return value
+
+
+def _source_text(record: dict, field: str) -> str:
+    value = record[field]
+    if not isinstance(value, str):
+        raise TypeError(f"{field!r} must be a string")
+    return value
+
+
+def _validate_checkout(source_id: str, checkout: str) -> None:
+    # Windows path syntax also recognizes forward-slash absolute paths and
+    # parent components, so a register can be validated on any host.
+    path = PureWindowsPath(checkout)
+    if not checkout or path.anchor or ".." in path.parts or "\0" in checkout:
+        raise ValueError(f"{source_id}: checkout must be vault-relative without parent traversal: {checkout!r}")
+
+
 def load_sources(path: Path | str = DEFAULT_SOURCES) -> tuple[SourcePin, ...]:
     """Read the committed source pins in declaration order."""
     document = json.loads(Path(path).read_text(encoding="utf-8"))
-    if document.get("schema") != 1:
+    if not isinstance(document, dict):
+        raise TypeError("source register must be a JSON object")
+    schema = document.get("schema")
+    if type(schema) is not int or schema != 1:
         raise ValueError("unsupported sources schema")
     pins: list[SourcePin] = []
-    for entry in document["sources"]:
+    for entry in _source_records(document, "sources"):
+        source_id = _source_text(entry, "id")
+        checkout = _source_text(entry, "checkout")
+        _validate_checkout(source_id, checkout)
         licence = entry["license"]
+        if not isinstance(licence, dict):
+            raise TypeError(f"{source_id}: 'license' must be an object")
         terms = tuple(
-            LicenceTerm(scope=term["scope"], spdx=term["spdx"], evidence=term["evidence"])
-            for term in licence.get("split", ())
+            LicenceTerm(
+                scope=_source_text(term, "scope"),
+                spdx=_source_text(term, "spdx"),
+                evidence=_source_text(term, "evidence"),
+            )
+            for term in _source_records(licence, "split", optional=True)
         )
         cited = tuple(
             CitedIdentifier(
-                kind=item["kind"],
-                path=item["path"],
-                symbol=item["symbol"],
-                role=item["role"],
-                lines=item.get("lines"),
+                kind=_source_text(item, "kind"),
+                path=_source_text(item, "path"),
+                symbol=_source_text(item, "symbol"),
+                role=_source_text(item, "role"),
+                lines=_source_text(item, "lines") if item.get("lines") is not None else None,
             )
-            for item in entry.get("cited_identifiers", ())
+            for item in _source_records(entry, "cited_identifiers", optional=True)
         )
         pins.append(
             SourcePin(
-                id=entry["id"],
-                name=entry["name"],
-                url=entry["url"],
-                checkout=entry["checkout"],
-                commit=entry["commit"],
-                branch=entry["branch"],
-                spdx=licence["spdx"],
-                reuse_policy=entry["reuse_policy"],
+                id=source_id,
+                name=_source_text(entry, "name"),
+                url=_source_text(entry, "url"),
+                checkout=checkout,
+                commit=_source_text(entry, "commit"),
+                branch=_source_text(entry, "branch"),
+                spdx=_source_text(licence, "spdx"),
+                reuse_policy=_source_text(entry, "reuse_policy"),
                 terms=terms,
                 cited=cited,
                 raw=entry,
@@ -192,8 +228,11 @@ def check_pins(
 
     With no ``vault_root`` the check reports ``unavailable`` for every pin
     instead of guessing a location.
+    All checkout paths must be vault-relative, even when no root is given.
     """
     pins = load_sources() if sources is None else sources
+    for pin in pins:
+        _validate_checkout(pin.id, pin.checkout)
     root = Path(vault_root) if vault_root is not None else None
     checks: list[PinCheck] = []
     for pin in pins:

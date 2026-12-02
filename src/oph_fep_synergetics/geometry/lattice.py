@@ -25,12 +25,15 @@ import itertools
 import math
 from collections import Counter
 from fractions import Fraction
+from numbers import Integral
+from threading import Lock
 from typing import Iterator
 
 from .quadray import (
     EMBEDDING,
     Quadray,
     _to_xyz_int,
+    is_ivm_site,
     neighbor_moves,
     neighbor_sites,
     squared_distance,
@@ -43,6 +46,7 @@ from .solids import (
     polyhedron_volume,
     regular_tetrahedron_volume,
 )
+from .subdivision import _positive_frequency
 from .vectors import (
     EDGE_TOLERANCE,
     TIGHT_TOLERANCE,
@@ -70,7 +74,19 @@ VOLUME_RATIOS: dict[str, Fraction] = {
     "truncated_octahedron": Fraction(96, 1),
 }
 
-_SHELL_CACHE: dict[int, tuple[tuple[Quadray, ...], ...]] = {}
+_ORIGIN = Quadray(0, 0, 0, 0)
+_SHELLS: list[tuple[Quadray, ...]] = [(_ORIGIN,)]
+_SHELL_INDICES: dict[Quadray, int] = {_ORIGIN: 0}
+_SHELL_MOVES = neighbor_sites()
+_SHELL_LOCK = Lock()
+
+
+def _nonnegative_shell_index(k: int) -> int:
+    if not isinstance(k, Integral) or isinstance(k, bool):
+        raise TypeError("shell index must be an integer")
+    if k < 0:
+        raise ValueError("shell index must be nonnegative")
+    return int(k)
 
 
 def shell_count(k: int) -> int:
@@ -78,65 +94,50 @@ def shell_count(k: int) -> int:
 
     Shell zero is the lone centre; ``k >= 1`` carries ``10 k^2 + 2`` sites.
     """
-    if k < 0:
-        raise ValueError("shell index must be nonnegative")
+    k = _nonnegative_shell_index(k)
     return 1 if k == 0 else 10 * k * k + 2
 
 
 def cumulative_count(k: int) -> int:
     """Return the total number of IVM sites through shell ``k``."""
-    if k < 0:
-        raise ValueError("shell index must be nonnegative")
+    k = _nonnegative_shell_index(k)
     return 1 + sum(10 * j * j + 2 for j in range(1, k + 1))
 
 
-def _build_shells(max_shell: int) -> tuple[tuple[Quadray, ...], ...]:
-    """Enumerate shells ``0..max_shell`` by breadth-first expansion."""
-    if max_shell < 0:
-        raise ValueError("max_shell must be nonnegative")
-    origin = Quadray(0, 0, 0, 0)
-    seen: set[Quadray] = {origin}
-    shells: list[tuple[Quadray, ...]] = [(origin,)]
-    frontier: set[Quadray] = {origin}
-    moves = neighbor_sites()
-    for _ in range(max_shell):
-        next_frontier: set[Quadray] = set()
-        for site in frontier:
-            for move in moves:
-                candidate = (site + move).normalize()
-                if candidate not in seen:
-                    seen.add(candidate)
-                    next_frontier.add(candidate)
-        shells.append(tuple(sorted(next_frontier, key=lambda q: q.as_tuple())))
-        frontier = next_frontier
-    return tuple(shells)
+def _extend_shell() -> None:
+    """Expand the last BFS frontier by one layer with the shell lock held."""
+    frontier = set()
+    for site in _SHELLS[-1]:
+        for move in _SHELL_MOVES:
+            candidate = (site + move).normalize()
+            if candidate not in _SHELL_INDICES:
+                frontier.add(candidate)
+    shell = tuple(sorted(frontier, key=Quadray.as_tuple))
+    index = len(_SHELLS)
+    _SHELL_INDICES.update((site, index) for site in shell)
+    _SHELLS.append(shell)
 
 
-def _shells(max_shell: int) -> tuple[tuple[Quadray, ...], ...]:
-    cached = _SHELL_CACHE.get(max_shell)
-    if cached is not None:
-        return cached
-    built = _build_shells(max_shell)
-    _SHELL_CACHE[max_shell] = built
-    return built
+def _ensure_shell(k: int) -> int:
+    k = _nonnegative_shell_index(k)
+    if k > MAX_SHELL:
+        raise ValueError(f"shell index above the supported bound {MAX_SHELL}")
+    with _SHELL_LOCK:
+        while len(_SHELLS) <= k:
+            _extend_shell()
+    return k
 
 
 def generate_shell(k: int) -> tuple[Quadray, ...]:
     """Return the canonical sites on frequency shell ``k`` in lexicographic order."""
-    if k < 0:
-        raise ValueError("shell index must be nonnegative")
-    if k > MAX_SHELL:
-        raise ValueError(f"shell index above the supported bound {MAX_SHELL}")
-    return _shells(k)[k]
+    return _SHELLS[_ensure_shell(k)]
 
 
 def sites_through_shell(k: int) -> tuple[Quadray, ...]:
     """Return all sites from the centre through shell ``k`` in shell-major order."""
-    if k < 0:
-        raise ValueError("shell index must be nonnegative")
-    if k > MAX_SHELL:
-        raise ValueError(f"shell index above the supported bound {MAX_SHELL}")
-    return tuple(site for shell in _shells(k) for site in shell)
+    return tuple(
+        site for shell in itertools.islice(_SHELLS, _ensure_shell(k) + 1) for site in shell
+    )
 
 
 def shell_index(point: Quadray | tuple[int, int, int, int]) -> int:
@@ -145,10 +146,18 @@ def shell_index(point: Quadray | tuple[int, int, int, int]) -> int:
     The shell is found by expanding shells until the point appears.  It is a
     graph-distance definition, not a fixed Euclidean radius.
     """
-    target = Quadray(*point).normalize() if not isinstance(point, Quadray) else point.normalize()
-    for index in range(MAX_SHELL + 1):
-        if target in _shells(index)[index]:
-            return index
+    quadray = point if isinstance(point, Quadray) else Quadray(*point)
+    if not is_ivm_site(quadray):
+        raise ValueError(f"point {quadray.as_tuple()} is not an IVM site")
+    target = quadray.normalize()
+    with _SHELL_LOCK:
+        while True:
+            index = _SHELL_INDICES.get(target)
+            if index is not None:
+                return index
+            if len(_SHELLS) > MAX_SHELL:
+                break
+            _extend_shell()
     raise ValueError(f"point {target.as_tuple()} is outside the enumerated shells")
 
 
@@ -421,8 +430,7 @@ def goldberg_vertex_count(frequency: int) -> int:
     vertices correspond to geodesic faces.  Frequency one gives the regular
     dodecahedron: 20 vertices and 12 pentagonal faces.
     """
-    if frequency < 0:
-        raise ValueError("frequency must be nonnegative")
+    frequency = _positive_frequency(frequency)
     return 20 * frequency * frequency
 
 
@@ -433,29 +441,25 @@ def goldberg_face_count(frequency: int) -> int:
     hexagons complete the shell.  Frequency one gives the dodecahedron's 12
     pentagons.  This is the quadratic form shared with the IVM shell count.
     """
-    if frequency < 0:
-        raise ValueError("frequency must be nonnegative")
+    frequency = _positive_frequency(frequency)
     return 10 * frequency * frequency + 2
 
 
 def geodesic_vertex_count(frequency: int) -> int:
     """Return the vertex count ``10 f^2 + 2`` of a geodesic icosahedron."""
-    if frequency < 0:
-        raise ValueError("frequency must be nonnegative")
+    frequency = _positive_frequency(frequency)
     return 10 * frequency * frequency + 2
 
 
 def geodesic_face_count(frequency: int) -> int:
     """Return the ``20 f^2`` triangular face count of a geodesic icosahedron."""
-    if frequency < 0:
-        raise ValueError("frequency must be nonnegative")
+    frequency = _positive_frequency(frequency)
     return 20 * frequency * frequency
 
 
 def geodesic_edge_count(frequency: int) -> int:
     """Return the ``30 f^2`` edge count of a geodesic icosahedron."""
-    if frequency < 0:
-        raise ValueError("frequency must be nonnegative")
+    frequency = _positive_frequency(frequency)
     return 30 * frequency * frequency
 
 

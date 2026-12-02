@@ -126,11 +126,21 @@ reference for the shared seam dynamics (`model/candidate_laws/CANDIDATE.md:12-13
 The contrast-memory law writes the *native seam event*, `native_event`,
 coherently into a seam memory. This package applies the same classical event as
 a stochastic repair, at a uniformly chosen seam with a fair coin, and calls that
-dynamics *native repair*. It evaluates neither the coherent write nor the
-candidate laws.
+dynamics *native repair*. The [candidate-law chapter](manuscript/07_03_candidate_laws.md)
+also reimplements selected finite one-cell components, including the
+averaged SWAP comparison, free exchange, the Mamenas–Visser sector service
+and Green function, the bare-hopping first read, and the scalar cage clock.
+For the contrast write it checks the reduced channel on diagonal load
+states and the survival of equal-contrast coherences. For federations it
+rebuilds the Goldberg cell graphs from the carrier faces, tests graph
+invariants, and derives Gaussian blankets and normalisers under specified
+gateway rules. It does not reuse OPH's federation arrays or retained
+ledgers. These are finite component and structural comparisons, not
+reproductions of full candidate-law dynamics, the full quantum event
+algebra, or continuum OPH, and not comparisons with empirical observations.
 
-The OPH code that is pure Python was run from a scratch copy at the pinned
-commit and compared with this package:
+The following comparisons used selected pure-Python OPH code run from a
+scratch copy at the pinned commit:
 
 - `CELL_SEAMS` equals the seams this package derives from `ORIENTED_FACES`, the
   twenty faces equal the triangles of `Carrier.faces`, `Carrier.laplacian` is

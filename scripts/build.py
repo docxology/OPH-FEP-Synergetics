@@ -1,17 +1,18 @@
 #!/usr/bin/env python3
 """Build the manuscript end to end: figures, tokens, PDF, contract check.
 
-One command that runs the four documented steps in order (README.md, "The
-manuscript"):
+One command that checks the generated documents and runs the manuscript build
+(README.md, "The manuscript"):
 
 0. the interpreter and numpy versions of this run, printed so that the build log
    records the environment that produced the PDF;
-1. ``scripts/make_figures.py`` -- the figures and their accessibility registry;
-2. the token hydration, run by the template checkout's own interpreter, the one
+1. ``scripts/render_docs.py --check`` -- fail before building if documents are stale;
+2. ``scripts/make_figures.py`` -- the figures and their accessibility registry;
+3. the token hydration, run by the template checkout's own interpreter, the one
    that passes the template's bytecode audit;
-3. the template's ``stage_03_render.py --skip-manuscript-hydration`` (hydration
+4. the template's ``stage_03_render.py --skip-manuscript-hydration`` (hydration
    already ran);
-4. ``scripts/check_render.py``, which reads the render contract back out of the
+5. ``scripts/check_render.py``, which reads the render contract back out of the
    artefact.
 
 The template checkout is ``--template-root``, else ``$TEMPLATE_ROOT``, else the
@@ -89,10 +90,13 @@ def main(argv: list[str] | None = None) -> int:
         print("numpy unavailable")
     print(f"template {template}")
 
-    print("== 1. figures and accessibility registry ==")
+    print("== 1. generated document freshness ==")
+    _run([project_python, str(PROJECT / "scripts" / "render_docs.py"), "--check"], cwd=PROJECT)
+
+    print("== 2. figures and accessibility registry ==")
     _run([project_python, str(PROJECT / "scripts" / "make_figures.py")], cwd=PROJECT)
 
-    print("== 2. token hydration with the template's interpreter ==")
+    print("== 3. token hydration with the template's interpreter ==")
     env = dict(os.environ, TEMPLATE_REPO_ROOT=str(template))
     _run(
         [str(template_python), str(PROJECT / "scripts" / "z_generate_manuscript_variables.py")],
@@ -100,7 +104,7 @@ def main(argv: list[str] | None = None) -> int:
         env=env,
     )
 
-    print("== 3. the PDF ==")
+    print("== 4. the PDF ==")
     _run(
         [
             str(template_python),
@@ -112,7 +116,7 @@ def main(argv: list[str] | None = None) -> int:
         cwd=template,
     )
 
-    print("== 4. the render contract ==")
+    print("== 5. the render contract ==")
     _run([project_python, str(PROJECT / "scripts" / "check_render.py")], cwd=PROJECT)
 
     pdf = PROJECT / "output" / "pdf" / f"{PROJECT_NAME}_combined.pdf"

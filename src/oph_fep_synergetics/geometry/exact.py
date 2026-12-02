@@ -209,13 +209,18 @@ def convex_facets(vertices: Sequence[Sequence[object]]) -> tuple[tuple[int, ...]
     A plane through three vertices is a facet plane exactly when every vertex
     lies on one closed side of it; the facet is the set of vertices on the
     plane.  Each facet is then ordered counter-clockwise as seen from outside, by
-    an exact comparison of angles in the facet's own plane.  Every input vertex
-    must be a vertex of the hull, so that a degenerate input raises instead of
-    returning a smaller solid.
+    an exact comparison of angles in the facet's own plane.  The input must
+    consist of distinct hull vertices spanning three dimensions.
     """
-    points = [_as_exact(vertex) for vertex in vertices]
+    return _convex_facets([_as_exact(vertex) for vertex in vertices])
+
+
+def _convex_facets(points: Sequence[Point]) -> tuple[tuple[int, ...], ...]:
     if len(points) < 4:
         raise ValueError("a solid needs at least four vertices")
+    if len(set(points)) != len(points):
+        raise ValueError("duplicate vertices are not allowed")
+    incident_facets = [0] * len(points)
     found: dict[frozenset[int], Point] = {}
     for i, j, k in itertools.combinations(range(len(points)), 3):
         normal = _cross(_sub(points[j], points[i]), _sub(points[k], points[i]))
@@ -232,9 +237,11 @@ def convex_facets(vertices: Sequence[Sequence[object]]) -> tuple[tuple[int, ...]
         if any(side > 0 for side in sides):
             normal = (-normal[0], -normal[1], -normal[2])
         found[on_plane] = normal
-    covered = set().union(*found)
-    if covered != set(range(len(points))):
-        raise ValueError("every vertex must be a vertex of the convex hull")
+        for index in on_plane:
+            incident_facets[index] += 1
+    # Only vertices of a three-dimensional polytope meet three or more facets.
+    if any(count < 3 for count in incident_facets):
+        raise ValueError("every input point must be a vertex of the convex hull")
     ordered = [_order_facet(points, sorted(facet), normal) for facet, normal in found.items()]
     return tuple(sorted(ordered))
 
@@ -265,7 +272,7 @@ def _order_facet(points: Sequence[Point], facet: Sequence[int], normal: Point) -
 
 
 def convex_volume(vertices: Sequence[Sequence[object]]) -> Scalar:
-    """Return the exact volume of the convex hull of ``vertices``.
+    """Return the exact volume of the convex hull of distinct hull vertices.
 
     The hull is cut into tetrahedra joining its centroid to a fan triangulation
     of each outward-ordered facet.  Every tetrahedron's signed volume must be
@@ -273,9 +280,10 @@ def convex_volume(vertices: Sequence[Sequence[object]]) -> Scalar:
     silently into a wrong number.
     """
     points = [_as_exact(vertex) for vertex in vertices]
+    facets = _convex_facets(points)
     centre = _centroid(points)
     total: Scalar = Fraction(0)
-    for facet in convex_facets(points):
+    for facet in facets:
         anchor = _sub(points[facet[0]], centre)
         for index in range(1, len(facet) - 1):
             middle = _sub(points[facet[index]], centre)
@@ -393,7 +401,7 @@ def icosahedron_tetravolume_exact() -> dict[str, object]:
         _dot(_sub(first, second), _sub(first, second))
         for first, second in itertools.combinations(vertices, 2)
     ]
-    edge_squared = min(squared_lengths, key=float)
+    edge_squared = min(squared_lengths, key=functools.cmp_to_key(lambda left, right: _sign(left - right)))
     edges = sum(1 for value in squared_lengths if value == edge_squared)
     facets = convex_facets(vertices)
     volume = Surd5.of(convex_volume(vertices))

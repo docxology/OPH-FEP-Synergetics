@@ -26,6 +26,7 @@ from __future__ import annotations
 
 import itertools
 import math
+from numbers import Integral
 from typing import Iterable
 
 from .vectors import EDGE_TOLERANCE, TIGHT_TOLERANCE
@@ -93,14 +94,22 @@ def icosahedron_adjacency() -> tuple[tuple[int, ...], ...]:
     return tuple(tuple(row) for row in adjacency)
 
 
+def _positive_frequency(frequency: int) -> int:
+    if not isinstance(frequency, Integral) or isinstance(frequency, bool):
+        raise TypeError("frequency must be an integer")
+    if frequency < 1:
+        raise ValueError("frequency must be positive")
+    return int(frequency)
+
+
 def geodesic_subdivision_counts(frequency: int) -> dict[str, int]:
     """Return the vertex/edge/face counts of a frequency-``f`` geodesic icosahedron.
 
-    The subdivision keeps the 12 original vertices, adds ``10 (f^2 - 1)`` edge
-    midpoints, and splits each of the 20 faces into ``f^2`` triangles.
+    The subdivision keeps the 12 original vertices, adds ``30 (f - 1)`` sites
+    on original edges and ``10 (f - 1) (f - 2)`` face-interior sites, and splits
+    each of the 20 faces into ``f^2`` triangles.
     """
-    if frequency < 1:
-        raise ValueError("frequency must be a positive integer")
+    frequency = _positive_frequency(frequency)
     faces = 20 * frequency * frequency
     edges = 30 * frequency * frequency
     vertices = 10 * frequency * frequency + 2
@@ -126,7 +135,7 @@ def goldberg_dual_counts(frequency: int) -> dict[str, int]:
         "vertices": geodesic["faces"],
         "faces": geodesic["vertices"],
         "edges": geodesic["edges"],
-        "frequency": frequency,
+        "frequency": geodesic["frequency"],
     }
 
 
@@ -134,11 +143,13 @@ def ivm_shell_matches_geodesic(frequency: int) -> bool:
     """Whether the IVM shell count equals the geodesic *vertex* count."""
     from .lattice import shell_count
 
-    return shell_count(frequency) == geodesic_subdivision_counts(frequency)["vertices"]
+    counts = geodesic_subdivision_counts(frequency)
+    return shell_count(counts["frequency"]) == counts["vertices"]
 
 
 def ivm_shell_matches_goldberg(frequency: int) -> bool:
     """Whether the IVM shell count equals the Goldberg dual *face* count."""
     from .lattice import shell_count
 
-    return shell_count(frequency) == goldberg_dual_counts(frequency)["faces"]
+    counts = goldberg_dual_counts(frequency)
+    return shell_count(counts["frequency"]) == counts["faces"]
