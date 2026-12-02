@@ -5,11 +5,14 @@ from __future__ import annotations
 import importlib.metadata
 import json
 import os
+import subprocess
+import sys
 from pathlib import Path
 
 import pytest
 
 from oph_fep_synergetics import __version__
+from oph_fep_synergetics import cli
 from oph_fep_synergetics.cli import main
 from oph_fep_synergetics.manuscript_variables import as_dict
 
@@ -23,6 +26,47 @@ def test_version_flag(capsys):
         main(["--version"])
     assert exit_info.value.code == 0
     assert __version__ in capsys.readouterr().out
+
+
+def test_non_manuscript_commands_start_without_manuscript_bindings(monkeypatch):
+    monkeypatch.delenv("OPH_FEP_SYNERGETICS_SOURCES", raising=False)
+    src = Path(__file__).resolve().parents[1] / "src"
+    process = subprocess.run(
+        [
+            sys.executable,
+            "-c",
+            """
+import sys
+
+sys.path.insert(0, sys.argv[1])
+sys.modules["oph_fep_synergetics.manuscript_variables"] = None
+
+from oph_fep_synergetics.cli import main
+
+for flag in ("--help", "--version"):
+    try:
+        main([flag])
+    except SystemExit as error:
+        if error.code != 0:
+            raise
+    else:
+        raise RuntimeError(f"{flag} did not exit")
+
+for args in (["sources"], ["verify", "--key", "quadray-ivm"]):
+    status = main(args)
+    if status:
+        raise SystemExit(status)
+""",
+            str(src),
+        ],
+        capture_output=True,
+        text=True,
+    )
+    assert process.returncode == 0, process.stderr
+    assert "usage: oph-fep-synergetics" in process.stdout
+    assert __version__ in process.stdout
+    assert "Observer Patch Holography" in process.stdout
+    assert "1/1 probes passed" in process.stdout
 
 
 def test_verify_reports_every_probe(capsys):
@@ -108,6 +152,36 @@ def test_sources_report_pins_and_licences(capsys):
     assert "Apache-2.0 AND CC-BY-NC-SA-4.0" in out
     assert "CC-BY-4.0" in out
     assert "pin:     unavailable" in out
+
+
+@pytest.mark.parametrize(
+    ("document", "diagnostic"),
+    [
+        (None, "No such file"),
+        ("{", "Expecting property name"),
+        ('{"schema": 99, "sources": []}', "unsupported sources schema"),
+        ('{"schema": 1, "sources": {}}', "'sources' must be an array of objects"),
+        ('{"schema": 1, "sources": [{}]}', "'id'"),
+        (
+            '{"schema": 1, "sources": [{"id": "bad", "checkout": "team/../other"}]}',
+            "bad: checkout must be vault-relative",
+        ),
+    ],
+)
+def test_sources_json_reports_register_errors_to_stderr(
+    tmp_path, monkeypatch, capsys, document, diagnostic
+):
+    path = tmp_path / "override.json"
+    if document is not None:
+        path.write_text(document, encoding="utf-8")
+    monkeypatch.setattr(cli, "DEFAULT_SOURCES", path)
+
+    assert main(["sources", "--json"]) == 2
+    captured = capsys.readouterr()
+    assert captured.out == ""
+    assert str(path) in captured.err
+    assert diagnostic in captured.err
+    assert "Traceback" not in captured.err
 
 
 def test_sources_reports_absent_checkouts(capsys, tmp_path):

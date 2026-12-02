@@ -29,9 +29,9 @@ gives one; `Note` records what is measured rather than quoted.
 | `two_node.sync_min_radius` | 1 |  | two_node_orbit_min_radius | minimum over the synchronous sample after the discarded transient |
 | `ivm.neighbor_moves` | 12 | `the distinct permutations of (2, 1, 1, 0)` | QuadMath src/quadmath/core/quadray.py: IVM_NEIGHBOR_MOVES |  |
 | `ivm.neighbor_squared_distance` | 8 |  | QuadMath src/quadmath/core/quadray.py: IVM_NEIGHBOR_MOVES under DEFAULT_EMBEDDING | center-to-neighbor distance 2*sqrt(2) in the scale-one embedding |
-| `ivm.shell_counts` | (1, 12, 42, 92, 162) | `10k^2 + 2` | QuadMath shell_count(k) = 10k^2 + 2 |  |
-| `ivm.cumulative_counts` | (1, 13, 55, 147, 309) |  | QuadMath src/quadmath/lattice/omni_numbering.py: cumulative_count |  |
-| `ivm.volume_ratios` | tetrahedron=1, cube=3, octahedron=4, rhombic_dodecahedron=6, cuboctahedron=20, truncated_octahedron=96 |  | QuadMath docs/chapters/03_quadray_methods.md, polyhedra table | unit IVM tetrahedron = 1 |
+| `ivm.shell_counts` | (1, 12, 42, 92, 162) | `1 for k = 0; 10k^2 + 2 for k >= 1` | geometry/lattice.py shell_count |  |
+| `ivm.cumulative_counts` | (1, 13, 55, 147, 309) |  | geometry/lattice.py cumulative_count |  |
+| `ivm.volume_ratios` | tetrahedron=1, cube=3, octahedron=4, rhombic_dodecahedron=6, cuboctahedron=20, truncated_octahedron=96 |  | geometry/exact.py derived_volume_ratios: exact volumes from explicit vertex sets | unit IVM tetrahedron = 1 |
 | `mediator.threshold` | 0.333333333 | `1/3` | 'Agreement and Surprise' Proposition 8 | a pairwise representation of the reduced boundary exists exactly when epsilon >= 1/3 |
 | `directed_gradient.direct` | (1, 0) | `-J^{-1} c` | 'Agreement and Surprise' Appendix B |  |
 | `directed_gradient.adjoint` | (1, 2) | `-J^{-T} c` | 'Agreement and Surprise' Appendix B |  |
@@ -75,8 +75,8 @@ gives one; `Note` records what is measured rather than quoted.
 | `icosahedron.faces_reoriented` | 10 |  | geometry/solids.py orient_faces_outward: faces enumerated without an orientation |  |
 | `icosahedron.degree` | 5 | `five` | OPH carrier: every port meets five triangles |  |
 | `cuboctahedron.degree` | 4 | `four` | geometry/lattice.py cuboctahedron_adjacency: every vertex is four-valent |  |
-| `cuboctahedron.tetravolume` | 20 | `20` | QuadMath polyhedra table read through geometry.VOLUME_RATIOS |  |
-| `tetravolume.integral_solids` | (1, 3, 4, 6, 20, 96) | `1, 3, 4, 6, 20, 96` | geometry.VOLUME_RATIOS: the tetravolumes of the IVM's integral solids |  |
+| `cuboctahedron.tetravolume` | 20 | `20` | geometry/exact.py derived_volume_ratios: cuboctahedron |  |
+| `tetravolume.integral_solids` | (1, 3, 4, 6, 20, 96) | `1, 3, 4, 6, 20, 96` | geometry/exact.py derived_volume_ratios: the tetravolumes of the IVM's integral solids |  |
 | `voronoi.vertices` | 14 |  | geometry/lattice.py voronoi_cell, the dual of the twelve neighbours |  |
 | `voronoi.faces` | 12 |  | geometry/lattice.py voronoi_cell |  |
 | `voronoi.edges` | 24 |  | geometry/lattice.py voronoi_cell |  |
@@ -112,7 +112,7 @@ gives one; `Note` records what is measured rather than quoted.
 | `cuboctahedron.triangles` | 8 | `eight` | geometry/lattice.py cuboctahedron_faces: the eight triangles |  |
 | `cuboctahedron.squares` | 6 | `six` | geometry/lattice.py cuboctahedron_faces: the six squares |  |
 | `cuboctahedron.matchings` | 32 |  | core/network.py subgraph_census on the cuboctahedron |  |
-| `dual.volume_ratio` | 10/3 | `10/3` | geometry.VOLUME_RATIOS: the cuboctahedron's twenty against the cell's six |  |
+| `dual.volume_ratio` | 10/3 | `10/3` | geometry/exact.py derived_volume_ratios: cuboctahedron divided by rhombic dodecahedron |  |
 | `tetravolume.galois_norm` | 50 | `50` | geometry/solids.py tetravolume_galois_norm: T times its conjugate, exactly |  |
 | `icosahedron.tetravolume_conjugate` | 2.70090757 |  | geometry/solids.py: the conjugate solid's tetravolume, from the conjugated square |  |
 | `gmrf.reciprocal_spectrum_sum` | 7/3 | `7/3` | core/invariants.py reciprocal_spectrum_sum: the exact sum of reciprocal eigenvalues |  |

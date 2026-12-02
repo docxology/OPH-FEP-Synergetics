@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import shutil
 import subprocess
@@ -32,7 +33,10 @@ def check_version(version: str, archive: Path, work: Path) -> str:
 
     environment = work / "venv"
     env = os.environ.copy()
-    for name in ("PYTHONHOME", "PYTHONPATH", "VIRTUAL_ENV", "UV_PROJECT", "UV_WORKING_DIR", "UV_WORKING_DIRECTORY"):
+    for name in (
+        "PYTHONHOME", "PYTHONPATH", "VIRTUAL_ENV", "UV_PROJECT", "UV_WORKING_DIR", "UV_WORKING_DIRECTORY",
+        "OPH_FEP_SYNERGETICS_SOURCES",
+    ):
         env.pop(name, None)
     env.update(
         UV_PROJECT_ENVIRONMENT=str(environment),
@@ -48,15 +52,29 @@ def check_version(version: str, archive: Path, work: Path) -> str:
     print(f"== Python {version}: locked, noneditable install ==", flush=True)
     run("uv", "sync", "--locked", "--python", version, "--no-editable", "--extra", "dev", "--extra", "figures",
         cwd=source, env=env)
-    runtime = subprocess.check_output((python, "-c", "import platform; print(platform.python_version())"),
-                                      cwd=work, env=env, text=True).strip()
+    runtime, purelib, selected = json.loads(subprocess.check_output(
+        (
+            python, "-c",
+            "import json, platform, sysconfig\n"
+            "from oph_fep_synergetics.analysis import DEFAULT_SOURCES\n"
+            "print(json.dumps([platform.python_version(), sysconfig.get_path('purelib'),"
+            " str(DEFAULT_SOURCES.resolve())]))",
+        ),
+        cwd=work, env=env, text=True,
+    ))
     if not is_gate_version(runtime):
         raise RuntimeError(f"Expected Python {version}, got {runtime}.")
     print(f"Python {runtime}", flush=True)
     print(f"== Python {version}: installed source register ==", flush=True)
+    bundled = Path(purelib).resolve() / "oph_fep_synergetics" / "data" / "sources.json"
+    if not bundled.is_relative_to(environment.resolve()) or Path(selected) != bundled:
+        raise RuntimeError(f"Expected the installed source register at {bundled}, got {selected}.")
+    if bundled.read_bytes() != (source / "data" / "sources.json").read_bytes():
+        raise RuntimeError(f"The installed source register differs from the committed archive: {bundled}")
     run(cli, "sources", "--json", cwd=work, env=env)
     print(f"== Python {version}: tests and coverage ==", flush=True)
-    run(python, "-m", "pytest", "tests/", "--cov", "--cov-report=term-missing", cwd=source, env=env)
+    run(python, "-m", "pytest", "tests/", "--cov", "--cov-report=term-missing",
+        cwd=source, env=env | {"OPH_FEP_PUBLICATION_GATE": "1"})
     print(f"== Python {version}: executable probes and generated documents ==", flush=True)
     run(cli, "verify", cwd=work, env=env)
     run(python, "scripts/render_docs.py", "--check", cwd=source, env=env)

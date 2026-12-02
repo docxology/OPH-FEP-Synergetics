@@ -19,11 +19,13 @@ Two further results belong to the same object:
 
 from __future__ import annotations
 
+from collections.abc import Iterable
+
 from itertools import product
 
 import numpy as np
 
-from .carrier import IcosahedralCarrier, OPH_ORIENTED_FACES, icosahedral_carrier
+from .carrier import IcosahedralCarrier, OPH_ORIENTED_FACES, carrier_isomorphism, icosahedral_carrier
 from .repair import classify_native_outcome
 
 __all__ = [
@@ -39,7 +41,7 @@ __all__ = [
 ]
 
 
-def _orientation(faces: tuple[tuple[int, int, int], ...]) -> frozenset[tuple[int, int, int]]:
+def _orientation(faces: Iterable[tuple[int, int, int]]) -> frozenset[tuple[int, int, int]]:
     """Return the canonical form of an oriented face list.
 
     A face's orientation is its cyclic order, so ``(1, 7, 8)`` and ``(7, 8, 1)``
@@ -133,44 +135,38 @@ def orbit_sizes(carrier: IcosahedralCarrier | None = None) -> dict[str, int]:
     return {"ports": len(ports), "seams": len(seams), "faces": len(faces)}
 
 
-def rotation_subgroup(carrier: IcosahedralCarrier | None = None) -> tuple[tuple[int, ...], ...]:
-    """Return the orientation-preserving automorphisms.
+def _orientation_class(
+    carrier: IcosahedralCarrier | None, *, reversing: bool
+) -> tuple[tuple[int, ...], ...]:
+    reference = icosahedral_carrier()
+    if carrier is None:
+        carrier = reference
+        faces = OPH_ORIENTED_FACES
+    else:
+        labels = carrier_isomorphism(reference, carrier)
+        if labels is None:
+            raise ValueError("carrier graph is not isomorphic to the OPH carrier")
+        faces = tuple((labels[a], labels[b], labels[c]) for a, b, c in OPH_ORIENTED_FACES)
 
-    OPH's generating faces are oriented, so an automorphism either carries the
-    oriented face set to itself or mirrors every face.
-    """
-    carrier = carrier or icosahedral_carrier()
-    oriented = _orientation(OPH_ORIENTED_FACES)
-    rotations: list[tuple[int, ...]] = []
-    for permutation in carrier_automorphisms(carrier):
-        image = _orientation(
-            tuple(
-                (permutation[face[0]], permutation[face[1]], permutation[face[2]])
-                for face in OPH_ORIENTED_FACES
-            )
-        )
-        if image == oriented:
-            rotations.append(permutation)
-    return tuple(rotations)
+    # An isomorphism transports the coherent orientation, possibly reversing it
+    # globally. Either choice gives the same preserving and reversing classes.
+    target = _orientation(((a, c, b) for a, b, c in faces) if reversing else faces)
+    return tuple(
+        permutation
+        for permutation in carrier_automorphisms(carrier)
+        if _orientation((permutation[a], permutation[b], permutation[c]) for a, b, c in faces)
+        == target
+    )
+
+
+def rotation_subgroup(carrier: IcosahedralCarrier | None = None) -> tuple[tuple[int, ...], ...]:
+    """Return the automorphisms preserving the transported OPH face orientation."""
+    return _orientation_class(carrier, reversing=False)
 
 
 def reflection_subgroup(carrier: IcosahedralCarrier | None = None) -> tuple[tuple[int, ...], ...]:
-    """Return the orientation-reversing automorphisms, the mirror half of the group."""
-    carrier = carrier or icosahedral_carrier()
-    mirrored = _orientation(
-        tuple((face[0], face[2], face[1]) for face in OPH_ORIENTED_FACES)
-    )
-    reflections: list[tuple[int, ...]] = []
-    for permutation in carrier_automorphisms(carrier):
-        image = _orientation(
-            tuple(
-                (permutation[face[0]], permutation[face[1]], permutation[face[2]])
-                for face in OPH_ORIENTED_FACES
-            )
-        )
-        if image == mirrored:
-            reflections.append(permutation)
-    return tuple(reflections)
+    """Return the automorphisms reversing the transported OPH face orientation."""
+    return _orientation_class(carrier, reversing=True)
 
 
 def _commutant_dimension(basis: np.ndarray, group) -> int:
@@ -342,24 +338,27 @@ def eigenspace_characters(carrier: IcosahedralCarrier | None = None) -> dict[str
     }
 
 
-def descent_outcome_multiset(configuration: tuple[int, ...]) -> dict[str, int]:
-    """Return how the sixty native transitions out of a configuration divide.
+def descent_outcome_multiset(
+    configuration: tuple[int, ...], carrier: IcosahedralCarrier | None = None
+) -> dict[str, int]:
+    """Return how the two coin outcomes per seam divide for a configuration.
 
     Strict descents lower the seam energy, zero descents leave it unchanged with
     a changed configuration, and no-ops leave the configuration alone.  The
-    classification is computed from the law itself, not from the census.
+    classification is computed from the law itself on the supplied carrier's
+    seams. The configuration is indexed by that carrier's port labels.
     """
-    carrier = icosahedral_carrier()
+    carrier = carrier or icosahedral_carrier()
     outcomes = {"strict": 0, "zero": 0, "noop": 0}
-    for a, b in carrier.edges:
+    for seam in carrier.edges:
         for coin in (0, 1):
-            outcome = classify_native_outcome(configuration, (a, b), coin)
+            outcome = classify_native_outcome(configuration, seam, coin)
             outcomes[outcome["kind"]] += 1
     return outcomes
 
 
 def law_equivariance(carrier: IcosahedralCarrier | None = None) -> dict[str, object]:
-    """Whether the native seam event commutes with the whole automorphism group.
+    """Whether the native outcome census is invariant under the whole automorphism group.
 
     Every configuration's outcome multiset is compared against the multiset of
     every relabelled configuration, so a single symmetry-breaking witness would
@@ -367,8 +366,11 @@ def law_equivariance(carrier: IcosahedralCarrier | None = None) -> dict[str, obj
     """
     carrier = carrier or icosahedral_carrier()
     group = carrier_automorphisms(carrier)
-    configurations = list(carrier.shell_configurations(total=2))
-    outcomes = {configuration: descent_outcome_multiset(configuration) for configuration in configurations}
+    configurations = carrier.shell_configurations(total=2)
+    outcomes = {
+        configuration: descent_outcome_multiset(configuration, carrier)
+        for configuration in configurations
+    }
     invariant = True
     witness: tuple[tuple[int, ...], tuple[int, ...]] | None = None
     for permutation in group:

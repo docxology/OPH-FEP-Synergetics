@@ -8,6 +8,7 @@ import pytest
 from oph_fep_synergetics.core import (
     CellularSheaf,
     EdgeRestriction,
+    GaussianSheafModel,
     carrier_sheaf,
     coboundary_matrix,
     coboundary_rank,
@@ -127,13 +128,17 @@ def test_fully_clamped_assignment_must_be_a_global_section():
 
 def test_record_injectivity_follows_the_interior_block():
     sheaf = linear_chain_sheaf(3)
-    assert sheaf.record_injectivity([0, 2]) is True
+    assert sheaf.record_injectivity([np.int64(0), 2]) is True
     assert sheaf.record_injectivity([0, 1, 2]) is True
     # with no records the interior block is the whole singular Laplacian, so
     # the constants survive as sections the records cannot separate
     assert sheaf.record_injectivity([]) is False
     with pytest.raises(IndexError):
         sheaf.record_injectivity([0, 9])
+    with pytest.raises(TypeError):
+        sheaf.record_injectivity([0, 1.9])
+    with pytest.raises(TypeError):
+        GaussianSheafModel(sheaf, [0, 1.9])
 
 
 def test_a_degenerate_restriction_loses_injectivity():
@@ -180,6 +185,8 @@ def test_sheaf_rejects_malformed_definitions():
         CellularSheaf((), ())
     with pytest.raises(ValueError):
         CellularSheaf((0, 1), ())
+    with pytest.raises(TypeError):
+        CellularSheaf((1.5, 1), ())
     with pytest.raises(ValueError):
         CellularSheaf((1, 1), (), node_names=("only-one",))
     with pytest.raises(ValueError):

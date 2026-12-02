@@ -13,6 +13,7 @@ Exit codes:
 
 from __future__ import annotations
 
+import argparse
 import itertools
 import json
 import math
@@ -23,14 +24,18 @@ from collections.abc import Iterable
 from fractions import Fraction
 from pathlib import Path
 
+# Help and usage errors must not initialize Matplotlib or touch figure outputs.
+if __name__ == "__main__":
+    argparse.ArgumentParser(description=__doc__).parse_args()
+
 os.environ.setdefault("MPLBACKEND", "Agg")
 
-import matplotlib
+import matplotlib  # noqa: E402
 
 matplotlib.use("Agg")
 
-import matplotlib.pyplot as plt
-import numpy as np
+import matplotlib.pyplot as plt  # noqa: E402
+import numpy as np  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))

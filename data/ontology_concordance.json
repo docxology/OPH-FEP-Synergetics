@@ -849,7 +849,7 @@
             "fep": "A symmetric update that keeps the uniform binary reference stationary and resamples within a seam record."
           },
           "relation": "conditional-identity",
-          "limit": "Equal to the fair native kernel on the binary shell only. Native repair splits a doubled port and an exchange cannot.",
+          "limit": "Equal to the fair native kernel on the binary two-load shell only. Native repair splits a doubled port and an exchange cannot.",
           "probes": ["comparison-native-kernel", "contrast-write-classical-reduction"],
           "citations": ["oph"],
           "pinned_sources": [{"id": "oph", "symbol": "swap_branch_sum"}, {"id": "oph", "symbol": "measured_pair_mean"}]
@@ -873,7 +873,7 @@
           "term": "Sector label",
           "meanings": {
             "oph": "The rank-three sector of a Mamenas-Visser port register, read by its projector.",
-            "fep": "A conserved label that no service outcome updates.",
+            "fep": "Sector probabilities are conserved when outcomes are averaged over. A recorded outcome can update posterior belief without changing the state’s sector.",
             "synergetics": "The golden icosahedral frame and its Galois conjugate occupy the two sectors."
           },
           "relation": "counterexample",
@@ -901,7 +901,7 @@
           "term": "Federation",
           "meanings": {
             "oph": "Complete cells joined at three gateway ports each.",
-            "fep": "A port graph whose Gaussian normaliser depends on the labelled gateways.",
+            "fep": "The cell graph and its primal triangulation share a grounded determinant, not a full Gaussian normaliser. On the port graph the normaliser depends on the labelled gateways.",
             "synergetics": "The Goldberg dual of a geodesic icosahedron at a power-of-two frequency."
           },
           "relation": "geometric-comparison",

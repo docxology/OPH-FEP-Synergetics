@@ -98,15 +98,21 @@ def test_facets_are_ordered_outward():
 
 
 def test_degenerate_inputs_raise():
-    with pytest.raises(ValueError):
-        convex_facets([(0, 0, 0), (1, 0, 0), (0, 1, 0)])
-    with pytest.raises(ValueError):
-        convex_facets([(0, 0, 0), (1, 0, 0), (0, 1, 0), (1, 1, 0)])
-    with pytest.raises(ValueError):
-        # an interior point is not a vertex of the hull
-        convex_facets([(0, 0, 0), (4, 0, 0), (0, 4, 0), (0, 0, 4), (1, 1, 1)])
-    with pytest.raises(ValueError):
-        convex_facets([(0.5, 0, 0), (1, 0, 0), (0, 1, 0), (0, 0, 1)])
+    tetrahedron = [(0, 0, 0), (4, 0, 0), (0, 4, 0), (0, 0, 4)]
+    invalid = (
+        ([], "at least four vertices"),
+        (tetrahedron[:3], "at least four vertices"),
+        ([(0, 0, 0), (1, 0, 0), (0, 1, 0), (1, 1, 0)], "coplanar"),
+        ([*tetrahedron, (1, 1, 1)], "must be a vertex"),  # solid interior
+        ([*tetrahedron, (2, 0, 0)], "must be a vertex"),  # edge midpoint
+        ([*tetrahedron, (1, 1, 0)], "must be a vertex"),  # face interior
+        ([*tetrahedron, (Surd5(4), 0, 0)], "duplicate vertices"),
+        ([(0.5, 0, 0), *tetrahedron[1:]], "needs integer, rational or"),
+    )
+    for hull_operation in (convex_facets, convex_volume):
+        for points, message in invalid:
+            with pytest.raises(ValueError, match=message):
+                hull_operation(points)
 
 
 def test_exact_icosahedron_matches_the_float_vertices():

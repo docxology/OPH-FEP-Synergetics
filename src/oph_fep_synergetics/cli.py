@@ -10,7 +10,7 @@ from pathlib import Path
 from typing import Sequence
 
 from . import __version__
-from .analysis import check_pins, load_sources, summary, verify
+from .analysis import DEFAULT_SOURCES, check_pins, load_sources, summary, verify
 from .core import icosahedral_carrier, shell_gap
 from .geometry import (
     MAX_SHELL,
@@ -20,7 +20,6 @@ from .geometry import (
     shell_count,
     squared_norm,
 )
-from .manuscript_variables import MANUSCRIPT_VALUES
 
 
 def _json_default(value: object) -> object:
@@ -94,9 +93,13 @@ def _cmd_verify(args: argparse.Namespace) -> int:
 
 
 def _cmd_sources(args: argparse.Namespace) -> int:
-    pins = load_sources()
     root = Path(args.vault_root) if args.vault_root else None
-    checks = check_pins(pins, vault_root=root)
+    try:
+        pins = load_sources(DEFAULT_SOURCES)
+        checks = check_pins(pins, vault_root=root)
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        print(f"error: source register {DEFAULT_SOURCES}: {error}", file=sys.stderr)
+        return 2
     if args.json:
         print(
             _dumps(
@@ -147,6 +150,8 @@ def _cmd_sources(args: argparse.Namespace) -> int:
 
 
 def _cmd_values(args: argparse.Namespace) -> int:
+    from .manuscript_variables import MANUSCRIPT_VALUES
+
     if args.json:
         print(
             _dumps(

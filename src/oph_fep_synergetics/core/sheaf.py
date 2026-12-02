@@ -51,7 +51,7 @@ class CellularSheaf:
         *,
         node_names: Sequence[str] | None = None,
     ) -> None:
-        self.stalk_dims = tuple(int(d) for d in stalk_dims)
+        self.stalk_dims = tuple(index(d) for d in stalk_dims)
         if not self.stalk_dims or any(d <= 0 for d in self.stalk_dims):
             raise ValueError("stalk dimensions must be positive")
         self.node_names = tuple(node_names) if node_names is not None else tuple(
@@ -223,7 +223,7 @@ class CellularSheaf:
         The interior block of the Laplacian is positive definite exactly when
         the coboundary restricted to the interior has full column rank.
         """
-        records = set(int(node) for node in record_nodes)
+        records = {index(node) for node in record_nodes}
         if any(not 0 <= node < self.node_count for node in records):
             raise IndexError("record node outside the sheaf")
         interior = [node for node in range(self.node_count) if node not in records]

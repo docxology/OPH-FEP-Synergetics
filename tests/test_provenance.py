@@ -4,7 +4,10 @@ from __future__ import annotations
 
 import json
 import re
+import runpy
 import subprocess
+import tarfile
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
@@ -18,6 +21,7 @@ from oph_fep_synergetics.analysis import (
     head_of,
     load_sources,
 )
+from oph_fep_synergetics.analysis import provenance
 
 
 def test_the_committed_pin_file_is_found():
@@ -120,6 +124,91 @@ def test_an_unsupported_schema_is_rejected(tmp_path):
     path.write_text(json.dumps({"schema": 99, "sources": []}), encoding="utf-8")
     with pytest.raises(ValueError):
         load_sources(path)
+
+
+@pytest.mark.parametrize("checkout", ["/outside", "../outside", "team/../outside", r"C:\outside"])
+def test_rejects_unsafe_checkouts_before_observing_any_git(tmp_path, monkeypatch, checkout):
+    pin = load_sources()[0]
+    path = tmp_path / "sources.json"
+    path.write_text(
+        json.dumps({"schema": 1, "sources": [pin.raw | {"checkout": checkout}]}),
+        encoding="utf-8",
+    )
+    diagnostic = rf"{re.escape(pin.id)}: checkout must be vault-relative"
+    with pytest.raises(ValueError, match=diagnostic):
+        load_sources(path)
+
+    def unexpected_observation(checkout):
+        pytest.fail(f"must reject the register before observing {checkout}")
+
+    monkeypatch.setattr(provenance, "_read_checkout_head", unexpected_observation)
+    with pytest.raises(ValueError, match=diagnostic):
+        check_pins((pin, replace(pin, checkout=checkout)), vault_root=tmp_path)
+
+
+def test_missing_packaged_register_does_not_fall_back_to_an_ancestor(tmp_path, monkeypatch):
+    package = tmp_path / "site-packages" / "oph_fep_synergetics"
+    monkeypatch.setattr(provenance, "__file__", str(package / "analysis" / "provenance.py"))
+    monkeypatch.delenv(SOURCES_ENV, raising=False)
+    external = tmp_path / "data" / "sources.json"
+    external.parent.mkdir()
+    external.write_bytes(DEFAULT_SOURCES.read_bytes())
+
+    with pytest.raises(FileNotFoundError) as error:
+        load_sources(provenance._default_sources())
+    assert Path(error.value.filename) == package / "data" / "sources.json"
+
+
+@pytest.mark.parametrize(
+    ("installed_register", "diagnostic"),
+    [
+        ("packaged", None),
+        ("external", "Expected the installed source register"),
+        ("different", "differs from the committed archive"),
+    ],
+)
+def test_local_ci_requires_the_archived_packaged_register(
+    tmp_path, monkeypatch, installed_register, diagnostic
+):
+    scripts = Path(__file__).resolve().parents[1] / "scripts"
+    monkeypatch.syspath_prepend(str(scripts))
+    gate = runpy.run_path(str(scripts / "check_local_ci.py"))
+    work = tmp_path / "gate"
+    purelib = work / "venv" / "site-packages"
+    bundled = purelib / "oph_fep_synergetics" / "data" / "sources.json"
+    bundled.parent.mkdir(parents=True)
+    archived = tmp_path / "external.json"
+    archived.write_bytes(DEFAULT_SOURCES.read_bytes())
+    bundled.write_bytes(
+        b'{"schema": 1, "sources": []}' if installed_register == "different" else archived.read_bytes()
+    )
+    monkeypatch.setenv(SOURCES_ENV, str(archived))
+    pdf = tmp_path / "placeholder.pdf"
+    pdf.touch()
+    archive = tmp_path / "source.tar"
+    with tarfile.open(archive, "w") as snapshot:
+        snapshot.add(archived, arcname="data/sources.json")
+        snapshot.add(pdf, arcname=str(gate["PDF"]))
+
+    def inspect_install(command, *, cwd, env, text):
+        selected = archived if installed_register == "external" else bundled
+        return json.dumps(["3.14.0", str(purelib), env.get(SOURCES_ENV, str(selected))])
+
+    source_commands = []
+
+    def run(command, *, cwd, env, **kwargs):
+        if command[1:] == ("sources", "--json"):
+            source_commands.append(env.get(SOURCES_ENV))
+
+    monkeypatch.setattr(subprocess, "check_output", inspect_install)
+    monkeypatch.setattr(subprocess, "run", run)
+    if diagnostic is None:
+        assert gate["check_version"]("3.14", archive, work) == "3.14.0"
+        assert source_commands == [None]
+    else:
+        with pytest.raises(RuntimeError, match=diagnostic):
+            gate["check_version"]("3.14", archive, work)
+        assert not source_commands
 
 
 def test_without_a_vault_root_every_pin_is_unavailable():

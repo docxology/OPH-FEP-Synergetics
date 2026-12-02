@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import os
 import re
 from pathlib import Path
 
@@ -171,16 +172,15 @@ def test_the_guides_name_the_project_commands():
         assert command in readme
 
 
-def test_the_guides_state_the_collected_test_count(request):
-    """A stale test count in the guides is a documentation failure.
-
-    The count is read from the live session, so adding a test without updating
-    the guides fails here rather than leaving a number that quietly stops being
-    true.
-    """
-    count = request.session.testscollected
-    for guide in (ROOT / "README.md", ROOT / "docs" / "VERIFICATION.md"):
-        assert f"{count} tests" in guide.read_text(encoding="utf-8"), guide.name
+def test_the_guides_agree_on_the_test_count(request):
+    """Focused runs check the guides; the publication gate checks collection."""
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    verification = (ROOT / "docs" / "VERIFICATION.md").read_text(encoding="utf-8")
+    stated_counts = set(re.findall(r"\b([0-9]+) tests\b", verification))
+    assert len(stated_counts) == 1, "VERIFICATION.md must state one test count"
+    assert set(re.findall(r"\b([0-9]+) tests\b", readme)) == stated_counts
+    if os.environ.get("OPH_FEP_PUBLICATION_GATE") == "1":
+        assert stated_counts == {str(request.session.testscollected)}
 
 
 def test_release_metadata_agrees_with_the_package_and_manuscript():

@@ -24,9 +24,8 @@ import math
 from dataclasses import dataclass
 from fractions import Fraction
 from itertools import permutations
+from numbers import Integral
 from typing import Iterable, Sequence
-
-from .vectors import PIVOT_TOLERANCE, TIGHT_TOLERANCE
 
 #: Default 3x4 embedding: rows are X, Y, Z; columns are the tetrahedron directions.
 EMBEDDING: tuple[tuple[int, int, int, int], ...] = (
@@ -34,6 +33,16 @@ EMBEDDING: tuple[tuple[int, int, int, int], ...] = (
     (1, 1, -1, -1),
     (1, -1, 1, -1),
 )
+
+
+def _integer(value: object, message: str) -> int:
+    if type(value) is int:
+        return value
+    if isinstance(value, Integral) and not isinstance(value, bool):
+        return int(value)
+    if isinstance(value, float) and value.is_integer():
+        return int(value)
+    raise TypeError(message)
 
 
 @dataclass(frozen=True)
@@ -48,12 +57,9 @@ class Quadray:
     def __post_init__(self) -> None:
         for name in ("a", "b", "c", "d"):
             value = getattr(self, name)
-            if isinstance(value, bool) or not isinstance(value, (int, float)):
-                raise TypeError("Quadray components must be integers")
-            if isinstance(value, float):
-                if not value.is_integer():
-                    raise TypeError("Quadray components must be integers")
-                object.__setattr__(self, name, int(value))
+            integer = _integer(value, "Quadray components must be integers")
+            if integer is not value:
+                object.__setattr__(self, name, integer)
 
     def as_tuple(self) -> tuple[int, int, int, int]:
         """Return ``(a, b, c, d)``."""
@@ -85,14 +91,23 @@ class Quadray:
 
 
 def _components(point: Quadray | Sequence[int]) -> tuple[int, int, int, int]:
-    values = point.as_tuple() if isinstance(point, Quadray) else tuple(point)
+    if isinstance(point, Quadray):
+        return point.as_tuple()
+    values = tuple(point)
     if len(values) != 4:
         raise ValueError("a quadray point must have four components")
-    return (int(values[0]), int(values[1]), int(values[2]), int(values[3]))
+    message = "Quadray components must be integers"
+    a, b, c, d = values
+    return _integer(a, message), _integer(b, message), _integer(c, message), _integer(d, message)
 
 
 def _rows(embedding: Iterable[Iterable[int]]) -> tuple[tuple[int, ...], ...]:
-    rows = tuple(tuple(int(value) for value in row) for row in embedding)
+    if embedding is EMBEDDING:
+        return EMBEDDING
+    rows = tuple(
+        tuple(_integer(value, "embedding entries must be integers") for value in row)
+        for row in embedding
+    )
     if len(rows) != 3 or any(len(row) != 4 for row in rows):
         raise ValueError("embedding must have shape (3, 4)")
     return rows
@@ -125,10 +140,10 @@ def to_xyz(
     return float(x), float(y), float(z)
 
 
-def _round_half_up(value: float) -> int:
+def _round_half_up(value: Fraction) -> int:
     """Round to nearest integer, ties toward +infinity."""
     lower = math.floor(value)
-    return lower + int(value - lower >= 0.5)
+    return lower + int(2 * (value - lower) >= 1)
 
 
 def from_xyz(
@@ -141,45 +156,49 @@ def from_xyz(
 
     Gauge-compatible embeddings use the zero-sum preimage, shifted to have
     minimum component zero before rounding. Other embeddings round the
-    minimum-norm least-squares solution before normalising it. For an
-    off-lattice input, another lattice point can have a smaller Cartesian
-    distance than the result.
+    minimum-norm preimage before normalising it. The embedding must have full
+    row rank. For an off-lattice input, another lattice point can have a
+    smaller Cartesian distance than the result.
     """
     rows = _rows(embedding)
-    scale = max(abs(value) for row in rows for value in row)
-    if scale == 0:
-        raise ValueError("embedding is singular")
-    scaled = [[value / scale for value in row] for row in rows]
-    xyz = (x / scale, y / scale, z / scale)
-    gauge_compatible = all(sum(row) == 0 for row in scaled)
-    if gauge_compatible:
-        # ker(M) is the all-ones direction, so sum(q) = 0 is the minimum-norm solve.
-        system = [list(row) for row in scaled] + [[1.0, 1.0, 1.0, 1.0]]
-        rhs = [xyz[0], xyz[1], xyz[2], 0.0]
+    rhs = [Fraction(x), Fraction(y), Fraction(z)]
+    if all(sum(row) == 0 for row in rows):
+        # The all-ones kernel direction is fixed by requiring sum(q) = 0.
+        system = [[Fraction(value) for value in row] for row in rows]
+        system.append([Fraction(1)] * 4)
+        rhs.append(Fraction(0))
         _solve_in_place(system, rhs)
-        solution = rhs
-        shift = min(solution)
-        return Quadray(*(_round_half_up(value - shift) for value in solution)).normalize()
-    # General full-rank embedding: least-squares minimum-norm preimage.
-    solution = _least_squares(scaled, xyz)
-    return Quadray(*(_round_half_up(value) for value in solution)).normalize()
+        shift = min(rhs)
+        return Quadray(*(_round_half_up(value - shift) for value in rhs))
+    # The minimum-norm preimage lies in the row space: q = M.T @ y.
+    # Substituting into M @ q = xyz gives the 3x3 system (M @ M.T) @ y = xyz.
+    gram = [
+        [Fraction(sum(a * b for a, b in zip(row, other))) for other in rows]
+        for row in rows
+    ]
+    _solve_in_place(gram, rhs)
+    rounded = (
+        _round_half_up(sum(value * weight for value, weight in zip(column, rhs)))
+        for column in zip(*rows)
+    )
+    return Quadray(*rounded).normalize()
 
 
-def _solve_in_place(matrix: list[list[float]], rhs: list[float]) -> None:
-    """Solve a small dense linear system by Gaussian elimination with pivoting."""
+def _solve_in_place(matrix: list[list[Fraction]], rhs: list[Fraction]) -> None:
+    """Solve a small dense system exactly by Gaussian elimination."""
     size = len(matrix)
     for column in range(size):
-        pivot = max(range(column, size), key=lambda row: abs(matrix[row][column]))
-        if abs(matrix[pivot][column]) <= PIVOT_TOLERANCE:
+        pivot = next((row for row in range(column, size) if matrix[row][column]), None)
+        if pivot is None:
             raise ValueError("embedding is singular")
         if pivot != column:
             matrix[column], matrix[pivot] = matrix[pivot], matrix[column]
             rhs[column], rhs[pivot] = rhs[pivot], rhs[column]
         diagonal = matrix[column][column]
         for row in range(column + 1, size):
-            factor = matrix[row][column] / diagonal
-            if factor == 0.0:
+            if not matrix[row][column]:
                 continue
+            factor = matrix[row][column] / diagonal
             for k in range(column, size):
                 matrix[row][k] -= factor * matrix[column][k]
             rhs[row] -= factor * rhs[column]
@@ -188,20 +207,6 @@ def _solve_in_place(matrix: list[list[float]], rhs: list[float]) -> None:
             matrix[row][column] * rhs[column] for column in range(row + 1, size)
         )
         rhs[row] = total / matrix[row][row]
-
-
-def _least_squares(matrix: list[list[float]], xyz: tuple[float, float, float]) -> list[float]:
-    """Minimum-norm least-squares solution of ``matrix @ q = xyz``."""
-    # Normal equations are acceptable here because the embedding is tiny and
-    # the fallback is only used for non-gauge custom maps.
-    normal = [[sum(matrix[r][i] * matrix[r][j] for r in range(3)) for j in range(4)] for i in range(4)]
-    rhs = [sum(matrix[r][i] * xyz[r] for r in range(3)) for i in range(4)]
-    # Solve the 4x4 normal equations; the system is singular along the gauge
-    # kernel, so add the minimum-norm regulariser.
-    for i in range(4):
-        normal[i][i] += TIGHT_TOLERANCE
-    _solve_in_place(normal, rhs)
-    return rhs
 
 
 def tetra_volume(

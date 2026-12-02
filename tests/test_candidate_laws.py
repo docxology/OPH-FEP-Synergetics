@@ -71,7 +71,9 @@ def test_one_laplacian_serves_as_hamiltonian_repair_generator_and_precision():
     assert values["one_load_agreement_values"] == (6,)
 
 
-def test_the_three_one_load_roles_share_the_laplacian_eigenspaces():
+def test_the_three_one_load_roles_share_the_laplacian_eigenspaces(monkeypatch):
+    spectra = cl.one_load_role_spectra()
+    monkeypatch.setitem(spectra, "precision", ())
     spectra = cl.one_load_role_spectra()
     laplacian = (Surd5(0), Surd5(5, -1), Surd5(6), Surd5(5, 1))
     assert [value for value, _ in spectra["precision"]] == list(laplacian)
@@ -128,7 +130,10 @@ def test_the_service_frames_are_galois_conjugates_in_the_carrier_labels():
     assert len(lengths) == 1 and next(iter(lengths)).b != 0
 
 
-def test_the_bare_hopping_first_read_reproduces_the_published_table():
+def test_the_bare_hopping_first_read_reproduces_the_published_table(monkeypatch):
+    values = cl.null_hopping_census()
+    monkeypatch.setitem(values["kappa_0"], "exact_enclosure", 0.0)
+    monkeypatch.setitem(values["kappa_8"], "published_within_rounding", False)
     values = cl.null_hopping_census()
     zero, eight = values["kappa_0"], values["kappa_8"]
     assert f"{zero['exact_enclosure']:.12f}" == cl.BARE_HOPPING_PUBLISHED[0]
@@ -137,6 +142,7 @@ def test_the_bare_hopping_first_read_reproduces_the_published_table():
         assert read["published_within_rounding"] is True
         assert read["enclosure_radius"] < 1e-25
         assert read["float_route"] == pytest.approx(read["exact_enclosure"], abs=1e-12)
+    assert by_key()["bare-hopping-first-read"].run().passed is True
 
 
 def test_the_first_read_curve_starts_on_the_seam_and_meets_the_certified_value():

@@ -109,7 +109,7 @@ identification that looks natural in prose fails as stated.
   twelve steps differ by exactly `schedule.affine_contrast`. Agreement and
   dissipation are state functions; a finite schedule is not.
 - **Dropping a record costs.** Two histories can share the present observation
-  and need different futures; the worst-case error floor is `reduction_criterion`.
+  and need different futures; the worst-case error floor is `reduction.worst_case`.
 - **Existence is not reachability.** The clipped two-node map has the origin as
   its only equilibrium and a source there. The relaxation orbit stays outside
   `two_node.relaxation_min_radius` with period `two_node.relaxation_period`,
@@ -191,15 +191,18 @@ forest counts, and test spectral geometry and planar duality on two solids.
   seam control and finite conditional repair. The treatment of general
   nonlinear variational dynamics remains open.
 - Fuller's apparatus appears only in the pieces the correspondence needs.
-- Scale separation is not addressed: OPH's patches and an FEP blanket are not
-  mapped onto one another here.
+- The federation results give cell blankets in specified finite Gaussian
+  models; they do not identify general OPH patch boundaries with FEP blankets
+  or establish scale separation.
 - The `35/264` port-zero occupation and the `13/15` and `1/60` transition
   probabilities are reproduced exactly (`reduction-criterion`,
   `pr01-obstruction`); [docs/SCOPE.md](../SCOPE.md) names the OPH source that
   states each protocol.
-- OPH's candidate laws, the coherent contrast-memory write, the federations
-  of cells, the quantum event algebra and the continuum limit are cited, not
-  evaluated.
+- The candidate-law chapter evaluates selected finite one-cell components,
+  the classical shadow of the coherent contrast-memory write, and
+  federation graph and Gaussian blanket calculations. It does not test
+  full candidate-law dynamics, the full quantum event algebra, continuum
+  OPH, or comparisons against empirical observations.
 
 See [docs/SCOPE.md](../SCOPE.md) for the full statement.
 
@@ -286,13 +289,15 @@ repair lag covariances. The new figure and revised poster show these tests.
 `federation-dual-tree-number`, `gateway-labelling-obstruction`,
 `federation-seam-orbits`.
 
-The chapter reads OPH's current candidate laws on one cell and its
-federations. The native kernel and the contrast write reduce to comparison
-and conditioning on the binary shell; the free exchange and the
-Mamenas–Visser service conserve what repair would have to lower. Two
-published example numbers are derived and compared only at the end. The
-federations are Goldberg duals of geodesic spheres, with nested blankets,
-and their labelled gateways change the Gaussian normaliser. Two figures
-show the one-load roles of the carrier Laplacian with the bare-hopping read
-and the cage band, and the first two federations with one cell's blanket and
-the counts by level.
+The chapter tests finite components of OPH's current candidate laws on one
+cell. The averaged SWAP comparison agrees with native repair on the binary
+shell. Marginalising the contrast-write memory recovers native repair on
+diagonal load states, while equal-contrast coherences survive. Free
+exchange preserves load energy and the Mamenas–Visser service preserves
+sector labels. Selected published one-cell values are compared with the
+computations, not with empirical observations. The reconstructed
+federations are Goldberg duals of geodesic spheres; under the specified
+Gaussian model they have nested cell blankets, and labelled gateways
+change the Gaussian normaliser. Two figures show the Laplacian's one-load
+roles, the bare-hopping read and the cage band, and illustrate the first
+two federations, one cell's blanket, and the counts by level.

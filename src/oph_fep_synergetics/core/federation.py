@@ -31,6 +31,7 @@ from __future__ import annotations
 import itertools
 import math
 from collections import Counter
+from copy import deepcopy
 from dataclasses import dataclass
 from fractions import Fraction
 from functools import lru_cache
@@ -417,7 +418,6 @@ def _float_log_tree_number(neighbours: Sequence[set[int]]) -> float:
     return float(logdet)
 
 
-@lru_cache(maxsize=None)
 def geodesic_dual_census() -> dict[str, object]:
     """Identify OPH's cell graphs with Goldberg duals of geodesic icosahedra.
 
@@ -429,6 +429,11 @@ def geodesic_dual_census() -> dict[str, object]:
     Goldberg faces, twelve pentagons and the rest hexagons.  The automorphism
     groups of both graphs are counted by search.
     """
+    return deepcopy(_geodesic_dual_census())
+
+
+@lru_cache(maxsize=None)
+def _geodesic_dual_census() -> dict[str, object]:
     rows = {}
     for level in LEVELS:
         frequency = 2**level
@@ -465,7 +470,6 @@ def geodesic_dual_census() -> dict[str, object]:
     return {"levels": rows}
 
 
-@lru_cache(maxsize=None)
 def federation_tree_census() -> dict[str, object]:
     """Compare spanning-tree numbers of the cell graphs and their geodesic duals.
 
@@ -475,6 +479,11 @@ def federation_tree_census() -> dict[str, object]:
     zero and one; the level-two pair is compared through float log
     determinants only.
     """
+    return deepcopy(_federation_tree_census())
+
+
+@lru_cache(maxsize=None)
+def _federation_tree_census() -> dict[str, object]:
     exact = {}
     for level in (0, 1):
         cells = _cell_neighbours(level)
@@ -504,7 +513,6 @@ def _laplacian_float(board: Federation) -> np.ndarray:
     return laplacian
 
 
-@lru_cache(maxsize=None)
 def cell_blanket_census(level: int = 0, rule: str = "spread") -> dict[str, object]:
     """Read each cell's Markov blanket in the proper Gaussian on the port graph.
 
@@ -516,6 +524,11 @@ def cell_blanket_census(level: int = 0, rule: str = "spread") -> dict[str, objec
     inverts the precision and measures the conditional cross-covariance
     ``Sigma_CR - Sigma_CB Sigma_BB^(-1) Sigma_BR`` for every cell.
     """
+    return deepcopy(_cell_blanket_census(level, rule))
+
+
+@lru_cache(maxsize=None)
+def _cell_blanket_census(level: int, rule: str) -> dict[str, object]:
     board = federation(level, rule)
     neighbours = board.neighbours()
     graph = cell_graph(level)
@@ -649,7 +662,6 @@ def _schur_tree_number(board: Federation) -> int:
     return int(value)
 
 
-@lru_cache(maxsize=None)
 def gateway_labelling_census(level: int = 0) -> dict[str, object]:
     """Compare two gateway rules on the same cell graph.
 
@@ -658,6 +670,11 @@ def gateway_labelling_census(level: int = 0) -> dict[str, object]:
     spanning-tree numbers, the normalising determinants of the grounded
     Gaussian, by the exact Schur route and by a float log determinant.
     """
+    return deepcopy(_gateway_labelling_census(level))
+
+
+@lru_cache(maxsize=None)
+def _gateway_labelling_census(level: int) -> dict[str, object]:
     result: dict[str, object] = {}
     censuses = {}
     contracted = {}
@@ -687,7 +704,6 @@ def gateway_labelling_census(level: int = 0) -> dict[str, object]:
     return result
 
 
-@lru_cache(maxsize=None)
 def seam_orbit_census() -> dict[str, object]:
     """Show that no federation's seams form one orbit of its symmetries.
 
@@ -701,6 +717,11 @@ def seam_orbit_census() -> dict[str, object]:
     the icosahedral symmetry are counted directly from the enumerated
     automorphisms.
     """
+    return deepcopy(_seam_orbit_census())
+
+
+@lru_cache(maxsize=None)
+def _seam_orbit_census() -> dict[str, object]:
     classes = {}
     triangle_counts = {}
     for rule in GATEWAY_RULES:

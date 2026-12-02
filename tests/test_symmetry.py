@@ -20,6 +20,19 @@ from oph_fep_synergetics.core import carrier as carrier_module
 from fractions import Fraction
 
 
+@pytest.fixture
+def relabelled_carrier():
+    reference = icosahedral_carrier()
+    new_labels = (1, 2, 0, *range(3, reference.port_count))
+    old_labels = tuple(new_labels.index(port) for port in range(reference.port_count))
+    carrier = carrier_module.IcosahedralCarrier(
+        vertices=tuple(reference.vertices[port] for port in old_labels),
+        edges=tuple(sorted(tuple(sorted(new_labels[port] for port in seam)) for seam in reference.edges)),
+        faces=tuple(sorted(tuple(sorted(new_labels[port] for port in face)) for face in reference.faces)),
+    )
+    return carrier, new_labels, old_labels
+
+
 def test_carrier_has_one_hundred_and_twenty_automorphisms():
     group = carrier_automorphisms()
     assert len(group) == 120
@@ -54,6 +67,19 @@ def test_rotations_and_reflections_halve_the_group():
     assert len(reflections) == 60
     assert set(rotations).isdisjoint(reflections)
     assert set(rotations) | set(reflections) == group
+
+
+def test_relabelled_orientation_classes_conjugate_the_oph_classes(relabelled_carrier):
+    carrier, new_labels, old_labels = relabelled_carrier
+    rotations = set(rotation_subgroup(carrier))
+    reflections = set(reflection_subgroup(carrier))
+    assert len(rotations) == len(reflections) == 60
+    assert rotations.isdisjoint(reflections)
+    assert rotations | reflections == set(carrier_automorphisms(carrier))
+    for actual, source in ((rotations, rotation_subgroup()), (reflections, reflection_subgroup())):
+        assert actual == {
+            tuple(new_labels[permutation[port]] for port in old_labels) for permutation in source
+        }
 
 
 def test_composition_stays_inside_the_rotation_subgroup():
@@ -131,6 +157,16 @@ def test_the_native_law_is_equivariant():
         "distinct_outcome_multisets": 3,
         "witness": None,
     }
+
+
+def test_outcome_census_is_invariant_under_carrier_relabelling(relabelled_carrier):
+    carrier, _, old_labels = relabelled_carrier
+    reference = icosahedral_carrier()
+    assert carrier.edges != reference.edges
+    for configuration in reference.shell_configurations(total=2):
+        moved = tuple(configuration[port] for port in old_labels)
+        assert descent_outcome_multiset(moved, carrier) == descent_outcome_multiset(configuration, reference)
+    assert law_equivariance(carrier) == law_equivariance(reference)
 
 
 def test_descent_outcome_multiset_covers_sixty_transitions():

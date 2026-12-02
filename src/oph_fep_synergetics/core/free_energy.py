@@ -30,6 +30,7 @@ from dataclasses import dataclass
 from fractions import Fraction
 from functools import lru_cache
 from itertools import combinations
+from operator import index
 from typing import Sequence
 
 import numpy as np
@@ -120,7 +121,7 @@ class GaussianSheafModel:
             raise ValueError("record prior precision must be finite and positive")
         self._record_prior_precision = record_prior_precision
         self.sheaf = sheaf
-        self.record_nodes = tuple(sorted(int(node) for node in record_nodes))
+        self.record_nodes = tuple(sorted(index(node) for node in record_nodes))
         if len(set(self.record_nodes)) != len(self.record_nodes):
             raise ValueError("record nodes must be distinct")
         if any(not 0 <= node < sheaf.node_count for node in self.record_nodes):

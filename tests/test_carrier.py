@@ -145,6 +145,8 @@ def test_neighbours_from_faces_rejects_malformed_faces():
         neighbours_from_faces(((0, 0, 1),))
     with pytest.raises(ValueError):
         neighbours_from_faces(((0, 1, 12),))
+    with pytest.raises(ValueError):
+        neighbours_from_faces(((0, 1, 2, 0),))
 
 
 def test_geometric_realisation_is_the_same_graph(carrier):

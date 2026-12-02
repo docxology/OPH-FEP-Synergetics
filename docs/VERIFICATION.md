@@ -17,6 +17,13 @@ contracts.
 Each of the 103 entries carries an executable probe. Its return value
 `(passed, values)` records both the verdict and the quantities checked.
 
+The [candidate-law chapter](manuscript/07_03_candidate_laws.md) verifies
+selected one-cell components and the classical shadow of the coherent
+contrast-memory write. Its federation probes reconstruct finite graphs and
+check their invariants and the blankets of specified Gaussian models. These
+probes do not verify full candidate-law dynamics, the full quantum event
+algebra, continuum OPH, or comparisons with empirical observations.
+
 Exit codes:
 
 | code | meaning |
@@ -57,6 +64,8 @@ noneditable Python 3.14 install of the `dev` and `figures` extras from `uv.lock`
 The gate runs the installed `sources --json`
 command outside the staged checkout, runs the full test suite with at least 90%
 coverage, verifies all executable probes, and checks the generated documents.
+It checks the guides' stated test count against the full collection; a
+focused documentation run checks only that the guides agree with each other.
 The tests include the committed PDF contract. The [manuscript build gate](#the-manuscript-gates)
 checks a fresh render and its LaTeX log when rendering inputs change.
 
@@ -98,7 +107,7 @@ checks pushes made from that clone. Managed Dependabot operates on GitHub.
 .venv/bin/python -m pytest tests/ -q --cov --cov-report=term-missing
 ```
 
-602 tests. The suite runs offline from a fresh process and exercises the actual
+621 tests. The suite runs offline from a fresh process and exercises the actual
 scientific code paths.
 
 | file | what it pins down |
@@ -106,6 +115,8 @@ scientific code paths.
 | `test_carrier.py` | 12/30/20, five-regular, the derived port chart, the exact spectrum and gap, the 78/66 shell, the isomorphism witness, and the rejection cases |
 | `test_repair.py` | conservation and the energy identity over all 4680 transitions, the odd-unit coin, the argument guards, the gated schedule reaching rest, and an ungated move that lowers nothing |
 | `test_native_dynamics.py` | ungated confluence and nontermination, gated normal forms, binary-chain stationarity, gap and ensemble relaxation, equality of the conditional-variance forms, first binary entry, and the distance and contrast-variance quotients |
+| `test_candidate_laws.py` | the averaged SWAP kernel, the contrast-write shadow and surviving coherences, free exchange and the Laplacian's three roles, the commuting-moves counterexample, sector conservation, the first-read enclosure, the scalar cage clock, and Green values |
+| `test_federation.py` | the reconstructed Goldberg duals and their counts, gateway rules, Gaussian cell blankets, dual tree counts, the effect of labelling on port-graph tree counts, and seam symmetry orbits |
 | `test_sheaf.py` | laplacians, coboundaries, global sections, harmonic extension (including the fully-clamped case), record injectivity, diffusion, and every constructor guard |
 | `test_free_energy.py` | the KL closed forms, the Schur complement, the update-residual form of Bayesian surprise, the variational bound, rooted-forest enumeration for the record layouts, greedy clamping and the interior-free model |
 | `test_planar_duality.py` | complementary Gaussian edge covariances from centred pseudoinverses and the dual graphs against exact geometric incidence |
@@ -131,8 +142,8 @@ scientific code paths.
 | `test_network.py` | the Laplacian, distances and intersection array, exact pair resistances and their Kirchhoff index, the spectral chord comparison, the subgraph census, and isomorphism under relabelling |
 | `test_lattice.py` | the cube's line graph and its isomorphism with the cuboctahedron, and the FCC site and interstice classes against a Cartesian nearest-site enumeration |
 | `test_symmetry.py` | the automorphism group by exhaustive search, closure, orbit counts, the rotation/reflection split from the face orientations, eigenspace irreducibility, and the equivariance of the descent law |
-| `test_solids.py` | oriented faces, the icosahedron's volume against its closed form and its exact squared ratio, and the rejection of an unoriented face list |
-| `test_exact.py` | arithmetic and exact signs in `Q(sqrt 5)`, exact convex hulls and their facet counts, the six-entry tetravolume table derived from vertex sets, the icosahedron's tetravolume as `sqrt 2` times an exact element with norm 50, and the two kissing arrangements compared exactly |
+| `test_solids.py` | oriented faces, the icosahedron's measured tetravolume against its closed form, its exact squared tetravolume, and rejection of an unoriented face list |
+| `test_exact.py` | arithmetic and exact signs in `Q(sqrt 5)`, exact convex hulls and facet counts, the six-entry rational tetravolume table derived from vertex sets, the icosahedron's tetravolume in `sqrt 2 * Q(sqrt 5)` and its product 50 with its conjugate, and the two kissing arrangements compared exactly |
 | `test_independent_routes.py` | the second route to every claim that used to be checked against itself: surface cohomology beside graph cohomology, the cuboctahedral gauge beside the breadth-first shells, the exact fixed-point set of the clipped map, the KKT minimiser beside the harmonic extension, energy minus entropy beside surprisal plus divergence, transition-level equivariance, the replicator's asymmetric negative control, and the reciprocal spectrum sum from an exact inverse |
 | `test_registry.py` | the registry contract, the pairwise scopes, the selection commands, the status/kind vocabulary invariant, plus an exact-value assertion per probe |
 | `test_provenance.py` | the pin file, the licence split, identifier lookup, and `match`/`moved`/`absent`/`unavailable` against a real temporary repository |
@@ -140,7 +151,7 @@ scientific code paths.
 | `test_cli.py` | every subcommand, the JSON payloads, the exit codes, and the console-script declaration |
 | `test_public_api.py` | that every exported name resolves, and that no prefix of a pinned commit appears anywhere in the package |
 | `test_pre_push.py` | exact commit and Python receipt checks, destination filtering and safe hook installation |
-| `test_docs.py` | current generated documents and ontology supplement, registry mentions in the main prose, and working relative links in the guides |
+| `test_docs.py` | current generated documents and ontology supplement, registry mentions in the main prose, working relative links, and agreement on the stated test count |
 | `test_manuscript.py` | the authored and generated sections the renderer discovers and the placement of the two supplements before the references, token and citation coverage, an explicit label on each top-level heading, registry table order, and correspondence between figure links and the accessibility registry when artefacts exist |
 | `test_figures.py` | that every figure builder exists and is orchestrated, that a sample renders non-trivial PNGs plus a well-formed registry, and that the candidate-law figures fit within the figure height bound and name the probe values they plot (skipped without the `figures` extra) |
 | `test_render_contract.py` | render diagnostics and the front matter, author attribution and ontology supplement in the tracked PDF |
@@ -271,10 +282,13 @@ writes validation reports and rendered provenance under `output/reports/`.
 ## Tolerances and platforms
 
 The numerical contract behind the numbers is exactness by construction. Every counting claim
-the registry calls exact is computed in Python integers and `fractions.Fraction`, and every
-volume claim in `fractions.Fraction` or in the field `Q(sqrt 5)` (`geometry.exact.Surd5`), so a
-pass there is not a tolerance but an equality. The float claims are numpy float64 values reported as
-measured, alongside the closed form when one is available. Each probe sets its
+the registry calls exact is computed in Python integers and `fractions.Fraction`.
+The volume table is computed in `fractions.Fraction`. The icosahedron's
+tetravolume is `sqrt 2` times an exact coefficient in `Q(sqrt 5)`
+(`geometry.exact.Surd5`); its squared tetravolume lies in `Q(sqrt 5)` itself.
+A pass on an exact value means equality, not a tolerance. Floating-point
+claims use NumPy float64 and are reported as measurements alongside the
+closed form when available. Each probe sets its
 own tolerance for a numerical comparison. Local CI has been verified on arm64
 macOS. Last-bit floating-point values can differ across numerical libraries
 without changing a probe verdict.

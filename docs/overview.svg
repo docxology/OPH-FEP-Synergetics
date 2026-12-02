@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" width="960" height="470"
      role="img" aria-labelledby="overview-title overview-description">
   <title id="overview-title">Three pairwise comparisons and two results on current OPH</title>
-  <desc id="overview-description">Three cards give one example per programme pair, each with its claim kind. OPH and FEP, an isomorphism: on the OPH carrier, harmonic extension and variational inference in the linear-Gaussian model give the same posterior mean. Synergetics and OPH, a complementarity: the icosahedral and cuboctahedral arrangements each have twelve contacts with the central sphere, with contacts between outer spheres in the cuboctahedral arrangement alone. FEP and Synergetics, a disagreement: one Synergetics coordination shell contains several Gaussian displacement divergences at unit covariance. A lower band covers current OPH, one fixed twelve-port cell with 12 ports, 30 seams and 20 faces. Its federations of 20, 80 and 320 cells are the Goldberg duals of geodesic spheres, an isomorphism between Synergetics and OPH. The kernel of native repair equals the averaged SWAP comparison on the total-two shell, an isomorphism between OPH and FEP on that domain.</desc>
+  <desc id="overview-description">Three cards give one example per programme pair, each with its claim kind. OPH and FEP, an isomorphism: on the OPH carrier, harmonic extension and variational inference in the linear-Gaussian model give the same posterior mean. Synergetics and OPH, a complementarity: the icosahedral and cuboctahedral arrangements each have twelve contacts with the central sphere, with contacts between outer spheres in the cuboctahedral arrangement alone. FEP and Synergetics, a disagreement: one Synergetics coordination shell contains several Gaussian displacement divergences at unit covariance. A lower band covers current OPH, one fixed twelve-port cell with 12 ports, 30 seams and 20 faces. Its federations of 20, 80 and 320 cells are the Goldberg duals of geodesic spheres, an isomorphism between Synergetics and OPH. The kernel of native repair equals the averaged SWAP comparison on the binary two-load shell, an isomorphism between OPH and FEP on that domain.</desc>
 
   <rect x="0.5" y="0.5" width="959" height="469" rx="16" fill="#ffffff" stroke="#cbd5e1"/>
   <g font-family="DejaVu Sans, Verdana, system-ui, sans-serif" fill="#1b2a3a">
@@ -78,7 +78,7 @@
     </g>
     <g font-size="14">
       <text x="58" y="403">are the Goldberg duals of geodesic spheres</text>
-      <text x="506" y="403">one kernel on the total-two shell</text>
+      <text x="506" y="403">one kernel on the binary two-load shell</text>
     </g>
     <g font-size="12.5" font-weight="700">
       <text x="58" y="427" fill="#526371">Synergetics × OPH · <tspan fill="#0072b2">isomorphism</tspan></text>

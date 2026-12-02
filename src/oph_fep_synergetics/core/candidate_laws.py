@@ -41,6 +41,7 @@ from __future__ import annotations
 import itertools
 import math
 from collections import Counter
+from copy import deepcopy
 from fractions import Fraction
 from functools import lru_cache
 from typing import Callable, Sequence, TypeVar
@@ -252,7 +253,6 @@ def _one_load_states(carrier: IcosahedralCarrier) -> tuple[State, ...]:
     return tuple(tuple(1 if port == p else 0 for port in range(size)) for p in range(size))
 
 
-@lru_cache(maxsize=None)
 def comparison_native_kernel_census() -> dict[str, object]:
     """Compare the native fair kernel with the averaged SWAP comparison.
 
@@ -264,6 +264,11 @@ def comparison_native_kernel_census() -> dict[str, object]:
     is ``I - L / 60``; its spectrum is checked by exact nullities over
     Q(sqrt 5) and, separately, by a floating-point eigensolver.
     """
+    return deepcopy(_comparison_native_kernel_census())
+
+
+@lru_cache(maxsize=None)
+def _comparison_native_kernel_census() -> dict[str, object]:
     carrier = icosahedral_carrier()
     states = carrier.binary_shell_configurations()
     native = _native_kernel(states, carrier)
@@ -372,7 +377,6 @@ def _native_seam_distribution(state: State, seam: tuple[int, int]) -> Counter:
     return Counter(native_repair(state, seam, coin).after for coin in (0, 1))
 
 
-@lru_cache(maxsize=None)
 def contrast_write_census() -> dict[str, object]:
     """Trace the contrast write over the seam memory and compare with native repair.
 
@@ -384,6 +388,11 @@ def contrast_write_census() -> dict[str, object]:
     off-diagonal input survives only between load pairs with the same signed
     contrast, the quantity the memory records.
     """
+    return _contrast_write_census().copy()
+
+
+@lru_cache(maxsize=None)
+def _contrast_write_census() -> dict[str, object]:
     pattern = _write_pattern()
     width = len(_SOURCE_LOADS)
     gram = [
@@ -474,7 +483,6 @@ def _exchange_generator(states: Sequence[State], carrier: IcosahedralCarrier) ->
     return generator
 
 
-@lru_cache(maxsize=None)
 def free_exchange_census() -> dict[str, object]:
     """Compare the free exchange with native repair on the 78-state two-load cell.
 
@@ -485,6 +493,11 @@ def free_exchange_census() -> dict[str, object]:
     on each branch that splits a doubled load.  The agreement energy
     ``sum_e (n_a - n_b)^2`` equals ``n^T L n``, the carrier's quadratic form.
     """
+    return deepcopy(_free_exchange_census())
+
+
+@lru_cache(maxsize=None)
+def _free_exchange_census() -> dict[str, object]:
     carrier = icosahedral_carrier()
     states = carrier.shell_configurations(total=2)
     generator = _exchange_generator(states, carrier)
@@ -531,7 +544,6 @@ def free_exchange_census() -> dict[str, object]:
     }
 
 
-@lru_cache(maxsize=None)
 def exchange_role_census() -> dict[str, object]:
     """Read one carrier Laplacian as a Hamiltonian, a repair generator and a precision.
 
@@ -544,6 +556,11 @@ def exchange_role_census() -> dict[str, object]:
     spectrum.  The spectrum of ``L / 2`` is checked by exact nullities over
     Q(sqrt 5) and by a floating-point eigensolver.
     """
+    return deepcopy(_exchange_role_census())
+
+
+@lru_cache(maxsize=None)
+def _exchange_role_census() -> dict[str, object]:
     carrier = icosahedral_carrier()
     one_load = _one_load_states(carrier)
     exchange = _exchange_generator(one_load, carrier)
@@ -575,7 +592,6 @@ def exchange_role_census() -> dict[str, object]:
     }
 
 
-@lru_cache(maxsize=None)
 def one_load_role_spectra() -> dict[str, tuple[tuple[Surd5, int], ...]]:
     """The one-load spectra of the carrier Laplacian's three roles, exactly.
 
@@ -588,6 +604,11 @@ def one_load_role_spectra() -> dict[str, tuple[tuple[Surd5, int], ...]]:
     from the kernel of the native seam event.  Rows follow the Laplacian
     eigenvalues in increasing order.
     """
+    return _one_load_role_spectra().copy()
+
+
+@lru_cache(maxsize=None)
+def _one_load_role_spectra() -> dict[str, tuple[tuple[Surd5, int], ...]]:
     carrier = icosahedral_carrier()
     one_load = _one_load_states(carrier)
     matrices = {
@@ -666,7 +687,6 @@ def _move_closed_forms() -> dict[str, int]:
     }
 
 
-@lru_cache(maxsize=None)
 def commuting_moves_census() -> dict[str, object]:
     """Test the hypothesis of ``confluence_of_commuting_enabled_moves`` on native moves.
 
@@ -677,6 +697,11 @@ def commuting_moves_census() -> dict[str, object]:
     closed forms count the same pairs from the carrier's degrees and common
     neighbours.
     """
+    return deepcopy(_commuting_moves_census())
+
+
+@lru_cache(maxsize=None)
+def _commuting_moves_census() -> dict[str, object]:
     gated = _move_census(gated=True)
     ungated = _move_census(gated=False)
     return {
@@ -752,7 +777,6 @@ def _seam_unitary(gamma: np.ndarray, commutator: np.ndarray, contrast: float) ->
     return (vectors * np.exp(1j * values)) @ vectors.conj().T
 
 
-@lru_cache(maxsize=None)
 def sector_service_census() -> dict[str, object]:
     """Show that the Mamenas--Visser seam service cannot change a port's sector.
 
@@ -763,6 +787,11 @@ def sector_service_census() -> dict[str, object]:
     two-sector Kraus family at both endpoints of every seam, and measures the
     probability that an opposite-sector pair stays opposite.
     """
+    return _sector_service_census().copy()
+
+
+@lru_cache(maxsize=None)
+def _sector_service_census() -> dict[str, object]:
     carrier = icosahedral_carrier()
     generators = _service_generators()
     zero = Surd5(0)
@@ -940,7 +969,6 @@ def _float_first_read(kappa: int) -> float:
     return bare_hopping_read_curve((1.0,), kappa)[0]
 
 
-@lru_cache(maxsize=None)
 def null_hopping_census() -> dict[str, object]:
     """Reproduce the bare-hopping first read and locate the pair spectrum.
 
@@ -955,6 +983,11 @@ def null_hopping_census() -> dict[str, object]:
     discriminants 48, 40 and 8 and an irreducible cubic put most of the pair
     spectrum outside Q(sqrt 5), although the one-load spectrum lies in it.
     """
+    return deepcopy(_null_hopping_census())
+
+
+@lru_cache(maxsize=None)
+def _null_hopping_census() -> dict[str, object]:
     reads = {}
     for kappa, terms in ((0, 70), (8, 150)):
         certified = _certified_first_read(kappa, terms)
@@ -1073,7 +1106,6 @@ def _ring_profile(carrier: IcosahedralCarrier, ring: Sequence[int]) -> list[int]
     return profile
 
 
-@lru_cache(maxsize=None)
 def cage_flat_band_census() -> dict[str, object]:
     """Derive the scalar channel's cage clock on one cell.
 
@@ -1087,6 +1119,11 @@ def cage_flat_band_census() -> dict[str, object]:
     census and the flat band's dimension; the float route diagonalises the
     150-mode law and reads the spectral weights of a normalised ring profile.
     """
+    return deepcopy(_cage_flat_band_census())
+
+
+@lru_cache(maxsize=None)
+def _cage_flat_band_census() -> dict[str, object]:
     carrier = icosahedral_carrier()
     signed, unsigned = _incidences(carrier)
     seams = _seams(carrier)
@@ -1235,7 +1272,6 @@ def _pseudo_inverse_by_projectors(laplacian: Sequence[Sequence[int]]) -> list[li
     return total
 
 
-@lru_cache(maxsize=None)
 def comparison_green_census() -> dict[str, object]:
     """Check the comparison Green numbers against the carrier's pseudo-inverse.
 
@@ -1245,6 +1281,11 @@ def comparison_green_census() -> dict[str, object]:
     the centred intrinsic Gaussian field, is computed by an exact shifted
     inversion and, separately, by Lagrange eigenprojectors over Q(sqrt 5).
     """
+    return deepcopy(_comparison_green_census())
+
+
+@lru_cache(maxsize=None)
+def _comparison_green_census() -> dict[str, object]:
     carrier = icosahedral_carrier()
     laplacian = _laplacian_integers(carrier)
     shifted = _pseudo_inverse_by_shift(laplacian)

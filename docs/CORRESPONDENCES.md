@@ -109,8 +109,8 @@ diagnostics below `1e-9` in magnitude are reported as such.
 | oph-fep | disagreement | obstructed | `free-exchange-load-energy` | The free exchange sum_e (I - S_e) of contrast memory, Interval Echo and bare hopping commutes with sum n^2 on the 78-state two-load cell, and all 2340 swaps preserve it, while native repair lowers (1/2) sum n^2 by one on 120 of its 4680 branches. The free exchange is therefore not a descent of the load energy that native repair lowers. Its agreement term sum_e (n_a - n_b)^2 is the carrier form n^T L n, equal to 8, 10 and 20 on 30, 36 and 12 states. |
 | three-way | complementarity | exact | `exchange-laplacian-roles` | On one load the free exchange sum_e (I - S_e) is the carrier Laplacian L. The same matrix is OPH's free Hamiltonian L/2, with eigenvalues 0, (5 - sqrt 5)/2, 3 and (5 + sqrt 5)/2 of multiplicities 1, 3, 5 and 3, the mean operator I - L/60 of native repair, and the FEP's interface precision. With OPH's degree correction the contrast-memory agreement energy is 6 on every one-load state, so it only shifts this spectrum. |
 | oph-fep | disagreement | obstructed | `commuting-moves-obstruction` | The hypothesis of OPH's confluence_of_commuting_enabled_moves fails for the (seam, coin) moves of native repair on the 78-state shell. Gated at broken seams, 480 of the 540 enabled pairs do not commute, counted in closed form as 12 C(5,2) 4 of 12 C(10,2); ungated, 1560 of the 3000 enabled pairs do not commute. |
-| oph-fep | disagreement | obstructed | `sector-service-freeze` | Both Mamenas-Visser seam terms are block diagonal in the two rank-three port sectors on all thirty seams, exactly over Q(sqrt 5). Every seam service therefore keeps an opposite-sector pair opposite with probability one, as 120 seam and contrast runs measure, while it still rotates states within each sector. |
-| synergetics-oph | isomorphism | exact | `bare-hopping-first-read` | At zero agreement energy the bare-hopping generator on the 66 binary pairs is half the interchange Laplacian of the icosahedron. From the pair on seam (0, 1), one exchange-time unit gives the published separated-pair first read to all twelve printed digits, inside a certified rational enclosure, and the reference value at kappa = 8 also matches. Twice the generator has a characteristic polynomial whose quadratic factors have discriminants 20, 48, 40 and 8, with an irreducible cubic, so only part of the pair spectrum lies in Q(sqrt 5). |
+| oph-fep | disagreement | obstructed | `sector-service-freeze` | Both Mamenas-Visser seam terms are block diagonal in the two rank-three port sectors on all thirty seams, exactly over Q(sqrt 5). Averaging over service outcomes preserves each endpoint's sector probabilities, so an opposite-sector pair stays opposite with probability one, as 120 seam and contrast runs measure. States still rotate within each sector. |
+| synergetics-oph | isomorphism | exact | `bare-hopping-first-read` | At zero agreement energy the bare-hopping generator on the 66 binary pairs is half the interchange Laplacian of the icosahedron. From the pair on seam (0, 1), one exchange-time unit gives a separated-pair first read that agrees with OPH's value to its printed precision, as does the reference read at kappa = 8. The certified Taylor tail bound applies to the unrounded rational approximation, not to its displayed decimal. Twice the bare-hopping generator has a characteristic polynomial whose quadratic factors have discriminants 20, 48, 40 and 8, with an irreducible cubic, so only part of the pair spectrum lies in Q(sqrt 5). |
 | three-way | isomorphism | exact | `cage-flat-band-clock` | The scalar channel's thirty four-port cages on one cell are the thirty pairs of faces sharing a seam. Their alternating profiles carry no port load and span the 18-dimensional kernel of the unsigned incidence, on which C C^T = 10. The seam level m^2 + 10 c^2 = 6 is therefore flat, and the cage clock swings at 2 sqrt 6, which is OPH's stated law value and agrees with the register's 4.89898 to its printed digits. |
 | oph-fep | isomorphism | exact | `comparison-green-coulomb` | The pseudo-inverse of the carrier Laplacian, the covariance of the centred intrinsic Gaussian field, takes one value per graph distance: 7/36, 1/90, -7/180 and -1/18. For d = 1, 2, 3 this is 1/(10 d) - 4/45, the Green numbers of OPH's Mamenas-Visser comparison. The three cuts of an antipodal source and sink, with 5, 10 and 5 seams, each carry one unit. |
 | synergetics-oph | isomorphism | exact | `federation-geodesic-dual` | OPH's federations of 20, 80 and 320 cells, rebuilt from the carrier's own faces by midpoint subdivision, have cell graphs that are the Goldberg duals of the frequency 1, 2 and 4 geodesic icosahedra. Each is trivalent with 20 f^2 cells, 30 f^2 external seams and 10 f^2 + 2 faces, twelve of them pentagons. Each has Euler characteristic 2 and 120 automorphisms. The port graphs have 240, 960 and 3840 ports and 630, 2520 and 10080 seams and satisfy every local hypothesis that OPH's federation_checks counts. |
@@ -779,7 +779,7 @@ Probe values:
 - `cycle_return_map_slope` = 0.00172431791
 - `routes_period_difference` = 1.96085015e-09
 - `routes_min_radius_difference` = 9.67538161e-10
-- `routes_max_radius_difference` = 8.29928593e-09
+- `routes_max_radius_difference` = 8.29928659e-09
 - `sync_map_min_radius` = 1
 - `sync_boundary_cycle_verified` = True
 - `source_relaxation_min_radius` = 0.84
@@ -2325,10 +2325,10 @@ Probe values:
 
 **disagreement** / **obstructed** / **oph-fep** / probe PASS
 
-Both Mamenas-Visser seam terms are block diagonal in the two rank-three port sectors on all thirty seams, exactly over Q(sqrt 5). Every seam service therefore keeps an opposite-sector pair opposite with probability one, as 120 seam and contrast runs measure, while it still rotates states within each sector.
+Both Mamenas-Visser seam terms are block diagonal in the two rank-three port sectors on all thirty seams, exactly over Q(sqrt 5). Averaging over service outcomes preserves each endpoint's sector probabilities, so an opposite-sector pair stays opposite with probability one, as 120 seam and contrast runs measure. States still rotate within each sector.
 
 - OPH: OPH records PR-01 as failing for this law: disagreeing sector records are fixed under every allowed service.
-- FEP: A label that no update changes is conserved. No service outcome moves a belief about the sector, so disagreement between endpoints cannot be reduced.
+- FEP: The service conserves sector probabilities nonselectively. A recorded outcome can change posterior belief about the sector without moving the state between sectors, so the service cannot repair a sector disagreement.
 - Synergetics: The two sectors carry the golden icosahedral frame and its Galois conjugate.
 - Source: OPH model/candidate_laws/mamenas_visser/candidate.py (port_vectors, generators, seam_terms, seam_unitary, kraus, PREMISES)
 
@@ -2338,14 +2338,14 @@ Probe values:
 - `seams_with_block_diagonal_terms` = 30
 - `seams_acting_in_both_sectors` = 30
 - `service_runs` = 120
-- `opposite_sector_survival_deviation` = 2.22044605e-15
+- `opposite_sector_survival_deviation` = 2.88657986e-15
 - `within_sector_motion_min` = 0.000257048262
 
 ## `bare-hopping-first-read`
 
 **isomorphism** / **exact** / **synergetics-oph** / probe PASS
 
-At zero agreement energy the bare-hopping generator on the 66 binary pairs is half the interchange Laplacian of the icosahedron. From the pair on seam (0, 1), one exchange-time unit gives the published separated-pair first read to all twelve printed digits, inside a certified rational enclosure, and the reference value at kappa = 8 also matches. Twice the generator has a characteristic polynomial whose quadratic factors have discriminants 20, 48, 40 and 8, with an irreducible cubic, so only part of the pair spectrum lies in Q(sqrt 5).
+At zero agreement energy the bare-hopping generator on the 66 binary pairs is half the interchange Laplacian of the icosahedron. From the pair on seam (0, 1), one exchange-time unit gives a separated-pair first read that agrees with OPH's value to its printed precision, as does the reference read at kappa = 8. The certified Taylor tail bound applies to the unrounded rational approximation, not to its displayed decimal. Twice the bare-hopping generator has a characteristic polynomial whose quadratic factors have discriminants 20, 48, 40 and 8, with an irreducible cubic, so only part of the pair spectrum lies in Q(sqrt 5).
 
 - OPH: The control that isolates the part of the response fixed by the port graph.
 - FEP: No inference reading: the probability is a Born weight of unitary evolution, not a posterior.
@@ -2472,7 +2472,7 @@ Probe values:
 - `cell_blanket_sizes` = (3=20, 3=20, 3=80)
 - `blankets_in_goldberg_neighbours` = (20, 20, 80)
 - `interiors_screened_by_own_gateways` = (20, 20, 80)
-- `conditional_cross_covariance_max` = 1.55431223e-15
+- `conditional_cross_covariance_max` = 1.11022302e-15
 - `blanket_sizes_seen` = (3)
 
 ## `federation-dual-tree-number`
@@ -2482,7 +2482,7 @@ Probe values:
 The cell graph of each federation has the spanning-tree number of its geodesic triangulation, as planar duality requires. The 20-cell value is 5184000, the carrier's own tree number, and the 80-cell value is 3497104100935210106880000000; the 320-cell pair agrees in float log determinant.
 
 - OPH: The 20-cell federation's cell graph is the dodecahedron, dual to the cell's own icosahedron.
-- FEP: Equal grounded Gaussian normalisers on the cell graph and on the triangulation.
+- FEP: The cell graph and its triangulation have equal grounded determinants and hence equal determinant factors in the Gaussian integrals; their different vertex counts give different full normalisers.
 - Synergetics: Planar duality between the geodesic sphere and its Goldberg dual.
 - Source: OPH model/executable_model/carrier.py (CELL_SEAMS, federation, federation_checks), model/executable_model/spherical_carrier.py (SphericalCarrier.census) and model/experiments/seam_program/test_clocked_field.py (test_triangulation_hypothesis_on_every_released_federation); the construction is reimplemented and the federation arrays are not read; Kirchhoff's matrix-tree theorem
 
@@ -2491,7 +2491,7 @@ Probe values:
 - `cell_graph_tree_numbers` = (5184000, 3497104100935210106880000000)
 - `triangulation_tree_numbers` = (5184000, 3497104100935210106880000000)
 - `carrier_tree_number` = 5184000
-- `float_log_differences` = (0, 0, 5.68434189e-14)
+- `float_log_differences` = (1.77635684e-15, 0, 1.13686838e-13)
 
 ## `gateway-labelling-obstruction`
 

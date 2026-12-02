@@ -11,11 +11,13 @@ The manuscript makes five promises that only a rendered artefact can keep:
    registry table is the registry rather than a summary of it;
 4. the text margin is the narrow one the manuscript claims, measured from the
    PDF's own word bounding boxes rather than read back from the preamble;
-5. numbered references and citations resolved, and the LaTeX log carries no
-   overfull box.
+5. numbered references, citations and manuscript tokens resolved, and the
+   LaTeX log carries no overfull box.
 
-The layout and printed reference checks read the PDF. A release check also
-reads the LaTeX log.
+The layout and printed marker checks read the PDF. With no arguments, the
+release check also requires the LaTeX log, its companion .aux file and the
+figure accessibility registry. Passing only --pdf checks the PDF standalone;
+pass --log as well to check a different release's companion files.
 Nothing here computes project results: it is a check on the render, and it exits
 non-zero when a promise is broken.
 """
@@ -201,14 +203,18 @@ def check(
         passed &= ok
 
     registry_file = pdf.parent.parent / "figures" / "figure_registry.json"
-    if log is not None and registry_file.is_file():
-        payload = json.loads(registry_file.read_text(encoding="utf-8"))
-        entries = payload["figures"]
-        expected = {figure.label: figure.filename for figure in references.figures} | {"fig:cover": "fig_cover.png"}
-        observed = {entry["label"]: entry["filename"] for entry in entries}
-        registry_ok = len(entries) == len(observed) and expected == observed and all(entry.get("alt") for entry in entries)
-        lines.append(f"accessibility registry matches image declarations: {'ok' if registry_ok else 'FAIL'}")
-        passed &= registry_ok
+    if log is not None:
+        if registry_file.is_file():
+            payload = json.loads(registry_file.read_text(encoding="utf-8"))
+            entries = payload["figures"]
+            expected = {figure.label: figure.filename for figure in references.figures} | {"fig:cover": "fig_cover.png"}
+            observed = {entry["label"]: entry["filename"] for entry in entries}
+            registry_ok = len(entries) == len(observed) and expected == observed and all(entry.get("alt") for entry in entries)
+            lines.append(f"accessibility registry matches image declarations: {'ok' if registry_ok else 'FAIL'}")
+            passed &= registry_ok
+        else:
+            lines.append(f"accessibility registry: not found at {registry_file}")
+            passed = False
 
     margin_page = min(PANEL_PAGES[-1] + 2, len(pages))
     margin = text_left_margin(pdf, margin_page)
@@ -240,21 +246,30 @@ def check(
     placeholders = PRINTED_REFERENCE_PLACEHOLDER.findall(text)
     lines.append(f"printed unresolved references or citations: {len(placeholders)}")
     passed &= not placeholders
+    printed_tokens = sorted(set(TOKEN.findall(text)))
+    lines.append(f"printed unresolved tokens: {len(printed_tokens)}")
+    if printed_tokens:
+        lines.append("  unresolved: " + ", ".join(printed_tokens))
+    passed &= not printed_tokens
 
     if log is None:
         lines.append("log: not requested for the standalone PDF check")
-    elif log.is_file():
-        findings = log_findings(log.read_text(encoding="utf-8", errors="replace"))
-        lines.append(
-            "log: {overfull} overfull boxes, undefined citations {undefined_citations}, "
-            "undefined references {undefined_references}, unresolved tokens {unresolved_tokens}".format(
-                **findings
+    else:
+        if log.is_file():
+            findings = log_findings(log.read_text(encoding="utf-8", errors="replace"))
+            lines.append(
+                "log: {overfull} overfull boxes, undefined citations {undefined_citations}, "
+                "undefined references {undefined_references}, unresolved tokens {unresolved_tokens}".format(
+                    **findings
+                )
             )
-        )
-        passed &= findings["overfull"] == 0
-        passed &= not findings["undefined_citations"]
-        passed &= not findings["undefined_references"]
-        passed &= not findings["unresolved_tokens"]
+            passed &= findings["overfull"] == 0
+            passed &= not findings["undefined_citations"]
+            passed &= not findings["undefined_references"]
+            passed &= not findings["unresolved_tokens"]
+        else:
+            lines.append(f"log: not found at {log}")
+            passed = False
         aux = log.with_suffix(".aux")
         if aux.is_file():
             labels = Counter(label for label, _ in AUX_LABEL.findall(aux.read_text(encoding="utf-8")))
@@ -265,9 +280,9 @@ def check(
             if mismatches or repeated:
                 lines.append("  mismatched or repeated labels: " + ", ".join(mismatches + repeated))
             passed &= aux_ok
-    else:
-        lines.append(f"log: not found at {log}")
-        passed = False
+        else:
+            lines.append(f"LaTeX aux: not found at {aux}")
+            passed = False
 
     return passed, lines
 
@@ -275,10 +290,12 @@ def check(
 def main(argv: list[str] | None = None) -> int:
     """Run the checks and print the report."""
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--pdf", type=Path, default=DEFAULT_PDF)
-    parser.add_argument("--log", type=Path, default=DEFAULT_LOG)
+    parser.add_argument("--pdf", type=Path, help="check this PDF standalone unless --log is given")
+    parser.add_argument("--log", type=Path, help="check this log and its companion .aux file")
     arguments = parser.parse_args(argv)
-    passed, lines = check(arguments.pdf, arguments.log)
+    pdf = DEFAULT_PDF if arguments.pdf is None else arguments.pdf
+    log = DEFAULT_LOG if arguments.pdf is None and arguments.log is None else arguments.log
+    passed, lines = check(pdf, log)
     for line in lines:
         print(line)
     print("PASS" if passed else "FAIL")

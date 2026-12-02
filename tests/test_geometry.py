@@ -97,6 +97,11 @@ def test_quadray_rejects_non_integers():
     with pytest.raises(TypeError):
         Quadray(True, 0, 0, 0)
     assert Quadray(2.0, 0, 0, 0).as_tuple() == (2, 0, 0, 0)
+    with pytest.raises(TypeError):
+        squared_norm((1.5, 0, 0, 0))
+    with pytest.raises(TypeError):
+        is_ivm_site((True, 1, 1, 1))
+    assert to_xyz((1.0, 2.0, 0.0, 3.0)) == (2.0, 0.0, -4.0)
 
 
 def test_quadray_metric_is_the_diamond_form():
@@ -126,12 +131,28 @@ def test_off_lattice_xyz_uses_quadray_component_rounding():
     point = from_xyz(*xyz)
     assert point == Quadray(1, 0, 0, 0)
     assert math.dist(xyz, to_xyz(Quadray(0, 0, 0, 0))) < math.dist(xyz, to_xyz(point))
+    # The integer row sums are zero, but a scaled float row need not sum to zero.
+    custom_gauge = ((1, -3, 1, 1), (0, 1, 0, -1), (0, 0, 1, -1))
+    assert from_xyz(-1.5, 0.5, 0.0, custom_gauge) == Quadray(0, 1, 0, 0)
 
 
 def test_xyz_projection_and_singular_embeddings():
     assert to_xyz((1, 2, 0, 3)) == (2.0, 0.0, -4.0)
     custom = ((1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0))
     assert from_xyz(1.0, 2.0, 3.0, custom) == Quadray(1, 2, 3, 0)
+    assert from_xyz(0.5, 0.0, 0.0, custom) == Quadray(1, 0, 0, 0)
+    assert from_xyz(-0.5, 0.0, 0.0, custom) == Quadray(0, 0, 0, 0)
+    # The first Cartesian component splits equally across two coordinates.
+    redundant_column = ((1.0, 1.0, 0.0, 0.0), (0, 0, 1, 0), (0, 0, 0, 1))
+    assert from_xyz(1.0, 0.0, 0.0, redundant_column) == Quadray(1, 1, 0, 0)
+    large = 2**54
+    nearly_dependent = ((large, 0, 0, 0), (large, 1, 0, 0), custom[2])
+    assert from_xyz(0.0, 1.0, 0.0, nearly_dependent) == Quadray(0, 1, 0, 0)
+    fractional = ((1.5, 0, 0, 0), custom[1], custom[2])
+    with pytest.raises(TypeError):
+        to_xyz((1, 1, 0, 0), fractional)
+    with pytest.raises(TypeError):
+        from_xyz(1.0, 1.0, 1.0, fractional)
     with pytest.raises(ValueError):
         to_xyz((1, 1, 0, 0), ((1, 2), (3, 4), (5, 6)))
     with pytest.raises(ValueError):
@@ -140,6 +161,8 @@ def test_xyz_projection_and_singular_embeddings():
         from_xyz(1.0, 1.0, 1.0, ((0, 0, 0, 0), (0, 0, 0, 0), (0, 0, 0, 0)))
     with pytest.raises(ValueError):
         from_xyz(1.0, 1.0, 1.0, ((1, -1, 0, 0), (1, -1, 0, 0), (1, -1, 0, 0)))
+    with pytest.raises(ValueError, match="singular"):
+        from_xyz(1.0, 1.0, 1.0, (custom[0], custom[0], custom[2]))
 
 
 def test_quadray_rejects_wrong_length_points():
@@ -199,9 +222,16 @@ def test_first_shell_is_the_twelve_around_one():
     assert squared_norm(first[0]) == NEIGHBOR_SQUARED_DISTANCE
 
 
-def test_shell_index_rejects_points_outside_the_enumeration():
-    with pytest.raises(ValueError):
-        shell_index((1, 1, 0, 0))
+def test_shell_index_rejects_wrong_residue_without_expanding(monkeypatch):
+    from oph_fep_synergetics.geometry import lattice
+
+    def unexpected_expansion():
+        pytest.fail("an invalid site must not trigger shell expansion")
+
+    monkeypatch.setattr(lattice, "_extend_shell", unexpected_expansion)
+    for point in ((1, 0, 0, 0), (1, 1, 0, 0), (1, 1, 1, 0)):
+        with pytest.raises(ValueError, match="not an IVM site"):
+            shell_index(point)
 
 
 def test_cuboctahedral_gauge_preserves_large_integer_coordinates_and_parity():

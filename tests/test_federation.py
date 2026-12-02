@@ -137,7 +137,9 @@ def test_automorphisms_reject_a_disconnected_graph():
         fe.automorphisms([{1}, {0}, {3}, {2}])
 
 
-def test_dual_tree_numbers_coincide():
+def test_dual_tree_numbers_coincide(monkeypatch):
+    census = fe.federation_tree_census()
+    monkeypatch.setitem(census["exact"][0], "cell_graph", 0)
     census = fe.federation_tree_census()
     assert census["exact"][0]["cell_graph"] == census["exact"][0]["triangulation"] == 5184000
     assert census["carrier_tree_number"] == 5184000
@@ -153,7 +155,9 @@ def test_spanning_tree_number_of_small_graphs():
 
 
 @pytest.mark.parametrize("rule", sorted(fe.GATEWAY_RULES))
-def test_a_cells_blanket_is_its_three_partner_ports(rule):
+def test_a_cells_blanket_is_its_three_partner_ports(rule, monkeypatch):
+    values = fe.cell_blanket_census(0, rule)
+    monkeypatch.setitem(values["cell_blanket_sizes"], 3, 0)
     values = fe.cell_blanket_census(0, rule)
     assert values["cell_blanket_sizes"] == {3: 20}
     assert values["cells_whose_blanket_lies_in_their_three_neighbours"] == 20
@@ -162,7 +166,9 @@ def test_a_cells_blanket_is_its_three_partner_ports(rule):
     assert values["conditional_cross_covariance_max"] < 1e-10
 
 
-def test_gateway_rules_change_the_port_tree_number():
+def test_gateway_rules_change_the_port_tree_number(monkeypatch):
+    values = fe.gateway_labelling_census(0)
+    monkeypatch.setitem(values["spread"], "kron_conductance", "0")
     values = fe.gateway_labelling_census(0)
     assert values["censuses_identical"] is True
     assert values["contracted_cell_graphs_identical"] is True
@@ -190,8 +196,11 @@ def test_kron_reduction_of_a_cell_reproduces_the_effective_resistances():
     assert Fraction(2, 3) / -face[0][1] == Fraction(11, 30)
 
 
-def test_no_federation_seam_set_is_one_orbit():
+def test_no_federation_seam_set_is_one_orbit(monkeypatch):
     values = fe.seam_orbit_census()
+    monkeypatch.setitem(values["seam_classes"]["spread"], "external 6-6 common 0", 0)
+    values = fe.seam_orbit_census()
+    assert values["seam_classes"]["spread"]["external 6-6 common 0"] == 30
     assert values["external_never_meets_internal_class"] is True
     assert values["triangles_separate_external_seams"] is True
     assert values["cell_link_orbits"] == {0: (30,), 1: (60, 60), 2: (60, 60, 60, 60, 120, 120)}
@@ -213,8 +222,19 @@ def test_federation_probes_pass(key):
     assert result.values
 
 
-def test_federation_probe_values():
-    dual = by_key()["federation-geodesic-dual"].run().values
+def test_federation_probe_values(monkeypatch):
+    level_zero = fe.geodesic_dual_census()["levels"][0]
+    monkeypatch.setitem(level_zero["goldberg_face_sizes"], 5, 0)
+    cell_degrees = level_zero["cell_degrees"]
+    cell_degrees.append(4)
+    try:
+        result = by_key()["federation-geodesic-dual"].run()
+    finally:
+        cell_degrees.pop()
+    assert result.passed is True
+    dual = result.values
+    assert dual["pentagons"] == (12, 12, 12)
+    assert dual["cell_degrees"] == ((3,), (3,), (3,))
     assert dual["seams"] == (630, 2520, 10080)
     assert dual["oph_hypotheses_hold"] == (True, True, True)
     blanket = by_key()["federation-cell-blanket"].run().values

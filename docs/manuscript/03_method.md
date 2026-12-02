@@ -66,7 +66,7 @@ other. By scope, {{REGISTRY_OPH_FEP}} claims relate OPH to the FEP,
 | `free-energy-dictionary` | isomorphism | `exact-on-domain` | `oph-fep` | Gaussian carrier prior gives normalised surprisal, and the residual quadratic equals the KL between posteriors |
 | `sheaf-agreement` | isomorphism | `exact` | `oph-fep` | the cellular sheaf Laplacian is the carrier Laplacian |
 | `certificate-species` | isomorphism | `exact` | `oph-fep` | the certificate species of the shell and its spectral gap |
-| `tree-number` | isomorphism | `exact` | `oph-fep` | one determinant, two readings: {{CARRIER_TREE_NUMBER}} counts spanning trees and normalises the grounded Gaussian interface integral |
+| `tree-number` | isomorphism | `exact` | `oph-fep` | one determinant, two readings: {{CARRIER_TREE_NUMBER}} counts spanning trees and supplies the determinant factor in the grounded Gaussian interface integral |
 | `gmrf-independence` | isomorphism | `exact` | `oph-fep` | off-diagonal entries of the proper precision give dependence on seams and blanket size {{GMRF_BLANKET_SIZE}}; centred intrinsic variance {{GMRF_MARGINAL_VARIANCE}} |
 | `sheaf-cohomology` | isomorphism | `exact` | `oph-fep` | patch agreement is the global-section condition: $\dim H^0 = {{SHEAF_H0}}$, $\dim H^1 = {{SHEAF_H1}}$ on the graph; with the faces, Betti numbers {{SHEAF_SURFACE_BETTI}} |
 | `icosahedral-symmetry` | isomorphism | `exact` | `synergetics-oph` | order {{SYMMETRY_GROUP_ORDER}}, transitive on ports, seams and faces, with {{SYMMETRY_ROTATIONS}} rotations and {{SYMMETRY_REFLECTIONS}} orientation-reversing symmetries |
@@ -147,18 +147,18 @@ other. By scope, {{REGISTRY_OPH_FEP}} claims relate OPH to the FEP,
 | `pair-precision-sign-obstruction` | disagreement | `obstructed` | `three-way` | a site Laplacian can coexist with a lag defect on paired paths |
 | `pair-count-lumpability-obstruction` | disagreement | `obstructed` | `three-way` | pair counts at interior loads require uniform cross-pair weights |
 | `switching-pair-obstruction` | disagreement | `obstructed` | `three-way` | changing valid pair partitions can introduce memory |
-| `comparison-native-kernel` | isomorphism | `exact-on-domain` | `oph-fep` | native repair on the binary shell is the averaged sharp SWAP comparison, entry by entry |
+| `comparison-native-kernel` | isomorphism | `exact-on-domain` | `oph-fep` | native repair on the binary two-load shell is the averaged sharp SWAP comparison, entry by entry |
 | `contrast-write-classical-reduction` | isomorphism | `exact-on-domain` | `oph-fep` | tracing the contrast write over its memory leaves native repair, and coherence only within one signed contrast |
 | `free-exchange-load-energy` | disagreement | `obstructed` | `oph-fep` | the free exchange conserves the load energy that native repair lowers on {{CANDIDATE_STRICT_BRANCHES}} branches |
 | `exchange-laplacian-roles` | complementarity | `exact` | `three-way` | one Laplacian is the free Hamiltonian, the mean repair operator and the interface precision |
 | `commuting-moves-obstruction` | disagreement | `obstructed` | `oph-fep` | {{CANDIDATE_GATED_NONCOMMUTING}} of {{CANDIDATE_GATED_PAIRS}} gated enabled pairs fail the commuting-moves hypothesis |
-| `sector-service-freeze` | disagreement | `obstructed` | `oph-fep` | the Mamenas–Visser seam service keeps every sector label, so opposite sectors stay opposite |
-| `bare-hopping-first-read` | isomorphism | `exact` | `synergetics-oph` | the published bare-hopping first read {{CANDIDATE_BARE_HOPPING_PUBLISHED}} lies in a certified rational enclosure |
+| `sector-service-freeze` | disagreement | `obstructed` | `oph-fep` | the Mamenas–Visser seam service preserves sector probabilities when outcomes are averaged, so opposite sectors stay opposite; recorded outcomes can still update beliefs |
+| `bare-hopping-first-read` | isomorphism | `exact` | `synergetics-oph` | a rational Taylor enclosure bounds the first read before rounding; the result agrees with OPH's {{CANDIDATE_BARE_HOPPING_PUBLISHED}} to its printed precision |
 | `cage-flat-band-clock` | isomorphism | `exact` | `three-way` | the cage rings span a flat band, and the clock swings at {{CANDIDATE_CAGE_CLOCK}} |
 | `comparison-green-coulomb` | isomorphism | `exact` | `oph-fep` | the centred Gaussian covariance is the comparison Green number at each graph distance |
 | `federation-geodesic-dual` | isomorphism | `exact` | `synergetics-oph` | the federation cell graphs are Goldberg duals with {{FEDERATION_FACES}} faces |
 | `federation-cell-blanket` | isomorphism | `exact` | `three-way` | a cell's Markov blanket is its {{FEDERATION_BLANKET_SIZE}} external partner ports |
-| `federation-dual-tree-number` | isomorphism | `exact` | `three-way` | each cell graph and its geodesic triangulation have the same spanning-tree number |
+| `federation-dual-tree-number` | isomorphism | `exact` | `three-way` | each cell graph and its geodesic triangulation share a spanning-tree number and hence a grounded determinant, but not a full Gaussian normaliser |
 | `gateway-labelling-obstruction` | disagreement | `obstructed` | `three-way` | two gateway rules with one cell graph give different Gaussian normalisers |
 | `federation-seam-orbits` | disagreement | `obstructed` | `synergetics-oph` | federation seams are not one symmetry orbit, so equal-seam selection needs a reference |
 
