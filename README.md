@@ -1,5 +1,7 @@
 # OPH-FEP-Synergetics
 
+**Publication:** OPH-FEP-Synergetics — Daniel Ari Friedman. Archived on Zenodo: [10.5281/zenodo.19699233](https://doi.org/10.5281/zenodo.19699233) · [Cite this work](CITATION.cff)
+
 This package compares OPH's finite observer, a Gaussian model for variational
 inference, and Fuller's lattice geometry. Its executable registry reports
 which correspondences hold, where a proposed identification fails, and which
