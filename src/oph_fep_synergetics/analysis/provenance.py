@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import subprocess
 from dataclasses import dataclass, field
 from pathlib import Path, PureWindowsPath
@@ -60,6 +61,16 @@ class CitedIdentifier:
     symbol: str
     role: str
     lines: str | None = None
+    reading: str | None = None
+
+
+@dataclass(frozen=True)
+class SourceReading:
+    """An explicitly identified supplementary revision of the same source program."""
+
+    id: str
+    commit: str
+    role: str
 
 
 @dataclass(frozen=True)
@@ -77,6 +88,13 @@ class SourcePin:
     terms: tuple[LicenceTerm, ...] = ()
     cited: tuple[CitedIdentifier, ...] = ()
     raw: dict = field(default_factory=dict, repr=False)
+    edition: str = "primary"
+    readings: tuple[SourceReading, ...] = ()
+
+    @property
+    def revisions(self) -> dict[str, str]:
+        """Local commit objects required for the primary and supplementary readings."""
+        return {self.edition: self.commit, **{r.id: r.commit for r in self.readings}}
 
     @property
     def short_commit(self) -> str:
@@ -99,6 +117,7 @@ class PinCheck:
     expected: str
     observed: str | None
     status: str
+    available_revisions: dict[str, bool | None] = field(default_factory=dict)
 
     @property
     def matched(self) -> bool:
@@ -153,6 +172,16 @@ def load_sources(path: Path | str = DEFAULT_SOURCES) -> tuple[SourcePin, ...]:
             )
             for term in _source_records(licence, "split", optional=True)
         )
+        edition = _source_text(entry, "edition") if "edition" in entry else "primary"
+        readings = tuple(
+            SourceReading(*(_source_text(item, key) for key in ("id", "commit", "role")))
+            for item in _source_records(entry, "readings", optional=True)
+        )
+        names = {edition, *(item.id for item in readings)}
+        if len(names) != 1 + len(readings) or "" in names:
+            raise ValueError(f"{source_id}: reading names must be unique and nonempty")
+        if any(not re.fullmatch(r"[a-f0-9]{40}", item.commit) for item in readings):
+            raise ValueError(f"{source_id}: a supplementary reading requires a full commit ID")
         cited = tuple(
             CitedIdentifier(
                 kind=_source_text(item, "kind"),
@@ -160,9 +189,12 @@ def load_sources(path: Path | str = DEFAULT_SOURCES) -> tuple[SourcePin, ...]:
                 symbol=_source_text(item, "symbol"),
                 role=_source_text(item, "role"),
                 lines=_source_text(item, "lines") if item.get("lines") is not None else None,
+                reading=_source_text(item, "reading") if "reading" in item else None,
             )
             for item in _source_records(entry, "cited_identifiers", optional=True)
         )
+        if any(item.reading is not None and item.reading not in names for item in cited):
+            raise ValueError(f"{source_id}: cited identifier names an unknown reading")
         pins.append(
             SourcePin(
                 id=source_id,
@@ -176,6 +208,8 @@ def load_sources(path: Path | str = DEFAULT_SOURCES) -> tuple[SourcePin, ...]:
                 terms=terms,
                 cited=cited,
                 raw=entry,
+                edition=edition,
+                readings=readings,
             )
         )
     return tuple(pins)
@@ -196,6 +230,12 @@ def _read_checkout_head(checkout: Path) -> tuple[str | None, str]:
     except OSError:
         return None, "unavailable"
 
+    observed, _ = _resolve_commit(checkout, "HEAD")
+    return observed, "observed" if observed else "unavailable"
+
+
+def _resolve_commit(checkout: Path, revision: str) -> tuple[str | None, str]:
+    """Resolve HEAD or an immutable object locally, including in a linked worktree."""
     # Git's repository selectors take precedence over -C. Read the indicated
     # checkout even when the caller is running from a different Git operation.
     env = os.environ.copy()
@@ -204,7 +244,7 @@ def _read_checkout_head(checkout: Path) -> tuple[str | None, str]:
     env["GIT_NO_LAZY_FETCH"] = "1"
     try:
         completed = subprocess.run(
-            ["git", "-C", str(checkout), "--git-dir=.git", "rev-parse", "--verify", "-q", "HEAD^{commit}"],
+            ["git", "-C", str(checkout), "--git-dir=.git", "rev-parse", "--verify", "-q", "--end-of-options", revision + "^{commit}"],
             capture_output=True,
             text=True,
             timeout=30,
@@ -214,6 +254,8 @@ def _read_checkout_head(checkout: Path) -> tuple[str | None, str]:
     except (OSError, subprocess.SubprocessError):
         return None, "unavailable"
     observed = completed.stdout.strip()
+    if completed.returncode == 1:
+        return None, "missing"
     if completed.returncode != 0 or not observed:
         return None, "unavailable"
     return observed, "observed"
@@ -237,10 +279,19 @@ def check_pins(
     checks: list[PinCheck] = []
     for pin in pins:
         if root is None:
-            checks.append(PinCheck(pin.id, pin.checkout, pin.commit, None, "unavailable"))
+            checks.append(PinCheck(pin.id, pin.checkout, pin.commit, None, "unavailable",
+                                   dict.fromkeys(pin.revisions)))
             continue
         observed, status = _read_checkout_head(root / pin.checkout)
         if observed is not None:
             status = "match" if observed == pin.commit else "moved"
-        checks.append(PinCheck(pin.id, pin.checkout, pin.commit, observed, status))
+        available = dict.fromkeys(pin.revisions)
+        if observed is not None:
+            for name, revision in pin.revisions.items():
+                if revision == observed:
+                    available[name] = True
+                else:
+                    local, outcome = _resolve_commit(root / pin.checkout, revision)
+                    available[name] = None if outcome == "unavailable" else local == revision
+        checks.append(PinCheck(pin.id, pin.checkout, pin.commit, observed, status, available))
     return tuple(checks)

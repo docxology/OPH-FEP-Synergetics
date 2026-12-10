@@ -9,7 +9,8 @@ relicensed, and no source prose or data is copied.
 
 - `id`, `name`, `url`
 - `checkout` — the path relative to the vault root where the source was read; the path is vault-relative and meaningless outside a vault root
-- `commit`, `branch` — the exact reading
+- `commit`, `branch` — the primary reading, with an optional `edition` label
+- `readings` — supplementary revisions of the same source. A citation with a `reading` field resolves to that named revision. All other citations resolve to the primary commit.
 - `license` — an SPDX expression, with `split` terms when a repository licenses
   different scopes differently
 - `reuse_policy` — what this project may and may not take
@@ -68,8 +69,7 @@ compared against the verified `HEAD` of its Git checkout and reported as follows
 and `verify` does not treat it as a broken claim. A pin records what was read on
 a date; the source is free to move on.
 
-Nothing in the check mutates the sources: it is one `rev-parse` per checkout,
-with the repository's `stdin` closed.
+The CLI also checks whether the checkout contains the commit object for each named reading. In JSON, `available_revisions` records a Boolean for a successful local lookup and `null` when the checkout or observation is unavailable. Historical object availability and live branch position answer separate questions. The reads run with Git lazy fetching disabled.
 
 ## How a cited identifier is used
 
@@ -108,21 +108,29 @@ invites.
 
 ## Re-reading the pins
 
-The pins are re-read against current upstream rather than remembered. Each
-re-pin resolves the upstream `main` with `git ls-remote`, brings the local
-checkout to it, and re-reads every cited identifier at the new commit: the file,
-the line range, the symbol and the paraphrased role. A pin moves only when every
-identifier says what the package relies on, and the line ranges move with it.
-All three pins were read this way on 2026-12-01.
+The December 10, 2026 audit read each of the 64 previously cited excerpts at its
+prior and selected revision. The OPH paper baseline is the tagged r2081 release.
+The post-r2081 reading identifies the observed main commit ten commits later.
+FEP_Formal and QuadMath use the observed December 10 default-branch revisions.
+
+The audit relocated the OPH premise and empirical-status references and three
+QuadMath coordinate references. It revised the candidate-role and premise
+descriptions against their new source text. Each new citation names the symbol,
+source location and behavior used. Full revision IDs live in the source register.
 
 ### How OPH is read
 
 OPH's executable model fixes the carrier and leaves the native repair law open
-(`model/README.md:12-14`). One cell has twelve ports, thirty seams and twenty
-faces; the federations of 20, 80 and 320 cells join complete cells by external
-seams (`model/executable_model/carrier.py`). Candidate laws run on that carrier:
-Interval Echo is the main candidate, and the contrast-memory law is the
-reference for the shared seam dynamics (`model/candidate_laws/CANDIDATE.md:12-13`).
+(`model/README.md:14-16`). One cell has twelve ports, thirty seams and twenty
+faces. The federations of 20, 80 and 320 cells join complete cells by external
+seams (`model/executable_model/carrier.py`). At r2081 Reciprocal Seam is
+the main candidate, Interval Echo is experimental and contrast memory is the
+reference for shared seam dynamics (`model/candidate_laws/CANDIDATE.md:14-17`).
+At that release the upstream submission register still identified Interval Echo
+as OpenWave’s official M10 pin and marked the Reciprocal Seam submissions on
+hold. Large Defect Collider is the designated simulator. The charged-single
+and sphere instruments have distinct recorded simulator revisions. The probes
+here compute their inputs independently from finite graph and state definitions.
 The contrast-memory law writes the *native seam event*, `native_event`,
 coherently into a seam memory. This package applies the same classical event as
 a stochastic repair, at a uniformly chosen seam with a fair coin, and calls that
@@ -139,8 +147,7 @@ ledgers. These are finite component and structural comparisons, not
 reproductions of full candidate-law dynamics, the full quantum event
 algebra, or continuum OPH, and not comparisons with empirical observations.
 
-The following comparisons used selected pure-Python OPH code run from a
-scratch copy at the pinned commit:
+The earlier December 1 comparison ran the following pure-Python checks. The December 10 source audit confirmed the cited functions at r2081:
 
 - `CELL_SEAMS` equals the seams this package derives from `ORIENTED_FACES`, the
   twenty faces equal the triangles of `Carrier.faces`, `Carrier.laplacian` is
@@ -167,18 +174,28 @@ read from the premise register and scored per candidate law in
 (`book/20-chapter-19.md:157-163`) and in *Agreement and Surprise*; the
 package's enumeration is the evidence for its `35/264` and `1/6`.
 
+The Reciprocal Seam probes compare journal renewal with graph distance,
+the area-weighted field invariant with an independently assembled update,
+and a declared phase measurement with its classical link measurement. The
+post-release receiver experiment is identified separately because its source
+first appears at that later commit and uses a unit-face step. A topology built
+for this project supplies a bridge and a face-sharing positive control.
+
 ### FEP_Formal and QuadMath
 
 In FEP_Formal the catalogue metadata, the semantic review file, the cited
 `AGENTS.md` sections, the licence and its concept DOI were read at the pinned
 commit, and each topic that grounds an FEP reading is cited by its review
-record. In QuadMath, running the cited Python at the pinned commit reproduced
+record. In QuadMath, the earlier run of the cited Python reproduced
 the package's moves, embedding, unit determinant, shell and cumulative counts
 and the six volumes. The polyhedra table is cited from the canonical chapter
 `docs/chapters/03_quadray_methods.md`, because QuadMath declares
 `docs/manuscript/` a generated projection; the table includes the truncated
 octahedron row. The Lean shell enumeration `shellSites_card_target` checks the
 shell count through shell eight and proves no general count.
+The present edition also cites the postprocessing theorem for finite-channel
+decision losses, and both heat operators on QuadMath's finite IVM graph.
+These additions ground the readout-information and truncated-lattice controls.
 
 ## What this package does not take
 
@@ -187,10 +204,9 @@ shell count through shell eight and proves no general count.
 - No vendored source files; the geometry conventions are reimplemented.
 - No claim that a source endorses any result here.
 
-## Papers and unpublished sources
+## Paper sources
 
-Besides the three pinned repositories, the manuscript cites two preprints of the
-OPH programme and two unpublished texts.
+The manuscript cites two public preprints of the OPH programme.
 
 The papers are OPH's synthesis paper, *Observers Who Read Their Universe into
 Existence* (`mueller2026observers`, PhilPapers record
