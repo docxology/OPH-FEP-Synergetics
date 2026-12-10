@@ -7,22 +7,28 @@ identifications, {{REGISTRY_DISAGREEMENTS}} obstructions and
 {{REGISTRY_COMPLEMENTARITIES}} complementarities. Each claim has a probe that
 reports the values behind its verdict.
 
-OPH's twelve-port icosahedral carrier is recovered from its oriented faces.
-Its Laplacian determines the mean update of native repair, which applies OPH's
-integer seam event at a uniformly chosen seam, and
-supplies the precision of a Gaussian model. In that linear-Gaussian model
-with a proper record prior, harmonic extension, a constrained solve and
-predictive-coding perception agree with the posterior mean, and minimised
-variational free energy equals record surprisal. On the binary load shell
-with a uniform reference and a fair coin, one native repair is exact
-Bayesian conditioning on the record the repair preserves, and the
-random-seam Dirichlet form is the mean conditional variance over those
-records. On the total-load-two shell, ungated repair is confluent but can
-cycle, while gating at broken seams terminates with several reachable
-normal forms. Counts, determinants, effective resistances and tetravolumes
-are computed in exact arithmetic. Squared Euclidean chords of the carrier
-are proportional to the lowest-mode part of Gaussian contrast variance but
-not to the full variance.
+We ask when agreement about a record allows an observer to identify its preparation.
+For OPH's Reciprocal Seam candidate, each journal version on our Goldberg
+graphs agrees with a graph-distance ball. A receiver can thus collect every
+enrolled record in its component. The information those records carry depends
+on the apparatus. With equal prior odds for a coherent pair and its dephased
+control, the minimum error is {{RECIPROCAL_LINK_RISK}} for a link reader and
+{{RECIPROCAL_PHASE_RISK}} for a phase reader. In a separate comparison from
+the post-release revision, a bridge flux is visible locally while a distant
+face-driven receiver gives the same trace for both preparations.
+
+The area-weighted field step preserves a quadratic energy and its associated
+Gaussian on the tested trivalent charts. On a cuboctahedron, alternating
+triangle and square face amplitudes give a growing mode inside the trivalent
+stability interval. Another transfer succeeds on a finite FCC ball, where
+uniform single-marker seam repair agrees with conservative lattice heat.
+Symmetric normalization on the same graph changes the mass of a central
+impulse. These controls distinguish conservative evolution, probabilistic
+transport, and inference from a specified observation.
+
+On the original icosahedral carrier, harmonic extension and Gaussian inference
+give the same posterior mean. A fair native repair on the binary load shell
+also implements conditioning on its preserved record.
 
 The obstructions separate a stationary Markov blanket from the drifts it
 permits, record surprisal from the interior response, and the cuboctahedral

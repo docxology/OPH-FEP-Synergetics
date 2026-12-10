@@ -7,13 +7,16 @@ labelling. The federations have {{FEDERATION_CELLS}} cells. This chapter
 registers the parts of that model whose one-cell generators or federation
 structure are finite and exactly computable. [@tbl:candidate-coverage]
 lists the ten registered candidates and how each enters the registry.
-Every computation is reimplemented from OPH's Apache-licensed code. OPH's
-federation arrays, result files and ledgers are not read.
+The implementations below use independently generated inputs. OPH's candidate
+register designates Reciprocal Seam as main and retains contrast memory as the
+reference for shared seam dynamics. OpenWave's official Interval Echo model pin
+and OPH's local assessment of Reciprocal Seam describe different review stages
+[@ophrelease; @openwavecriteria].
 [@tbl:ontology-candidate-laws] compares the terms the chapter uses.
 
 | Candidate | OPH role | Finite object used here | Registry entries |
 |:--------------------------|:--------------|:--------------------------------------|:---------------------------------|
-| Interval Echo | main | the free exchange it inherits from contrast memory | `free-exchange-load-energy`, `exchange-laplacian-roles` |
+| Interval Echo | experimental | the free exchange it inherits from contrast memory | `free-exchange-load-energy`, `exchange-laplacian-roles` |
 | Contrast memory | reference | the seam write, the free exchange and the pair sector | `contrast-write-classical-reduction`, `free-exchange-load-energy` |
 | Frame transport | experimental | none: its turn service acts on loads shared by two cells of a federation | none |
 | Interval Echo with partition repair | experimental | none: its repair acts on surveyed regions of a federation | none |
@@ -21,7 +24,7 @@ federation arrays, result files and ledgers are not read.
 | Mamenas–Visser law | experimental | the seam service and the comparison lemmas | `sector-service-freeze`, `comparison-native-kernel`, `comparison-green-coulomb` |
 | Bare hopping | control | the pair sector at zero agreement energy | `bare-hopping-first-read` |
 | Private record walk | experimental | none: its sign aperture is defined on the smallest federation | none |
-| Reciprocal Seam | experimental | none: its example runs on a refined cosmological slice | none |
+| Reciprocal Seam | main | journal exchange, the field step, pair readers | [@sec:reciprocal-tests] |
 | Scalar channel | second | the seam–wedge law and its cages | `cage-flat-band-clock` |
 
 : The candidate laws in OPH's register and the finite objects this package
@@ -31,6 +34,86 @@ takes from each. The federation entries `federation-geodesic-dual`,
 law that runs on a federation, and `commuting-moves-obstruction` tests a
 hypothesis of OPH's Lean confluence theorem on the moves of native repair.
 {#tbl:candidate-coverage}
+
+## Reciprocal Seam journals, fields and readers {#sec:reciprocal-tests}
+
+**Which records arrive?** For `journal-distance-closure`, every enrolled origin
+starts with a private reading. A home admits records from its neighbours'
+preceding versions in local side order. Induction gives an interpretation of
+each version: its origins are exactly the graph-distance ball of that radius.
+The first empty comparison seals the component. We independently enumerate
+shortest paths and first-arrival sides, including equal-length routes.
+On the smaller and larger Goldberg duals the journals seal at versions
+{{RECIPROCAL_SMALL_SEAL}} and {{RECIPROCAL_LARGE_SEAL}}. Reversing the dispatch
+order gives the same journals. An isolated home seals with only its own
+reading. These statements concern the exchange of existing records; the
+material-repair confluence questions in [@sec:pr01] concern a different update.
+
+**What can be inferred?** In `fresh-pair-reader-risk`, the preparation is
+either a pure equal superposition or the mixture obtained by discarding its
+off-diagonal entries. Give the two labels equal prior probabilities and charge
+one unit of loss for a wrong label. For each reader we compute the conditional
+outcome laws by taking the trace of the state against its event projector.
+For outcome $y$, guessing the more likely label gives error
+$\sum_y \min\{p(\mathrm{coherent},y),p(\mathrm{mixture},y)\}$. Enumerating
+the deterministic decision rules gives the same answer. The link reader
+assigns identical outcome probabilities to both preparations. The phase
+reader projects onto the prepared superposition and separates them. Their
+optimal risks are {{RECIPROCAL_LINK_RISK}} and {{RECIPROCAL_PHASE_RISK}},
+respectively. A positive phase reading moves the posterior probability of
+the coherent preparation to {{RECIPROCAL_PHASE_POSTERIOR}}. This finite
+experiment comparison uses the declared detector and prior [@fepformal; @ophrelease].
+[@fig:reciprocal-readers] shows the conditional probabilities and their
+decision consequences.
+
+![Readout probabilities and minimum classification error for the coherent pair and its dephased control. Both panels use equal prior odds.](../../output/figures/fig_reciprocal_readers.png){#fig:reciprocal-readers width=95%}
+
+**Which energy is conserved?** On an oriented Goldberg chart let $C$ be the
+seam-by-face incidence, $D$ the vertex-by-seam boundary and $A$ the diagonal
+matrix of face areas in the declared corner units. Then $DC=0$.
+The two shears of the electric step update the seam flux and face field.
+The probe `reciprocal-field-gaussian` checks the trivalent owner-face Gram
+identity, preservation of divergence and of the modified quadratic energy.
+If $H$ is the positive precision of that energy and $S$ the field step,
+$S^\top H S=H$ implies $S H^{-1} S^\top=H^{-1}$. A Gaussian with covariance
+$H^{-1}$ therefore remains invariant. A unit seam displacement gives
+divergence {{RECIPROCAL_DISPLACED_KL}} nats to that invariant Gaussian both
+before and after transport. A separate covariance pushforward checks this
+consequence numerically. The conservation result depends on the face areas
+and chosen step [@ophrelease].
+
+The cuboctahedron tests the geometric assumption in
+`cuboctahedral-field-stability`. Its triangles and squares form the two
+classes of the dual graph. Alternating face amplitudes give the
+area-normalized eigenvalue {{RECIPROCAL_FACE_EIGENVALUE}}. At step
+{{RECIPROCAL_CONTROL_STEP}} the restricted update has unit determinant and
+trace {{RECIPROCAL_MODE_TRACE}}. A real multiplier has magnitude greater
+than one. The trivalent estimate therefore cannot certify stability or a
+positive Gaussian precision on this chart.
+
+**Which lattice update transports probability?** In
+`fcc-heat-mass-obstruction` we put a marker at the centre of the finite FCC
+ball with {{RECIPROCAL_FCC_SITES}} sites and {{RECIPROCAL_FCC_SEAMS}} seams.
+Enumeration of every seam and both fair outcomes gives the conservative
+heat matrix at coupling {{RECIPROCAL_HEAT_ALPHA}}. Its columns sum to one and
+the uniform law is stationary. Symmetric degree normalization sends the
+same unit central load to total mass {{RECIPROCAL_SYMMETRIC_MASS}}. Both
+updates agree on a regular shell with coupling scaled to that graph's seam
+count. Unequal vertex degrees explain the discrepancy [@quadmath].
+
+**What did the later revision add?** The release fixes the journal, the
+area-weighted field and the fresh-pair reader. A subsequent observer study
+asks how the preparation and the receiving seam enter a reported outcome
+[@ophprovenance]. For `bridge-reader-obstruction` we construct two hexagonal
+face loops joined by a bridge and use the later study's unit-face update.
+The bridge has a zero row in $C$. Adding unit flux there changes its local
+reading by {{RECIPROCAL_BRIDGE_LOCAL}}, and leaves every other seam unchanged
+at every step by the field recurrence. Adding the same flux to a seam on the
+receiver's face gives first-step response {{RECIPROCAL_FACE_FIRST}} in the
+chosen orientation. The positive control checks detector coupling. Two
+preparations with indistinguishable distant traces yield unchanged prior
+odds to that reader alone. This calculation uses a synthetic chart and
+establishes a statement about finite inference and propagation.
 
 ## Native repair is the averaged SWAP comparison {#sec:comparison-kernel}
 

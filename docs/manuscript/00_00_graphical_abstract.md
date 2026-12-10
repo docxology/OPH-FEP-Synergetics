@@ -18,14 +18,12 @@ complementarities across `oph-fep` ({{REGISTRY_OPH_FEP}}),
 `synergetics-oph` ({{REGISTRY_SYNERGETICS_OPH}}), `fep-synergetics`
 ({{REGISTRY_FEP_SYNERGETICS}}) and `three-way` ({{REGISTRY_THREE_WAY}}).
 
-OPH is read at its current executable model: one fixed twelve-port cell,
-federations of such cells and candidate repair laws that act on them. The
-panels map the claims, read the cell's Laplacian in several roles, compare
-native repair with the averaged SWAP comparison and with Gaussian costs on
-lattice shells, relate tetravolumes and packing to geodesic federations, and
-trace the cell back to Fuller's Jitterbug. Every panel and the cover keep one
-colour and marker per programme: vermillion diamonds for OPH, blue circles
-for FEP and green triangles for Synergetics.
+Reciprocal Seam supplies the journal and field updates in the new comparisons.
+Graph distance determines which origins each journal can contain. The chosen
+reader then determines which preparations the records distinguish.
+[@sec:reciprocal-tests] tests both statements on specified geometries.
+The panels use vermillion diamonds for OPH, blue circles for FEP and green
+triangles for Synergetics.
 
 ## Panel 1 — scope of the executable claims {#sec:ga-triangle}
 

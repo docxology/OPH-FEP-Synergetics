@@ -1,9 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this repository, please cite it as below."
 title: >-
-  OPH-FEP-Synergetics: executable correspondences, obstructions and
-  complementarities across Observer Patch Holography, the Free Energy
-  Principle, and Fuller's Synergetics
+  Observers, Blankets, and Screens: Executable Correspondences, Obstructions, and Complementarities across Observer Patch Holography, the Free Energy Principle, and Fuller's Synergetics
 authors:
   - family-names: Friedman
     given-names: Daniel Ari
@@ -14,14 +12,13 @@ authors:
     given-names: Bernhard
     affiliation: Pragma Research and Active Inference Institute
     orcid: "https://orcid.org/0009-0002-5638-6240"
-version: "0.1.0"
+version: "0.2.0"
 license: MIT
 repository-code: "https://github.com/docxology/OPH-FEP-Synergetics"
+doi: "10.5281/zenodo.25072949"
+date-released: 2026-12-10
 abstract: >-
-  Executable probes compare finite models from Observer Patch Holography,
-  the Free Energy Principle, and Fuller's Synergetics, including OPH's
-  candidate repair laws and its federations of cells. The registry reports
-  pairwise and three-way correspondences, their domains, and counterexamples.
+  An observer can receive every record in its connected component while still being unable to distinguish two preparations. We compare this distinction across Observer Patch Holography's Reciprocal Seam candidate, finite Bayesian decision theory, and Fuller's geometry. On independently generated Goldberg graphs, journal updates agree with shortest-path arrival times. For coherent and dephased preparations, changing the reader reduces the optimal error under equal prior odds from one-half to one-quarter. An area-weighted field step preserves a Gaussian on trivalent charts, while an alternating cuboctahedral mode exhibits a failure of stability transfer. A separate post-release control localizes a bridge flux invisible to a distant receiver. Code, source readings and counterexamples accompany the manuscript.
 keywords:
   - free energy principle
   - cellular sheaves

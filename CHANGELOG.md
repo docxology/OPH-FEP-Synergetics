@@ -1,6 +1,11 @@
 # Changelog
 
-## Unreleased
+## v0.2.0 — 2026-12-10
+
+- Re-read the OPH release and its subsequent observer experiment, the FEP_Formal decision catalogue and QuadMath lattice heat. Record candidate roles and immutable source readings.
+- Add independent journal, reader, field, stability, receiver and FCC heat probes, a readout figure, a revised paper, and a project-specific archival citation.
+
+### Earlier changes since v0.1.0
 
 - Give every body figure the same panel lettering: a bold "A  Title" flush
   with its axes, from one `_panel_title` helper, with captions that name the
