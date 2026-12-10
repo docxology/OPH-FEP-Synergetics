@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "project": "oph-fep-synergetics",
-  "note": "Provenance pins for the three source programs this package maps. Each pin records an upstream main revision observed with git ls-remote and git rev-parse on 2026-12-01, and the cited identifiers and line ranges refer to the pinned revisions. A pin is a point-in-time reading. Each source retains its original licence terms.",
+  "note": "Immutable readings of the three source programs, re-audited against their source files on 2026-12-10. OPH uses the r2081 paper release; identifiers bearing a reading name refer to the supplementary commit under that same source. FEP_Formal and QuadMath use their observed default branches. The source licenses apply to the upstream artifacts.",
   "sources": [
     {
       "id": "oph",
       "name": "Observer Patch Holography",
       "url": "https://github.com/FloatingPragma/observer-patch-holography",
       "checkout": "Username/FloatingPragma/observer-patch-holography",
-      "commit": "393decefcd5d85ec7878cd7295f4bd75067acf94",
+      "commit": "42f54e442259800cb70ab63aee11ae0b5e8b0e8a",
       "branch": "main",
       "license": {
         "spdx": "Apache-2.0 AND CC-BY-NC-SA-4.0",
@@ -122,16 +122,16 @@
         {
           "kind": "markdown",
           "path": "model/evaluation/EVIDENCE.md",
-          "lines": "192, 1900",
+          "lines": "185-193, 1900-1903",
           "symbol": "PR-01",
-          "role": "PR-01, the confluent terminating repair contract, is scored per candidate law; for the contrast-memory reference law strict classical writes lower the squared load while overlaps and termination of accepted transactions are open"
+          "role": "The source assesses terminating confluence on each law's declared record relation. Reciprocal Seam's completed classical journals use a fixed primary preparation. The contrast-memory row retains open obligations for overlaps and termination."
         },
         {
           "kind": "json",
           "path": "docs/registers/OBSERVABLES.json",
-          "lines": "8841-8875",
+          "lines": "9020-9054",
           "symbol": "PR-07",
-          "role": "PR-07, a common reference for state and transition selection: transitions resample among the states that agree with the full repaired visible record; model/evaluation/EVIDENCE.md:1814 scores it per candidate law"
+          "role": "PR-07, a common reference for state and transition selection: transitions resample among the states that agree with the full repaired visible record; model/evaluation/EVIDENCE.md:1909 scores it per candidate law"
         },
         {
           "kind": "lean",
@@ -150,23 +150,23 @@
         {
           "kind": "markdown",
           "path": "docs/EMPIRICAL_STATUS.md",
-          "lines": "51",
+          "lines": "65",
           "symbol": "empirical status",
           "role": "no laboratory dataset is compared with the executable model's records"
         },
         {
           "kind": "markdown",
           "path": "model/README.md",
-          "lines": "12-14",
+          "lines": "14-16",
           "symbol": "the executable model",
           "role": "the carrier, the spherical echosahedral federation, is fixed; the program's software is a candidate for the native repair law, and finding that law is the open problem"
         },
         {
           "kind": "markdown",
           "path": "model/candidate_laws/CANDIDATE.md",
-          "lines": "12-13",
+          "lines": "14-17",
           "symbol": "candidate roles",
-          "role": "Interval Echo is the main candidate and the contrast-memory law is the reference for the shared seam dynamics"
+          "role": "Reciprocal Seam is the main candidate, contrast memory the shared seam-dynamics reference, and Interval Echo an experimental candidate."
         },
         {
           "kind": "markdown",
@@ -325,9 +325,95 @@
         {
           "kind": "markdown",
           "path": "model/candidate_laws/CANDIDATE.md",
-          "lines": "9-22",
+          "lines": "9-24",
           "symbol": "candidate register",
-          "role": "the ten registered candidate laws with roles and one example number each, including the bare-hopping first read and the cage clock frequency"
+          "role": "Ten candidate laws, their roles and locally assessed grades. The bare-hopping and scalar-clock entries provide component-level comparisons."
+        },
+        {
+          "kind": "markdown",
+          "path": "model/candidate_laws/reciprocal_seam/SPEC.md",
+          "lines": "9-17",
+          "symbol": "journal renewal",
+          "role": "Each observer unions prior-version readings at mutually enrolled neighbours, chooses the lowest supplying native slot at equal distance, and seals after the first empty comparison."
+        },
+        {
+          "kind": "python",
+          "path": "model/candidate_laws/reciprocal_seam/engine.py",
+          "lines": "85-106, 134-165",
+          "symbol": "observer_journal",
+          "role": "A slot-ordered breadth-first traversal reconstructs arrival versions, first suppliers and the closing version of a single journal."
+        },
+        {
+          "kind": "markdown",
+          "path": "model/candidate_laws/reciprocal_seam/SPEC.md",
+          "lines": "27-45",
+          "symbol": "electric seam chart",
+          "role": "Defines oriented electric and magnetic variables and the face update; face areas, step, schedule and vacuum enter through declared constructions."
+        },
+        {
+          "kind": "lean",
+          "path": "Lean/Screen/AreaWeightedFaceStep.lean",
+          "lines": "191-210",
+          "symbol": "area_weighted_identity",
+          "role": "On a trivalent face chart the weighted seam-face Gram matrix and the unsigned owner-face Gram matrix sum to eighteen times the diagonal face areas, with coefficient two on the former."
+        },
+        {
+          "kind": "lean",
+          "path": "Lean/Screen/AreaWeightedFaceStep.lean",
+          "lines": "276-291, 303-340, 436-451",
+          "symbol": "step_conserves_form",
+          "role": "The area-weighted face and seam updates preserve the modified quadratic form. Chart stability requires the trivalent chart assumptions and the strict bound on step size."
+        },
+        {
+          "kind": "lean",
+          "path": "Lean/EventAlgebra/StrictBirthReaders.lean",
+          "lines": "201-211, 239-246",
+          "symbol": "fresh_birth_reads",
+          "role": "The source proves equal link-word probabilities and a certain positive phase outcome for its coherent two-state preparation. The dephased control and its decision risk are computed in this project."
+        },
+        {
+          "kind": "markdown",
+          "path": "model/README.md",
+          "lines": "7, 14-16",
+          "symbol": "primary simulator",
+          "role": "Large Defect Collider is the designated simulator. The native physical repair law remains under investigation."
+        },
+        {
+          "kind": "markdown",
+          "path": "openwave/README.md",
+          "lines": "15-21",
+          "symbol": "official candidate grading",
+          "role": "The OpenWave M10 pin at the release is Interval Echo. The Reciprocal Seam submissions are held by their authors pending external review."
+        },
+        {
+          "kind": "markdown",
+          "path": "openwave/4/charged_single/PIN.md",
+          "lines": "5-16",
+          "symbol": "charged-single simulator pin",
+          "role": "The retrospective charged-single instrument specifies an immutable Large Defect Collider source and binary. Its provenance is specific to this replay."
+        },
+        {
+          "kind": "markdown",
+          "path": "model/candidate_laws/reciprocal_seam/RUNS.md",
+          "lines": "18-27",
+          "symbol": "sphere simulator pin",
+          "role": "Links the sphere field reader and its immutable Large Defect Collider source from the run instructions."
+        },
+        {
+          "kind": "python",
+          "path": "model/candidate_laws/reciprocal_seam/openwave/experiments/native_record_provenance/measure.py",
+          "lines": "41-78, 119-127",
+          "symbol": "response, assay",
+          "role": "The unit-face response builds a signed seam-face incidence matrix and identifies off-receiver sources with empty incidence rows. Such a perturbation can change its local reading without reaching the face-driven receiver.",
+          "reading": "post-r2081"
+        }
+      ],
+      "edition": "r2081",
+      "readings": [
+        {
+          "id": "post-r2081",
+          "commit": "fb6b60582afdddabdfadd140697fa510e84dd68c",
+          "role": "Separate reading of main ten commits after the paper release. The unit-face receiver experiment was added at this revision."
         }
       ]
     },
@@ -336,7 +422,7 @@
       "name": "FEP_Formal",
       "url": "https://github.com/ActiveInferenceInstitute/fep_formal",
       "checkout": "Username/ActiveInferenceInstitute/Public/fep_formal",
-      "commit": "ac26c7352c7bfb3bc4d9d929cadd6e390aaf4b64",
+      "commit": "2c013aaf8797791644d837c5d8396e446cf7b529",
       "branch": "main",
       "license": {
         "spdx": "CC-BY-4.0",
@@ -444,6 +530,13 @@
           "lines": "1820-1840",
           "symbol": "fep-086",
           "role": "Precision-Weighted Prediction-Error Energy, formalized (fep086_precisionWeighted_zero_iff_exactPrediction): a scalar precision-weighted squared error is nonnegative and, at positive precision, zero exactly at exact prediction. Each seam term of the scalar sheaf energy in sheaf-agreement has this form, so zero energy means agreement on every seam"
+        },
+        {
+          "kind": "lean",
+          "path": "specs/finite-map-information/ChannelComparison.lean",
+          "lines": "17-22, 75-93",
+          "symbol": "IsPostprocessing, postprocessing_loss_le",
+          "role": "A finite rational output channel that simulates a target experiment bounds its optimal decision loss from below by that of the source. The comparison uses the same input costs and actions."
         }
       ]
     },
@@ -452,7 +545,7 @@
       "name": "QuadMath (Synergetics)",
       "url": "https://github.com/docxology/QuadMath",
       "checkout": "Username/docxology/Public/QuadMath",
-      "commit": "6d2175b747a159e9fba529be0b0d2b4e9f4a0f74",
+      "commit": "72de586fdb83d4d4d3f27e5d51abdb19a3a5f6e4",
       "branch": "main",
       "license": {
         "spdx": "Apache-2.0",
@@ -464,14 +557,14 @@
         {
           "kind": "python",
           "path": "src/quadmath/core/quadray.py",
-          "lines": "173-177",
+          "lines": "183-187",
           "symbol": "IVM_NEIGHBOR_MOVES",
           "role": "the twelve IVM neighbor moves: sorted distinct permutations of (2, 1, 1, 0)"
         },
         {
           "kind": "python",
           "path": "src/quadmath/core/quadray.py",
-          "lines": "180-185",
+          "lines": "190-195",
           "symbol": "DEFAULT_EMBEDDING",
           "role": "the 3x4 quadray-to-XYZ embedding, rows (1,-1,-1,1), (1,1,-1,-1), (1,-1,1,-1)"
         },
@@ -480,7 +573,7 @@
           "path": "src/quadmath/core/quadray.py",
           "symbol": "integer_tetra_volume",
           "role": "IVM tetravolume as |det|/4 through Bareiss elimination; the unit tetrahedron has determinant 4 and volume 1",
-          "lines": "125-147"
+          "lines": "135-157"
         },
         {
           "kind": "python",
@@ -509,6 +602,20 @@
           "lines": "248-269",
           "symbol": "shellSites_card_target",
           "role": "the Lean shell enumeration (centred L1 norm 8k) has 10k^2 + 2 sites for k = 1..4 by kernel reduction and for k = 5..8 by native evaluation; QuadMath proves no count for every k, so the general formula is the FCC coordination sequence, which this package checks by its own enumeration"
+        },
+        {
+          "kind": "python",
+          "path": "src/quadmath/lattice/ivm_dynamics.py",
+          "lines": "255-264, 281-286",
+          "symbol": "conservative_heat_step",
+          "role": "The combinatorial Laplacian is scaled by the maximum lattice degree. The symmetric step conserves total mass on a finite undirected graph."
+        },
+        {
+          "kind": "python",
+          "path": "src/quadmath/lattice/ivm_dynamics.py",
+          "lines": "312-333",
+          "symbol": "heat_step",
+          "role": "Applies the symmetrically degree-normalized adjacency mixed with the identity. Its contraction statement concerns the field norm."
         }
       ]
     }

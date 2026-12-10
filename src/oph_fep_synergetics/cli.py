@@ -117,6 +117,12 @@ def _cmd_sources(args: argparse.Namespace) -> int:
                                 for term in pin.terms
                             ],
                             "cited": len(pin.cited),
+                            "edition": pin.edition,
+                            "readings": [
+                                {"id": r.id, "commit": r.commit, "role": r.role,
+                                 "cited": [c.symbol for c in pin.cited if c.reading == r.id]}
+                                for r in pin.readings
+                            ],
                         }
                         for pin in pins
                     ],
@@ -125,6 +131,7 @@ def _cmd_sources(args: argparse.Namespace) -> int:
                             "source_id": check.source_id,
                             "status": check.status,
                             "expected": check.expected,
+                            "available_revisions": check.available_revisions,
                             "observed": check.observed,
                         }
                         for check in checks
@@ -137,6 +144,10 @@ def _cmd_sources(args: argparse.Namespace) -> int:
         print(f"{pin.id} ({pin.name})")
         print(f"  url:     {pin.url}")
         print(f"  commit:  {pin.commit}")
+        for name, revision in pin.revisions.items():
+            available = check.available_revisions[name]
+            state = "unchecked" if available is None else ("available" if available else "unavailable")
+            print(f"  reading: {name} {revision} (local object {state})")
         print(f"  licence: {pin.spdx}")
         print(f"  reuse:   {pin.reuse_policy}")
         for term in pin.terms:

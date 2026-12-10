@@ -341,3 +341,38 @@ def test_head_of_a_directory_that_is_not_a_repository_is_none(tmp_path):
 def test_pin_check_matched_is_a_property_of_status():
     assert PinCheck("x", "path", "a", "a", "match").matched is True
     assert PinCheck("x", "path", "a", "b", "moved").matched is False
+
+
+def test_supplementary_revision_resolves_independently_of_live_head(tmp_path):
+    target = tmp_path / "source"
+    head = _point_head_at_a_commit(target)
+    pin = replace(load_sources()[0], checkout="source", commit="0" * 40,
+                  readings=(provenance.SourceReading("supplement", head, "test"),))
+    check = check_pins((pin,), vault_root=tmp_path)[0]
+    assert check.status == "moved"
+    assert check.available_revisions == {"r2081": False, "supplement": True}
+
+
+def test_schema_one_register_without_supplementary_fields(tmp_path):
+    source = load_sources()[1].raw
+    path = tmp_path / "legacy.json"
+    path.write_text(json.dumps({"schema": 1, "sources": [source]}))
+    loaded, = load_sources(path)
+    assert loaded.edition == "primary"
+    assert loaded.readings == ()
+    assert loaded.revisions == {"primary": source["commit"]}
+
+
+@pytest.mark.parametrize("problem", ["duplicate", "unknown", "invalid_commit"])
+def test_invalid_revision_bindings_are_refused(tmp_path, problem):
+    raw = load_sources()[0].raw
+    if problem == "duplicate":
+        raw["readings"][0]["id"] = raw["edition"]
+    elif problem == "unknown":
+        raw["cited_identifiers"][0]["reading"] = "unregistered"
+    else:
+        raw["readings"][0]["commit"] = "HEAD"
+    path = tmp_path / "invalid.json"
+    path.write_text(json.dumps({"schema": 1, "sources": [raw]}))
+    with pytest.raises(ValueError, match="reading"):
+        load_sources(path)

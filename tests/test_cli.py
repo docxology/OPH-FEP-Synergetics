@@ -72,7 +72,7 @@ for args in (["sources"], ["verify", "--key", "quadray-ivm"]):
 def test_verify_reports_every_probe(capsys):
     assert main(["verify"]) == 0
     out = capsys.readouterr().out
-    assert "103/103 probes passed" in out
+    assert "109/109 probes passed" in out
     assert "[FAIL]" not in out
     assert "carrier-port-chart" in out
     assert "pr01-obstruction" in out
@@ -84,14 +84,14 @@ def test_verify_json_payload_is_complete(capsys):
     assert main(["verify", "--json"]) == 0
     payload = json.loads(capsys.readouterr().out)
     assert payload["schema_version"] == "1.2"
-    assert payload["summary"]["total"] == 103
+    assert payload["summary"]["total"] == 109
     assert payload["summary"]["failed"] == 0
     assert payload["summary"]["failures"] == []
-    assert len(payload["results"]) == 103
+    assert len(payload["results"]) == 109
     assert all(result["passed"] for result in payload["results"])
     assert all(result["values"] for result in payload["results"])
     assert all(result["pair"] in payload["summary"]["by_pair"] for result in payload["results"])
-    assert sum(entry["passed"] for entry in payload["summary"]["by_pair"].values()) == 103
+    assert sum(entry["passed"] for entry in payload["summary"]["by_pair"].values()) == 109
 
 
 def test_verify_selects_named_probes(capsys):
@@ -102,7 +102,7 @@ def test_verify_selects_named_probes(capsys):
 def test_verify_selects_one_pairwise_scope(capsys):
     assert main(["verify", "--pair", "three-way"]) == 0
     out = capsys.readouterr().out
-    assert "42/42 probes passed" in out
+    assert "46/46 probes passed" in out
     assert "tetravolume-arithmetic" in out
     assert "conjugation-norm" in out
     assert "jitterbug-averaged-repair-limit" in out
@@ -112,7 +112,7 @@ def test_verify_selects_one_pairwise_scope(capsys):
 def test_verify_selects_one_kind(capsys):
     assert main(["verify", "--kind", "complementarity"]) == 0
     out = capsys.readouterr().out
-    assert "11/11 probes passed" in out
+    assert "13/13 probes passed" in out
     assert "effective-resistance" in out
     assert "carrier-port-chart" not in out
 
@@ -209,6 +209,11 @@ def test_sources_json(capsys):
     assert [source["id"] for source in payload["sources"]] == ["oph", "fep_formal", "quadmath"]
     assert all(source["cited"] > 0 for source in payload["sources"])
     assert [check["status"] for check in payload["checks"]] == ["unavailable"] * 3
+    oph = payload["sources"][0]
+    assert oph["edition"] == "r2081"
+    assert [r["id"] for r in oph["readings"]] == ["post-r2081"]
+    assert oph["readings"][0]["cited"] == ["response, assay"]
+    assert payload["checks"][0]["available_revisions"] == {"r2081": None, "post-r2081": None}
 
 
 def test_values_lists_every_bound_value(capsys):
