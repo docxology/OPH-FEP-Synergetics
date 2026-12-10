@@ -161,6 +161,12 @@ other. By scope, {{REGISTRY_OPH_FEP}} claims relate OPH to the FEP,
 | `federation-dual-tree-number` | isomorphism | `exact` | `three-way` | each cell graph and its geodesic triangulation share a spanning-tree number and hence a grounded determinant, but not a full Gaussian normaliser |
 | `gateway-labelling-obstruction` | disagreement | `obstructed` | `three-way` | two gateway rules with one cell graph give different Gaussian normalisers |
 | `federation-seam-orbits` | disagreement | `obstructed` | `synergetics-oph` | federation seams are not one symmetry orbit, so equal-seam selection needs a reference |
+| `journal-distance-closure` | isomorphism | `exact-on-domain` | `synergetics-oph` | journal arrival versions equal geodesic distances on the enrolled graph |
+| `fresh-pair-reader-risk` | complementarity | `exact-on-domain` | `oph-fep` | link and phase readings induce different optimal decision risks |
+| `reciprocal-field-gaussian` | complementarity | `exact-on-domain` | `three-way` | the field step preserves its centred Gaussian on the tested trivalent charts |
+| `cuboctahedral-field-stability` | disagreement | `obstructed` | `three-way` | an alternating cuboctahedral face mode grows inside the trivalent stability interval |
+| `bridge-reader-obstruction` | disagreement | `obstructed` | `three-way` | a bridge perturbation changes its local record while the distant receiver is blind |
+| `fcc-heat-mass-obstruction` | disagreement | `obstructed` | `three-way` | conservative heat matches native repair, while symmetric normalization changes total mass |
 
 : The {{REGISTRY_ENTRIES}} correspondences, in registry order:
 {{REGISTRY_ISOMORPHISMS}} isomorphisms, {{REGISTRY_DISAGREEMENTS}}

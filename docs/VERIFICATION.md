@@ -14,7 +14,7 @@ contracts.
 .venv/bin/oph-fep-synergetics verify --kind <kind>
 ```
 
-Each of the 103 entries carries an executable probe. Its return value
+Each of the 109 entries carries an executable probe. Its return value
 `(passed, values)` records both the verdict and the quantities checked.
 
 The [candidate-law chapter](manuscript/07_03_candidate_laws.md) verifies
@@ -107,7 +107,7 @@ checks pushes made from that clone. Managed Dependabot operates on GitHub.
 .venv/bin/python -m pytest tests/ -q --cov --cov-report=term-missing
 ```
 
-621 tests. The suite runs offline from a fresh process and exercises the actual
+633 tests. The suite runs offline from a fresh process and exercises the actual
 scientific code paths.
 
 | file | what it pins down |
@@ -152,7 +152,7 @@ scientific code paths.
 | `test_public_api.py` | that every exported name resolves, and that no prefix of a pinned commit appears anywhere in the package |
 | `test_pre_push.py` | exact commit and Python receipt checks, destination filtering and safe hook installation |
 | `test_docs.py` | current generated documents and ontology supplement, registry mentions in the main prose, working relative links, and agreement on the stated test count |
-| `test_manuscript.py` | the authored and generated sections the renderer discovers and the placement of the two supplements before the references, token and citation coverage, an explicit label on each top-level heading, registry table order, and correspondence between figure links and the accessibility registry when artefacts exist |
+| `test_manuscript.py` | the authored and generated sections the renderer discovers and the placement of the three supplements before the references, token and citation coverage, an explicit label on each top-level heading, registry table order, and correspondence between figure links and the accessibility registry when artefacts exist |
 | `test_figures.py` | that every figure builder exists and is orchestrated, that a sample renders non-trivial PNGs plus a well-formed registry, and that the candidate-law figures fit within the figure height bound and name the probe values they plot (skipped without the `figures` extra) |
 | `test_render_contract.py` | render diagnostics and the front matter, author attribution and ontology supplement in the tracked PDF |
 
@@ -195,6 +195,18 @@ cross-reference checks.
 The registry document rounds measured values for stable rendering across
 numerical runtimes. The JSON verifier keeps the raw values and the probes keep
 their original pass/fail tolerances.
+
+## Reciprocal Seam controls
+
+The reproducible field and observer checks use two independently generated Goldberg charts, a cuboctahedron, a bounded FCC lattice, and two joined synthetic faces. Run the following command for the six comparisons and their returned values.
+
+```sh
+oph-fep-synergetics verify --key journal-distance-closure --key fresh-pair-reader-risk \
+    --key reciprocal-field-gaussian --key cuboctahedral-field-stability \
+    --key bridge-reader-obstruction --key fcc-heat-mass-obstruction --json
+```
+
+The [post-release supplement](manuscript/92_supplement_records.md) identifies the development experiment and the deliberately different receiving instruments.
 
 ## Live source pins
 

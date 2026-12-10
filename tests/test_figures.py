@@ -138,7 +138,7 @@ def test_the_graphical_abstract_panels_share_one_scale_and_name_their_values(tmp
     entries = {entry["label"]: entry["alt"] for entry in payload["figures"]}
     assert set(entries) == {"fig:ga-triangle", "fig:ga-carrier", "fig:ga-descent", "fig:ga-synergetics"}
     assert all(value in entries["fig:ga-triangle"] for value in (
-        "37 on OPH–FEP", "19 on Synergetics–OPH", "5 on FEP–Synergetics", "42 three-way claims",
+        "38 on OPH–FEP", "20 on Synergetics–OPH", "5 on FEP–Synergetics", "46 three-way claims",
         "comparison-native-kernel, isomorphism, exact-on-domain",
         "shell-vs-free-energy, disagreement, obstructed",
     ))

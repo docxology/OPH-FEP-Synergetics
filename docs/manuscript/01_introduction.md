@@ -84,14 +84,17 @@ complementarities on the carrier and the first lattice shell.
 coarse-graining, record placement and dual geometry. [@sec:three-way-limits]
 and [@sec:transfer-criteria] compare the carrier with the FCC first shell and
 with larger graphs and cellulations. [@sec:candidate-laws] reads OPH's
-current candidate laws on one cell, derives two published example numbers
-and identifies the federations with Goldberg duals of geodesic spheres.
+candidate laws on the cell and its Goldberg federations. In
+[@sec:reciprocal-tests] versions of a journal count distance, a choice of
+reader changes optimal risk, and the field step provides an invariant
+Gaussian with a geometric stability control.
 [@sec:scope] states the limits of the
-comparison, and [@sec:reproducibility] describes how to rerun it. Two
+comparison, and [@sec:reproducibility] describes how to rerun it. Three
 supplements follow the main text. [@sec:ontology-concordance] compares what
 shared terms name in each model, and [@sec:jitterbug] follows Fuller's
 Jitterbug from the cuboctahedron through the carrier to the octahedron, with
-a statement and proof for each of its registry entries.
+a statement and proof for each of its registry entries. [@sec:post-release]
+traces the later OPH changes and tests what a bridge receiver can distinguish.
 
 ## Scope of the comparison
 

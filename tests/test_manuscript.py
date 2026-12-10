@@ -78,6 +78,7 @@ def test_the_section_files_are_the_ones_the_renderer_discovers():
         "08_reproducibility.md",
         "90_ontology_concordance.md",
         "91_supplement_jitterbug.md",
+        "92_supplement_records.md",
         "99_references.md",
     }
     assert {path.name for path in SECTIONS} == expected
@@ -86,7 +87,7 @@ def test_the_section_files_are_the_ones_the_renderer_discovers():
     names = [path.name for path in SECTIONS]
     supplement = names.index("91_supplement_jitterbug.md")
     assert all(name < "90" for name in names[: names.index("90_ontology_concordance.md")])
-    assert names.index("90_ontology_concordance.md") < supplement < names.index("99_references.md")
+    assert names.index("90_ontology_concordance.md") < supplement < names.index("92_supplement_records.md") < names.index("99_references.md")
     assert names[-1] == "99_references.md"
 
 
@@ -258,7 +259,7 @@ def test_concordance_reports_provenance_for_each_caption_token():
 def test_figure_links_match_the_accessibility_registry():
     references = index_references(read_sections(MANUSCRIPT))
     linked = {figure.label: figure.filename for figure in references.figures}
-    assert len(references.figures) == len(linked) == 33, sorted(linked)
+    assert len(references.figures) == len(linked) == 34, sorted(linked)
     assert set(linked) == set(references.labels("fig"))
     registry = PROJECT / "output" / "figures" / "figure_registry.json"
     if not registry.is_file():  # the figures are generated artefacts

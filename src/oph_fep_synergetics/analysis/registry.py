@@ -3371,6 +3371,8 @@ def _probe_reader_risk():
         values["link_risk"] == values["link_enumerated_risk"] == Fraction(1, 2)
         and values["phase_risk"] == values["phase_enumerated_risk"] == Fraction(1, 4)
         and values["phase_posterior_yes"] == Fraction(2, 3)
+        and values["postprocessed_coherent"] == values["link_coherent"]
+        and values["postprocessed_dephased"] == values["link_dephased"]
     )
     return passed, values
 

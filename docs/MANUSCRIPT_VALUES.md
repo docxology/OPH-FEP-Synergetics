@@ -41,14 +41,14 @@ gives one; `Note` records what is measured rather than quoted.
 | `two_node.relaxation_min_radius_measured` | 0.840070778 |  | two_node_relaxation_orbit, measured in this package | minimum over the finite post-transient relaxation sample |
 | `two_node.relaxation_max_radius` | 1.05339124 |  | two_node_relaxation_orbit, measured in this package | maximum over the finite post-transient relaxation sample |
 | `two_node.relaxation_period_measured` | 7.575911 |  | two_node_relaxation_orbit, measured in this package by RK4 at dt = 5e-4 | mean interval between interpolated upward crossings of the positive x axis after 40 time units of transient; within 1e-7 of the closed-form cycle of two_node_relaxation_cycle |
-| `registry.entries` | 103 | `103` | analysis/registry.py CORRESPONDENCES |  |
-| `registry.isomorphisms` | 50 | `50` | analysis/registry.py CORRESPONDENCES |  |
-| `registry.disagreements` | 42 | `42` | analysis/registry.py CORRESPONDENCES |  |
-| `registry.complementarities` | 11 | `11` | analysis/registry.py CORRESPONDENCES |  |
-| `registry.oph_fep` | 37 |  | analysis/registry.py CORRESPONDENCES, pairwise scope oph-fep |  |
+| `registry.entries` | 109 | `109` | analysis/registry.py CORRESPONDENCES |  |
+| `registry.isomorphisms` | 51 | `51` | analysis/registry.py CORRESPONDENCES |  |
+| `registry.disagreements` | 45 | `45` | analysis/registry.py CORRESPONDENCES |  |
+| `registry.complementarities` | 13 | `13` | analysis/registry.py CORRESPONDENCES |  |
+| `registry.oph_fep` | 38 |  | analysis/registry.py CORRESPONDENCES, pairwise scope oph-fep |  |
 | `registry.fep_synergetics` | 5 |  | analysis/registry.py CORRESPONDENCES, pairwise scope fep-synergetics |  |
-| `registry.synergetics_oph` | 19 |  | analysis/registry.py CORRESPONDENCES, pairwise scope synergetics-oph |  |
-| `registry.three_way` | 42 |  | analysis/registry.py CORRESPONDENCES, pairwise scope three-way |  |
+| `registry.synergetics_oph` | 20 |  | analysis/registry.py CORRESPONDENCES, pairwise scope synergetics-oph |  |
+| `registry.three_way` | 46 |  | analysis/registry.py CORRESPONDENCES, pairwise scope three-way |  |
 | `carrier.tree_number` | 5184000 | `5184000` | core/invariants.py, Kirchhoff: the exact reduced-Laplacian determinant |  |
 | `gmrf.marginal_variance` | 0.194444444 | `7/36` | core/invariants.py, the reciprocal spectrum summed exactly in the rationals |  |
 | `gmrf.blanket_size` | 5 | `five` | core/invariants.py: the Markov blanket of a port is its neighbours |  |
@@ -393,6 +393,22 @@ gives one; `Note` records what is measured rather than quoted.
 | `carrier.chart_9` | 1, 3, 4, 5, 8 |  | core/carrier.py OPH_NEIGHBOURS: the port chart derived from OPH's ORIENTED_FACES | the five neighbours of port 9 |
 | `carrier.chart_10` | 0, 2, 6, 7, 11 |  | core/carrier.py OPH_NEIGHBOURS: the port chart derived from OPH's ORIENTED_FACES | the five neighbours of port 10 |
 | `carrier.chart_11` | 0, 2, 4, 5, 10 |  | core/carrier.py OPH_NEIGHBOURS: the port chart derived from OPH's ORIENTED_FACES | the five neighbours of port 11 |
-| `sources.oph.cited_identifiers` | 43 |  | data/sources.json, cited_identifiers of the Observer Patch Holography pin | each identifier names a file, a line range and a symbol at the pinned commit |
-| `sources.fep_formal.cited_identifiers` | 14 |  | data/sources.json, cited_identifiers of the FEP_Formal pin | each identifier names a file, a line range and a symbol at the pinned commit |
-| `sources.quadmath.cited_identifiers` | 7 |  | data/sources.json, cited_identifiers of the QuadMath (Synergetics) pin | each identifier names a file, a line range and a symbol at the pinned commit |
+| `sources.oph.cited_identifiers` | 54 |  | data/sources.json, cited_identifiers of the Observer Patch Holography pin | each identifier names a file, a line range and a symbol at the pinned commit |
+| `sources.fep_formal.cited_identifiers` | 15 |  | data/sources.json, cited_identifiers of the FEP_Formal pin | each identifier names a file, a line range and a symbol at the pinned commit |
+| `sources.quadmath.cited_identifiers` | 9 |  | data/sources.json, cited_identifiers of the QuadMath (Synergetics) pin | each identifier names a file, a line range and a symbol at the pinned commit |
+| `reciprocal.small_seal` | 6 |  | probe:journal-distance-closure:level0_seal |  |
+| `reciprocal.large_seal` | 12 |  | probe:journal-distance-closure:level1_seal |  |
+| `reciprocal.link_risk` | 1/2 |  | probe:fresh-pair-reader-risk:link_risk |  |
+| `reciprocal.phase_risk` | 1/4 |  | probe:fresh-pair-reader-risk:phase_risk |  |
+| `reciprocal.phase_posterior` | 2/3 |  | probe:fresh-pair-reader-risk:phase_posterior_yes |  |
+| `reciprocal.displaced_kl` | 1/2 |  | probe:reciprocal-field-gaussian:displaced_kl |  |
+| `reciprocal.field_step` | 1/3 |  | probe:reciprocal-field-gaussian:step |  |
+| `reciprocal.face_eigenvalue` | 12 |  | probe:cuboctahedral-field-stability:alternating_eigenvalue |  |
+| `reciprocal.control_step` | 3/5 |  | probe:cuboctahedral-field-stability:step |  |
+| `reciprocal.mode_trace` | -58/25 |  | probe:cuboctahedral-field-stability:mode_trace |  |
+| `reciprocal.fcc_sites` | 13 |  | probe:fcc-heat-mass-obstruction:sites |  |
+| `reciprocal.fcc_seams` | 36 |  | probe:fcc-heat-mass-obstruction:seams |  |
+| `reciprocal.heat_alpha` | 1/6 |  | probe:fcc-heat-mass-obstruction:alpha |  |
+| `reciprocal.symmetric_mass` | 1.09153222 |  | probe:fcc-heat-mass-obstruction:symmetric_mass |  |
+| `reciprocal.bridge_local` | 1 |  | probe:bridge-reader-obstruction:bridge_local_change |  |
+| `reciprocal.face_first` | -1/9 |  | probe:bridge-reader-obstruction:same_face_first |  |

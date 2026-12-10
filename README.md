@@ -31,7 +31,7 @@ binds numerical results to computations or cited sources.
 ## What runs
 
 ```
-oph-fep-synergetics verify                 # all 103 correspondence probes
+oph-fep-synergetics verify                 # all 109 correspondence probes
 oph-fep-synergetics verify --json          # the same, as a machine-readable report
 oph-fep-synergetics verify --key pr01-obstruction
 oph-fep-synergetics verify --key jitterbug-octahedral-gaussian-limit --key jitterbug-averaged-repair-limit
@@ -100,15 +100,15 @@ python3 -m venv .venv
 | | `geometry/subdivision.py` | icosahedral subdivision and the dual count identities |
 | | `geometry/solids.py` | oriented faces, polyhedron volume, and the icosahedron's tetravolume against its closed form |
 | | `geometry/jitterbug.py` | fixed-bar Jitterbug coordinates and exact hull, bar and nearest-pair comparisons |
-| `analysis` | `analysis/registry.py` | the 103 registered correspondences, each with a pairwise or three-way scope and an executable probe |
+| `analysis` | `analysis/registry.py` | the 109 registered correspondences, each with a pairwise or three-way scope and an executable probe |
 | | `analysis/provenance.py` | source pins, licence terms and reuse policy |
 | `manuscript_variables` | `manuscript_variables/values.py` | every number the prose may quote, derived from the package where a derivation exists |
 
 ## The registry
 
-103 entries: **50 isomorphisms**, **42 disagreements**, **11 complementarities**,
-scoped to the pairs `oph-fep` (37), `synergetics-oph` (19), `fep-synergetics` (5)
-and `three-way` (42). All 103 probes pass. `verify --kind` narrows a run to one of
+109 entries: **51 isomorphisms**, **45 disagreements**, **13 complementarities**,
+scoped to the pairs `oph-fep` (38), `synergetics-oph` (20), `fep-synergetics` (5)
+and `three-way` (46). All 109 probes pass. `verify --kind` narrows a run to one of
 the three kinds and `--pair` to one of the four scopes. The full table, with the OPH / FEP /
 Synergetics reading of each entry and the values its probe asserts, is generated
 into [docs/CORRESPONDENCES.md](docs/CORRESPONDENCES.md).
@@ -214,8 +214,9 @@ disconnected (`reduction-criterion`).
 
 Three source programs are pinned by commit in [data/sources.json](data/sources.json)
 and reported by `oph-fep-synergetics sources`. Nothing here is relicensed.
-Each pin is a point-in-time reading of upstream `main`, and every cited
-identifier names a file, a line range and a symbol at the pinned commit.
+The OPH baseline is its tagged paper release. A second immutable reading identifies
+the subsequent receiver experiment. FEP_Formal and QuadMath use frozen default-branch
+revisions. Each cited identifier names its source file, line range and symbol.
 
 | source | licence | reuse |
 | --- | --- | --- |
@@ -313,7 +314,7 @@ The manuscript checks cover four contracts.
 
 ```
 data/sources.json                    pinned sources, licences, cited identifiers
-docs/CORRESPONDENCES.md              generated: the 103 entries and their probe values
+docs/CORRESPONDENCES.md              generated: the 109 entries and their probe values
 docs/MANUSCRIPT_VALUES.md            generated: every bound value
 docs/CONCORDANCE.md                  generated: claims, references and bound values quoted in figure captions
 docs/PROVENANCE.md                   the pins and the reuse rules
@@ -323,11 +324,11 @@ data/ontology_concordance.json       structured terms, comparisons, evidence and
 docs/manuscript/                          paper, bibliography and generated ontology supplement
 scripts/check_local_ci.py           checks the committed tree locally on Python 3.14
 scripts/render_docs.py               regenerates the reference documents and ontology supplement
-scripts/make_figures.py              renders the 34 figures, standalone vector poster and accessibility registry
+scripts/make_figures.py              renders the 35 figures, standalone vector poster and accessibility registry
 scripts/build.py                     runs the four manuscript steps, ending in the render contract
 scripts/z_generate_manuscript_variables.py   resolves every token into output/manuscript/
 src/oph_fep_synergetics/             the package
-tests/                               the suite (621 tests)
+tests/                               the suite (633 tests)
 ```
 
 ## Tests and local CI
@@ -348,7 +349,7 @@ checks. During development you can run the suite directly.
 .venv/bin/python -m pytest tests/ -q --cov --cov-report=term-missing
 ```
 
-621 tests. The suite checks exact values rather than
+633 tests. The suite checks exact values rather than
 smoke behaviour: the 78-state shell and all 4680 transitions, the exact
 rational contrast, the closed-form Routh column, the Lyapunov determinant
 `115/27`, the mediator threshold at `epsilon = 1/3`, the IVM round-trip over
