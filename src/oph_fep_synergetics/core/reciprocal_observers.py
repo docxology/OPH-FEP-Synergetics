@@ -140,6 +140,11 @@ def reader_census() -> dict[str, Fraction]:
             for rule in product(range(2), repeat=2)
         )
         result[f"{name}_posterior_yes"] = joint[0][0] / (joint[0][0] + joint[1][0])
+    # A reader-independent fair coin discards the phase outcome. Both
+    # preparations must then produce the same two link probabilities.
+    for state in ("coherent", "dephased"):
+        yes = result[f"phase_{state}"]
+        result[f"postprocessed_{state}"] = yes * half + (1 - yes) * half
     return result
 
 

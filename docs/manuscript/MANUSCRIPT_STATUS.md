@@ -19,6 +19,18 @@ statement.
 
 ---
 
+## Reciprocal Seam edition
+
+The [candidate-law chapter](07_03_candidate_laws.md) adds independently reconstructed
+journal exchange, the electric field's invariant Gaussian, its cuboctahedral failure
+of stability transfer, finite reader risk, and the FCC heat comparison. The
+[post-release supplement](92_supplement_records.md) follows the later observer
+experiment through positive and negative controls on a new chart.
+
+The release adds `journal-distance-closure`, `fresh-pair-reader-risk`,
+`reciprocal-field-gaussian`, `cuboctahedral-field-stability`,
+`bridge-reader-obstruction` and `fcc-heat-mass-obstruction`.
+
 ## 1. One object, three languages
 
 **Entries:** `carrier-port-chart`, `sheaf-agreement`, `spectral-gap`,

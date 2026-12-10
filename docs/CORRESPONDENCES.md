@@ -122,21 +122,27 @@ covariance and federation log differences use a `1e-12` reporting bound.
 | three-way | isomorphism | exact | `federation-dual-tree-number` | The cell graph of each federation has the spanning-tree number of its geodesic triangulation, as planar duality requires. The 20-cell value is 5184000, the carrier's own tree number, and the 80-cell value is 3497104100935210106880000000; the 320-cell pair agrees in float log determinant. |
 | three-way | disagreement | obstructed | `gateway-labelling-obstruction` | The geodesic cell graph and every hypothesis of OPH's federation_checks leave the port graph's Gaussian normaliser undetermined. Two gateway rules with identical censuses and the same contracted cell graph give 20-cell port graphs whose spanning-tree numbers differ by the ratio 1196683881290399744/550329031716248441; their Kron-reduced cell conductances are 10/7 and 20/11. |
 | synergetics-oph | disagreement | obstructed | `federation-seam-orbits` | No federation's seams form a single symmetry orbit: under either gateway rule, external seams lie on no triangle and internal seams on two, so the transitivity hypothesis of OPH's equal-seam selection fails on every federation. Even the cell-graph links split into orbits of sizes (30), (60, 60) and (60, 60, 60, 60, 120, 120) at 20, 80 and 320 cells. |
+| synergetics-oph | isomorphism | exact-on-domain | `journal-distance-closure` | Journal versions on the enrolled Goldberg graph coincide with distance balls. The first empty update seals the connected component. |
+| oph-fep | complementarity | exact-on-domain | `fresh-pair-reader-risk` | With equal prior odds for a coherent pair or its dephased control, switching from the link reader to the phase reader reduces optimal decision error from 1/2 to 1/4. |
+| three-way | complementarity | exact-on-domain | `reciprocal-field-gaussian` | On the tested trivalent Goldberg charts the declared electric step preserves divergence and a positive quadratic form. The Gaussian with that precision and the displacement divergence are invariant. |
+| three-way | disagreement | obstructed | `cuboctahedral-field-stability` | The trivalent field stability bound fails on the cuboctahedron. The alternating face mode grows at step 3/5. |
+| three-way | disagreement | obstructed | `bridge-reader-obstruction` | Two bridge-flux preparations have identical off-bridge receiver traces. A local bridge reading and a face-sharing perturbation distinguish the controls. |
+| three-way | disagreement | obstructed | `fcc-heat-mass-obstruction` | Uniform seam repair agrees with conservative lattice heat on the first FCC ball. Symmetric normalization changes the total mass of a central impulse. |
 
-Totals: 103/103 probes pass, 0 fail.
+Totals: 109/109 probes pass, 0 fail.
 
 By kind:
 
-- isomorphism: 50 passing, 0 failing
-- disagreement: 42 passing, 0 failing
-- complementarity: 11 passing, 0 failing
+- isomorphism: 51 passing, 0 failing
+- disagreement: 45 passing, 0 failing
+- complementarity: 13 passing, 0 failing
 
 By pairwise scope:
 
-- oph-fep: 37 passing, 0 failing
+- oph-fep: 38 passing, 0 failing
 - fep-synergetics: 5 passing, 0 failing
-- synergetics-oph: 19 passing, 0 failing
-- three-way: 42 passing, 0 failing
+- synergetics-oph: 20 passing, 0 failing
+- three-way: 46 passing, 0 failing
 
 ## `carrier-port-chart`
 
@@ -2538,4 +2544,150 @@ Probe values:
 - `triangles_separate_external_seams` = True
 - `cell_link_orbits` = 0=(30), 1=(60, 60), 2=(60, 60, 60, 60, 120, 120)
 - `cell_link_orbit_sizes` = ((30), (60, 60), (60, 60, 60, 60, 120, 120))
+
+## `journal-distance-closure`
+
+**isomorphism** / **exact-on-domain** / **synergetics-oph** / probe PASS
+
+Journal versions on the enrolled Goldberg graph coincide with distance balls. The first empty update seals the connected component.
+
+- OPH: Every update reads the preceding version and resolves equal-distance suppliers by side order.
+- FEP: The available evidence is the set of origin records at a home. A record alone does not specify a likelihood.
+- Synergetics: Geodesic dual adjacency gives an independent distance oracle.
+- Source: OPH Reciprocal Seam engine.py (observer_journal); independent Goldberg constructions
+
+Probe values:
+
+- `level0_homes` = 20
+- `level1_homes` = 80
+- `level0_seal` = 6
+- `level1_seal` = 12
+- `level0_min_seal` = 6
+- `level1_min_seal` = 12
+- `tied_goldberg_pairs` = 2320
+- `versions_checked` = 1198
+- `bfs_defects` = 0
+- `schedule_defects` = 0
+- `isolated_records` = 1
+- `isolated_seal` = 1
+- `connected_records` = 4
+- `diamond_tie_side` = 0
+
+## `fresh-pair-reader-risk`
+
+**complementarity** / **exact-on-domain** / **oph-fep** / probe PASS
+
+With equal prior odds for a coherent pair or its dephased control, switching from the link reader to the phase reader reduces optimal decision error from 1/2 to 1/4.
+
+- OPH: Two booked readers induce discrete likelihoods for the same pair of preparations.
+- FEP: Minimum classification error is computed by posterior decision and enumeration of all deterministic rules.
+- Synergetics: The prepared two-state code supplies the finite domain. Surrounding lattice geometry does not determine the reader.
+- Source: OPH StrictBirthReaders.lean (fresh_birth_reads); FEP_Formal finite-map-information/ChannelComparison.lean (IsPostprocessing)
+
+Probe values:
+
+- `link_coherent` = 1/2
+- `link_dephased` = 1/2
+- `link_risk` = 1/2
+- `link_enumerated_risk` = 1/2
+- `link_posterior_yes` = 1/2
+- `phase_coherent` = 1
+- `phase_dephased` = 1/2
+- `phase_risk` = 1/4
+- `phase_enumerated_risk` = 1/4
+- `phase_posterior_yes` = 2/3
+- `postprocessed_coherent` = 1/2
+- `postprocessed_dephased` = 1/2
+
+## `reciprocal-field-gaussian`
+
+**complementarity** / **exact-on-domain** / **three-way** / probe PASS
+
+On the tested trivalent Goldberg charts the declared electric step preserves divergence and a positive quadratic form. The Gaussian with that precision and the displacement divergence are invariant.
+
+- OPH: The field evolves by two oriented seam-face shears on area-weighted faces.
+- FEP: The stable quadratic form defines a proper Gaussian. Joint pushforward preserves its covariance and the displaced Gaussian divergence.
+- Synergetics: Oriented face incidence and corner counts determine the field precision.
+- Source: OPH Reciprocal Seam SPEC.md and AreaWeightedFaceStep.lean (area_weighted_identity); independent Goldberg charts
+
+Probe values:
+
+- `geometry_identity` = True
+- `divergence_preserved` = True
+- `precision_preserved` = True
+- `gaussian_covariance_preserved` = True
+- `gaussian_kl_preserved` = True
+- `displaced_kl` = 1/2
+- `face_counts` = (12, 42)
+- `step` = 1/3
+
+## `cuboctahedral-field-stability`
+
+**disagreement** / **obstructed** / **three-way** / probe PASS
+
+The trivalent field stability bound fails on the cuboctahedron. The alternating face mode grows at step 3/5.
+
+- OPH: The two field shears still have unit determinant on the mode.
+- FEP: The preserved quadratic form loses the positivity required of a Gaussian precision.
+- Synergetics: Triangle and square faces give an alternating mode of the area-normalized face Laplacian.
+- Source: OPH AreaWeightedFaceStep.lean; independently constructed cuboctahedral face incidence
+
+Probe values:
+
+- `alternating_eigenvalue` = 12
+- `step` = 3/5
+- `mode_trace` = -58/25
+- `mode_determinant` = 1
+- `growing_mode` = True
+- `triangle_faces` = 8
+- `square_faces` = 6
+- `registered_step_trace` = 2/3
+
+## `bridge-reader-obstruction`
+
+**disagreement** / **obstructed** / **three-way** / probe PASS
+
+Two bridge-flux preparations have identical off-bridge receiver traces. A local bridge reading and a face-sharing perturbation distinguish the controls.
+
+- OPH: The frozen post-release experiment compares a prepared seam and a distant reading under a unit-face field step.
+- FEP: Equal deterministic output distributions carry no evidence between the two preparations.
+- Synergetics: A joining bridge outside both oriented face boundaries has zero seam-face incidence.
+- Source: OPH post-release native_record_provenance/measure.py (response and assay); synthetic joined hexagons
+
+Probe values:
+
+- `steps` = 4
+- `bridge_local_change` = 1
+- `bridge_final_local_change` = 1
+- `bridge_remote_change` = 0
+- `same_face_first` = -1/9
+- `same_face_fourth` = -76/243
+- `recurrence_defect` = 0
+
+## `fcc-heat-mass-obstruction`
+
+**disagreement** / **obstructed** / **three-way** / probe PASS
+
+Uniform seam repair agrees with conservative lattice heat on the first FCC ball. Symmetric normalization changes the total mass of a central impulse.
+
+- OPH: A single marker is held or exchanged at the selected seam.
+- FEP: Conservation of normalized probabilities and stationarity of the uniform law can be tested directly.
+- Synergetics: The central site and its FCC neighbours have unequal degrees in the truncated ball.
+- Source: QuadMath ivm_dynamics.py (conservative_heat_step, heat_step); uniform one-marker seam repair
+
+Probe values:
+
+- `sites` = 13
+- `seams` = 36
+- `alpha` = 1/6
+- `native_matches_conservative` = True
+- `uniform_stationary` = True
+- `native_mass` = 1
+- `symmetric_mass` = 1.09153222
+- `symmetric_matches_native` = False
+- `centre_retention` = 5/6
+- `kl_to_uniform_decreased` = True
+- `degrees` = (5, 12)
+- `regular_control_matches` = True
+- `regular_alpha` = 1/12
 

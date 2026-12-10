@@ -47,6 +47,8 @@ def test_detector_probabilities_risks_and_posterior_from_equal_amplitudes():
     assert values["phase_risk"] == values["phase_enumerated_risk"] == Fraction(1, 4)
     assert values["link_posterior_yes"] == half
     assert values["phase_posterior_yes"] == Fraction(2, 3)
+    assert values["postprocessed_coherent"] == values["link_coherent"]
+    assert values["postprocessed_dephased"] == values["link_dephased"]
 
 
 def test_bridge_preparations_and_face_positive_control():

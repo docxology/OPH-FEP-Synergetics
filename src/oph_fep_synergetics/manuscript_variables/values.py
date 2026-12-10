@@ -473,6 +473,46 @@ def _jitterbug_registry_values() -> tuple[BoundValue, ...]:
     )
 
 
+def _reciprocal_values() -> tuple[BoundValue, ...]:
+    """Bind results of the two frozen OPH readings to their actual probes."""
+    fields = (
+        ("journal-distance-closure", (
+            ("small_seal", "level0_seal"),
+            ("large_seal", "level1_seal"),
+        )),
+        ("fresh-pair-reader-risk", (
+            ("link_risk", "link_risk"),
+            ("phase_risk", "phase_risk"),
+            ("phase_posterior", "phase_posterior_yes"),
+        )),
+        ("reciprocal-field-gaussian", (
+            ("displaced_kl", "displaced_kl"),
+            ("field_step", "step"),
+        )),
+        ("cuboctahedral-field-stability", (
+            ("face_eigenvalue", "alternating_eigenvalue"),
+            ("control_step", "step"),
+            ("mode_trace", "mode_trace"),
+        )),
+        ("fcc-heat-mass-obstruction", (
+            ("fcc_sites", "sites"),
+            ("fcc_seams", "seams"),
+            ("heat_alpha", "alpha"),
+            ("symmetric_mass", "symmetric_mass"),
+        )),
+        ("bridge-reader-obstruction", (
+            ("bridge_local", "bridge_local_change"),
+            ("face_first", "same_face_first"),
+        )),
+    )
+    entries = []
+    for probe, readings in fields:
+        evidence = _probe_values(probe)
+        for key, field in readings:
+            entries.append(BoundValue(f"reciprocal.{key}", evidence[field], f"probe:{probe}:{field}"))
+    return tuple(entries)
+
+
 def _source_pin_values() -> tuple["BoundValue", ...]:
     """The number of identifiers each source pin cites, read from the pin file."""
     return tuple(
@@ -1757,6 +1797,7 @@ MANUSCRIPT_VALUES: tuple[BoundValue, ...] = (
     *_federation_values(),
     *_chart_values(),
     *_source_pin_values(),
+    *_reciprocal_values(),
 )
 
 MANUSCRIPT_TOKENS: dict[str, str] = as_tokens()

@@ -41,6 +41,22 @@ from oph_fep_synergetics.manuscript_variables import values as manuscript_values
 from oph_fep_synergetics.manuscript_variables.values import _value
 
 EXPECTED_KEYS = {
+    "reciprocal.small_seal",
+    "reciprocal.large_seal",
+    "reciprocal.link_risk",
+    "reciprocal.phase_risk",
+    "reciprocal.phase_posterior",
+    "reciprocal.displaced_kl",
+    "reciprocal.field_step",
+    "reciprocal.face_eigenvalue",
+    "reciprocal.control_step",
+    "reciprocal.mode_trace",
+    "reciprocal.fcc_sites",
+    "reciprocal.fcc_seams",
+    "reciprocal.heat_alpha",
+    "reciprocal.symmetric_mass",
+    "reciprocal.bridge_local",
+    "reciprocal.face_first",
     "candidate.agreement_counts",
     "candidate.agreement_values",
     "candidate.bare_hopping_published",
@@ -729,7 +745,7 @@ def test_source_pin_counts_match_the_pin_file():
     for source in raw["sources"]:
         bound = _value(f"sources.{source['id']}.cited_identifiers").value
         assert bound == len(source["cited_identifiers"])
-    assert _value("sources.oph.cited_identifiers").value == 43
+    assert _value("sources.oph.cited_identifiers").value == 54
 
 
 def test_candidate_law_values_match_the_executed_probes():

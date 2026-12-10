@@ -46,7 +46,9 @@ quantities that the probes report.
 
 The three programmes are read at pinned commits. The commit itself lives in
 `data/sources.json` and is reported by `oph-fep-synergetics sources`, which also
-reports whether the live checkout still matches it. [@tbl:pins] lists the
+reports whether the live checkout still matches it. The OPH record distinguishes
+the tagged paper release from the supplementary development snapshot. The
+receiver identifiers in [@sec:post-release] resolve against that second reading. [@tbl:pins] lists the
 licences and identifier counts.
 
 | Source | Repository | Licence | Recorded |

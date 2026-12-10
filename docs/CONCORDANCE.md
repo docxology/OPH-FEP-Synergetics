@@ -114,8 +114,14 @@ argue by key.
 | `federation-dual-tree-number` | isomorphism | exact | three-way | `07_03_candidate_laws.md` | yes |
 | `gateway-labelling-obstruction` | disagreement | obstructed | three-way | `07_03_candidate_laws.md` | yes |
 | `federation-seam-orbits` | disagreement | obstructed | synergetics-oph | `07_03_candidate_laws.md` | yes |
+| `journal-distance-closure` | isomorphism | exact-on-domain | synergetics-oph | `07_03_candidate_laws.md` | yes |
+| `fresh-pair-reader-risk` | complementarity | exact-on-domain | oph-fep | `07_03_candidate_laws.md` | yes |
+| `reciprocal-field-gaussian` | complementarity | exact-on-domain | three-way | `07_03_candidate_laws.md` | yes |
+| `cuboctahedral-field-stability` | disagreement | obstructed | three-way | `07_03_candidate_laws.md` | yes |
+| `bridge-reader-obstruction` | disagreement | obstructed | three-way | `92_supplement_records.md` | yes |
+| `fcc-heat-mass-obstruction` | disagreement | obstructed | three-way | `07_03_candidate_laws.md` | yes |
 
-103 of 103 claims are named by at least one section's prose.
+109 of 109 claims are named by at least one section's prose.
 
 ## Sections
 
@@ -132,10 +138,11 @@ argue by key.
 | `06_finite_extensions.md` | `repair-first-entry`, `repair-distance-lumping`, `grounded-forest-precision`, `greedy-record-placement`, `planar-dual-covariance`, `cuboctahedral-spectral-chords`, `cuboctahedral-distance-split` |
 | `07_00_three_way_limits.md` | `repair-contrast-quotient`, `repair-distance-counterexample`, `reciprocal-dual-weights`, `copied-dual-weight-obstruction`, `quadratic-even-field`, `quadratic-isotropy-obstruction`, `central-plane-screening`, `repair-centroid-memory` |
 | `07_01_transfer_criteria.md` | `distance-regular-repair`, `bipartite-contrast-collision`, `periodic-fcc-contrast-collision`, `linear-lag-closure`, `single-seam-lag-obstruction`, `surface-harmonic-covariance`, `copied-surface-weight-obstruction`, `root-shell-quadratic-precision`, `fcc-plane-screen-transfer`, `centered-gaussian-screen-obstruction`, `moving-readout-history`, `consecutive-readout-obstruction`, `balanced-pair-transfer`, `pair-precision-sign-obstruction`, `pair-count-lumpability-obstruction`, `switching-pair-obstruction` |
-| `07_03_candidate_laws.md` | `comparison-native-kernel`, `contrast-write-classical-reduction`, `free-exchange-load-energy`, `exchange-laplacian-roles`, `commuting-moves-obstruction`, `sector-service-freeze`, `bare-hopping-first-read`, `cage-flat-band-clock`, `comparison-green-coulomb`, `federation-geodesic-dual`, `federation-cell-blanket`, `federation-dual-tree-number`, `gateway-labelling-obstruction`, `federation-seam-orbits` |
+| `07_03_candidate_laws.md` | `comparison-native-kernel`, `contrast-write-classical-reduction`, `free-exchange-load-energy`, `exchange-laplacian-roles`, `commuting-moves-obstruction`, `sector-service-freeze`, `bare-hopping-first-read`, `cage-flat-band-clock`, `comparison-green-coulomb`, `federation-geodesic-dual`, `federation-cell-blanket`, `federation-dual-tree-number`, `gateway-labelling-obstruction`, `federation-seam-orbits`, `journal-distance-closure`, `fresh-pair-reader-risk`, `reciprocal-field-gaussian`, `cuboctahedral-field-stability`, `fcc-heat-mass-obstruction` |
 | `08_00_scope.md` | `pr01-obstruction`, `reduction-criterion` |
 | `08_reproducibility.md` | *none* |
 | `91_supplement_jitterbug.md` | `jitterbug-rigid-motion`, `jitterbug-graph-obstruction`, `jitterbug-weighted-precision`, `jitterbug-coordinate-closure`, `jitterbug-nearest-only-obstruction`, `jitterbug-weight-policy-obstruction`, `jitterbug-octahedral-gaussian-limit`, `jitterbug-pair-load-memory`, `jitterbug-averaged-repair-limit`, `jitterbug-moving-closure-obstruction`, `jitterbug-augmented-lag-realization`, `jitterbug-pair-projection-defect` |
+| `92_supplement_records.md` | `bridge-reader-obstruction` |
 | `99_references.md` | *none* |
 
 ## Figures
@@ -166,6 +173,7 @@ argue by key.
 | `fig:orbit` | [`05_disagreements.md`](manuscript/05_disagreements.md) | [`05_disagreements.md`](manuscript/05_disagreements.md) | `{{TWO_NODE_RELAXATION_MIN_RADIUS_MEASURED}}`: two_node_relaxation_orbit, measured in this package, `{{TWO_NODE_RELAXATION_MAX_RADIUS}}`: two_node_relaxation_orbit, measured in this package, `{{TWO_NODE_RELAXATION_PERIOD_MEASURED}}`: two_node_relaxation_orbit, measured in this package by RK4 at dt = 5e-4 |
 | `fig:pair-triangles` | [`04_correspondences.md`](manuscript/04_correspondences.md) | [`04_correspondences.md`](manuscript/04_correspondences.md) | *none* |
 | `fig:readout-transfer` | [`07_01_transfer_criteria.md`](manuscript/07_01_transfer_criteria.md) | [`00_00_graphical_abstract.md`](manuscript/00_00_graphical_abstract.md), [`07_01_transfer_criteria.md`](manuscript/07_01_transfer_criteria.md), [`91_supplement_jitterbug.md`](manuscript/91_supplement_jitterbug.md) | *none* |
+| `fig:reciprocal-readers` | [`07_03_candidate_laws.md`](manuscript/07_03_candidate_laws.md) | [`07_03_candidate_laws.md`](manuscript/07_03_candidate_laws.md) | *none* |
 | `fig:registry` | [`04_correspondences.md`](manuscript/04_correspondences.md) | [`04_correspondences.md`](manuscript/04_correspondences.md) | *none* |
 | `fig:repair-transfer` | [`07_01_transfer_criteria.md`](manuscript/07_01_transfer_criteria.md) | [`07_01_transfer_criteria.md`](manuscript/07_01_transfer_criteria.md) | `{{TRANSFER_PERIODIC_FCC_JUMPS}}`: probe:periodic-fcc-contrast-collision:periodic_fcc_jumps, `{{TRANSFER_24CELL_LAG_DEFECT}}`: probe:single-seam-lag-obstruction:24cell_lag_defect |
 | `fig:sandwich` | [`04_correspondences.md`](manuscript/04_correspondences.md) | [`04_correspondences.md`](manuscript/04_correspondences.md) | `{{FE_SANDWICH_LOWER}}`: probe:free-energy-dictionary:sandwich_lower, `{{FE_SANDWICH_UPPER}}`: probe:free-energy-dictionary:sandwich_upper, `{{FE_BAYESIAN}}`: probe:free-energy-dictionary:bayesian_surprise, `{{FE_INTERFACE}}`: probe:free-energy-name-collision:interface_energy_minimised_over_interior, `{{FE_RECORD_POTENTIAL}}`: probe:free-energy-name-collision:unnormalised_record_potential, `{{FE_VARIATIONAL_AT_POSTERIOR}}`: probe:free-energy-name-collision:variational_free_energy_at_posterior |
@@ -200,6 +208,7 @@ argue by key.
 | `tbl:ontology-candidate-laws` | [`90_ontology_concordance.md`](manuscript/90_ontology_concordance.md) | [`07_03_candidate_laws.md`](manuscript/07_03_candidate_laws.md) |
 | `tbl:jitterbug-ledger` | [`91_supplement_jitterbug.md`](manuscript/91_supplement_jitterbug.md) | [`91_supplement_jitterbug.md`](manuscript/91_supplement_jitterbug.md) |
 | `tbl:jitterbug-incidences` | [`91_supplement_jitterbug.md`](manuscript/91_supplement_jitterbug.md) | [`91_supplement_jitterbug.md`](manuscript/91_supplement_jitterbug.md) |
+| `tbl:release-delta` | [`92_supplement_records.md`](manuscript/92_supplement_records.md) | [`92_supplement_records.md`](manuscript/92_supplement_records.md) |
 
 ## Formal statements and equations
 
@@ -594,6 +603,22 @@ argue by key.
 | `{{READOUT_SWITCH_HISTORY}}` | `07_01_transfer_criteria.md` | probe:switching-pair-obstruction:switch_history |
 | `{{READOUT_SWITCH_LAG_DEFECT}}` | `07_01_transfer_criteria.md` | probe:switching-pair-obstruction:switch_lag_defect |
 | `{{READOUT_TRIPLE_DEFECTS}}` | `07_01_transfer_criteria.md` | probe:moving-readout-history:triple_defects |
+| `{{RECIPROCAL_BRIDGE_LOCAL}}` | `92_supplement_records.md` | probe:bridge-reader-obstruction:bridge_local_change |
+| `{{RECIPROCAL_CONTROL_STEP}}` | `07_03_candidate_laws.md` | probe:cuboctahedral-field-stability:step |
+| `{{RECIPROCAL_DISPLACED_KL}}` | `07_03_candidate_laws.md` | probe:reciprocal-field-gaussian:displaced_kl |
+| `{{RECIPROCAL_FACE_EIGENVALUE}}` | `07_03_candidate_laws.md` | probe:cuboctahedral-field-stability:alternating_eigenvalue |
+| `{{RECIPROCAL_FACE_FIRST}}` | `92_supplement_records.md` | probe:bridge-reader-obstruction:same_face_first |
+| `{{RECIPROCAL_FCC_SEAMS}}` | `07_03_candidate_laws.md` | probe:fcc-heat-mass-obstruction:seams |
+| `{{RECIPROCAL_FCC_SITES}}` | `07_03_candidate_laws.md` | probe:fcc-heat-mass-obstruction:sites |
+| `{{RECIPROCAL_FIELD_STEP}}` | `07_03_candidate_laws.md` | probe:reciprocal-field-gaussian:step |
+| `{{RECIPROCAL_HEAT_ALPHA}}` | `07_03_candidate_laws.md` | probe:fcc-heat-mass-obstruction:alpha |
+| `{{RECIPROCAL_LARGE_SEAL}}` | `07_03_candidate_laws.md` | probe:journal-distance-closure:level1_seal |
+| `{{RECIPROCAL_LINK_RISK}}` | `00_abstract.md`, `07_03_candidate_laws.md` | probe:fresh-pair-reader-risk:link_risk |
+| `{{RECIPROCAL_MODE_TRACE}}` | `07_03_candidate_laws.md` | probe:cuboctahedral-field-stability:mode_trace |
+| `{{RECIPROCAL_PHASE_POSTERIOR}}` | `07_03_candidate_laws.md` | probe:fresh-pair-reader-risk:phase_posterior_yes |
+| `{{RECIPROCAL_PHASE_RISK}}` | `00_abstract.md`, `07_03_candidate_laws.md` | probe:fresh-pair-reader-risk:phase_risk |
+| `{{RECIPROCAL_SMALL_SEAL}}` | `07_03_candidate_laws.md` | probe:journal-distance-closure:level0_seal |
+| `{{RECIPROCAL_SYMMETRIC_MASS}}` | `07_03_candidate_laws.md` | probe:fcc-heat-mass-obstruction:symmetric_mass |
 | `{{REDUCTION_FIRST_AFTER}}` | `05_disagreements.md` | probe:reduction-criterion:first_after |
 | `{{REDUCTION_RESPONSE_DISTANCE}}` | `05_disagreements.md` | probe:reduction-criterion:response_distance |
 | `{{REDUCTION_SAME_OBSERVATION}}` | `05_disagreements.md` | probe:reduction-criterion:same_observation |
@@ -706,7 +731,7 @@ argue by key.
 | `{{VORONOI_FACES}}` | `00_00_graphical_abstract.md`, `03_method.md`, `06_complementarities.md` | geometry/lattice.py voronoi_cell |
 | `{{VORONOI_VERTICES}}` | `00_00_graphical_abstract.md`, `03_method.md`, `06_complementarities.md` | geometry/lattice.py voronoi_cell, the dual of the twelve neighbours |
 
-388 of the bound values are quoted by the prose. The cover is
+404 of the bound values are quoted by the prose. The cover is
 placed by `docs/manuscript/config.yaml`; the accessibility registry that gives
 each figure its alternative text is `output/figures/figure_registry.json`,
 written by `scripts/make_figures.py`.

@@ -454,8 +454,8 @@ def registry_figure() -> Path:
 
     # Lay the table out in inches, so the row pitch follows the type size and
     # rows of monospaced keys cannot touch.
-    size, pitch = 10.0, 10.0 / 72
-    char = 0.602 * size / 72  # DejaVu Sans Mono advance
+    size, pitch = 9.0, 9.0 / 72
+    char = 0.602 * 10.0 / 72  # column measure allows space around the smaller keys
     marker_room, gap = 0.24, 0.30
     widths = [
         marker_room + char * (1 + max(len(key) for piece in column for key in piece[2]))
@@ -4393,6 +4393,40 @@ def jitterbug_poster_figure() -> Path:
     return target
 
 
+def reciprocal_readers_figure() -> Path:
+    """Display the experiment's two likelihoods beside the resulting Bayes risks."""
+    readings = by_key()["fresh-pair-reader-risk"].run().values
+    figure, (likelihoods, risks) = plt.subplots(1, 2, figsize=(9.6, 3.8), layout="constrained")
+    positions = np.arange(2)
+    for offset, state, colour, hatch in (
+        (-0.17, "coherent", PROGRAMME_COLOURS["OPH"], ""),
+        (0.17, "dephased", PROGRAMME_COLOURS["FEP"], "///"),
+    ):
+        values = [readings[f"{reader}_{state}"] for reader in ("link", "phase")]
+        bars = likelihoods.bar(positions + offset, [float(value) for value in values],
+                               width=0.32, color=colour, hatch=hatch, edgecolor="white",
+                               label=state.capitalize())
+        likelihoods.bar_label(bars, labels=[str(value) for value in values], padding=2)
+    likelihoods.set_title("Probability of a positive reading", loc="left")
+    likelihoods.legend(loc="upper left", frameon=False)
+    values = [readings[f"{reader}_risk"] for reader in ("link", "phase")]
+    bars = risks.bar(positions, [float(value) for value in values], width=0.48,
+                     color=PROGRAMME_COLOURS["FEP"])
+    risks.bar_label(bars, labels=[str(value) for value in values], padding=2)
+    risks.set_title("Minimum classification error", loc="left")
+    for axis in (likelihoods, risks):
+        axis.set_xticks(positions, ("Link reader", "Phase reader"))
+        axis.set_ylim(0, 1.15)
+        axis.set_yticks([0, 0.25, 0.5, 0.75, 1])
+        axis.set_axisbelow(True)
+        axis.grid(axis="y", alpha=0.18)
+    alt = (f"The link reader gives positive probability {readings['link_coherent']} for both states. "
+           f"The phase reader gives {readings['phase_coherent']} for the coherent pair and "
+           f"{readings['phase_dephased']} for its dephased control. Minimum error falls "
+           f"from {readings['link_risk']} to {readings['phase_risk']} under equal priors.")
+    return _save_panel(figure, "fig_reciprocal_readers.png", alt)
+
+
 def write_registry() -> Path:
     """Write the accessibility registry the renderer reads for figure alt text.
 
@@ -4457,6 +4491,7 @@ def main() -> int:
         readout_transfer_figure,
         laplacian_roles_figure,
         federation_figure,
+        reciprocal_readers_figure,
     )
     unrendered = {
         name

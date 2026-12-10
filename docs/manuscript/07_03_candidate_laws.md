@@ -41,8 +41,9 @@ hypothesis of OPH's Lean confluence theorem on the moves of native repair.
 starts with a private reading. A home admits records from its neighbours'
 preceding versions in local side order. Induction gives an interpretation of
 each version: its origins are exactly the graph-distance ball of that radius.
-The first empty comparison seals the component. We independently enumerate
-shortest paths and first-arrival sides, including equal-length routes.
+The first empty comparison seals that home's journal after it has learned
+its component. We independently compute shortest distances and the available
+first-arrival sides, including ties.
 On the smaller and larger Goldberg duals the journals seal at versions
 {{RECIPROCAL_SMALL_SEAL}} and {{RECIPROCAL_LARGE_SEAL}}. Reversing the dispatch
 order gives the same journals. An isolated home seals with only its own
@@ -62,7 +63,10 @@ reader projects onto the prepared superposition and separates them. Their
 optimal risks are {{RECIPROCAL_LINK_RISK}} and {{RECIPROCAL_PHASE_RISK}},
 respectively. A positive phase reading moves the posterior probability of
 the coherent preparation to {{RECIPROCAL_PHASE_POSTERIOR}}. This finite
-experiment comparison uses the declared detector and prior [@fepformal; @ophrelease].
+experiment comparison has an explicit postprocessor. Discarding the phase
+outcome and tossing a fair coin generates the link table for both
+preparations. Identical link rows cannot yield distinct phase rows under
+any common postprocessor. The result uses the declared detector and prior [@fepformal; @ophrelease].
 [@fig:reciprocal-readers] shows the conditional probabilities and their
 decision consequences.
 
@@ -71,11 +75,16 @@ decision consequences.
 **Which energy is conserved?** On an oriented Goldberg chart let $C$ be the
 seam-by-face incidence, $D$ the vertex-by-seam boundary and $A$ the diagonal
 matrix of face areas in the declared corner units. Then $DC=0$.
-The two shears of the electric step update the seam flux and face field.
+The two shears first update the face field $B'=B-h A^{-1} C^\top E$ and then
+the seam field $E'=E+h C B'$. The declared step is {{RECIPROCAL_FIELD_STEP}}.
+For the unsigned vertex-face incidence $T$, the identity
+$18A-2C^\top C=T^\top T$ bounds the largest area-normalized eigenvalue by nine.
+The modified energy $E^\top E+B^\top A B-h E^\top C B$ is therefore positive
+at the declared step.
 The probe `reciprocal-field-gaussian` checks the trivalent owner-face Gram
 identity, preservation of divergence and of the modified quadratic energy.
 If $H$ is the positive precision of that energy and $S$ the field step,
-$S^\top H S=H$ implies $S H^{-1} S^\top=H^{-1}$. A Gaussian with covariance
+$S^\top H S=H$ implies $S H^{-1} S^\top=H^{-1}$. The centred Gaussian with covariance
 $H^{-1}$ therefore remains invariant. A unit seam displacement gives
 divergence {{RECIPROCAL_DISPLACED_KL}} nats to that invariant Gaussian both
 before and after transport. A separate covariance pushforward checks this
@@ -101,19 +110,8 @@ same unit central load to total mass {{RECIPROCAL_SYMMETRIC_MASS}}. Both
 updates agree on a regular shell with coupling scaled to that graph's seam
 count. Unequal vertex degrees explain the discrepancy [@quadmath].
 
-**What did the later revision add?** The release fixes the journal, the
-area-weighted field and the fresh-pair reader. A subsequent observer study
-asks how the preparation and the receiving seam enter a reported outcome
-[@ophprovenance]. For `bridge-reader-obstruction` we construct two hexagonal
-face loops joined by a bridge and use the later study's unit-face update.
-The bridge has a zero row in $C$. Adding unit flux there changes its local
-reading by {{RECIPROCAL_BRIDGE_LOCAL}}, and leaves every other seam unchanged
-at every step by the field recurrence. Adding the same flux to a seam on the
-receiver's face gives first-step response {{RECIPROCAL_FACE_FIRST}} in the
-chosen orientation. The positive control checks detector coupling. Two
-preparations with indistinguishable distant traces yield unchanged prior
-odds to that reader alone. This calculation uses a synthetic chart and
-establishes a statement about finite inference and propagation.
+The later bridge experiment changes the preparation and the observation site.
+[@sec:post-release] gives the separate source reading and its controls.
 
 ## Native repair is the averaged SWAP comparison {#sec:comparison-kernel}
 
