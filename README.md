@@ -1,17 +1,14 @@
 # OPH-FEP-Synergetics
 
-**Publication:** OPH-FEP-Synergetics — Daniel Ari Friedman. Archived on Zenodo: [10.5281/zenodo.19699233](https://doi.org/10.5281/zenodo.19699233) · [Cite this work](CITATION.cff)
+**Observers, Blankets, and Screens** · Daniel Ari Friedman and Bernhard Mueller · v0.2.0. [Read the paper](output/pdf/OPH-FEP-Synergetics_combined.pdf) · [Zenodo edition](https://doi.org/10.5281/zenodo.25072949) · [Code release](https://github.com/docxology/OPH-FEP-Synergetics/releases/tag/v0.2.0)
 
-This package compares OPH's finite observer, a Gaussian model for variational
-inference, and Fuller's lattice geometry. Its executable registry reports
-which correspondences hold, where a proposed identification fails, and which
-constructions can be used together.
+When can an observer infer what happened from the records it receives? On a Goldberg network, a journal eventually contains every enrolled origin in its connected component. A complete journal can still give identical evidence about different preparations. Switching the measuring apparatus cuts the optimal error from one-half to one-quarter in the fresh-pair experiment. Moving a receiver onto a bridge reveals a flux change that its distant counterpart cannot see. The [candidate-law chapter](docs/manuscript/07_03_candidate_laws.md#reciprocal-seam-journals-fields-and-readers-sec-reciprocal-tests) gives the preparations, controls and replayable comparisons.
 
 - **Observer Patch Holography** (OPH) — an executable model whose carrier is
   fixed: one icosahedral cell has twelve ports, thirty seams and twenty faces,
   and federations join such cells by external seams. The repair law is the
   open question, and candidate laws are tested on the same carrier, with
-  Interval Echo as the main candidate and the contrast-memory law as the
+  Reciprocal Seam as the main candidate and the contrast-memory law as the
   reference for the shared seam dynamics. This package runs the native seam
   event, which the contrast-memory law writes coherently, as a classical
   stochastic repair ([how OPH is read](docs/PROVENANCE.md#how-oph-is-read)).

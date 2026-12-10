@@ -1,5 +1,5 @@
 {
-  "title": "OPH-FEP-Synergetics: executable correspondences, obstructions and complementarities across Observer Patch Holography, the Free Energy Principle, and Fuller's Synergetics",
+  "title": "Observers, Blankets, and Screens: Executable Correspondences, Obstructions, and Complementarities across Observer Patch Holography, the Free Energy Principle, and Fuller's Synergetics",
   "creators": [
     {
       "name": "Friedman, Daniel Ari",
@@ -12,10 +12,10 @@
       "orcid": "0009-0002-5638-6240"
     }
   ],
-  "description": "<p>Executable probes compare finite models from Observer Patch Holography, the Free Energy Principle, and Fuller's Synergetics. They cover OPH's twelve-port cell and native seam event, its candidate repair laws and its federations of cells, cellular sheaves, linear-Gaussian inference, effective resistance and close-packed lattice geometry. The federations are the duals of Fuller's geodesic spheres, and two of OPH's published one-cell values are reproduced exactly. A supplement follows the Jitterbug contraction through conductance changes, the hard Gaussian constraint and the accelerated repair limit. The registry records each result's domain and reports counterexamples alongside the identities.</p>",
+  "description": "<p>An observer can receive every record in its connected component while still being unable to distinguish two preparations. We compare this distinction across Observer Patch Holography's Reciprocal Seam candidate, finite Bayesian decision theory, and Fuller's geometry. On independently generated Goldberg graphs, journal updates agree with shortest-path arrival times. For coherent and dephased preparations, changing the reader reduces the optimal error under equal prior odds from one-half to one-quarter. An area-weighted field step preserves a Gaussian on trivalent charts, while an alternating cuboctahedral mode exhibits a failure of stability transfer. A separate post-release control localizes a bridge flux invisible to a distant receiver. Code, source readings and counterexamples accompany the manuscript.</p>",
   "access_right": "open",
   "license": "mit",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "keywords": [
     "free energy principle",
     "active inference",
@@ -46,5 +46,7 @@
     {
       "identifier": "active-inference"
     }
-  ]
+  ],
+  "upload_type": "publication",
+  "publication_type": "preprint"
 }

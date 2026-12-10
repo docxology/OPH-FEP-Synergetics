@@ -75,20 +75,19 @@ records [@oph]. The contribution here is to bring established methods into one
 executable comparison and report both agreements and obstructions with their
 assumptions visible.
 
-OPH treats the repair law as an open problem and tests candidate laws on the
-same carrier, with Interval Echo as the main candidate and the contrast-memory
-law as the reference for the shared seam dynamics [@oph]. The contrast-memory
-law writes the native seam event coherently into a seam memory. The claims
-here concern native repair, the classical stochastic application of that
-event; the coherent write and the candidate laws are not evaluated
-[@sec:reproducibility].
+The pinned OPH release designates Reciprocal Seam as the main candidate.
+We test journal exchange, components of the field step and specified
+quantum readers [@sec:reciprocal-tests]. Earlier checks of the coherent
+contrast write establish its classical shadow on diagonal loads and the
+survival of selected coherences [@sec:candidate-laws]. These component
+results leave the dynamics of the complete candidate and the empirical
+interpretation of its apparatus open.
 
 ## What is not tested
 
-Several parts of the three programmes lie outside this comparison. Nothing
-here evaluates OPH's quantum event algebra or its continuum limit. OPH scores
-its consensus premise for each candidate law, and this paper tests native
-repair instead [@sec:pr01]. On the FEP side the
+Several parts of the three programmes lie outside this comparison. The finite readers and field charts cover selected components of the event algebra.
+The complete dynamics and continuum limit remain open. Journal consensus and
+native repair are checked under separate update rules [@sec:pr01; @sec:reciprocal-tests]. On the FEP side the
 inference models are linear-Gaussian with quadratic energies, together with
 one non-Gaussian boundary control and the finite Bayesian examples on the
 binary shell. General nonlinear inference, path-integral formulations and

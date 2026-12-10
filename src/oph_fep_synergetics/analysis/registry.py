@@ -37,7 +37,7 @@ from typing import Callable
 import numpy as np
 
 from .. import geometry
-from ..core import candidate_laws
+from ..core import candidate_laws, reciprocal_fields, reciprocal_observers
 from ..core import carrier as carrier_module
 from ..core import centroid_dynamics
 from ..core import federation as federation_module
@@ -3355,6 +3355,64 @@ def _probe_federation_seam_orbits() -> tuple[bool, dict]:
     }, values
 
 
+def _probe_journal_closure():
+    values = reciprocal_observers.journal_census()
+    passed = (
+        values["bfs_defects"] == values["schedule_defects"] == 0
+        and (values["level0_seal"], values["level1_seal"]) == (6, 12)
+        and values["diamond_tie_side"] == 0 and values["isolated_seal"] == 1
+    )
+    return passed, values
+
+
+def _probe_reader_risk():
+    values = reciprocal_observers.reader_census()
+    passed = (
+        values["link_risk"] == values["link_enumerated_risk"] == Fraction(1, 2)
+        and values["phase_risk"] == values["phase_enumerated_risk"] == Fraction(1, 4)
+        and values["phase_posterior_yes"] == Fraction(2, 3)
+    )
+    return passed, values
+
+
+def _probe_field_measure():
+    values = reciprocal_fields.reciprocal_field_census()
+    passed = all(values[key] for key in (
+        "geometry_identity", "divergence_preserved", "precision_preserved",
+        "gaussian_covariance_preserved", "gaussian_kl_preserved",
+    )) and values["displaced_kl"] == Fraction(1, 2)
+    return passed, values
+
+
+def _probe_field_stability():
+    values = reciprocal_fields.cuboctahedral_field_control()
+    passed = (
+        values["alternating_eigenvalue"] == 12 and values["mode_determinant"] == 1
+        and values["mode_trace"] == Fraction(-58, 25) and values["growing_mode"]
+    )
+    return passed, values
+
+
+def _probe_receiver_visibility():
+    values = reciprocal_observers.bridge_census()
+    passed = (
+        values["bridge_remote_change"] == values["recurrence_defect"] == 0
+        and values["bridge_local_change"] == values["bridge_final_local_change"] == 1
+        and values["same_face_first"] == Fraction(-1, 9)
+    )
+    return passed, values
+
+
+def _probe_fcc_heat():
+    values = reciprocal_fields.fcc_heat_census()
+    passed = (
+        values["native_matches_conservative"] and values["regular_control_matches"]
+        and values["uniform_stationary"] and values["native_mass"] == 1
+        and math.isclose(values["symmetric_mass"], 5/6 + 1/math.sqrt(15), abs_tol=1e-12)
+    )
+    return passed, values
+
+
 CORRESPONDENCES: tuple[Correspondence, ...] = (
     Correspondence(
         key="carrier-port-chart",
@@ -4555,6 +4613,66 @@ CORRESPONDENCES: tuple[Correspondence, ...] = (
         status="obstructed",
         source="OPH Lean/ObserverPatchHolography/EqualSeamSelection.lean (selected_thirty_seam_repair, exactCountingRepair_eq_id_sub_graphLaplacian); model/executable_model/carrier.py (federation_checks)",
         probe=_probe_federation_seam_orbits,
+    ),
+    Correspondence(
+        key="journal-distance-closure", kind=ISOMORPHISM, pair=SYNERGETICS_OPH,
+        claim="Journal versions on the enrolled Goldberg graph coincide with distance balls. The first empty update seals the connected component.",
+        oph="Every update reads the preceding version and resolves equal-distance suppliers by side order.",
+        fep="The available evidence is the set of origin records at a home. A record alone does not specify a likelihood.",
+        synergetics="Geodesic dual adjacency gives an independent distance oracle.",
+        status="exact-on-domain",
+        source="OPH Reciprocal Seam engine.py (observer_journal); independent Goldberg constructions",
+        probe=_probe_journal_closure,
+    ),
+    Correspondence(
+        key="fresh-pair-reader-risk", kind=COMPLEMENTARITY, pair=OPH_FEP,
+        claim="With equal prior odds for a coherent pair or its dephased control, switching from the link reader to the phase reader reduces optimal decision error from 1/2 to 1/4.",
+        oph="Two booked readers induce discrete likelihoods for the same pair of preparations.",
+        fep="Minimum classification error is computed by posterior decision and enumeration of all deterministic rules.",
+        synergetics="The prepared two-state code supplies the finite domain. Surrounding lattice geometry does not determine the reader.",
+        status="exact-on-domain",
+        source="OPH StrictBirthReaders.lean (fresh_birth_reads); FEP_Formal finite-map-information/ChannelComparison.lean (IsPostprocessing)",
+        probe=_probe_reader_risk,
+    ),
+    Correspondence(
+        key="reciprocal-field-gaussian", kind=COMPLEMENTARITY, pair=THREE_WAY,
+        claim="On the tested trivalent Goldberg charts the declared electric step preserves divergence and a positive quadratic form. The Gaussian with that precision and the displacement divergence are invariant.",
+        oph="The field evolves by two oriented seam-face shears on area-weighted faces.",
+        fep="The stable quadratic form defines a proper Gaussian. Joint pushforward preserves its covariance and the displaced Gaussian divergence.",
+        synergetics="Oriented face incidence and corner counts determine the field precision.",
+        status="exact-on-domain",
+        source="OPH Reciprocal Seam SPEC.md and AreaWeightedFaceStep.lean (area_weighted_identity); independent Goldberg charts",
+        probe=_probe_field_measure,
+    ),
+    Correspondence(
+        key="cuboctahedral-field-stability", kind=DISAGREEMENT, pair=THREE_WAY,
+        claim="The trivalent field stability bound fails on the cuboctahedron. The alternating face mode grows at step 3/5.",
+        oph="The two field shears still have unit determinant on the mode.",
+        fep="The preserved quadratic form loses the positivity required of a Gaussian precision.",
+        synergetics="Triangle and square faces give an alternating mode of the area-normalized face Laplacian.",
+        status="obstructed",
+        source="OPH AreaWeightedFaceStep.lean; independently constructed cuboctahedral face incidence",
+        probe=_probe_field_stability,
+    ),
+    Correspondence(
+        key="bridge-reader-obstruction", kind=DISAGREEMENT, pair=THREE_WAY,
+        claim="Two bridge-flux preparations have identical off-bridge receiver traces. A local bridge reading and a face-sharing perturbation distinguish the controls.",
+        oph="The frozen post-release experiment compares a prepared seam and a distant reading under a unit-face field step.",
+        fep="Equal deterministic output distributions carry no evidence between the two preparations.",
+        synergetics="A joining bridge outside both oriented face boundaries has zero seam-face incidence.",
+        status="obstructed",
+        source="OPH post-release native_record_provenance/measure.py (response and assay); synthetic joined hexagons",
+        probe=_probe_receiver_visibility,
+    ),
+    Correspondence(
+        key="fcc-heat-mass-obstruction", kind=DISAGREEMENT, pair=THREE_WAY,
+        claim="Uniform seam repair agrees with conservative lattice heat on the first FCC ball. Symmetric normalization changes the total mass of a central impulse.",
+        oph="A single marker is held or exchanged at the selected seam.",
+        fep="Conservation of normalized probabilities and stationarity of the uniform law can be tested directly.",
+        synergetics="The central site and its FCC neighbours have unequal degrees in the truncated ball.",
+        status="obstructed",
+        source="QuadMath ivm_dynamics.py (conservative_heat_step, heat_step); uniform one-marker seam repair",
+        probe=_probe_fcc_heat,
     ),
 )
 

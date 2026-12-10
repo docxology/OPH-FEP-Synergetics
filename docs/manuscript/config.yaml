@@ -8,7 +8,7 @@
 paper:
   title: "Observers, Blankets, and Screens"
   subtitle: "Executable Correspondences, Obstructions, and Complementarities across Observer Patch Holography, the Free Energy Principle, and Fuller's Synergetics"
-  version: "0.1.0"
+  version: "0.2.0"
   date: ""  # left empty: the renderer stamps the build date
   cover:
     # Page 1 reads OPH's one cell three ways, one column per programme, above
@@ -42,8 +42,11 @@ authors:
       - "Active Inference Institute"
 
 publication:
-  release_status: "unreleased"
-  intended_version: "0.1.0"
+  release_status: "published"
+  doi: "10.5281/zenodo.25072948"
+  version_doi: "10.5281/zenodo.25072949"
+  version_record: "25072949"
+  intended_version: "0.2.0"
   github_repository: "docxology/OPH-FEP-Synergetics"
   repository_url: "https://github.com/docxology/OPH-FEP-Synergetics"
   journal: ""
@@ -98,7 +101,7 @@ project_config:
     status_vocabulary: ["exact", "exact-on-domain", "obstructed", "not-reproduced"]
     kinds: ["isomorphism", "disagreement", "complementarity"]
     pairs: ["oph-fep", "fep-synergetics", "synergetics-oph", "three-way"]
-    entry_count: 103
+    entry_count: 109
   sources:
     - "Observer Patch Holography"
     - "FEP_Formal"

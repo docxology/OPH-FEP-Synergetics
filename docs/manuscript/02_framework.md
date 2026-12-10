@@ -74,7 +74,7 @@ are distinct, so its eigenspaces are exactly the four subspaces
 ## OPH: the native seam event
 
 OPH fixes the carrier of its executable model and treats the repair law as
-open: candidate laws run on the same cells, with Interval Echo as the main
+open: candidate laws run on the same cells, with Reciprocal Seam as the main
 candidate and the contrast-memory law as the reference for the shared seam
 dynamics [@oph]. The contrast-memory law writes one classical event coherently
 into a seam memory, the *native seam event*. On a seam joining ports $a$ and

@@ -11,6 +11,7 @@ its probe.
 | OPH's twelve-port carrier | adjacency is derived from OPH's `ORIENTED_FACES`. The 20 graph triangles recover the face vertex sets, and the derived seams equal OPH's `CELL_SEAMS`. |
 | OPH's native seam event | reimplemented on exact Python integers by two routes, the current across the mismatch and OPH's split of the seam total; conservation, the energy identity and the agreement of the routes are checked on every one of the 4680 shell transitions |
 | binary repair as inference | fair repair resamples the uniform binary reference conditioned on the preserved seam record. Uniformly sampled seams give a repair Dirichlet form equal to the mean conditional variance. |
+| Reciprocal Seam and observation | test journal closure, two instruments on coherent and dephased states, conservation of the Gaussian on trivalent charts, a cuboctahedral stability failure, and local versus distant bridge readings |
 | finite pieces of OPH's candidate laws | compare native repair with the averaged SWAP kernel on the binary shell; check free exchange, the Mamenas–Visser sector service and Green function, the bare-hopping first read, and the scalar cage clock on one cell |
 | the classical shadow of the contrast-memory write | reimplement the finite seam channel, check that tracing out its memory recovers native repair on diagonal inputs on the total-two shell, and identify which equal-contrast coherences survive |
 | finite federation graphs and Gaussian blankets | rebuild the 20-, 80- and 320-cell Goldberg duals from the carrier faces; check graph counts, spanning trees and seam orbits, derive cell blankets for specified gateway rules, and compare the resulting Gaussian normalisers |
@@ -39,9 +40,9 @@ its probe.
 
 - **Full OPH candidate-law dynamics and quantum event algebra.** The one-cell
   component calculations and the contrast-write shadow do not reproduce the
-  full laws, on one cell or on a federation. The federation probes test graph
-  structure and specified Gaussian models, not candidate-law evolution on
-  a federation. The finite channel calculation does not test the full
+  full laws, on one cell or on a federation. The federation probes test journal exchange, the declared field step,
+  graph structure and specified Gaussian models. Complete candidate-law evolution
+  on a federation remains open. The finite channel calculation does not test the full
   quantum event algebra.
 - **Continuum OPH and empirical comparisons.** No continuum limit is taken
   and no comparison against empirical observations is performed. Comparing
