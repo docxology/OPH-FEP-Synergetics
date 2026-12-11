@@ -124,6 +124,8 @@ figure registry supplies the embedded alternative descriptions. In the template 
 built. The Python lock covers this project. The rendered PDF also depends on
 the template revision and the external toolchain.
 
+\clearpage
+
 ## Reproducing the reader comparison
 
 After installing the locked environment, run the two probes below from the

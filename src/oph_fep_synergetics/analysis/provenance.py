@@ -23,15 +23,12 @@ from pathlib import Path, PureWindowsPath
 SOURCES_ENV = "OPH_FEP_SYNERGETICS_SOURCES"
 
 
-def _default_sources() -> Path:
+def bundled_sources_path() -> Path:
     """Locate the committed pin file from either a source or an installed layout.
 
     Wheels bundle the repository's ``data/sources.json`` inside the package.
     The ancestor search also supports imports directly from a source checkout.
     """
-    override = os.environ.get(SOURCES_ENV)
-    if override:
-        return Path(override)
     package = Path(__file__).resolve().parents[1]
     packaged = package / "data" / "sources.json"
     if not packaged.is_file() and package.parent.name == "src":
@@ -39,7 +36,12 @@ def _default_sources() -> Path:
     return packaged
 
 
-#: The committed pin file, resolved at import time.
+def _default_sources() -> Path:
+    override = os.environ.get(SOURCES_ENV)
+    return Path(override) if override else bundled_sources_path()
+
+
+#: The selected pin file, resolved at import time.
 DEFAULT_SOURCES = _default_sources()
 
 
