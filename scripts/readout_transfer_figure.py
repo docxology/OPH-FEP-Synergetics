@@ -28,7 +28,7 @@ def _pair_path(axis, row, y):
     for first, second in pairs:
         axis.add_patch(FancyBboxPatch((coordinates[first] - 0.022, y - 0.063), 0.112, 0.126,
                                      boxstyle="round,pad=0,rounding_size=0.022", transform=axis.transAxes,
-                                     facecolor="#E3F0F5", edgecolor="none"))
+                                     facecolor="#EDF4F7", edgecolor=MUTED, linewidth=0.75))
     for first, second in row["edges"]:
         axis.plot((coordinates[first], coordinates[second]), (y, y), transform=axis.transAxes,
                   color=MUTED, linewidth=1.8)
@@ -45,9 +45,9 @@ def draw_readout_transfer():
     ax, bx, cx, dx = panels.flat
     figure.subplots_adjust(left=0.035, right=0.975, top=0.93, bottom=0.035, wspace=0.17, hspace=0.35)
     for axis, title in zip(panels.flat, (
-        "A  A longer lag survives on the weighted square",
+        "A  Endpoint memory on a weighted square",
         "B  Path precision signs and lag defects",
-        "C  Fixed pairs can preserve lags and retain memory",
+        "C  Return probability with fixed pairs",
         "D  Changing pairings on the tetrahedron",
     )):
         axis.set_axis_off()
@@ -67,8 +67,8 @@ def draw_readout_transfer():
         _label(ax, x, 0.44, frame, align="center", size=11)
     for left, right, covariance in zip(xs, xs[1:], motion["adjacent_covariances"]):
         _label(ax, (left + right) / 2, 0.64, str(covariance), color=BLUE, align="center", size=10.5)
-    _label(ax, 0.025, 0.24, "Blue values give adjacent covariances.")
-    _label(ax, 0.025, 0.10, "Both consecutive three-time residuals are zero.", weight="bold")
+    _label(ax, 0.025, 0.24, "Segment labels give adjacent covariances.")
+    _label(ax, 0.025, 0.10, "Both consecutive three-time residuals vanish.", weight="bold")
 
     _label(bx, 0.03, 0.83, "Consecutive pairs", weight="bold", size=10.5)
     _label(bx, 0.50, 0.83, "Endpoint\nprecision", weight="bold", size=10.5)
@@ -83,13 +83,15 @@ def draw_readout_transfer():
     _label(bx, 0.03, 0.09, "The shorter path has ordinary site conductances.", color=MUTED)
 
     labels = ("Unit square", "Complete graph")
-    _label(cx, 0.405, 0.81, "Present alone", weight="bold", size=10.5)
-    _label(cx, 0.72, 0.81, "Past + present", weight="bold", size=10.5)
+    _label(cx, 0.49, 0.81, "Present alone", weight="bold", size=10.5, align="center")
+    _label(cx, 0.82, 0.81, "Past + present", weight="bold", size=10.5, align="center")
     for label, key, y in zip(labels, ("cycle4", "complete4"), (0.57, 0.34)):
         with_past, present_only = graphs[key]["return_probabilities"]
         cx.plot((0.02, 0.97), (y + 0.11, y + 0.11), color=GRID, linewidth=0.8, transform=cx.transAxes)
         _label(cx, 0.03, y, label, size=10.4)
         _label(cx, 0.49, y, str(present_only), color=BLUE, align="center", size=11.5)
+        _label(cx, 0.65, y, "→" if with_past != present_only else "=", color=MUTED,
+               align="center", size=11.5)
         _label(cx, 0.82, y, str(with_past), color=VERMILLION if with_past != present_only else GREEN,
                weight="bold", align="center", size=11.5)
     _label(cx, 0.03, 0.11, "Return probabilities after a split middle count.", color=MUTED)

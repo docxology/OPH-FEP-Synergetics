@@ -119,6 +119,10 @@ def draw_jitterbug_poster(rotation, *, colours: Mapping[str, str], text_colours:
         return figure.text(x, y, content, fontsize=size, color=colour, fontweight=weight,
                            ha=align, va="top", linespacing=1.24, **kwargs)
 
+    def column_rule(top, bottom):
+        figure.add_artist(Line2D([0.512, 0.512], [bottom, top], transform=figure.transFigure,
+                                 color=RULE, linewidth=0.8))
+
     def rule(y):
         figure.add_artist(Line2D([0.049, 0.951], [y, y], transform=figure.transFigure,
                                  color=RULE, linewidth=0.9))
@@ -181,6 +185,9 @@ def draw_jitterbug_poster(rotation, *, colours: Mapping[str, str], text_colours:
         if index < len(landmarks) - 1:
             text(center + 0.115, 0.629, "→", 11, align="center", colour=MUTED)
 
+    column_rule(0.422, 0.323)
+    column_rule(0.274, 0.191)
+    column_rule(0.146, 0.079)
     rule(0.463)
     text(0.050, 0.448, "Past the icosahedron, graph choice and weights matter", 14, weight="bold")
     text(0.050, 0.416, r"Two seam graphs at $t=1/2$", 10.8, weight="bold")
@@ -205,9 +212,9 @@ def draw_jitterbug_poster(rotation, *, colours: Mapping[str, str], text_colours:
     text(0.050, 0.297, "Jitterbug readouts and the paired limit", 12.6, weight="bold")
     text(0.050, 0.270, "Moving coordinates", 10.2, weight="bold", colour=text_colours["FEP"])
     text(0.050, 0.250,
-         r"$3/5 \to 1/2 \to 1/3$ leaves a negative residual." "\n"
-         "A hold gives zero. Reversing gives a positive result.\n"
-         "Six fixed components restore the covariance match.",
+         f"Contraction leaves residual {moving}.\n"
+         f"A hold gives zero, reversal gives {reversing}.\n"
+         "Six fixed components recover the covariance.",
          SMALL, colour=MUTED)
     text(0.540, 0.270, "Pair means and totals", 10.2, weight="bold", colour=text_colours["FEP"])
     text(0.540, 0.250,

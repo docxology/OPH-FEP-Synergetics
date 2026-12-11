@@ -1,4 +1,5 @@
 from fractions import Fraction
+from itertools import product
 
 from oph_fep_synergetics.core.reciprocal_observers import (
     _bridge_trace,
@@ -23,6 +24,7 @@ def test_diamond_preserves_previous_versions_and_native_side_order():
 
 def test_journals_match_graph_metric_and_dispatch_orders():
     values = journal_census()
+    assert values["level0_origin_counts"] == (1, 4, 10, 16, 19, 20, 20)
     assert values["level0_homes"] == 20
     assert values["level1_homes"] == 80
     assert values["level0_min_seal"] == values["level0_seal"] == 6
@@ -45,6 +47,21 @@ def test_detector_probabilities_risks_and_posterior_from_equal_amplitudes():
     assert values["phase_dephased"] == half
     assert values["link_risk"] == values["link_enumerated_risk"] == half
     assert values["phase_risk"] == values["phase_enumerated_risk"] == Fraction(1, 4)
+    assert values["phase_threshold"] == Fraction(1, 3)
+    curve = values["prior_curve"]
+    assert [p for p, _, _ in curve] == [0, Fraction(1, 3), half, 1]
+    # Compare each linear segment to an independent exhaustive decision rule.
+    for left, right in zip(curve, curve[1:]):
+        for weight in (Fraction(0), Fraction(1, 3), Fraction(1)):
+            prior = (1 - weight) * left[0] + weight * right[0]
+            for i, reader in enumerate(("link", "phase"), start=1):
+                risks = []
+                for choose_c_yes, choose_c_no in product((False, True), repeat=2):
+                    c, d = values[f"{reader}_coherent"], values[f"{reader}_dephased"]
+                    missed = (not choose_c_yes) * c + (not choose_c_no) * (1 - c)
+                    false_alarm = choose_c_yes * d + choose_c_no * (1 - d)
+                    risks.append(prior * missed + (1 - prior) * false_alarm)
+                assert min(risks) == (1 - weight) * left[i] + weight * right[i]
     assert values["link_posterior_yes"] == half
     assert values["phase_posterior_yes"] == Fraction(2, 3)
     assert values["postprocessed_coherent"] == values["link_coherent"]

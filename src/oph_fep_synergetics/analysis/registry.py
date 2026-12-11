@@ -3361,6 +3361,7 @@ def _probe_journal_closure():
         values["bfs_defects"] == values["schedule_defects"] == 0
         and (values["level0_seal"], values["level1_seal"]) == (6, 12)
         and values["diamond_tie_side"] == 0 and values["isolated_seal"] == 1
+        and values["level0_origin_counts"] == (1, 4, 10, 16, 19, 20, 20)
     )
     return passed, values
 
@@ -3371,6 +3372,11 @@ def _probe_reader_risk():
         values["link_risk"] == values["link_enumerated_risk"] == Fraction(1, 2)
         and values["phase_risk"] == values["phase_enumerated_risk"] == Fraction(1, 4)
         and values["phase_posterior_yes"] == Fraction(2, 3)
+        and values["phase_threshold"] == Fraction(1, 3)
+        and values["prior_curve"] == (
+            (0, 0, 0), (Fraction(1, 3), Fraction(1, 3), Fraction(1, 3)),
+            (Fraction(1, 2), Fraction(1, 2), Fraction(1, 4)), (1, 0, 0),
+        )
         and values["postprocessed_coherent"] == values["link_coherent"]
         and values["postprocessed_dephased"] == values["link_dephased"]
     )
@@ -4628,7 +4634,7 @@ CORRESPONDENCES: tuple[Correspondence, ...] = (
     ),
     Correspondence(
         key="fresh-pair-reader-risk", kind=COMPLEMENTARITY, pair=OPH_FEP,
-        claim="With equal prior odds for a coherent pair or its dephased control, switching from the link reader to the phase reader reduces optimal decision error from 1/2 to 1/4.",
+        claim="For a coherent pair versus its dephased control, the phase reader improves on the link reader when the coherent prior lies strictly between 1/3 and 1. At equal prior odds the minimum error falls from 1/2 to 1/4.",
         oph="Two booked readers induce discrete likelihoods for the same pair of preparations.",
         fep="Minimum classification error is computed by posterior decision and enumeration of all deterministic rules.",
         synergetics="The prepared two-state code supplies the finite domain. Surrounding lattice geometry does not determine the reader.",

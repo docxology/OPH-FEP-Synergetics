@@ -1,6 +1,8 @@
 # Observers, blankets, and screens — outline
 
-This is the prose skeleton. Every number in it is written as a bound key from
+For the mathematical narrative, use the [reading guide](README.md). For a particular executable claim, start at the [registry index](../CORRESPONDENCES.md) and use the [concordance](../CONCORDANCE.md) to find the section that argues it.
+
+This outline records the evidence expected in each section. Every number in it is written as a bound key from
 `manuscript_variables/values.py`, so the text cannot quote a value the code does
 not produce. When a sentence needs a number, add or reuse a `BoundValue` and
 render [docs/MANUSCRIPT_VALUES.md](../MANUSCRIPT_VALUES.md).

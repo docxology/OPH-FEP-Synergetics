@@ -1,10 +1,13 @@
 # Exact extensions of the finite models {#sec:finite-extensions}
 
-The registry also tests what the basic correspondences imply for first
-passage, coarse-graining, record placement and dual geometry. These
-extensions use the same carrier and FCC shell as the preceding sections.
-[@tbl:ontology-exact-extensions] identifies the objects and assumptions for
-these reductions.
+Observe the first seam that splits a doubled load. Its endpoints reveal
+something about the original port even though the waiting time carries no
+additional information [@sec:repair-stopping-distance]. The next experiments
+change the observation itself: they clamp selected Gaussian coordinates,
+record an edge contrast on a dual graph, or retain only a lowest-mode
+projection. [@fig:extensions] displays the resulting distance law,
+determinants and variances. The assumptions for each reduction appear in
+[@tbl:ontology-exact-extensions].
 
 ## First binary entry and distance reduction {#sec:repair-stopping-distance}
 
@@ -194,7 +197,7 @@ at the same graph distance. The icosahedral carrier of
 [@prop:carrier-spectral-chords] gives one variance per distance class,
 so its distance-only formula needs that graph's structure.
 
-![Exact extensions of the finite models. A follows the distribution of graph
+![A doubled load gives an exact first-entry law, while greedy record selection can miss the best triple. A follows the distribution of graph
 distance from a doubled start through the repair quotient. B compares
 grounded determinants over triple record layouts and highlights the greedy
 and optimal choices. C shows the diagonal of the matched edge covariance

@@ -9,6 +9,14 @@ root shells and periodic square cellulation are mathematical comparison models.
 [@tbl:ontology-transfer-beyond-shells] lists the assumptions under which
 each transfer result holds.
 
+The diagnostic depends on what is observed. For a discrete record, compare
+the outgoing probabilities of fine states with the same record
+[@sec:transfer-distance]. For a projected Gaussian, test covariance closure
+and, when the readout changes, its dependence on earlier observations
+[@sec:lag-closure-transfer; @sec:moving-readout-transfer]. For a proposed
+screen, condition on the stated boundary and inspect the residual
+cross-plane dependence [@sec:sum-constraint-transfer].
+
 ## Distance regularity, resistance and repair {#sec:transfer-distance}
 
 On a finite, connected, simple graph with uniformly sampled seams and
@@ -355,7 +363,7 @@ the second. The exact native enumeration checks both results.
 [@fig:readout-transfer] separates the static sign and balance tests
 from the history test under switching.
 
-![Readout transfer on a weighted square, unit paths, an adjacently paired square and the unit tetrahedral graph. Panel A shows consecutive closure with a surviving endpoint residual. Panel B compares the sign of marginal precision with a two-step covariance defect. Panel C compares a stationary square count failure with a complete-graph control. Panel D shows that alternating between balanced tetrahedral pairings can recover information about the first observation.](../../output/figures/fig_readout_transfer.png){#fig:readout-transfer width=100%}
+![Omitting earlier readouts can hide dependence. The controls use a weighted square, unit paths, an adjacently paired square and the unit tetrahedral graph. Panel A shows consecutive closure with a surviving endpoint residual. Panel B compares the sign of marginal precision with a two-step covariance defect. Panel C compares a stationary square count failure with a complete-graph control. Panel D shows that alternating between balanced tetrahedral pairings can recover information about the first observation.](../../output/figures/fig_readout_transfer.png){#fig:readout-transfer width=100%}
 
 ## Closed surfaces leave harmonic covariance {#sec:surface-harmonic-transfer}
 
@@ -502,7 +510,7 @@ records without a sum constraint leaves their half-fields independent.
 [@fig:geometry-transfer] shows how dependence under a noisy global sum
 and the recorded share of boundary sites vary with plane and frequency.
 
-![Transfer in the Gaussian geometry models. A shows the torus remainder at the
+![Dual weights, lattice symmetry and global constraints each affect a different Gaussian observable. A shows the torus remainder at the
 strengthened edge, {{TRANSFER_TORUS_RECIPROCAL_RESIDUAL}} under reciprocal
 weights and {{TRANSFER_TORUS_COPIED_RESIDUAL}} under copied weights. B compares
 diagonal and mixed trace-free quadratic coefficient variances, which coincide

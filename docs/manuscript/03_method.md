@@ -2,9 +2,11 @@
 
 ## The unit of work
 
-The paper's unit is a **correspondence**: a claim about the same object made in
-two or three vocabularies, together with executable evidence and an explicit
-pairwise scope.
+Each registry entry names a mathematical object and the observation that can
+decide a claim about it. For example, the pair reader returns a detector
+outcome; the decision problem asks which preparation produced it. Reproducing
+the detector probabilities and computing the best decision from them are
+distinct checks [@sec:reciprocal-tests].
 
 ::: {#def:correspondence .definition}
 A **correspondence** is a record $c = (\kappa, \rho, \sigma, \pi)$. The claim
@@ -43,18 +45,81 @@ counterexample to an identification. [@tbl:status] defines the four statuses.
 : The status vocabulary. It is closed: a new status requires a new definition.
 {#tbl:status}
 
-## The registry, grouped by pairwise scope
+## From a verdict to its evidence
 
-[@tbl:registry] is the registry, reproduced from
-`src/oph_fep_synergetics/analysis/registry.py`. The grouping is the paper's
-argument in miniature: {{REGISTRY_ISOMORPHISMS}} claims survive as
-identifications, {{REGISTRY_DISAGREEMENTS}} fail as identifications while
-remaining informative, and {{REGISTRY_COMPLEMENTARITIES}} are complements in
-which one programme supplies what another lacks without either reducing to the
-other. By scope, {{REGISTRY_OPH_FEP}} claims relate OPH to the FEP,
+A pass has a claim-specific meaning. For `journal-distance-closure`, it means
+that the journal's origin set at each tested home and version matched an
+independent shortest-path calculation. For `bridge-reader-obstruction`, the
+predicted observation is a *failure to distinguish*: the two distant traces
+coincide, the local flux changes, and a perturbation on a face incident to the
+receiver produces a response. Those controls identify what the distant trace
+can tell an observer [@sec:reciprocal-tests; @sec:post-release].
+
+The same care applies to fixed points. A calculation can locate an equilibrium
+whose trajectory from a specified initial condition never reaches it
+[@prop:existence]. Consult the named values for the measured trajectory and
+the stated update schedule before using the fixed point as a prediction.
+
+## Reading a source without copying it
+
+The three source programs are read at pinned commits, and the pins are data, not
+prose: `data/sources.json` records the commit, the branch, the licence terms and,
+for each borrowed identifier, the file, the line range and the symbol. The
+command `oph-fep-synergetics sources --vault-root <root>` re-reads the live
+checkouts and reports `match`, `moved`, `absent` or `unavailable` for each pin.
+
+OPH applies different licences to different material. Its software, including
+the Lean development and model code, is Apache-2.0. Its papers, book,
+documentation, figures, data and ledgers are CC BY-NC-SA 4.0 [@oph]. This
+package reimplements the software behaviour with attribution. It derives the
+carrier adjacency from the vertex triples in OPH's software and checks the
+resulting triangles against those triples and the resulting seams against OPH's
+own seam list. The computations use the package's
+own code and inputs.
+
+FEP_Formal is CC BY 4.0 and is cited by DOI and by topic identifier
+[@fepformal]. The catalogue is read through its machine-readable metadata
+(`config/catalogue_metadata.yaml`), which is the schema-2 roster sealed at
+`fep-001` through `fep-{{FEP_FORMAL_TOPICS}}`; the generated projection
+`config/topics.yaml` is never authored or edited, because FEP_Formal declares it
+a projection and regenerates it. A topic is cited by its review record in
+`config/theorem_maturity.yaml`, which names the Lean theorem, its assumptions and
+its disposition. Most cited topics are finite-state or scalar statements, so they
+ground the FEP reading of a Gaussian probe without proving it, and the topics
+recorded as conditional proxies are cited as such.
+
+QuadMath is Apache-2.0 [@quadmath]. The constants this package needs are
+reimplemented and the source is cited by symbol: the neighbour moves, the
+embedding, the shell formula, the cumulative count and the tetravolume
+convention. QuadMath's Lean enumeration checks the shell count on the first
+shells and proves no general count, so the general formula rests on the FCC
+coordination sequence [@conway1997lowdim] and on this package's own
+enumeration. This paper quotes no QuadMath prose.
+
+The provenance record identifies the OPH software containing the oriented face
+list and the QuadMath revision examined for the lattice derivations. The
+recorded revision gives readers the version to consult if a later checkout
+moves. See `docs/PROVENANCE.md`.
+
+## Finding a claim in the register
+
+Use [@fig:scope-matrix] to select a pair of programmes and [@fig:ga-triangle]
+for examples. Each row of the matrix counts the same claims twice, once by
+kind and once by evidence status. The individual keys in [@tbl:registry] follow
+the executable registry's order. Search for a key to find its row, then run
+the same key as shown in [@sec:reproducibility].
+
+By scope, {{REGISTRY_OPH_FEP}} claims relate OPH to the FEP,
 {{REGISTRY_SYNERGETICS_OPH}} relate Synergetics to OPH,
-{{REGISTRY_FEP_SYNERGETICS}} relate the FEP to Synergetics, and
-{{REGISTRY_THREE_WAY}} entries need all three vocabularies at once.
+{{REGISTRY_FEP_SYNERGETICS}} relate the FEP to Synergetics and
+{{REGISTRY_THREE_WAY}} involve all three. The {{JITTERBUG_REGISTRY_ENTRIES}}
+entries with keys beginning `jitterbug-` have their own statements and
+proofs in [@sec:jitterbug].
+
+![Within each scope, the kind counts and the status counts partition the same set of claims. Each row aligns counts by claim kind with
+counts by evidence status and a shared scope total, and a final row gives the
+registry totals. The matrix labels zeros explicitly and reads from the executable
+registry.](../../output/figures/fig_scope_matrix.png){#fig:scope-matrix width=100%}
 
 | Key | Kind | Status | Pair | What it tests |
 |:-----------------------------------|:----------------|:-------------------|:-----------------|:-------------------------------|
@@ -176,67 +241,3 @@ disagreements and {{REGISTRY_COMPLEMENTARITIES}} complementarities, scoped
 {{REGISTRY_FEP_SYNERGETICS}}, `three-way` {{REGISTRY_THREE_WAY}}. Every row is
 executed by `oph-fep-synergetics verify`.
 {#tbl:registry}
-
-The registry is the source of truth for the paper. The prose in
-[@sec:correspondences], [@sec:disagreements] and [@sec:complementarities] says
-what the probes found; it does not add claims the probes do not carry.
-[@fig:scope-matrix] summarises the same {{REGISTRY_ENTRIES}} entries by
-scope, kind and evidence status. [@fig:ga-triangle] locates examples on the
-edges between the programmes. [@tbl:registry] lists individual entries.
-The {{JITTERBUG_REGISTRY_ENTRIES}} entries whose keys begin with
-`jitterbug-` follow Fuller's Jitterbug between the two twelve-vertex shells.
-The supplement in [@sec:jitterbug] states, proves and checks each of them,
-and the main text uses only their conclusions.
-
-![Correspondence counts by scope. Each row aligns counts by claim kind with
-counts by evidence status and a shared scope total, and a final row gives the
-registry totals. The matrix labels zeros explicitly and reads from the executable
-registry.](../../output/figures/fig_scope_matrix.png){#fig:scope-matrix width=100%}
-
-## Reading a source without copying it
-
-The three source programs are read at pinned commits, and the pins are data, not
-prose: `data/sources.json` records the commit, the branch, the licence terms and,
-for each borrowed identifier, the file, the line range and the symbol. The
-command `oph-fep-synergetics sources --vault-root <root>` re-reads the live
-checkouts and reports `match`, `moved`, `absent` or `unavailable` for each pin.
-
-OPH applies different licences to different material. Its software, including
-the Lean development and model code, is Apache-2.0. Its papers, book,
-documentation, figures, data and ledgers are CC BY-NC-SA 4.0 [@oph]. This
-package reimplements the software behaviour with attribution. It derives the
-carrier adjacency from the vertex triples in OPH's software and checks the
-resulting triangles against those triples and the resulting seams against OPH's
-own seam list. The computations use the package's
-own code and inputs.
-
-FEP_Formal is CC BY 4.0 and is cited by DOI and by topic identifier
-[@fepformal]. The catalogue is read through its machine-readable metadata
-(`config/catalogue_metadata.yaml`), which is the schema-2 roster sealed at
-`fep-001` through `fep-{{FEP_FORMAL_TOPICS}}`; the generated projection
-`config/topics.yaml` is never authored or edited, because FEP_Formal declares it
-a projection and regenerates it. A topic is cited by its review record in
-`config/theorem_maturity.yaml`, which names the Lean theorem, its assumptions and
-its disposition. Most cited topics are finite-state or scalar statements, so they
-ground the FEP reading of a Gaussian probe without proving it, and the topics
-recorded as conditional proxies are cited as such.
-
-QuadMath is Apache-2.0 [@quadmath]. The constants this package needs are
-reimplemented and the source is cited by symbol: the neighbour moves, the
-embedding, the shell formula, the cumulative count and the tetravolume
-convention. QuadMath's Lean enumeration checks the shell count on the first
-shells and proves no general count, so the general formula rests on the FCC
-coordination sequence [@conway1997lowdim] and on this package's own
-enumeration. This paper quotes no QuadMath prose.
-
-The provenance record identifies the OPH software containing the oriented face
-list and the QuadMath revision examined for the lattice derivations. The
-recorded revision gives readers the version to consult if a later checkout
-moves. See `docs/PROVENANCE.md`.
-
-## What a matching value establishes
-
-An equilibrium calculation and a trajectory can agree on the location of a
-fixed point while differing on whether the trajectory reaches it
-([@prop:existence]). The registry records the fixed point, the dynamical
-evidence and the scope of the conclusion separately.

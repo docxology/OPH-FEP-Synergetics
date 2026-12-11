@@ -18,22 +18,19 @@ complementarities across `oph-fep` ({{REGISTRY_OPH_FEP}}),
 `synergetics-oph` ({{REGISTRY_SYNERGETICS_OPH}}), `fep-synergetics`
 ({{REGISTRY_FEP_SYNERGETICS}}) and `three-way` ({{REGISTRY_THREE_WAY}}).
 
-Reciprocal Seam supplies the journal and field updates in the new comparisons.
-Graph distance determines which origins each journal can contain. The chosen
-reader then determines which preparations the records distinguish.
-[@sec:reciprocal-tests] tests both statements on specified geometries.
-The panels use vermillion diamonds for OPH, blue circles for FEP and green
-triangles for Synergetics.
+A journal can reach every origin in its connected component. Can its reader
+identify the preparation that produced a record? The journal and detector tests
+in [@sec:reciprocal-tests] give each question its own observable. In the panels,
+vermillion diamonds denote OPH, blue circles denote FEP and green triangles
+denote Synergetics.
 
 ## Panel 1 — scope of the executable claims {#sec:ga-triangle}
 
-Each edge of the triangle carries the number of claims for one pair of
-programmes, and the centre counts the claims that use all three. For each
-claim, specify the finite model, derive a comparison and check it with the
-executable probe. Run `oph-fep-synergetics verify --pair` with the scope name
-to check its entries.
+Read an edge for a comparison between two programmes and the centre for one
+using all three. Each example names its registry key. For the carrier and
+Gaussian comparisons, run `oph-fep-synergetics verify --pair oph-fep`.
 
-![Pairwise claim totals and one representative probe on each edge. Each edge is drawn half in the colour of each programme it joins. The ledger shades the kinds of claim, dark for isomorphisms, grey for disagreements and open for complementarities, and names one probe with its kind and status.](../../output/figures/fig_ga_triangle.png){#fig:ga-triangle width=100%}
+![Each edge counts claims for one pair of programmes and gives a probe that can be rerun. Each edge is drawn half in the colour of each programme it joins. The ledger shades the kinds of claim, dark for isomorphisms, grey for disagreements and open for complementarities, and names one probe with its kind and status.](../../output/figures/fig_ga_triangle.png){#fig:ga-triangle width=100%}
 
 - `comparison-native-kernel` identifies native repair with the averaged SWAP
   comparison on the binary shell.
@@ -61,7 +58,7 @@ load and fixes the mean native repair update $I-L/60$, so the three operators
 share one eigenbasis, with multiplicities {{CANDIDATE_ONE_LOAD_MULTIPLICITIES}}
 ([@prop:free-exchange]; [@prop:comparison-kernel]).
 
-![The carrier, one Markov blanket and one Laplacian in three roles. The target port is a vermillion diamond, and its seam neighbours, blue circles, form its blanket in the proper Gaussian. Solid and dashed seams are front and rear. The table lists the eigenvalues of $L$, $L/2$ and $I-L/60$ on the shared eigenspaces, and below it two of OPH's printed numbers are recomputed. The ledger gives graph, sheaf, symmetry and Gaussian quantities.](../../output/figures/fig_ga_carrier.png){#fig:ga-carrier width=100%}
+![One carrier Laplacian supplies the shared eigenvectors for exchange, mean repair and Gaussian precision. The target port is a vermillion diamond, and its seam neighbours, blue circles, form its blanket in the proper Gaussian. Solid and dashed seams are front and rear. The table lists the eigenvalues of $L$, $L/2$ and $I-L/60$ on the shared eigenspaces, and below it two of OPH's printed numbers are recomputed. The ledger gives graph, sheaf, symmetry and Gaussian quantities.](../../output/figures/fig_ga_carrier.png){#fig:ga-carrier width=100%}
 
 Two of OPH's printed example numbers follow from the same generators. The
 bare-hopping first read is {{CANDIDATE_BARE_HOPPING_READ}}, which OPH prints
@@ -100,7 +97,7 @@ agree. An adjacent pair stays with probability {{CANDIDATE_STAY_ADJACENT}}, a
 separated pair with probability {{CANDIDATE_STAY_SEPARATED}}, and each
 reachable move has probability {{CANDIDATE_MOVE_PROBABILITY}}.
 
-![Native repair as the averaged SWAP comparison, the outcomes of its attempts, and Gaussian costs on coordination shells. On a seam with one occupied end the fair coin keeps or exchanges the unit. Open circles and dotted guides mark costs that several shells share, and the dashed green curve joins the shell maxima.](../../output/figures/fig_ga_descent.png){#fig:ga-descent width=100%}
+![Native repair gives an averaged swap on binary loads. Lattice shells group Gaussian displacements with a range of costs. On a seam with one occupied end the fair coin keeps or exchanges the unit. Open circles and dotted guides mark costs that several shells share, and the dashed green curve joins the shell maxima.](../../output/figures/fig_ga_descent.png){#fig:ga-descent width=100%}
 
 The total-two census holds {{SHELL_TOTAL_TWO}} states. Over
 {{SHELL_TRANSITIONS}} attempts, {{SHELL_STRICT_DESCENT}} lower the load
@@ -128,7 +125,7 @@ nearest-neighbour distance. Its selected solids have integer tetravolumes
 tetrahedra of its own edge length, has tetravolume
 $(5/2)(3\sqrt{2} + \sqrt{10}) \approx {{ICOSAHEDRON_TETRAVOLUME}}$.
 
-![Exact IVM tetravolumes and the carrier icosahedron's tetravolume on a logarithmic axis; the IVM Voronoi cell, where a face triangle joined to the cell centre shows one tetrahedron in the volume calculation; and the first two federations drawn as Goldberg polyhedra. One cell is a vermillion diamond and its Goldberg neighbours, which hold its Markov blanket, are blue circles. The table compares the Goldberg face counts with the IVM shell counts.](../../output/figures/fig_ga_synergetics.png){#fig:ga-synergetics width=100%}
+![The logarithmic scale compares solids measured in tetrahedral units. Joining a Voronoi face triangle to the cell centre gives one tetrahedron in its volume calculation. The two Goldberg polyhedra show the geodesic federations. One cell is a vermillion diamond and its Goldberg neighbours, which hold its Markov blanket, are blue circles. The table compares the Goldberg face counts with the IVM shell counts.](../../output/figures/fig_ga_synergetics.png){#fig:ga-synergetics width=100%}
 
 The IVM Voronoi cell is a rhombic dodecahedron with {{VORONOI_VERTICES}}
 vertices, {{VORONOI_FACES}} faces and {{VORONOI_EDGES}} edges. Triangulating

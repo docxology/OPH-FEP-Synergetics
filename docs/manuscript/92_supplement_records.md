@@ -1,5 +1,7 @@
 # Supplement: Changes after the OPH paper release {#sec:post-release}
 
+## From the paper release to the receiver experiment
+
 The paper release and the subsequent development snapshot have separate source-register entries. [@tbl:release-delta] lists the intervening commits in order. The selected reproduction concerns the receiving instrument in the final change. The remaining entries identify the scope of the upstream work.
 
 | Upstream change | Coverage in this edition |
@@ -17,16 +19,27 @@ The paper release and the subsequent development snapshot have separate source-r
 
 : Changes from the tagged paper release to the frozen development reading. {#tbl:release-delta}
 
-The release fixes the journal, the
-area-weighted field and the fresh-pair reader. A subsequent observer study
-asks how the preparation and the receiving seam enter a reported outcome
-[@ophprovenance]. For `bridge-reader-obstruction` we construct two hexagonal
-face loops joined by a bridge and use the later study's unit-face update.
-The bridge has a zero row in $C$. Adding unit flux there changes its local
-reading by {{RECIPROCAL_BRIDGE_LOCAL}}, and leaves every other seam unchanged
-at every step by the field recurrence. Adding the same flux to a seam on the
-receiver's face gives first-step response {{RECIPROCAL_FACE_FIRST}} in the
-chosen orientation. The positive control checks detector coupling. Two
-preparations with indistinguishable distant traces yield unchanged prior
-odds to that reader alone. This calculation uses a synthetic chart and
-establishes a statement about finite inference and propagation.
+## Which detector sees the added flux?
+
+The release fixes the journal, the area-weighted field and the fresh-pair
+reader [@sec:reciprocal-tests]. A subsequent observer study tracks the
+preparation and receiving seam of a reported outcome [@ophprovenance].
+The probe `bridge-reader-obstruction` implements its unit-face update on
+a synthetic chart of two hexagonal face loops connected by a bridge.
+
+**Bridge preparation.** Add unit flux to the bridge. Its row of the
+seam-by-face incidence $C$ vanishes, so the face update never receives this
+increment. The local bridge reading changes by {{RECIPROCAL_BRIDGE_LOCAL}}.
+The recurrence leaves the perturbation on the bridge at every step, hence a
+receiver on either loop sees exactly the unperturbed trace.
+
+**Face control.** Add the same flux on a seam of the receiver's face. The
+first-step response is {{RECIPROCAL_FACE_FIRST}} in the chosen orientation.
+This checks that the receiver responds to a perturbation along a face to
+which it is coupled.
+
+With only the distant trace as evidence, the unperturbed and bridge
+preparations have equal likelihood on their common observation. Their
+posterior odds equal their prior odds. The local bridge measurement
+distinguishes them. This conclusion depends on the chart's incidences and
+the specified readout.

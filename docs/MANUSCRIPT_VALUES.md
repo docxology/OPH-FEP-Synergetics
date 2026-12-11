@@ -401,6 +401,7 @@ gives one; `Note` records what is measured rather than quoted.
 | `reciprocal.link_risk` | 1/2 |  | probe:fresh-pair-reader-risk:link_risk |  |
 | `reciprocal.phase_risk` | 1/4 |  | probe:fresh-pair-reader-risk:phase_risk |  |
 | `reciprocal.phase_posterior` | 2/3 |  | probe:fresh-pair-reader-risk:phase_posterior_yes |  |
+| `reciprocal.phase_threshold` | 1/3 |  | probe:fresh-pair-reader-risk:phase_threshold |  |
 | `reciprocal.displaced_kl` | 1/2 |  | probe:reciprocal-field-gaussian:displaced_kl |  |
 | `reciprocal.field_step` | 1/3 |  | probe:reciprocal-field-gaussian:step |  |
 | `reciprocal.face_eigenvalue` | 12 |  | probe:cuboctahedral-field-stability:alternating_eigenvalue |  |

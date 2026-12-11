@@ -1,88 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" width="960" height="470"
-     role="img" aria-labelledby="overview-title overview-description">
-  <title id="overview-title">Three pairwise comparisons and two results on current OPH</title>
-  <desc id="overview-description">Three cards give one example per programme pair, each with its claim kind. OPH and FEP, an isomorphism: on the OPH carrier, harmonic extension and variational inference in the linear-Gaussian model give the same posterior mean. Synergetics and OPH, a complementarity: the icosahedral and cuboctahedral arrangements each have twelve contacts with the central sphere, with contacts between outer spheres in the cuboctahedral arrangement alone. FEP and Synergetics, a disagreement: one Synergetics coordination shell contains several Gaussian displacement divergences at unit covariance. A lower band covers current OPH, one fixed twelve-port cell with 12 ports, 30 seams and 20 faces. Its federations of 20, 80 and 320 cells are the Goldberg duals of geodesic spheres, an isomorphism between Synergetics and OPH. The kernel of native repair equals the averaged SWAP comparison on the binary two-load shell, an isomorphism between OPH and FEP on that domain.</desc>
-
-  <rect x="0.5" y="0.5" width="959" height="469" rx="16" fill="#ffffff" stroke="#cbd5e1"/>
-  <g font-family="DejaVu Sans, Verdana, system-ui, sans-serif" fill="#1b2a3a">
-    <text x="28" y="46" font-size="26" font-weight="700">Three finite-model comparisons</text>
-    <text x="29" y="72" fill="#526371" font-size="15">One example per programme pair from the executable registry, then current OPH</text>
-    <path d="M24 90h912" stroke="#d7e2e9"/>
-
-    <!-- the three pair cards, each topped by the colour of its claim kind -->
-    <rect x="24" y="106" width="296" height="194" rx="10" fill="#f5f8fb" stroke="#d7e2e9"/>
-    <rect x="332" y="106" width="296" height="194" rx="10" fill="#f5f8fb" stroke="#d7e2e9"/>
-    <rect x="640" y="106" width="296" height="194" rx="10" fill="#f5f8fb" stroke="#d7e2e9"/>
-    <rect x="34" y="106" width="276" height="4" fill="#0072b2"/>
-    <rect x="342" y="106" width="276" height="4" fill="#009e73"/>
-    <rect x="650" y="106" width="276" height="4" fill="#d55e00"/>
-
-    <g font-size="12.5" font-weight="700">
-      <text x="42" y="134" fill="#526371">OPH × FEP</text>
-      <text x="302" y="134" fill="#0072b2" text-anchor="end">isomorphism</text>
-      <text x="350" y="134" fill="#526371">Synergetics × OPH</text>
-      <text x="610" y="134" fill="#00775a" text-anchor="end">complementarity</text>
-      <text x="658" y="134" fill="#526371">FEP × Synergetics</text>
-      <text x="918" y="134" fill="#b34e00" text-anchor="end">disagreement</text>
-    </g>
-    <g font-size="19" font-weight="700">
-      <text x="42" y="164">Two inference routes</text>
-      <text x="350" y="164">Two kissing packings</text>
-      <text x="658" y="164">One shell, several costs</text>
-    </g>
-
-    <g font-size="14">
-      <text x="56" y="196">Harmonic extension</text>
-      <text x="56" y="218">Variational inference</text>
-      <text x="56" y="248" fill="#0072b2" font-weight="700">Same posterior mean</text>
-    </g>
-    <path d="M44 191v52h8m-4-4 4 4-4 4" fill="none" stroke="#0072b2" stroke-width="1.7"/>
-
-    <g font-size="14">
-      <text x="350" y="196">12 spheres touch the central one</text>
-      <text x="372" y="224">Icosahedral</text>
-      <text x="610" y="224" text-anchor="end" fill="#526371">outer gaps</text>
-      <text x="372" y="250">Cuboctahedral</text>
-      <text x="610" y="250" text-anchor="end" fill="#00775a" font-weight="700">outer contacts</text>
-    </g>
-    <path d="M350 219h14" stroke="#009e73" stroke-width="2.2" stroke-dasharray="3 3"/>
-    <path d="M350 245h14" stroke="#009e73" stroke-width="2.2"/>
-
-    <g font-size="14">
-      <text x="658" y="196">One lattice coordination shell</text>
-      <text x="658" y="250" fill="#b34e00" font-weight="700">KL tracks squared displacement</text>
-    </g>
-    <path d="M660 216h253m-5-4 5 4-5 4" fill="none" stroke="#d55e00" stroke-width="1.5" opacity=".75"/>
-    <path d="M669 216v13m105-13v13m113-13v13" stroke="#d55e00" stroke-width="1.6"/>
-    <g fill="#d55e00">
-      <circle cx="669" cy="230" r="3.5"/>
-      <circle cx="774" cy="230" r="3.5"/>
-      <circle cx="887" cy="230" r="3.5"/>
-    </g>
-
-    <g font-size="13" fill="#526371">
-      <path d="M42 266h260M350 266h260M658 266h260" stroke="#d7e2e9"/>
-      <text x="42" y="287">Linear-Gaussian model</text>
-      <text x="350" y="287">Equal-sized spheres</text>
-      <text x="658" y="287">Gaussian model with unit covariance</text>
-    </g>
-
-    <!-- current OPH: the fixed cell, its federations and native repair -->
-    <rect x="24" y="316" width="912" height="134" rx="10" fill="#f5f8fb" stroke="#d7e2e9"/>
-    <text x="42" y="345" font-size="16" font-weight="700">Current OPH: one fixed twelve-port cell, with 12 ports, 30 seams and 20 faces</text>
-    <rect x="42" y="364" width="4" height="68" rx="2" fill="#0072b2"/>
-    <rect x="490" y="364" width="4" height="68" rx="2" fill="#0072b2"/>
-    <g font-size="15" font-weight="700">
-      <text x="58" y="380">Federations of 20, 80 and 320 cells</text>
-      <text x="506" y="380">Native repair = averaged SWAP comparison</text>
-    </g>
-    <g font-size="14">
-      <text x="58" y="403">are the Goldberg duals of geodesic spheres</text>
-      <text x="506" y="403">one kernel on the binary two-load shell</text>
-    </g>
-    <g font-size="12.5" font-weight="700">
-      <text x="58" y="427" fill="#526371">Synergetics × OPH · <tspan fill="#0072b2">isomorphism</tspan></text>
-      <text x="506" y="427" fill="#526371">OPH × FEP · <tspan fill="#0072b2">isomorphism on that domain</tspan></text>
-    </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 504" role="img" aria-labelledby="title desc">
+  <title id="title">What reaches an observer, and what can it infer?</title>
+  <desc id="desc">At successive versions, home zero records 1, 4, 10, 16, 19, 20, 20 distinct origins. Its journal seals at version 6. With equal preparation priors, minimum classification error is 1/2 for the link reader and 1/4 for the phase reader.</desc>
+  <style>
+    text { font-family: "DejaVu Sans", Arial, sans-serif; fill: #1b2936; }
+    .heading { font-size: 24px; font-weight: 700; }
+    .axis { font-size: 19px; }
+    .value { font-size: 18px; font-weight: 700; }
+    .tick { font-size: 16px; fill: #435366; }
+  </style>
+  <rect x="1" y="1" width="778" height="502" rx="12" fill="#fff" stroke="#c3cdd3"/>
+  <text x="38" y="45" class="heading">How far do records travel?</text>
+  <text x="38" y="76" class="axis">Distinct origins known to one home on the 20-home Goldberg graph</text>
+  <path d="M68 224H708" fill="none" stroke="#9caab3"/>
+  <path d="M68.0,218.9 H174.7V203.6 H281.3V173.0 H388.0V142.4 H494.7V127.1 H601.3V122.0 H708.0V122.0" fill="none" stroke="#096b72" stroke-width="3"/>
+  <circle cx="68.0" cy="218.9" r="4.5" fill="#096b72"/> <text x="68.0" y="206.9" class="value" text-anchor="middle">1</text> <text x="68.0" y="247" class="tick" text-anchor="middle">0</text> <circle cx="174.7" cy="203.6" r="4.5" fill="#096b72"/> <text x="174.7" y="191.6" class="value" text-anchor="middle">4</text> <text x="174.7" y="247" class="tick" text-anchor="middle">1</text> <circle cx="281.3" cy="173.0" r="4.5" fill="#096b72"/> <text x="281.3" y="161.0" class="value" text-anchor="middle">10</text> <text x="281.3" y="247" class="tick" text-anchor="middle">2</text> <circle cx="388.0" cy="142.4" r="4.5" fill="#096b72"/> <text x="388.0" y="130.4" class="value" text-anchor="middle">16</text> <text x="388.0" y="247" class="tick" text-anchor="middle">3</text> <circle cx="494.7" cy="127.1" r="4.5" fill="#096b72"/> <text x="494.7" y="115.1" class="value" text-anchor="middle">19</text> <text x="494.7" y="247" class="tick" text-anchor="middle">4</text> <circle cx="601.3" cy="122.0" r="4.5" fill="#096b72"/> <text x="601.3" y="110.0" class="value" text-anchor="middle">20</text> <text x="601.3" y="247" class="tick" text-anchor="middle">5</text> <circle cx="708.0" cy="122.0" r="4.5" fill="#096b72"/> <text x="708.0" y="110.0" class="value" text-anchor="middle">20</text> <text x="708.0" y="247" class="tick" text-anchor="middle">6</text>
+  <text x="388" y="277" class="tick" text-anchor="middle">Local journal version</text>
+  <path d="M38 293H742" stroke="#c3cdd3"/>
+  <text x="38" y="330" class="heading">How well can a reader distinguish the preparations?</text>
+  <text x="38" y="358" class="axis">Minimum error for a coherent or dephased pair at equal prior odds</text>
+  <text x="50" y="390" class="axis">Link reader</text> <rect x="242" y="374" width="198.0" height="17" fill="#576374"/> <text x="452.0" y="390" class="value">1/2</text> <text x="50" y="432" class="axis">Phase reader</text> <rect x="242" y="416" width="99.0" height="17" fill="#93530e"/> <text x="353.0" y="432" class="value">1/4</text>
+  <path d="M242 449h396m-396 -81v81" fill="none" stroke="#9caab3"/>
+  <g class="tick" text-anchor="middle">
+    <text x="242" y="473">0</text><text x="440.0" y="473">½</text>
+    <text x="638" y="473">1</text>
   </g>
 </svg>

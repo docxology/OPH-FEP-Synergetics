@@ -484,6 +484,7 @@ def _reciprocal_values() -> tuple[BoundValue, ...]:
             ("link_risk", "link_risk"),
             ("phase_risk", "phase_risk"),
             ("phase_posterior", "phase_posterior_yes"),
+            ("phase_threshold", "phase_threshold"),
         )),
         ("reciprocal-field-gaussian", (
             ("displaced_kl", "displaced_kl"),

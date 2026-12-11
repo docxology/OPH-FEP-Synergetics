@@ -4,6 +4,17 @@ The registry tests finite correspondences among OPH, FEP, and Synergetics.
 Each verdict is specific to the model, parameters, and inputs described by
 its probe.
 
+## Read a claim in its domain
+
+| Hold fixed | Example | What to check before transferring the result |
+| --- | --- | --- |
+| Preparation and reader | [Fresh-pair risk](CORRESPONDENCES.md#fresh-pair-reader-risk) | Which two states are compared, with which prior odds and which outcome law? |
+| Observable and location | [Bridge receiver](CORRESPONDENCES.md#bridge-reader-obstruction) | Does the instrument read the perturbed seam, a face sharing that seam, or a distant trace? |
+| Geometry and step size | [Reciprocal field](CORRESPONDENCES.md#reciprocal-field-gaussian) · [Cuboctahedral instability](CORRESPONDENCES.md#cuboctahedral-field-stability) | Which incidence matrices enter the update, and is the conserved quadratic form positive? |
+| Boundary and normalization | [FCC heat comparison](CORRESPONDENCES.md#fcc-heat-mass-obstruction) | Which matrix advances mass? Are vertex degrees equal throughout the graph? |
+
+A registry entry names both a **kind** and a **status**. An isomorphism tests an identification, a disagreement tests where one breaks down, and a complementarity pairs readings that supply different information. Status states how far the conclusion reaches. The probe's pass/fail flag records the outcome of this implementation. An obstruction passes when its reported witness meets the criterion. [Executable registry](CORRESPONDENCES.md)
+
 ## Tested here
 
 | subject | how |

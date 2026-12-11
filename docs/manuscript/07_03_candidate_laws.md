@@ -50,27 +50,37 @@ order gives the same journals. An isolated home seals with only its own
 reading. These statements concern the exchange of existing records; the
 material-repair confluence questions in [@sec:pr01] concern a different update.
 
-**What can be inferred?** In `fresh-pair-reader-risk`, the preparation is
-either a pure equal superposition or the mixture obtained by discarding its
-off-diagonal entries. Give the two labels equal prior probabilities and charge
-one unit of loss for a wrong label. For each reader we compute the conditional
-outcome laws by taking the trace of the state against its event projector.
-For outcome $y$, guessing the more likely label gives error
-$\sum_y \min\{p(\mathrm{coherent},y),p(\mathrm{mixture},y)\}$. Enumerating
-the deterministic decision rules gives the same answer. The link reader
-assigns identical outcome probabilities to both preparations. The phase
-reader projects onto the prepared superposition and separates them. Their
-optimal risks are {{RECIPROCAL_LINK_RISK}} and {{RECIPROCAL_PHASE_RISK}},
-respectively. A positive phase reading moves the posterior probability of
-the coherent preparation to {{RECIPROCAL_PHASE_POSTERIOR}}. This finite
-experiment comparison has an explicit postprocessor. Discarding the phase
-outcome and tossing a fair coin generates the link table for both
-preparations. Identical link rows cannot yield distinct phase rows under
-any common postprocessor. The result uses the declared detector and prior [@fepformal; @ophrelease].
-[@fig:reciprocal-readers] shows the conditional probabilities and their
-decision consequences.
+**Which reader identifies the preparation?** In `fresh-pair-reader-risk`,
+the source prepares either a pure equal superposition or the mixture obtained
+by discarding its off-diagonal entries. The link reader measures in the link
+basis. Both preparations give it the same distribution. The phase reader
+projects onto the prepared superposition: its positive outcome is certain
+for the coherent pair and occurs half the time for the mixture.
 
-![Readout probabilities and minimum classification error for the coherent pair and its dephased control. Both panels use equal prior odds.](../../output/figures/fig_reciprocal_readers.png){#fig:reciprocal-readers width=95%}
+Let $p$ be the prior probability of the coherent preparation and assign unit
+loss to a wrong label. For each outcome $y$, choosing the label with larger
+joint probability incurs the smaller of the two joint masses. Summing those
+minima gives $R_{\rm link}(p)=\min\{p,1-p\}$ and
+$R_{\rm phase}(p)=\min\{p,(1-p)/2\}$. The link reader always guesses the more probable
+preparation and switches its guess at equal odds. The preferred guess after
+a positive phase reading changes at
+$p={{RECIPROCAL_PHASE_THRESHOLD}}$. At or below that prior the mixture is
+a minimum-error guess on both phase outcomes. Above the threshold, a
+positive phase reading favours the coherent preparation and a negative
+reading selects the mixture. The phase reader has strictly lower risk when
+$p>{{RECIPROCAL_PHASE_THRESHOLD}}$ and $p<1$. At certainty both readers
+have zero error [@fig:reciprocal-readers].
+
+At equal prior odds, the link and phase risks are {{RECIPROCAL_LINK_RISK}}
+and {{RECIPROCAL_PHASE_RISK}}. A positive phase reading gives posterior
+probability {{RECIPROCAL_PHASE_POSTERIOR}} for the coherent preparation.
+The probe checks the decision by enumerating deterministic rules. It also
+constructs a common way to obtain the link outcomes from the phase outcomes:
+discard the observation and toss a fair coin. Reversing that construction
+would require one postprocessor to turn identical link distributions into
+distinct phase distributions [@fepformal; @ophrelease].
+
+![The link and phase readers see the same pair through different measurements. A gives the positive-outcome probability conditional on each preparation. B gives minimum classification error as the coherent prior varies. The phase decision changes at {{RECIPROCAL_PHASE_THRESHOLD}}. The marked equal-prior errors are {{RECIPROCAL_LINK_RISK}} for link and {{RECIPROCAL_PHASE_RISK}} for phase.](../../output/figures/fig_reciprocal_readers.png){#fig:reciprocal-readers width=95%}
 
 **Which energy is conserved?** On an oriented Goldberg chart let $C$ be the
 seam-by-face incidence, $D$ the vertex-by-seam boundary and $A$ the diagonal
@@ -333,7 +343,7 @@ $QQ^{\top}=5I+A=10I-L$ on the five-regular cell, the seam levels off the
 band repeat the eigenvalues and multiplicities of $L$, so the cage law reads
 the same Laplacian as the other candidates.
 
-![One carrier Laplacian in several roles. A: on one load, the free-exchange Hamiltonian $L/2$, the mean native repair update $I-L/60$, which is also the averaged SWAP comparison, and the interface precision $L$ of the proper Gaussian share one eigenbasis. Stem heights give the multiplicities, {{CANDIDATE_HAMILTONIAN_MULTIPLICITIES}} for the Hamiltonian and {{CANDIDATE_ONE_LOAD_MULTIPLICITIES}} for the repair update. B: the bare-hopping first read, the probability that no seam reads both its ends occupied, against exchange time from one unit at each end of the emitter seam, at zero agreement energy (solid) and at the reference law's agreement energy (dashed). At unit time the rounded values {{CANDIDATE_BARE_HOPPING_READ}} and {{CANDIDATE_REFERENCE_READ}} (dots) meet OPH's printed {{CANDIDATE_BARE_HOPPING_PUBLISHED}} and {{CANDIDATE_REFERENCE_PUBLISHED}} (squares). C: the scalar law's squared seam levels $m^2+c^2\mu$, with the seam Gram eigenvalue $\mu$ on the top axis. The {{CANDIDATE_CAGE_FLAT_DIMENSION}}-dimensional cage band sits at {{CANDIDATE_CAGE_FLAT_LEVEL}}, so the cage clock is {{CANDIDATE_CAGE_CLOCK}} against the register's {{CANDIDATE_CAGE_PUBLISHED}}. Generated by `scripts/make_figures.py` from `core/candidate_laws.py`.](../../output/figures/fig_laplacian_roles.png){#fig:laplacian-roles width=100%}
+![Shared eigenvectors connect the exchange, repair and inference operators on one cell. A: on one load, the free-exchange Hamiltonian $L/2$, the mean native repair update $I-L/60$, which is also the averaged SWAP comparison, and the interface precision $L$ of the proper Gaussian share one eigenbasis. Stem heights give the multiplicities, {{CANDIDATE_HAMILTONIAN_MULTIPLICITIES}} for the Hamiltonian and {{CANDIDATE_ONE_LOAD_MULTIPLICITIES}} for the repair update. B: the bare-hopping first read, the probability that no seam reads both its ends occupied, against exchange time from one unit at each end of the emitter seam, at zero agreement energy (solid) and at the reference law's agreement energy (dashed). At unit time the rounded values {{CANDIDATE_BARE_HOPPING_READ}} and {{CANDIDATE_REFERENCE_READ}} (dots) meet OPH's printed {{CANDIDATE_BARE_HOPPING_PUBLISHED}} and {{CANDIDATE_REFERENCE_PUBLISHED}} (squares). C: the scalar law's squared seam levels $m^2+c^2\mu$, with the seam Gram eigenvalue $\mu$ on the top axis. The {{CANDIDATE_CAGE_FLAT_DIMENSION}}-dimensional cage band sits at {{CANDIDATE_CAGE_FLAT_LEVEL}}, so the cage clock is {{CANDIDATE_CAGE_CLOCK}} against the register's {{CANDIDATE_CAGE_PUBLISHED}}. Generated by `scripts/make_figures.py` from `core/candidate_laws.py`.](../../output/figures/fig_laplacian_roles.png){#fig:laplacian-roles width=100%}
 
 The other example numbers are not attempted. Interval Echo's reunion ratio,
 the Mamenas–Visser click fraction and the published-records ratio are
@@ -371,7 +381,7 @@ automorphisms by search and compares with the closed forms.
 [@fig:federations] draws the first two cell graphs and tabulates their
 counts.
 
-![Federations as Goldberg duals of geodesic spheres. A and B draw the front halves of the cell graphs at refinement levels zero and one. The three federations have {{FEDERATION_CELLS}} cells and {{FEDERATION_LINKS}} links. Every cell graph has {{FEDERATION_PENTAGONS}} pentagonal faces, orange with pentagon marks, and its hexagonal faces, in blue, number {{FEDERATION_HEXAGONS}}. A chosen cell (vermillion) and its three Goldberg neighbours (green diamonds) are marked; at level one the chosen cell is the central triangle of the level-zero cell. C opens the level-zero cell under the gateway rule with three ports at mutual distance two. In the proper Gaussian with precision $L_F+I/n$ its gateways (squares) screen its interior ports, and its Markov blanket consists of the {{FEDERATION_BLANKET_SIZE}} partner ports (diamonds) across the external seams, one in each neighbour. D lists the exact counts. Each cell graph and its geodesic triangulation share the spanning-tree numbers {{FEDERATION_TREE_NUMBERS}} at the first two levels. Generated by `scripts/make_figures.py` from `core/federation.py`.](../../output/figures/fig_federations.png){#fig:federations width=100%}
+![Federation cell adjacency is a geodesic dual. The Gaussian blanket of a cell consists of the partner ports across its external seams. A and B draw the front halves of the cell graphs at refinement levels zero and one. The three federations have {{FEDERATION_CELLS}} cells and {{FEDERATION_LINKS}} links. Every cell graph has {{FEDERATION_PENTAGONS}} pentagonal faces, orange with pentagon marks, and its hexagonal faces, in blue, number {{FEDERATION_HEXAGONS}}. A chosen cell (vermillion) and its three Goldberg neighbours (green diamonds) are marked; at level one the chosen cell is the central triangle of the level-zero cell. C opens the level-zero cell under the gateway rule with three ports at mutual distance two. In the proper Gaussian with precision $L_F+I/n$ its gateways (squares) screen its interior ports, and its Markov blanket consists of the {{FEDERATION_BLANKET_SIZE}} partner ports (diamonds) across the external seams, one in each neighbour. D lists the exact counts. Each cell graph and its geodesic triangulation share the spanning-tree numbers {{FEDERATION_TREE_NUMBERS}} at the first two levels. Generated by `scripts/make_figures.py` from `core/federation.py`.](../../output/figures/fig_federations.png){#fig:federations width=100%}
 
 ::: {#prop:federation-blanket .proposition}
 In the proper Gaussian with precision $L_F+I/n$ on a federation's port
