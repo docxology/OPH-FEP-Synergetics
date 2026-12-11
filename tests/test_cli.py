@@ -221,7 +221,7 @@ def test_sources_json(capsys):
     oph = payload["sources"][0]
     assert oph["edition"] == "r2081"
     assert [r["id"] for r in oph["readings"]] == ["post-r2081"]
-    assert oph["readings"][0]["cited"] == ["response, assay"]
+    assert oph["readings"][0]["cited"] == ["response, assay", "native origin and receiver reports"]
     assert payload["checks"][0]["available_revisions"] == {"r2081": None, "post-r2081": None}
 
 
