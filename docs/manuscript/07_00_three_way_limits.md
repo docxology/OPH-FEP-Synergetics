@@ -6,7 +6,7 @@ faces and symmetry groups [@oph; @fuller1975synergetics]. Below, *the two
 shells* means these two twelve-vertex graphs; neither is a load shell in the
 sense of [@def:shell], and only the second is a coordination shell. Here we hold an
 inference rule or a geometric operation fixed and ask which conclusions
-survive the change in graph. The FCC experiments apply native repair
+survive the change in graph. The FCC experiments apply fair-coin repair
 to a comparison graph under the specified protocol. [@fig:three-way]
 compares transition, duality, quadratic variance and screening results.
 [@tbl:ontology-three-way-transfer] gives the assumptions for each
@@ -59,7 +59,7 @@ FCC middle classes have {{THREE_FCC_COMMON_NEIGHBOURS}} common neighbours,
 respectively. Merging them into one distance-two record leaves different
 one-step exit probabilities for the same observed value. The
 `repair-contrast-quotient` and `repair-distance-counterexample` probes
-check all binary states on both graphs. They compare native attempt counts
+check all binary states on both graphs. They compare fair-coin attempt counts
 with the graph-hop rule and compute contrast variance by exact network solves.
 
 The FCC quotient has {{THREE_FCC_ATTEMPTS}} equiprobable draws per row, in
@@ -78,7 +78,7 @@ Write $X_t$ for the binary load vector, $R$ for the matrix of vertex positions,
 and $Y_t=R^\top X_t$ for twice the centroid of the loaded pair. If $\lambda$
 is the Laplacian eigenvalue of the coordinate columns and $m=|E|$, then
 $\mathbb E[Y_{t+1}\mid X_t]=\alpha Y_t$ with $\alpha=1-\lambda/(2m)$.
-This follows by adding one-hop coordinate changes from the native kernel.
+This follows by adding one-hop coordinate changes from the comparison kernel.
 The coordinate columns have zero sum and equal squared norm on both graphs.
 The uniform pair law gives
 $\operatorname{Cov}(X_t)=c(I-J/|V|)$, with $c$ determined by the one- and
@@ -104,7 +104,7 @@ probability of a single directed hop. Conditional on the previous centroid
 being the target, reversibility restricts the present antipodal pair to
 one that can jump back to it. The `repair-centroid-memory` probe finds an
 explicit target on each graph and checks the three-time probabilities both
-by summing the native transition counts and by directly counting hops.
+by summing the comparison transition counts and by directly counting hops.
 It also checks the first conditional moment and stationary variance over
 the entire binary shell. [@fig:centroid-memory] contrasts what the lag
 covariance and conditional return probabilities reveal.

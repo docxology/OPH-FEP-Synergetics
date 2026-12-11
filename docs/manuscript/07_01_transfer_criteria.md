@@ -72,7 +72,7 @@ subspaces on each part and the one-dimensional contrast between their
 means. A pair in the smaller part cannot reach the larger-part class in
 one hop. A cross-part pair can do so with probability $1/(2(m+1))$.
 The `bipartite-contrast-collision` probe independently solves the
-grounded systems and counts the native draws on several members of
+grounded systems and counts the fair-coin draws on several members of
 this family.
 
 For the periodic FCC example, use coordinates modulo four, keep the
@@ -141,7 +141,7 @@ that seam's chord direction, the observed lag-two covariance is
 {{TRANSFER_24CELL_WEIGHTED_LAG_TWO}}. It exceeds the square of the
 lag-one covariance by {{TRANSFER_24CELL_LAG_DEFECT}}. The defect has rank
 one, as follows from the rank-one Laplacian update and its nonzero
-components inside and outside the coordinate space. A native enumeration
+components inside and outside the coordinate space. A fair-coin enumeration
 of two occupied ports and a separate weighted vertex calculation agree
 on the entire lag-two defect matrix. [@fig:repair-transfer] compares this
 defect with the distance and resistance tests on the other graphs.
@@ -359,7 +359,7 @@ covariances vanish and the endpoint residual is
 in the original first pair, conditioning on that prior event and
 a split middle count gives the first probability in
 {{READOUT_SWITCH_HISTORY}}. Conditioning on the split alone gives
-the second. The exact native enumeration checks both results.
+the second. The exact fair-coin enumeration checks both results.
 [@fig:readout-transfer] separates the static sign and balance tests
 from the history test under switching.
 

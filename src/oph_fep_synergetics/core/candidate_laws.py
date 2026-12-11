@@ -1,12 +1,12 @@
-"""Finite one-cell readings of OPH's current candidate laws.
+"""Finite one-cell calculations for the earlier OPH comparison laws.
 
-OPH's executable model (``model/executable_model``) fixes one cell, the
+The earlier executable model (``model/executable_model``) fixes one cell, the
 twelve-port carrier with the thirty seams of ``CELL_SEAMS``, and lets several
 candidate laws act on it (``model/candidate_laws/CANDIDATE.md``).  This module
 reimplements, with attribution and from the Apache-2.0 code only, the parts of
 those laws whose one-cell generators are finite and exactly analysable:
 
-* native repair (the native seam event at a uniform seam with a fair coin) on the binary shell and the sharp SWAP comparison
+* the fair-coin repair control on the binary shell and the sharp SWAP comparison
   ``rho -> (rho + S rho S) / 2`` of the Mamenas--Visser comparison lemmas
   (``ComparisonGreen.swap_branch_sum`` and ``measured_pair_mean``);
 * the contrast write of the contrast-memory reference law
@@ -30,6 +30,8 @@ those laws whose one-cell generators are finite and exactly analysable:
 * the comparison Green numbers ``1 / (10 d) - 4 / 45``
   (``ComparisonGreen.nonzero_hop``).
 
+The coauthor edition registers the binary fair-coin kernel. The other
+historical calculations remain callable for reproduction.
 No OPH data, ledger or result file is read.  Counts, ranks, determinants and
 probabilities are exact (``fractions.Fraction`` or
 :class:`~oph_fep_synergetics.geometry.exact.Surd5`); where a float route stands

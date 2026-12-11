@@ -4,7 +4,7 @@ Start with the question you want to answer. The executable registry supplies eac
 
 | Question | Start here | What to look for |
 | --- | --- | --- |
-| What is the argument of the paper? | [Manuscript reading guide](manuscript/README.md) · [Current PDF](../output/pdf/OPH-FEP-Synergetics_combined.pdf) | The graphical abstract introduces the objects. The main text develops the model and the supplements give extended proofs. |
+| What is the argument of the paper? | [Manuscript reading guide](manuscript/README.md) · [Current PDF](../output/pdf/OPH-FEP-Synergetics_combined.pdf) | The graphical abstract introduces the strict and quiet services, matched readers and finite control models. The main text develops the model and the supplements give extended proofs. |
 | Which claims compare my two programmes? | [Correspondence registry](CORRESPONDENCES.md) | Select a scope. Each key opens a detailed claim and its executable implementation. |
 | Where is a claim argued or illustrated? | [Concordance](CONCORDANCE.md) | Find the key in the chapter index, or look up a figure, table or formal statement. |
 | What assumptions enter a result? | [Scope and assumptions](SCOPE.md) | Check the graph or shell, law, observation and reference distribution. |
@@ -23,4 +23,4 @@ Start with the question you want to answer. The executable registry supplies eac
 | Generate the reference guides | [Documentation generator](../scripts/render_docs.py) | The registry, value table, cross-reference concordance and terminology supplement |
 | Render the paper | [Manuscript sources](manuscript/README.md) · [Figure builders](../scripts/make_figures.py) · [Build script](../scripts/build.py) | A checked, tagged PDF with resolved captions and references |
 
-For a concrete route through the stages, start with the [finite reader experiment](../src/oph_fep_synergetics/core/reciprocal_observers.py), open its [measured result](CORRESPONDENCES.md#fresh-pair-reader-risk), and read the [candidate-law chapter](manuscript/07_03_candidate_laws.md). The [archives and citation](../README.md#read-build-and-cite) identify the published edition and Git source.
+For a concrete route through the stages, start with the [finite reader experiment](../src/oph_fep_synergetics/core/reciprocal_observers.py), open its [measured result](CORRESPONDENCES.md#fresh-pair-reader-risk), and read the [Reciprocal Seam and federation chapter](manuscript/07_03_candidate_laws.md). The [archives and citation](../README.md#read-build-and-cite) identify the published edition and Git source.

@@ -30,41 +30,30 @@ Read an edge for a comparison between two programmes and the centre for one
 using all three. Each example names its registry key. For the carrier and
 Gaussian comparisons, run `oph-fep-synergetics verify --pair oph-fep`.
 
-![Each edge counts claims for one pair of programmes and gives a probe that can be rerun. Each edge is drawn half in the colour of each programme it joins. The ledger shades the kinds of claim, dark for isomorphisms, grey for disagreements and open for complementarities, and names one probe with its kind and status.](../../output/figures/fig_ga_triangle.png){#fig:ga-triangle width=100%}
+![Each edge counts claims for one pair of programmes and gives a probe that can be rerun. Each edge is drawn half in the colour of each programme it joins. The ledger shades the kinds of claim, dark for identifications, grey for disagreements and open for complementarities, and names one probe with its kind and status.](../../output/figures/fig_ga_triangle.png){#fig:ga-triangle width=100%}
 
-- `comparison-native-kernel` identifies native repair with the averaged SWAP
-  comparison on the binary shell.
+- `fresh-pair-reader-risk` compares two readers on separately prepared pairs.
 - `federation-geodesic-dual` identifies OPH's federations with Goldberg duals
   of geodesic spheres.
 - `shell-vs-free-energy` finds several Gaussian divergence levels on one
   coordination shell.
-- `exchange-laplacian-roles` reads one Laplacian as a Hamiltonian, a mean
-  repair update and a precision.
+- `reciprocal-field-gaussian` checks an invariant Gaussian on trivalent charts.
 
-[@tbl:registry] gives the scope of each claim. [@sec:candidate-laws] reads the
-candidate laws and federations, and [@sec:transfer-criteria] checks analogous
+[@tbl:registry] gives the scope of each claim. [@sec:candidate-laws] describes
+Reciprocal Seam and its federations, and [@sec:transfer-criteria] checks analogous
 results on other finite graphs, lattice shells and cellulations.
 
 \clearpage
 
 ## Panel 2 — the carrier, its Laplacian and a Markov blanket {#sec:ga-carrier}
 
-The icosahedral carrier has degree {{CARRIER_DEGREE}} and Laplacian spectral
-gap {{CARRIER_LAMBDA1}}. The OPH model repairs the graph's seams, and a diagonal
-shift of the Laplacian gives a proper Gaussian precision. In that Gaussian,
-two ports are conditionally dependent given the rest exactly when they share a
-seam. The same Laplacian $L$ is the free-exchange Hamiltonian $L/2$ on one
-load and fixes the mean native repair update $I-L/60$, so the three operators
-share one eigenbasis, with multiplicities {{CANDIDATE_ONE_LOAD_MULTIPLICITIES}}
-([@prop:free-exchange]; [@prop:comparison-kernel]).
+The icosahedral port chart has degree {{CARRIER_DEGREE}} and Laplacian spectral
+gap {{CARRIER_LAMBDA1}}. The proper Gaussian precision $Q=L+I/12$ has the
+same eigenvectors as $L$. In that Gaussian two ports are conditionally
+dependent given the rest exactly when they share an edge. The separate
+fair-coin mean update $I-L/60$ shares the eigenvectors too [@prop:comparison-kernel].
 
-![One carrier Laplacian supplies the shared eigenvectors for exchange, mean repair and Gaussian precision. The target port is a vermillion diamond, and its seam neighbours, blue circles, form its blanket in the proper Gaussian. Solid and dashed seams are front and rear. The table lists the eigenvalues of $L$, $L/2$ and $I-L/60$ on the shared eigenspaces, and below it two of OPH's printed numbers are recomputed. The ledger gives graph, sheaf, symmetry and Gaussian quantities.](../../output/figures/fig_ga_carrier.png){#fig:ga-carrier width=100%}
-
-Two of OPH's printed example numbers follow from the same generators. The
-bare-hopping first read is {{CANDIDATE_BARE_HOPPING_READ}}, which OPH prints
-as {{CANDIDATE_BARE_HOPPING_PUBLISHED}} ([@prop:bare-hopping]). The cage clock
-is {{CANDIDATE_CAGE_CLOCK}}, against the register's sampled
-{{CANDIDATE_CAGE_PUBLISHED}} ([@prop:cage-clock]).
+![The port chart and its Gaussian comparison. Neighbours in blue form the marked port's blanket in the shifted Gaussian. The table lists the eigenvalues of the graph Laplacian, the shifted precision and the mean fair-coin update. The inset distinguishes a strict Reciprocal Seam contact from a quiet one.](../../output/figures/fig_ga_carrier.png){#fig:ga-carrier width=100%}
 
 The reduced Laplacian has determinant {{CARRIER_TREE_NUMBER}}. By the
 matrix-tree theorem, it equals the carrier's spanning-tree count. The scalar
@@ -86,24 +75,22 @@ per port. The centred intrinsic field gives port variance
 
 \clearpage
 
-## Panel 3 — native repair, the SWAP comparison and lattice costs {#sec:ga-descent}
+## Panel 3 — a fair-coin comparison and lattice costs {#sec:ga-descent}
 
-Native repair applies OPH's native seam event at a uniformly chosen seam with a
-fair coin. On a seam with one occupied end the two coins keep or exchange the
-unit, so each draw is the lazy interchange $\tfrac12(I+S_e)$, and native repair
+The fair-coin control selects a seam uniformly and draws an unbiased coin. On a seam with one occupied end the two coins keep or exchange the
+unit, so each draw is the lazy interchange $\tfrac12(I+S_e)$, and the fair-coin kernel
 is the averaged SWAP comparison of [@prop:comparison-kernel]. On the
 {{SHELL_BINARY}} binary states all {{CANDIDATE_KERNEL_ENTRIES}} kernel entries
-agree. An adjacent pair stays with probability {{CANDIDATE_STAY_ADJACENT}}, a
-separated pair with probability {{CANDIDATE_STAY_SEPARATED}}, and each
+agree. An adjacent configuration is retained with probability {{CANDIDATE_STAY_ADJACENT}}, a
+separated configuration with probability {{CANDIDATE_STAY_SEPARATED}}, and each
 reachable move has probability {{CANDIDATE_MOVE_PROBABILITY}}.
 
-![Native repair gives an averaged swap on binary loads. Lattice shells group Gaussian displacements with a range of costs. On a seam with one occupied end the fair coin keeps or exchanges the unit. Open circles and dotted guides mark costs that several shells share, and the dashed green curve joins the shell maxima.](../../output/figures/fig_ga_descent.png){#fig:ga-descent width=100%}
+![Fair-coin repair gives an averaged swap on binary loads. Lattice shells group Gaussian displacements with a range of costs. On a seam with one occupied end the fair coin keeps or exchanges the unit. Open circles and dotted guides mark costs that several shells share, and the dashed green curve joins the shell maxima.](../../output/figures/fig_ga_descent.png){#fig:ga-descent width=100%}
 
 The total-two census holds {{SHELL_TOTAL_TWO}} states. Over
 {{SHELL_TRANSITIONS}} attempts, {{SHELL_STRICT_DESCENT}} lower the load
 energy, {{SHELL_ZERO_DESCENT}} move with the energy unchanged, and
-{{SHELL_NOOP}} leave the state unchanged. The repair rule commutes with the
-carrier symmetries, so the census is invariant under their action.
+{{SHELL_NOOP}} leave the state unchanged. Relabelling each state and its chosen oriented seam together leaves the census invariant.
 
 Gaussian divergence at unit covariance is half the squared distance between
 the means. One lattice step has squared length {{KL_STEP_SQUARED_DISTANCE}}
@@ -125,7 +112,7 @@ nearest-neighbour distance. Its selected solids have integer tetravolumes
 tetrahedra of its own edge length, has tetravolume
 $(5/2)(3\sqrt{2} + \sqrt{10}) \approx {{ICOSAHEDRON_TETRAVOLUME}}$.
 
-![The logarithmic scale compares solids measured in tetrahedral units. Joining a Voronoi face triangle to the cell centre gives one tetrahedron in its volume calculation. The two Goldberg polyhedra show the geodesic federations. One cell is a vermillion diamond and its Goldberg neighbours, which hold its Markov blanket, are blue circles. The table compares the Goldberg face counts with the IVM shell counts.](../../output/figures/fig_ga_synergetics.png){#fig:ga-synergetics width=100%}
+![The logarithmic scale compares solids measured in tetrahedral units. Joining a Voronoi face triangle to the cell centre gives one tetrahedron in its volume calculation. The two Goldberg polyhedra show the geodesic federations. One cell is a vermillion diamond and its Goldberg neighbours are blue circles. Their partner ports form a blanket in the specified Gaussian. The table compares the Goldberg face counts with the IVM shell counts.](../../output/figures/fig_ga_synergetics.png){#fig:ga-synergetics width=100%}
 
 The IVM Voronoi cell is a rhombic dodecahedron with {{VORONOI_VERTICES}}
 vertices, {{VORONOI_FACES}} faces and {{VORONOI_EDGES}} edges. Triangulating

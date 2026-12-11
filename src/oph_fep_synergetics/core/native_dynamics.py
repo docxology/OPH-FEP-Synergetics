@@ -1,4 +1,4 @@
-"""Finite rewrite and ensemble dynamics of the carrier's total-load-two shell."""
+"""Finite rewrite and ensemble dynamics of the fair-coin total-load-two control."""
 
 from __future__ import annotations
 
@@ -363,7 +363,7 @@ def repair_contrast_lumping_census() -> dict[str, dict[str, object]]:
 
 
 def binary_dirichlet_census() -> dict[str, int | bool | str]:
-    """Compare exact coefficients of the native Dirichlet and fibre variance forms.
+    """Compare exact coefficients of the fair-coin Dirichlet and fibre variance forms.
 
     Under the uniform binary-shell law, a two-state fibre contributes
     ``(f(x) - f(y))**2 / (2 * len(states))`` to its seam's expected

@@ -108,7 +108,7 @@ of the Caspar–Klug construction [@caspar1962physical; @coxeter1971virus].
 The agreement is between counts. The base solids also appear as landmarks
 of Fuller's Jitterbug, traced in the supplement in [@sec:jitterbug].
 
-## Energy-based learning supplies the gradient native repair lacks {#sec:equilibrium-propagation}
+## Energy-based learning supplies the gradient fair-coin repair lacks {#sec:equilibrium-propagation}
 
 Equilibrium propagation computes a parameter gradient by comparing partial
 derivatives of the energy at free and nudged equilibria
@@ -347,7 +347,7 @@ The {{REGISTRY_COMPLEMENTARITIES}} complements divide the labour.
 Synergetics supplies a metric, a volume convention and an exact packing in which
 the carrier's geometry is computable rather than merely drawable. The FEP
 supplies a functional and a bound. Two neighbouring constructions supply what
-native repair does not define: equilibrium propagation, which the FEP
+fair-coin repair does not define: equilibrium propagation, which the FEP
 reaches through predictive coding, gives a parameter gradient, and the
 replicator equation, whose discrete form resembles Bayes' rule, gives a
 potential flow. Neither is a consequence of the FEP. OPH supplies a finite

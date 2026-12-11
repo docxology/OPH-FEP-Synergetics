@@ -406,6 +406,28 @@
           "symbol": "response, assay",
           "role": "The unit-face response builds a signed seam-face incidence matrix and identifies off-receiver sources with empty incidence rows. Such a perturbation can change its local reading without reaching the face-driven receiver.",
           "reading": "post-r2081"
+        },
+        {
+          "kind": "markdown",
+          "path": "model/candidate_laws/reciprocal_seam/experiments/causal_order/VERSIONED_REPAIR.md",
+          "lines": "8-34",
+          "symbol": "versioned repair dispatch control",
+          "role": "The fixed predecessor and supplier rule fixes complete journal histories. The matched latest-version control has the same terminal catalogues but gives 4 and 317 first readings for observer 0."
+        },
+        {
+          "kind": "markdown",
+          "path": "model/candidate_laws/reciprocal_seam/RUNS.md",
+          "lines": "42",
+          "symbol": "E20 signed field response",
+          "role": "Records the opposite first-step readings, step size, units, background controls and paired preparations for the area-weighted field assay."
+        },
+        {
+          "kind": "markdown",
+          "path": "model/candidate_laws/reciprocal_seam/openwave/experiments/native_record_provenance/README.md",
+          "lines": "5-38",
+          "symbol": "native origin and receiver reports",
+          "role": "Frozen Level 202 observation windows distinguish received origin reports from changed primary material cuts. Two field receivers resolve four of six sources and a matched local meter resolves a blind seam.",
+          "reading": "post-r2081"
         }
       ],
       "edition": "r2081",

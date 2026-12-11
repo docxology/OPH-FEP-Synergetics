@@ -27,7 +27,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from scripts.manuscript_refs import index_references, read_sections  # noqa: E402
 from scripts.overview_figure import render_overview  # noqa: E402
-from oph_fep_synergetics.analysis import CORRESPONDENCES, summary, verify  # noqa: E402
+from oph_fep_synergetics.analysis import CORRESPONDENCES, display_kind, summary, verify  # noqa: E402
 from oph_fep_synergetics.analysis.provenance import load_sources  # noqa: E402
 from oph_fep_synergetics.manuscript_variables import MANUSCRIPT_VALUES, token_for  # noqa: E402
 
@@ -99,7 +99,7 @@ def render_registry() -> str:
         "",
         f"**{report['passed']} of {report['total']} probes passed.**",
         "",
-        "| Scope | Isomorphisms | Disagreements | Complementarities | Total |",
+        "| Scope | Identifications | Disagreements | Complementarities | Total |",
         "| --- | ---: | ---: | ---: | ---: |",
     ]
     kinds = ("isomorphism", "disagreement", "complementarity")
@@ -116,7 +116,7 @@ def render_registry() -> str:
         lines += ["", f"### Scope `{pair}`", "", "| Probe | Kind | Status |", "| --- | --- | --- |"]
         for entry in CORRESPONDENCES:
             if entry.pair == pair:
-                lines.append(f"| [`{entry.key}`](#{entry.key}) | {entry.kind} | {entry.status} |")
+                lines.append(f"| [`{entry.key}`](#{entry.key}) | {display_kind(entry.kind)} | {entry.status} |")
     lines += [
         "",
         "## Reading the measurements",
@@ -137,7 +137,7 @@ def render_registry() -> str:
         lines += [
             f"## `{entry.key}`",
             "",
-            f"**{entry.kind}** / **{entry.status}** / **{entry.pair}** / probe {mark}",
+            f"**{display_kind(entry.kind)}** / **{entry.status}** / **{entry.pair}** / probe {mark}",
             "",
             entry.claim,
             "",
@@ -229,7 +229,7 @@ def render_concordance() -> str:
         prose = ", ".join(f"[`{name}`](manuscript/{name})" for name in named) if named else "*no section names it*"
         outlined = "yes" if f"`{entry.key}`" in outline_text else "**no**"
         lines.append(
-            f"| [`{entry.key}`](CORRESPONDENCES.md#{entry.key}) | {entry.kind} | {entry.status} | {entry.pair} | {prose} | {outlined} |"
+            f"| [`{entry.key}`](CORRESPONDENCES.md#{entry.key}) | {display_kind(entry.kind)} | {entry.status} | {entry.pair} | {prose} | {outlined} |"
         )
     argued = sum(1 for named in named_by.values() if named)
     lines += [

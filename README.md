@@ -2,15 +2,15 @@
 
 **Observers, Blankets, and Screens** · Daniel Ari Friedman and Bernhard Mueller
 
-**[Read the illustrated working revision](output/pdf/OPH-FEP-Synergetics_combined.pdf)** · [Browse the evidence](docs/CORRESPONDENCES.md) · [Reproduce a result](docs/VERIFICATION.md#replay-a-reader-comparison)
+**[Read the illustrated coauthor edition](output/pdf/OPH-FEP-Synergetics_combined.pdf)** · [Browse the evidence](docs/CORRESPONDENCES.md) · [Reproduce a result](docs/VERIFICATION.md#replay-a-reader-comparison)
 
 When does a shared record let two observers draw the same inference? On the studied Goldberg graphs, exchanging journals eventually brings every enrolled origin within reach. The measurement still matters. Both preparations give the link reader the same outcome distribution. With equal prior odds, the phase reader reduces the minimum classification error from one-half to one-quarter. [Journal closure](docs/CORRESPONDENCES.md#journal-distance-closure) · [Reader likelihoods](docs/CORRESPONDENCES.md#fresh-pair-reader-risk)
 
-The project compares three mathematical descriptions on specified finite models.
+Reciprocal Seam first records the service at a mutually enrolled gateway. A double–vacancy preparation can produce a strict birth, while a single–vacancy preparation is quiet. The local fair-coin calculation is a separately specified port-load control. The paper compares these preparations and records across three programmes.
 
 | Programme | Object used here | Question it lets us test |
 | --- | --- | --- |
-| Observer Patch Holography (OPH) | An icosahedral cell with twelve ports, loads exchanged across seams, and federations of cells | Which records and quantities survive an update? |
+| Observer Patch Holography (OPH) | An icosahedral cell with twelve ports, booked seam services, enrolled neighbours and protected journals | Which records and quantities survive an update? |
 | Free Energy Principle (FEP) | Inference with declared priors, likelihoods and conditional-independence assumptions | What can an observer infer from those records? |
 | Fuller's Synergetics | Quadray coordinates, geodesic subdivisions and the cuboctahedral coordination shell of the isotropic vector matrix (IVM) | Which conclusions transfer when the geometry changes? |
 
@@ -22,11 +22,11 @@ The project compares three mathematical descriptions on specified finite models.
 | --- | --- | --- |
 | When is harmonic extension an inference rule? | On the carrier with a proper Gaussian record prior, harmonic extension, an independent constrained solve and predictive-coding flow agree on the posterior interior mean. | [Variational equivalence](docs/CORRESPONDENCES.md#variational-equivalence) |
 | Does the same field update work on a different shell? | The area-weighted step preserves the specified Gaussian on the trivalent charts. An alternating mode grows on the cuboctahedron at a step of 3/5. | [Preserved field](docs/CORRESPONDENCES.md#reciprocal-field-gaussian) · [Unstable mode](docs/CORRESPONDENCES.md#cuboctahedral-field-stability) |
-| Can a distant receiver detect a changed seam? | A bridge perturbation changes its local reading while leaving the distant trace unchanged. Perturbing a seam on the receiver's face gives a nonzero response. | [Bridge and face controls](docs/CORRESPONDENCES.md#bridge-reader-obstruction) |
-| Does native repair conserve mass on a bounded lattice? | Uniform one-marker seam repair agrees with conservative heat on the first FCC ball. Symmetric normalization changes the total mass of a central impulse. | [FCC mass comparison](docs/CORRESPONDENCES.md#fcc-heat-mass-obstruction) |
+| Can a distant receiver detect a changed seam? | In a synthetic two-face control, a bridge perturbation changes its local reading while leaving the distant trace unchanged. Perturbing a seam on the receiver's face gives a nonzero response. | [Bridge and face controls](docs/CORRESPONDENCES.md#bridge-reader-obstruction) |
+| Does fair-coin repair conserve mass on a bounded lattice? | Uniform one-marker seam repair agrees with conservative heat on the first FCC ball. Symmetric normalization changes the total mass of a central impulse. | [FCC mass comparison](docs/CORRESPONDENCES.md#fcc-heat-mass-obstruction) |
 | What happens when the Jitterbug's joints coalesce in pairs? | The endpoint preserves different observables according to which variables are kept and which clock is used. | [Fixed-bar linkage and proofs](docs/manuscript/91_supplement_jitterbug.md) |
 
-The registry contains **109 executable probes** spanning 51 isomorphisms, 45 disagreements and 13 complementarities. A passing obstruction reproduces a counterexample. Read the domain and controls before applying a result to another graph, prior or measurement. [Complete registry](docs/CORRESPONDENCES.md) · [Scope and assumptions](docs/SCOPE.md)
+The registry contains **101 executable probes** spanning 47 identifications, 42 disagreements and 12 complementarities. A passing obstruction reproduces a counterexample. Read the domain and controls before applying a result to another graph, prior or measurement. [Complete registry](docs/CORRESPONDENCES.md) · [Scope and assumptions](docs/SCOPE.md)
 
 ## Run the comparisons
 
@@ -55,12 +55,12 @@ The package requires Python 3.14 or newer and NumPy. The `dev` extra adds the te
 - **Read in order.** The [manuscript guide](docs/manuscript/README.md) links the graphical abstract, main argument, counterexamples and three supplements. The [concordance](docs/CONCORDANCE.md) finds the section that argues a particular claim.
 - **Inspect the implementation.** Use the [documentation index](docs/README.md) to move between the mathematical modules, executable probes, manuscript values and figure builders.
 - **Rebuild.** The [render procedure](docs/VERIFICATION.md#render-the-manuscript) uses the pinned Template toolchain to generate the figures, tagged PDF and HTML. Only the [combined PDF](output/pdf/OPH-FEP-Synergetics_combined.pdf) is tracked under `output/`.
-- **Test.** The publication gate runs 633 tests with a 90% coverage threshold, the installed CLI, the full probe registry and the generated documents on a clean archive of the candidate commit. [Verification and local CI](docs/VERIFICATION.md#local-ci)
-- **Cite.** The tracked PDF is an illustrated working revision based on v0.2.0. The DOI and package citation identify the archived edition. Include the commit when citing a figure or result from the working revision. [Archived manuscript](https://doi.org/10.5281/zenodo.25072949) · [v0.2.0 release](https://github.com/docxology/OPH-FEP-Synergetics/releases/tag/v0.2.0) · [Citation metadata](CITATION.cff) · [Edition history](CHANGELOG.md)
+- **Test.** The publication gate runs 626 tests with a 90% coverage threshold, the installed CLI, the full probe registry and the generated documents on a clean archive of the candidate commit. [Verification and local CI](docs/VERIFICATION.md#local-ci)
+- **Cite.** Daniel Ari Friedman and Bernhard Mueller, *Observers, Blankets, and Screens*, v0.3.0. Cite the version DOI for the article and use the release tag to recover its source. [Version DOI](https://doi.org/10.5281/zenodo.25090846) · [GitHub v0.3.0](https://github.com/docxology/OPH-FEP-Synergetics/releases/tag/v0.3.0) · [Citation metadata](CITATION.cff) · [Edition history](CHANGELOG.md)
 
 ## Sources and reuse
 
-The OPH baseline is the tagged r2081 paper release. The supplement traces ten later commits through the observer-provenance experiment. FEP_Formal and QuadMath have their own immutable readings. The source register records each cited file, line range, identifier, role and applicable revision. [Source register](data/sources.json) · [Reading and reuse guide](docs/PROVENANCE.md) · [Post-release supplement](docs/manuscript/92_supplement_records.md)
+The OPH baseline is the tagged r2081 paper release. The receiver supplement examines the later observer-provenance experiment alongside a local two-loop control. FEP_Formal and QuadMath have their own immutable readings. The source register records each cited file, line range, identifier, role and applicable revision. [Source register](data/sources.json) · [Reading and reuse guide](docs/PROVENANCE.md) · [Post-release supplement](docs/manuscript/92_supplement_records.md)
 
 | Source | Terms and attribution |
 | --- | --- |

@@ -94,7 +94,10 @@ def test_a_sample_of_builders_writes_figures_and_the_registry(tmp_path, monkeypa
     assert f"{carrier.port_count} numbered ports" in cover["alt_text"]
     assert f"{carrier.seam_count} seams" in cover["alt_text"]
     assert "dashed lines" in cover["alt_text"]
-    assert "averaged SWAP comparison: all 4356 kernel entries agree" in cover["alt_text"]
+    assert all(text in cover["alt_text"] for text in (
+        "strict write", "quiet contact", "both ends enroll", "Q = L + I/12",
+        "errors 1/2 and 1/4", "47 identifications",
+    ))
     assert "eigenvalues 0, 5 − √5, 6 and 5 + √5 with multiplicities 1, 3, 5 and 3" in cover["alt_text"]
     assert "Goldberg polyhedron with 12 pentagonal and 30 hexagonal faces" in cover["alt_text"]
     assert "Federations of 20, 80 and 320 cells" in cover["alt_text"]
@@ -144,13 +147,15 @@ def test_the_graphical_abstract_panels_share_one_scale_and_name_their_values(tmp
     entries = {entry["label"]: entry["alt"] for entry in payload["figures"]}
     assert set(entries) == {"fig:ga-triangle", "fig:ga-carrier", "fig:ga-descent", "fig:ga-synergetics"}
     assert all(value in entries["fig:ga-triangle"] for value in (
-        "38 on OPH–FEP", "20 on Synergetics–OPH", "5 on FEP–Synergetics", "46 three-way claims",
-        "comparison-native-kernel, isomorphism, exact-on-domain",
+        "33 on OPH–FEP", "19 on Synergetics–OPH", "5 on FEP–Synergetics", "44 three-way claims",
+        "fresh-pair-reader-risk, complementarity, exact-on-domain",
+        "reciprocal-field-gaussian, complementarity, exact-on-domain",
+        "federation-geodesic-dual, identification, exact",
         "shell-vs-free-energy, disagreement, obstructed",
     ))
     assert all(value in entries["fig:ga-carrier"] for value in (
-        "(55 + √5)/60", "(5 − √5)/2", "9/10", "5184000 spanning trees", "7/36",
-        "0.459486341793", "4.898979", "4.89898",
+        "(55 + √5)/60", "9/10", "5184000 spanning trees", "7/36", "strict contact record",
+        "quiet record", "(61 − 12√5)/12", "73/12", "(61 + 12√5)/12", "L + I/12",
     ))
     assert all(value in entries["fig:ga-descent"] for value in (
         "4356 kernel entries agree on the 66 binary states", "13/15", "5/6", "1/60",
@@ -161,29 +166,23 @@ def test_the_graphical_abstract_panels_share_one_scale_and_name_their_values(tmp
     ))
 
 
-def test_the_candidate_law_figures_draw_the_probe_values(tmp_path, monkeypatch):
-    """The two candidate-law figures fit the page and name the values they plot."""
+def test_the_federation_figure_draws_the_probe_values(tmp_path, monkeypatch):
+    """The federation plate fits the page and names the Gaussian screening census."""
     monkeypatch.setattr(make_figures, "FIGURES", tmp_path)
     monkeypatch.setattr(make_figures, "ALT_TEXT", {})
-    written = (make_figures.federation_figure(), make_figures.laplacian_roles_figure())
-    for path in written:
-        assert path.stat().st_size > 10_000
-        height, width, _ = make_figures.plt.imread(path).shape
-        # At full text width a figure stays inside 44% of the 10-inch text height.
-        assert height / width < 0.58
+    path = make_figures.federation_figure()
+    assert path.stat().st_size > 10_000
+    height, width, _ = make_figures.plt.imread(path).shape
+    # At full text width the figure stays inside 44% of the 10-inch text height.
+    assert height / width < 0.58
     payload = json.loads(make_figures.write_registry().read_text(encoding="utf-8"))
     entries = {entry["label"]: entry["alt"] for entry in payload["figures"]}
-    assert set(entries) == {"fig:federations", "fig:laplacian-roles"}
+    assert set(entries) == {"fig:federations"}
     federations = entries["fig:federations"]
     assert all(value in federations for value in (
         "20 and 80 cells", "30 and 120 links", "12 pentagons with 30 hexagons",
         "9 interior ports", "3 gateway ports", "These 3 partner ports",
         "5184000 and 3497104100935210106880000000",
-    ))
-    roles = entries["fig:laplacian-roles"]
-    assert all(value in roles for value in (
-        "(5 − √5)/2 (3)", "(55 + √5)/60 (3)", "9/10 (5)", "5 + √5 (3)",
-        "0.459486341793", "0.007388114538", "6 (18)", "30 cage rings", "4.898979", "4.89898",
     ))
     assert make_figures._surd_text(Surd5(0, -1)) == "−√5"
     assert make_figures._surd_text(Surd5(Fraction(11, 12), Fraction(-1, 60))) == "(55 − √5)/60"

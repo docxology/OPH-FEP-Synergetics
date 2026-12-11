@@ -1,22 +1,15 @@
-"""Native repair: OPH's native seam event on an integer-load carrier.
+"""Integer-load repair under a declared seam schedule and coin.
 
-In Observer Patch Holography's contrast-memory reference law each port of a
-cell holds a load of 0, 1 or 2, and the native seam event on a seam ``(a, b)``
-splits the seam's total load as evenly as the integers allow, a coin placing an
-odd unit; the law writes this classical event coherently into a seam memory.
-This package applies the event to nonnegative integer loads as a classical
-stochastic repair, at a seam chosen uniformly with a fair coin, and calls that
-dynamics *native repair*.  A seam is *broken* when its two loads differ by at
-least two.  Each
-event conserves total load and decreases the native repair energy
-``sum(x_i^2)/2`` by ``(d^2 - (|d| mod 2)) / 4`` for a seam whose load
-difference is ``d``.
+The endpoint rule uses the integer split from the earlier contrast-memory
+reference law. It places the odd unit according to the coin. The fair-coin
+control samples a seam uniformly and supplies that coin independently. Its
+public functions retain their historical names, including ``native_repair``.
+Reciprocal Seam instead selects repairs by protected journals and their
+admission rule.
 
-This module implements the event exactly on Python integers, exposes the finite
-shell of configurations with total load two, and records the spectral gap of
-the carrier's classical relaxation.  It does not implement OPH's coherent
-contrast-memory write, its candidate laws or a continuum limit; those are
-cited, not reimplemented.
+On a seam of mismatch ``d`` the update conserves total load and lowers
+``sum(x_i**2)/2`` by ``(d**2 - (abs(d) % 2))/4``. A gate accepting
+mismatches of at least two gives strict descent on every accepted seam.
 """
 
 from __future__ import annotations
@@ -33,7 +26,7 @@ from .carrier import IcosahedralCarrier, icosahedral_carrier
 
 @dataclass(frozen=True)
 class RepairStep:
-    """One native seam event applied by native repair.
+    """One integer load-splitting event on a chosen seam.
 
     ``current`` is the signed integer current ``j`` across the seam:
     ``y = x + j(e_b - e_a)``.  A positive current moves load from port ``a``
@@ -79,12 +72,12 @@ def native_repair(
     seam: tuple[int, int],
     coin: int,
 ) -> RepairStep:
-    """Apply the native seam event to one seam, through its current.
+    """Apply the integer endpoint rule to one seam through its signed current.
 
     The current is half the mismatch, with the parity correction
     ``(2 coin - 1)(|d| mod 2)`` keeping it integral when the mismatch ``d`` is
     odd.  :func:`native_event` computes the same endpoint loads from the seam
-    total instead, as OPH writes the event; the two routes share no code.
+    total directly, following the earlier contrast-memory rule.
 
     Parameters
     ----------
@@ -124,7 +117,7 @@ def native_repair(
 
 
 def native_event(a: int, b: int, coin: int) -> tuple[int, int]:
-    """OPH's native seam event on the endpoint loads ``(a, b)``.
+    """The earlier contrast-memory endpoint rule on loads ``(a, b)``.
 
     Reimplements ``native_event`` of OPH's contrast-memory reference law (cited
     in ``data/sources.json``): with ``s = a + b`` and ``p = s mod 2`` the loads
@@ -151,7 +144,7 @@ def classify_native_outcome(
     seam: tuple[int, int],
     coin: int,
 ) -> dict[str, object]:
-    """Classify the native repair of one seam as strict, zero, or noop.
+    """Classify a fair-coin repair outcome as strict, zero, or noop.
 
     The shared primitive behind the census controls: the outcome is
     ``"noop"`` when the law leaves the configuration alone, ``"strict"``
@@ -183,11 +176,11 @@ def simulate_repairs(
     stop_at_rest: bool = True,
     min_mismatch: int = 2,
 ) -> tuple[list[RepairStep], tuple[int, ...]]:
-    """Run native repairs under a declared seam schedule.
+    """Run integer-load repairs under a declared seam schedule.
 
     The schedule is the cyclic list ``seams``.  A seam is repaired when its
-    mismatch magnitude is at least ``min_mismatch``; the default two is OPH's
-    declared gate for a *broken* seam.  Setting ``min_mismatch=1`` exposes the
+    mismatch magnitude is at least ``min_mismatch``. The default of two
+    selects the strict-descent gate.  Setting ``min_mismatch=1`` exposes the
     local law's mismatch-one moves, which can swap a unit without lowering the
     quadratic energy; that is the executable content of PR-01's obstruction.
     If ``stop_at_rest`` is true the run ends when no seam passes the gate.
@@ -218,7 +211,7 @@ def simulate_repairs(
 
 
 def shell_gap() -> float:
-    """The OPH carrier gap ``(5 - sqrt(5)) / 60``."""
+    """The fair-coin one-load gap on the icosahedral carrier ``(5 - sqrt(5)) / 60``."""
     return (5.0 - math.sqrt(5.0)) / 60.0
 
 
@@ -226,7 +219,7 @@ def mean_native_step(
     loads: Sequence[int],
     seams: Sequence[tuple[int, int]],
 ) -> tuple[Fraction, ...]:
-    """The exact mean outcome of one native repair under the uniform schedule.
+    """The exact mean outcome of the fair-coin control under the uniform schedule.
 
     One attempt draws a seam uniformly from ``seams`` and a fair coin, so the
     mean is the average of :func:`native_repair` over the ``2 * len(seams)``

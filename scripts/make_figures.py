@@ -52,6 +52,7 @@ from oph_fep_synergetics.analysis.registry import (  # noqa: E402
     THREE_WAY,
     by_key,
     by_pair,
+    display_kind,
 )
 from oph_fep_synergetics.core import (  # noqa: E402
     candidate_laws,
@@ -554,7 +555,7 @@ def registry_figure() -> Path:
         ))
         middle = y + 0.5 * (_KIND_ROW - 0.12) * pitch
         axis.text(lefts[index] + 0.06, middle,
-                  f"{kind.capitalize()}, continued" if continued else kind.capitalize(),
+                  f"{display_kind(kind).capitalize()}, continued" if continued else display_kind(kind).capitalize(),
                   weight="bold", va="center", color=INK, fontsize=size + 1)
         if not continued:
             axis.text(right - 0.06, middle, str(kind_counts[kind]), weight="bold",
@@ -568,7 +569,7 @@ def registry_figure() -> Path:
                   fontsize=size + 1)
     layout = "; ".join(
         ", then ".join(
-            f"{kind} {status}{' continued' if continued else ''} ({len(keys)})"
+            f"{display_kind(kind)} {status}{' continued' if continued else ''} ({len(keys)})"
             for kind, status, keys, continued in column
         )
         for column in columns
@@ -577,7 +578,7 @@ def registry_figure() -> Path:
         figure,
         "fig_registry.png",
         f"The {len(CORRESPONDENCES)} correspondences listed by registry key under shaded kind "
-        f"headings: {_counted(kind_counts['isomorphism'], 'isomorphism', 'isomorphisms')}, "
+        f"headings: {_counted(kind_counts['isomorphism'], 'identification', 'identifications')}, "
         f"{_counted(kind_counts['disagreement'], 'disagreement', 'disagreements')} and "
         f"{_counted(kind_counts['complementarity'], 'complementarity', 'complementarities')}. "
         f"Within a kind the keys form one block per status, and a long block continues at the "
@@ -615,7 +616,7 @@ def descent_figure() -> Path:
     left.set_axisbelow(True)
     left.grid(False, axis="y")
     left.set_xlim(0, max(values) * 1.42)
-    left.set_xlabel("Native repair attempts (count)")
+    left.set_xlabel("Fair-coin repair attempts (count)")
     _panel_title(left, "A", f"{_count_text(total)} attempts on the load shell")
 
     ports = [state.index(1) for state in excursion]
@@ -635,7 +636,7 @@ def descent_figure() -> Path:
         "fig_descent.png",
         f"Panel A: counts and percentages for {values[0]} strict descents, {values[1]} zero "
         f"descents and {values[2]} no-ops, drawn as solid, striped and dotted bars, respectively, "
-        f"out of {total} native repair attempts on the load "
+        f"out of {total} fair-coin repair attempts on the load "
         f"shell. Panel B: discrete steps of "
         f"a one-unit excursion visit ports {_enumerated(ports)} in order. Dotted segments "
         f"guide the eye between consecutive steps. The load energy remains {energy:g}.",
@@ -1190,11 +1191,6 @@ def _rich_text(axis: plt.Axes, x: float, y: float, pieces: Iterable[tuple[str, d
     return cursor - shift
 
 
-def _superscript(number: int) -> str:
-    """An integer in Unicode superscript digits, with a true minus sign."""
-    return str(number).translate(str.maketrans("-0123456789", "⁻⁰¹²³⁴⁵⁶⁷⁸⁹"))
-
-
 def _programme_pieces(programme: str, *, name: str | None = None, size: float,
                       text: dict[str, str] = PROGRAMME_TEXT,
                       marks: dict[str, str] = PROGRAMME_COLOURS) -> list[tuple[str, dict]]:
@@ -1362,14 +1358,16 @@ def _cover_solid(
                       color=INK, fontweight="bold", zorder=7)
 
 
+KIND_PLURALS = {
+    "isomorphism": "identifications", "disagreement": "disagreements",
+    "complementarity": "complementarities",
+}
+
+
 def _kind_phrases(counts: Counter) -> list[str]:
     """The non-zero kind counts of a ledger, one phrase each."""
-    names = (
-        ("isomorphism", "isomorphism", "isomorphisms"),
-        ("disagreement", "disagreement", "disagreements"),
-        ("complementarity", "complementarity", "complementarities"),
-    )
-    return [_counted(counts[kind], one, many) for kind, one, many in names if counts[kind]]
+    return [_counted(counts[kind], display_kind(kind), KIND_PLURALS[kind])
+            for kind in KINDS if counts[kind]]
 
 
 def _pair_label(pair: str) -> str:
@@ -1382,17 +1380,13 @@ def cover_figure() -> Path:
     """Summarise the paper on page 1: one cell read by each programme, and the registry."""
     kinds = Counter(entry.kind for entry in CORRESPONDENCES)
     grouped = by_pair()
-    values = as_dict()
     carrier, view = _carrier_view()
     spectrum = candidate_laws.one_load_role_spectra()["precision"]
-    kernel = candidate_laws.comparison_native_kernel_census()
-    if kernel["entries_equal"] != kernel["kernel_entries"]:
-        raise ValueError("the cover states that every kernel entry agrees")
+    risks = by_key()["fresh-pair-reader-risk"].run().values
+    glyphs = {Fraction(1, 2): "½", Fraction(1, 4): "¼"}
+    link, phase = (glyphs.get(risks[key], str(risks[key])) for key in ("link_risk", "phase_risk"))
     dual = federation_model.geodesic_dual_census()["levels"]
     (blanket_size,) = set(federation_model.cell_blanket_census(0, "spread")["cell_blanket_sizes"])
-    conditioning = by_key()["repair-is-conditioning"]
-    if (conditioning.pair, conditioning.status) != (OPH_FEP, "exact-on-domain"):
-        raise ValueError("the cover reads repair-is-conditioning as an exact-on-domain OPH-FEP claim")
     width, height = 13.5, 9.0
     secondary, rule = GA_MUTED, "#A5B0BC"
     # Three equal columns between the margins at 0.52 and 12.98 inches.
@@ -1406,15 +1400,15 @@ def cover_figure() -> Path:
 
     axis.text(0.50, 8.25, "One cell, three readings", va="center", color=INK, fontsize=30,
               fontweight="bold")
-    axis.text(0.53, 7.77, f"OPH's {carrier.port_count}-port cell as a repair graph, a Gaussian "
-              "model and the seed of geodesic federations", va="center", color=secondary,
+    axis.text(0.53, 7.77, f"Reciprocal Seam on OPH's {carrier.port_count}-port cell, Gaussian inference "
+              "and geodesic federations", va="center", color=secondary,
               fontsize=15)
     axis.hlines((7.46, 2.84, 1.50), 0.52, 12.98, color=rule, linewidth=0.85, alpha=0.5)
     axis.vlines(dividers, 1.66, 7.30, color=rule, linewidth=0.7, alpha=0.38)
 
     for programme, name, title in (
         ("OPH", "OBSERVER PATCH HOLOGRAPHY", "One twelve-port cell"),
-        ("FEP", "FREE ENERGY PRINCIPLE", "One Laplacian, three roles"),
+        ("FEP", "FREE ENERGY PRINCIPLE", "A graph and a Gaussian"),
         ("Synergetics", "FULLER'S SYNERGETICS", "Geodesic federations"),
     ):
         _rich_text(axis, centres[programme], 7.12,
@@ -1459,23 +1453,21 @@ def cover_figure() -> Path:
     cells = [row["cells"] for _, row in sorted(dual.items())]
     frequencies = [row["frequency"] for _, row in sorted(dual.items())]
     stats = {
-        "OPH": (f"{carrier.port_count} ports · {carrier.seam_count} seams · "
-                f"{len(carrier.faces)} faces",
-                f"Load two: {values['shell.total_two']} states, "
-                f"{_count_text(values['shell.transitions'])} attempts"),
-        "FEP": ("Gaussian precision L", "Mean repair I − L/60, exchange L/2"),
+        "OPH": (f"{carrier.port_count} ports · {carrier.seam_count} internal seams",
+                f"{len(federation_model.GATEWAY_RULES['spread'])} gateways to other observers"),
+        "FEP": (f"Proper Gaussian: Q = L + I/{carrier.port_count}",
+                "One likelihood per reader and preparation"),
         "Synergetics": (" · ".join(map(str, cells)) + " cells at f = " + ", ".join(map(str, frequencies)),
                         f"{faces[5]} pentagons + {faces[6]} hexagons at f = {dual[level]['frequency']}"),
     }
     findings = {
-        "OPH": ("Native repair = averaged SWAP",
-                (f"All {_count_text(kernel['entries_equal'])} kernel entries agree",
-                 f"on the {kernel['binary_states']} binary load states.")),
-        "FEP": ("Repair is Bayesian conditioning",
-                ("With a fair coin on binary loads,", "one repair conditions on its record.")),
+        "OPH": ("Reciprocal Seam",
+                ("Double and vacancy: strict repair.", "Single and vacancy: quiet contact.")),
+        "FEP": ("Link and phase readers",
+                (f"Link error {link} · joint phase error {phase}",
+                 "Equal prior odds, fresh prepared copies.")),
         "Synergetics": ("Duals of geodesic spheres",
-                        ("Each cell's Markov blanket is its",
-                         f"{blanket_size} partner ports, one per neighbour.")),
+                        ("In the proper Gaussian, the three", "external partners screen the cell.")),
     }
     for programme in PROGRAMMES:
         cx = centres[programme]
@@ -1504,7 +1496,7 @@ def cover_figure() -> Path:
             (start, 0.40), span - 0.05, 0.16, facecolor=face,
             edgecolor=INK, linewidth=1.2, zorder=2))
         x_value, align = (12.93, "right") if kind == "complementarity" else (start, "left")
-        axis.text(x_value, 0.77, _counted(count, kind, kind[:-1] + "ies" if kind.endswith("y") else kind + "s"),
+        axis.text(x_value, 0.77, _counted(count, display_kind(kind), KIND_PLURALS[kind]),
                   ha=align, va="center", color=INK, fontsize=13.5)
         start += span
 
@@ -1519,20 +1511,20 @@ def cover_figure() -> Path:
         "The cover reads one finite cell in three columns, one per programme. Left, Observer "
         f"Patch Holography (OPH, vermillion): the icosahedral carrier with {carrier.port_count} "
         f"numbered ports, {carrier.seam_count} seams and {len(carrier.faces)} faces; solid and "
-        "dashed lines show its front and rear seams. Native repair equals the averaged SWAP "
-        f"comparison: all {kernel['entries_equal']} kernel entries agree on the "
-        f"{kernel['binary_states']} binary load states. Centre, the Free Energy Principle (FEP, "
-        f"blue): a stem chart of the carrier Laplacian's eigenvalues {eigen_text} with "
-        f"multiplicities {multiplicity_text}. The same eigenbasis serves the Gaussian precision L, "
-        "the mean native repair update I minus L over 60 and the free-exchange Hamiltonian L over 2. "
-        "With a fair coin on binary loads, one native repair is Bayesian conditioning on the record "
-        f"it preserves. Right, Fuller's Synergetics (green): the {cells[level]}-cell federation as "
+        "dashed lines show its front and rear seams. Reciprocal Seam gives a strict write for "
+        "a double and vacancy, and a quiet contact for a single and vacancy, when both ends "
+        "enroll. Centre, the Free Energy Principle (FEP, blue): a stem chart of the carrier "
+        f"Laplacian's eigenvalues {eigen_text} with multiplicities {multiplicity_text}. "
+        f"The proper Gaussian precision is Q = L + I/{carrier.port_count}. At equal prior odds "
+        f"the link and joint phase readers have errors {risks['link_risk']} and "
+        f"{risks['phase_risk']} on fresh prepared copies. Right, Fuller's Synergetics (green): "
+        f"the {cells[level]}-cell federation as "
         f"a Goldberg polyhedron with {faces[5]} pentagonal and {faces[6]} hexagonal faces; one cell "
         "is a vermillion diamond and its three Goldberg neighbours are blue circles. Federations of "
         f"{_enumerated(cells)} cells are Goldberg duals of geodesic spheres at frequencies "
-        f"{_enumerated(frequencies)}, and each cell's Markov blanket is its {blanket_size} partner "
+        f"{_enumerated(frequencies)}, and in the proper Gaussian each cell's Markov blanket is its {blanket_size} partner "
         f"ports. A bar divides the {total} executable claims into {kinds['isomorphism']} "
-        f"isomorphisms, {kinds['disagreement']} disagreements and {kinds['complementarity']} "
+        f"identifications, {kinds['disagreement']} disagreements and {kinds['complementarity']} "
         "complementarities; by pair there are "
         + ", ".join(f"{len(grouped[pair])} {_pair_label(pair)}" for pair in pairs) + " claims."
     )
@@ -1548,14 +1540,14 @@ def ga_triangle_figure() -> Path:
     dual = federation_model.geodesic_dual_census()["levels"]
     cells = _enumerated(row["cells"] for _, row in sorted(dual.items()))
     examples = (
-        (OPH_FEP, ("OPH", "FEP"), "comparison-native-kernel",
-         "Native repair is the averaged SWAP comparison."),
+        (OPH_FEP, ("OPH", "FEP"), "fresh-pair-reader-risk",
+         "Link and phase readings give different error rates."),
         (SYNERGETICS_OPH, ("Synergetics", "OPH"), "federation-geodesic-dual",
          f"Federations of {cells} cells are Goldberg duals."),
         (FEP_SYNERGETICS, ("FEP", "Synergetics"), "shell-vs-free-energy",
          "One coordination shell spans several Gaussian costs."),
-        (THREE_WAY, PROGRAMMES, "exchange-laplacian-roles",
-         "One Laplacian: Hamiltonian, mean repair, precision."),
+        (THREE_WAY, PROGRAMMES, "reciprocal-field-gaussian",
+         "An area-weighted field step preserves a Gaussian."),
     )
     for pair, _, key, _ in examples:
         if entries[key].pair != pair:
@@ -1621,13 +1613,13 @@ def ga_triangle_figure() -> Path:
         entry = entries[key]
         _rich_text(overlay, left, top - 0.79, [
             (key, {"family": "DejaVu Sans Mono", "color": INK}),
-            (f"   {entry.kind} · {entry.status}", {"color": GA_MUTED}),
+            (f"   {display_kind(entry.kind)} · {entry.status}", {"color": GA_MUTED}),
         ], va="baseline", fontsize=GA_TYPE["note"])
         if row < len(examples) - 1:
             overlay.hlines(top - 0.905, left, right, color=GA_RULE, linewidth=GA_LINE["hair"])
         descriptions.append(
             f"{_pair_label(pair)}: {len(grouped[pair])} claims, {', '.join(_kind_phrases(counts))}. "
-            f"{result} Probe {key}, {entry.kind}, {entry.status}."
+            f"{result} Probe {key}, {display_kind(entry.kind)}, {entry.status}."
         )
     return _save_panel(
         figure,
@@ -1646,7 +1638,7 @@ def ga_triangle_figure() -> Path:
 
 
 def ga_carrier_figure() -> Path:
-    """Show one Markov blanket, the Laplacian's roles and OPH's printed numbers recomputed."""
+    """Show the Gaussian blanket, the three graph operators and Reciprocal Seam records."""
     carrier, view = _carrier_view()
     flat = view[:, :2]
     target = 0
@@ -1711,7 +1703,7 @@ def ga_carrier_figure() -> Path:
         (("Spanning trees", _count_text(tree_number), INK),
          ("Sheaf (H⁰, H¹)", f"({cohomology['h0']}, {cohomology['h1']})", INK)),
         (("Automorphisms", str(len(group)), INK),
-         ("Port variance", str(marginal), BLUE)),
+         ("Intrinsic variance", str(marginal), BLUE)),
         (("Proper Gaussian blanket", str(blanket_size), BLUE),
          ("Seam precision", str(seam_precision).replace("-", "−"), BLUE)),
     )
@@ -1724,19 +1716,24 @@ def ga_carrier_figure() -> Path:
                          fontsize=GA_TYPE["note"], fontweight="bold")
     _ga_rule(overlay, 4.66, 0.15, 4.82)
 
-    # --- right: one Laplacian in three roles ---------------------------------
+    # Graph Laplacian, the diagonal shift in the proper model, and the fair-coin mean.
     left, right = 4.92, 10.45
-    spectra = candidate_laws.one_load_role_spectra()
+    one_load = candidate_laws.one_load_role_spectra()
+    shift = Fraction(1, carrier.port_count)
+    spectra = {
+        "laplacian": one_load["precision"],
+        "proper": tuple((value + shift, count) for value, count in one_load["precision"]),
+        "repair": one_load["repair"],
+    }
     roles = (
-        ("precision", "FEP", "L", "Gaussian precision", 6.72),
-        ("hamiltonian", "OPH", "L/2", "free exchange", 8.12),
-        ("repair", "OPH", "I − L/60", "mean native repair", 9.62),
+        ("laplacian", "FEP", "L", "graph Laplacian", 6.57),
+        ("proper", "FEP", f"L + I/{carrier.port_count}", "proper precision", 8.17),
+        ("repair", "OPH", "I − L/60", "fair-coin mean", 9.84),
     )
-    dimensions = [count for _, count in spectra["precision"]]
-    for role, *_ in roles:
-        if [count for _, count in spectra[role]] != dimensions:
-            raise ValueError("every role must share the precision's eigenspaces")
-    _ga_heading(overlay, left, 4.70, "One Laplacian, three roles")
+    dimensions = [count for _, count in spectra["laplacian"]]
+    if any([count for _, count in rows] != dimensions for rows in spectra.values()):
+        raise ValueError("the operators must share the graph Laplacian's eigenspaces")
+    _ga_heading(overlay, left, 4.70, "One graph, three operators")
     overlay.text(left, 4.29, "Eigenspace", va="baseline", color=INK, fontsize=GA_TYPE["note"],
                  fontweight="bold")
     overlay.text(left, 4.05, "dimension", va="baseline", color=GA_MUTED, fontsize=GA_TYPE["note"])
@@ -1758,43 +1755,19 @@ def ga_carrier_figure() -> Path:
         for role, _, _, _, x in roles:
             overlay.text(x, y, _surd_text(spectra[role][row][0]), ha="center", va="baseline",
                          color=INK, fontsize=GA_TYPE["label"])
-    overlay.text(left, 2.52, "One eigenbasis serves all three roles.", va="baseline",
+    overlay.text(left, 2.52, "The three operators share the same eigenvectors.", va="baseline",
                  color=GA_MUTED, fontsize=GA_TYPE["note"])
 
-    # --- right, below: two of OPH's printed numbers, recomputed --------------
-    hopping = candidate_laws.null_hopping_census()
-    cage = candidate_laws.cage_flat_band_census()
-    if not (hopping["kappa_0"]["published_within_rounding"] and cage["published_matches_to_its_digits"]):
-        raise ValueError("the panel shows the printed numbers only where they are reproduced")
-    if Fraction(cage["clock_frequency_squared"]) != 4 * Fraction(cage["flat_level_squared"]):
-        raise ValueError("the cage clock is twice the root of the flat seam level")
-    radius = hopping["enclosure_radius"]
-    mantissa, exponent = f"{radius:.1e}".split("e")
-    overlay.text(left, 1.86, "OPH's printed numbers, recomputed", va="baseline", color=INK,
-                 fontsize=GA_TYPE["heading"], fontweight="bold")
-    value_x, printed_x = 8.95, right
-    overlay.text(value_x, 1.58, "this package", ha="right", va="baseline", color=GA_MUTED,
-                 fontsize=GA_TYPE["note"])
-    overlay.text(printed_x, 1.58, "OPH prints", ha="right", va="baseline", color=GA_MUTED,
-                 fontsize=GA_TYPE["note"])
-    overlay.hlines(1.48, left, right, color=GA_RULE, linewidth=GA_LINE["hair"])
-    rows = (
-        ("Bare-hopping read at t = 1", hopping["separated_read"],
-         hopping["kappa_0"]["published"],
-         f"certified within {mantissa} × 10{_superscript(int(exponent))} by a rational series"),
-        (f"Cage clock 2√{cage['flat_level_squared']}",
-         f"{cage['clock_frequency']:.6f}", cage["published"],
-         f"{cage['rings']} rings span an {cage['ring_profile_rank']}-mode band; "
-         "OPH prints a sampled mean"),
-    )
-    for row, (label, ours, printed, note) in enumerate(rows):
-        y = 1.22 - 0.60 * row
-        overlay.text(left, y, label, va="baseline", color=INK, fontsize=GA_TYPE["label"])
-        overlay.text(value_x, y, ours, ha="right", va="baseline", color=PROGRAMME_TEXT["OPH"],
-                     fontsize=GA_TYPE["label"], fontweight="bold")
-        overlay.text(printed_x, y, printed, ha="right", va="baseline", color=INK,
-                     fontsize=GA_TYPE["label"])
-        overlay.text(left, y - 0.25, note, va="baseline", color=GA_MUTED, fontsize=GA_TYPE["note"])
+    _ga_heading(overlay, left, 1.92, "Reciprocal Seam contact records")
+    for y, contact, outcome in (
+        (1.40, "Double + vacancy", "Strict write · two single stocks"),
+        (0.95, "Single + vacancy", "Quiet · stock and flux retained"),
+    ):
+        overlay.text(left, y, contact, va="baseline", color=INK, fontsize=GA_TYPE["label"])
+        overlay.text(right, y, outcome, ha="right", va="baseline", color=PROGRAMME_TEXT["OPH"],
+                     fontsize=GA_TYPE["note"], fontweight="bold")
+    overlay.text(left, 0.35, "Both ends must enroll. A booked exchange has a separate receipt.",
+                 va="baseline", color=GA_MUTED, fontsize=GA_TYPE["note"])
 
     role_text = "; ".join(
         f"{formula} ({name}) has " + _enumerated(_surd_text(value) for value, _ in spectra[role])
@@ -1813,17 +1786,14 @@ def ga_carrier_figure() -> Path:
         f"the centred intrinsic port variance {marginal}, a proper Gaussian blanket of "
         f"{blanket_size} ports and seam precision {seam_precision}. Right: a table lists, on each "
         f"eigenspace of dimensions {_enumerated(dimensions)}, the eigenvalues of three operators "
-        f"that share one eigenbasis: {role_text}. The mean native repair update is also the "
-        f"averaged SWAP comparison. Below, two of OPH's printed numbers are recomputed: the "
-        f"bare-hopping first read at unit time is {hopping['separated_read']}, certified within "
-        f"{radius:.1e}, and OPH prints {hopping['kappa_0']['published']}; the cage clock two root "
-        f"six is {cage['clock_frequency']:.6f}, and OPH's register prints the sampled mean "
-        f"{cage['published']}.",
+        f"that share one eigenbasis: {role_text}. A double facing a vacancy produces a strict "
+        "contact record. A single facing a vacancy produces a quiet record. Both ends must "
+        "enroll. A booked exchange has a separate receipt.",
     )
 
 
 def ga_descent_figure() -> Path:
-    """Show native repair as the averaged SWAP comparison, its census and lattice costs."""
+    """Show fair-coin repair as the averaged SWAP comparison, its census and lattice costs."""
     carrier = icosahedral_carrier()
     kernel = candidate_laws.comparison_native_kernel_census()
     if kernel["entries_equal"] != kernel["kernel_entries"]:
@@ -1843,7 +1813,7 @@ def ga_descent_figure() -> Path:
     figure, overlay = _ga_canvas(height)
 
     # --- left: one seam's two coins, the averaged kernel, the census ---------
-    _ga_heading(overlay, 0.15, 4.70, "Native repair as a SWAP comparison", programmes=("OPH",))
+    _ga_heading(overlay, 0.15, 4.70, "Fair-coin repair as a SWAP comparison", programmes=("OPH",))
 
     def seam(x: float, y: float, state: tuple[int, int]) -> None:
         overlay.plot((x, x + 0.62), (y, y), color=INK, linewidth=GA_LINE["regular"], zorder=2)
@@ -1875,7 +1845,7 @@ def ga_descent_figure() -> Path:
     overlay.text(0.15, 2.66, f"All {_count_text(kernel['entries_equal'])} entries of K agree on the "
                  f"{kernel['binary_states']} binary states:", va="baseline", color=INK,
                  fontsize=GA_TYPE["note"])
-    overlay.text(0.15, 2.42, f"stay adjacent {stay_adjacent} · stay separated {stay_separated} · "
+    overlay.text(0.15, 2.42, f"same pair: adjacent {stay_adjacent} · separated {stay_separated} · "
                  f"each move {move}", va="baseline", color=PROGRAMME_TEXT["OPH"],
                  fontsize=GA_TYPE["note"])
 
@@ -1948,11 +1918,11 @@ def ga_descent_figure() -> Path:
         "fig_ga_descent.png",
         "Left: a seam with one occupied end, drawn as two ports with a vermillion unit on one, "
         "branches with probability one half each to keeping the unit and to exchanging it, so one "
-        "draw of native repair is one half of the identity plus the seam's exchange. Averaged over "
+        "draw of fair-coin repair is one half of the identity plus the seam's exchange. Averaged over "
         f"the {carrier.seam_count} seams this is OPH's SWAP comparison kernel: all "
         f"{kernel['entries_equal']} kernel entries agree on the {kernel['binary_states']} binary "
-        f"states, with stay-adjacent probability {stay_adjacent}, stay-separated probability "
-        f"{stay_separated} and probability {move} for each move. A stacked bar splits the "
+        f"states. The probability of keeping the same pair is {stay_adjacent} for adjacent ports "
+        f"and {stay_separated} for separated ports, with probability {move} for each move. A stacked bar splits the "
         f"{total} enumerated attempts on the total-two shell: {outcome_text} In one strict "
         f"descent seam loads {before} become {after}, lowering the load energy by "
         f"{example.energy_decrease}. Right: distinct unit-covariance Gaussian KL values on each of "
@@ -2100,7 +2070,7 @@ def ga_synergetics_figure() -> Path:
         (PROGRAMME_GLYPHS["FEP"] + " ", {"color": BLUE}),
         (f"its {blanket_size} Goldberg neighbours", {"color": INK}),
     ], va="baseline", fontsize=GA_TYPE["note"])
-    overlay.text(left, 0.33, f"Its Markov blanket: {blanket_size} partner ports, one in each.",
+    overlay.text(left, 0.33, f"Gaussian blanket: {blanket_size} partner ports, one in each.",
                  va="baseline", color=INK, fontsize=GA_TYPE["note"])
     volumes_text = ", ".join(f"{name.replace('_', ' ')} {value}" for name, value in ivm_volumes.items())
     cells = [row["cells"] for _, row in sorted(dual.items())]
@@ -2123,7 +2093,7 @@ def ga_synergetics_figure() -> Path:
         "blue circles on thick blue links; at the second level the cell is the central triangle of "
         f"the first. A table lists, at frequencies {_enumerated(frequencies)}, the cells "
         f"{_enumerated(cells)}, the Goldberg faces as pentagons plus hexagons and the IVM shell "
-        f"counts {_enumerated(shell_counts)}, which equal the face counts. Each cell's Markov "
+        f"counts {_enumerated(shell_counts)}, which equal the face counts. In the proper Gaussian each cell's Markov "
         f"blanket is its {blanket_size} partner ports, one in each Goldberg neighbour.",
     )
 
@@ -2184,13 +2154,11 @@ def pair_triangles_figure() -> Path:
             zorder=2,
         )
         # Preserve stable positions across the cards so zero counts are visible.
-        plurals = {"isomorphism": "isomorphisms", "disagreement": "disagreements",
-                   "complementarity": "complementarities"}
         for index, kind in enumerate(KINDS):
             y = 0.335 - 0.06 * index
             axis.text(0.40, y, str(counts[kind]), ha="right", va="center", fontsize=13,
                       color=KIND_COLOURS[kind], fontweight="bold")
-            axis.text(0.43, y, kind if counts[kind] == 1 else plurals[kind], ha="left",
+            axis.text(0.43, y, display_kind(kind) if counts[kind] == 1 else KIND_PLURALS[kind], ha="left",
                       va="center", color=INK, fontsize=10.5)
         axis.hlines(0.177, 0.03, 0.97, color="#CBD5E1", linewidth=0.8)
         status_phrases = [f"{statuses[key]} {label}" for key, label in status_names.items()
@@ -2205,19 +2173,13 @@ def pair_triangles_figure() -> Path:
             fontsize=10.5,
             color=INK,
         )
-        kinds_text = ", ".join(f"{kind} {counts[kind]}" for kind in KINDS)
+        kinds_text = ", ".join(f"{display_kind(kind)} {counts[kind]}" for kind in KINDS)
         descriptions.append(f"{first} and {second}: {len(entries)} claims, {kinds_text}, "
                             f"with status counts of {', '.join(status_phrases)}.")
     three = grouped[THREE_WAY]
     three_kinds = Counter(entry.kind for entry in three)
-    three_counts = [
-        f"{three_kinds[kind]} {plural}"
-        for kind, plural in (
-            ("isomorphism", "isomorphisms"),
-            ("disagreement", "disagreements"),
-            ("complementarity", "complementarities"),
-        )
-    ]
+    three_counts = [_counted(three_kinds[kind], display_kind(kind), KIND_PLURALS[kind])
+                    for kind in KINDS]
     figure.text(0.50, 0.033, "  ·  ".join([f"{len(three)} three-way claims", *three_counts]),
                 ha="center", va="bottom", fontsize=11, color=INK)
     return _save(
@@ -2236,7 +2198,7 @@ def scope_matrix_figure() -> Path:
     scopes = ("OPH and FEP", "FEP and Synergetics", "Synergetics and OPH", "Three-way")
     statuses = (*STATUS_MARKERS, "not-reproduced")
     columns = (
-        "Isomorphism", "Disagreement", "Complemen-\ntarity", "Exact", "Exact-on-\ndomain",
+        "Identification", "Disagreement", "Complemen-\ntarity", "Exact", "Exact-on-\ndomain",
         "Obstructed", "Not-\nreproduced",
     )
     positions = (0.0, 1.27, 2.54, 4.0, 5.27, 6.54, 7.81)
@@ -2281,7 +2243,7 @@ def scope_matrix_figure() -> Path:
                       fontweight="bold" if count else "normal")
         axis.text(total_column, y, str(total), ha="center", va="center",
                   fontsize=15, fontweight="bold", color=BLUE)
-        kinds_text = ", ".join(f"{kind} {kinds[kind]}" for kind in KINDS)
+        kinds_text = ", ".join(f"{display_kind(kind)} {kinds[kind]}" for kind in KINDS)
         evidence_text = ", ".join(f"{status} {evidence[status]}" for status in statuses)
         descriptions.append(
             f"{scope} has {total} claims, {kinds_text} by kind and {evidence_text} by status."
@@ -2311,7 +2273,7 @@ def scope_matrix_figure() -> Path:
         "with counts and totals aligned to one row per scope. Every cell shows its count. "
         + " ".join(descriptions)
         + f" A final row gives the registry totals: {len(CORRESPONDENCES)} claims, "
-        + ", ".join(f"{kind} {kinds[kind]}" for kind in KINDS) + " by kind and "
+        + ", ".join(f"{display_kind(kind)} {kinds[kind]}" for kind in KINDS) + " by kind and "
         + ", ".join(f"{status} {evidence[status]}" for status in statuses) + " by status.",
     )
 
@@ -3091,7 +3053,7 @@ def extended_claims_figure() -> Path:
     )
     repair_axis.set(
         xlim=(0, stationary_at + 0.75 * mean_wait), ylim=(0, 1),
-        xlabel="Native repair attempts", ylabel="Probability",
+        xlabel="Fair-coin repair attempts", ylabel="Probability",
     )
     _panel_title(repair_axis, "A", "Repair from a doubled load")
     repair_axis.set_yticks((0, 0.25, 0.5, 0.75, 1))
@@ -3186,7 +3148,7 @@ def extended_claims_figure() -> Path:
     )
     return _save(
         figure, "fig_extensions.png",
-        f"Panel A shows distance probabilities over {steps[-1]} native repair attempts from a "
+        f"Panel A shows distance probabilities over {steps[-1]} fair-coin repair attempts from a "
         "doubled "
         "load, with the stationary distribution shown as a separate bar. First binary entry "
         "always occurs at distance one. The stationary law places positive mass on all three "
@@ -4139,7 +4101,7 @@ def federation_figure() -> Path:
     blanket_axis.set_ylim(top_edge - 3.36 * scale, top_edge)
     blanket_axis.set_aspect("equal", adjustable="box")
     blanket_axis.set_axis_off()
-    heading(6.66, "C  One cell's Markov blanket")
+    heading(6.66, "C  A cell's Gaussian blanket")
     blanket_axis.legend(
         handles=[
             plt.Line2D([], [], marker="o", linestyle="", markersize=10, markerfacecolor="white",
@@ -4216,169 +4178,11 @@ def federation_figure() -> Path:
         f"circles, its {len(gateways)} gateway ports are vermillion squares, and dashed green "
         "external seams run from each gateway to one partner port, a green diamond, in each of the "
         "three neighbouring cells, which are drawn as faint complete carriers. These "
-        f"{blanket_size} partner ports are the cell's Markov blanket. Panel D tabulates, for levels "
+        f"{blanket_size} partner ports are the cell's blanket in the proper Gaussian. Panel D tabulates, for levels "
         "zero, one and two, the cells, links, pentagonal and hexagonal faces, ports, seams and port "
         f"triangles, and the spanning-tree numbers {tree_text} shared by each cell graph and its "
         "geodesic triangulation at the first two levels; at level two the two log-determinants "
         "agree in floating point.",
-        tight=False,
-    )
-
-
-def laplacian_roles_figure() -> Path:
-    """Show the carrier Laplacian as a Hamiltonian, a repair update, a precision and a cage law."""
-    spectra = candidate_laws.one_load_role_spectra()
-    roles = candidate_laws.exchange_role_census()
-    kernel = candidate_laws.comparison_native_kernel_census()
-    hopping = candidate_laws.null_hopping_census()
-    cage = candidate_laws.cage_flat_band_census()
-    levels = candidate_laws.cage_seam_levels()
-    if tuple(count for _, count in spectra["hamiltonian"]) != roles["hamiltonian_multiplicity_sequence"]:
-        raise ValueError("the drawn Hamiltonian spectrum must be the probe's")
-    if tuple(count for _, count in spectra["repair"]) != kernel["one_load_multiplicity_sequence"]:
-        raise ValueError("the drawn repair spectrum must be the probe's")
-    flat_mu, flat_level, flat_count = levels[-1]
-    if flat_count != cage["ring_profile_rank"] or str(flat_level) != cage["flat_level_squared"]:
-        raise ValueError("the drawn cage band must be the probe's")
-
-    styles = ((BLACK, "o"), (BLUE, "^"), (GREEN, "s"), (VERMILLION, "D"))
-    eigenvalues = [value for value, _ in spectra["precision"]]
-    positions = [float(value) for value in eigenvalues]
-
-    figure = plt.figure(figsize=(10.4, 5.85))
-    outer = figure.add_gridspec(1, 2, width_ratios=(1.0, 1.0), left=0.062, right=0.985,
-                                top=0.895, bottom=0.095, wspace=0.17)
-    left = outer[0].subgridspec(3, 1, hspace=0.66)
-    right = outer[1].subgridspec(2, 1, hspace=0.86)
-    role_axes = [figure.add_subplot(left[row]) for row in range(3)]
-    read_axis = figure.add_subplot(right[0])
-    cage_axis = figure.add_subplot(right[1])
-
-    rows = (
-        ("hamiltonian", "L/2: free-exchange Hamiltonian"),
-        ("repair", "I − L/60: mean native repair update = SWAP comparison"),
-        ("precision", "L: interface precision of the proper Gaussian"),
-    )
-    for axis, (role, title) in zip(role_axes, rows, strict=True):
-        for (value, count), x, (colour, marker) in zip(spectra[role], positions, styles, strict=True):
-            axis.vlines(x, 0, count, color=colour, linewidth=3.0, zorder=2)
-            axis.scatter(x, count, marker=marker, s=64, color=colour, edgecolor="white",
-                         linewidth=0.8, zorder=3)
-            axis.annotate(_surd_text(value), (x, count), xytext=(0, 6), textcoords="offset points",
-                          ha="center", va="bottom", fontsize=10.5, color=INK)
-        axis.set_xlim(-0.9, 8.4)
-        axis.set_ylim(0, 7.7)
-        axis.set_yticks((1, 3, 5))
-        axis.set_xticks(positions)
-        axis.tick_params(axis="x", labelbottom=role == "precision")
-        axis.grid(False, axis="x")
-        axis.set_title(title, loc="left", fontsize=11)
-    role_axes[1].set_ylabel("Multiplicity")
-    role_axes[-1].set_xticklabels([_surd_text(value) for value in eigenvalues])
-    role_axes[-1].set_xlabel("Carrier Laplacian eigenvalue λ, one eigenbasis for every role")
-    figure.text(role_axes[0].get_position().x0, 0.955, "A  One Laplacian, three one-load roles",
-                fontsize=PANEL_TITLE_SIZE, fontweight="bold", color=INK, ha="left", va="bottom")
-
-    # --- panel B: the bare-hopping first read against exchange time ---------
-    times = np.linspace(0.0, 4.0, 1601)
-    kappas = sorted(candidate_laws.BARE_HOPPING_PUBLISHED)
-    lines = ((BLUE, "-", 2.2), (VERMILLION, (0, (5, 2)), 1.7))
-    for kappa, (colour, style, linewidth) in zip(kappas, lines, strict=True):
-        curve = np.clip(candidate_laws.bare_hopping_read_curve(times, kappa), 0.0, 1.0)
-        read_axis.plot(times, curve, color=colour, linestyle=style, linewidth=linewidth, zorder=2)
-        row = hopping[f"kappa_{kappa}"]
-        read_axis.scatter([1.0], [row["exact_enclosure"]], s=40, color=colour, edgecolor=INK,
-                          linewidth=0.7, zorder=5)
-        read_axis.scatter([1.0], [float(row["published"])], marker="s", s=125, facecolor="none",
-                          edgecolor=INK, linewidth=1.2, zorder=4)
-    zero = hopping[f"kappa_{kappas[0]}"]
-    read_axis.annotate(
-        f"t = 1: {hopping['separated_read']}\nOPH prints {zero['published']}",
-        (1.0, zero["exact_enclosure"]), xytext=(0.06, 0.635), textcoords="data", ha="left",
-        va="top", fontsize=10.5, color=INK,
-        arrowprops={"arrowstyle": "-", "color": GREY, "linewidth": 0.9, "shrinkB": 6},
-    )
-    read_axis.text(1.55, 0.315, f"κ = {kappas[0]}: bare hopping", color=BLUE, fontsize=10.5,
-                   ha="left", va="center")
-    read_axis.text(1.18, 0.075, f"κ = {kappas[1]}: {hopping['reference_read']} at t = 1",
-                   color=VERMILLION, fontsize=10.5, ha="left", va="center")
-    read_axis.legend(
-        handles=[
-            plt.Line2D([], [], marker="o", linestyle="", markersize=7, markerfacecolor=GREY,
-                       markeredgecolor=INK, label="certified here"),
-            plt.Line2D([], [], marker="s", linestyle="", markersize=10, markerfacecolor="none",
-                       markeredgecolor=INK, label="OPH's printed value"),
-        ],
-        loc="upper right", fontsize=10.5, handletextpad=0.3, borderaxespad=0.2,
-    )
-    read_axis.set_xlim(0, 4.0)
-    read_axis.set_ylim(0, 0.66)
-    read_axis.set_xticks((0, 1, 2, 3, 4))
-    read_axis.set_xlabel("Exchange time t")
-    read_axis.set_ylabel("P(no seam reads a pair)")
-    _panel_title(read_axis, "B", "Bare-hopping first read")
-
-    # --- panel C: the scalar law's seam levels and the cage band -------------
-    mass_squared = levels[0][1]
-    hop_squared = (flat_level - mass_squared) / flat_mu
-    cage_styles = styles + ((ORANGE, "h"),)
-    for (_, level, count), (colour, marker) in zip(levels, cage_styles, strict=True):
-        x = float(level)
-        cage_axis.vlines(x, 0, count, color=colour, linewidth=3.0, zorder=2)
-        cage_axis.scatter(x, count, marker=marker, s=90 if marker == "h" else 64, color=colour,
-                          edgecolor="white", linewidth=0.8, zorder=3)
-    cage_axis.text(
-        float(flat_level) - 0.30, 13.5,
-        f"cage band: {cage['rings']} rings span {flat_count} modes\n"
-        f"clock 2√{_surd_text(flat_level)} = {cage['clock_frequency']:.6f}\n"
-        f"OPH's register: {cage['published']}",
-        ha="right", va="center", fontsize=10.5, color=INK,
-    )
-    cage_axis.set_xlim(0.45, 6.6)
-    cage_axis.set_ylim(0, 21)
-    cage_axis.set_yticks((0, 5, 10, 15, 20))
-    cage_axis.set_xticks(range(1, 7))
-    cage_axis.grid(False, axis="x")
-    cage_axis.set_xlabel(
-        f"Squared seam level m² + c²μ  (m² = {_surd_text(mass_squared)}, c² = {_surd_text(hop_squared)})"
-    )
-    cage_axis.set_ylabel("Multiplicity")
-    top = cage_axis.secondary_xaxis(
-        "top",
-        functions=(lambda x: (x - float(mass_squared)) / float(hop_squared),
-                   lambda mu: float(mass_squared) + float(hop_squared) * mu),
-    )
-    top.set_xticks([float(mu) for mu, _, _ in levels])
-    top.set_xticklabels([_surd_text(mu) for mu, _, _ in levels])
-    top.tick_params(labelsize=10.5)
-    top.set_xlabel("Seam Gram eigenvalue μ", fontsize=10.5, labelpad=3)
-    cage_axis.set_title("C  Scalar seam levels and the cage band", loc="left", fontweight="bold",
-                        fontsize=PANEL_TITLE_SIZE, color=INK,
-                        pad=36)
-
-    spectrum_text = "; ".join(
-        f"{name} has " + ", ".join(f"{_surd_text(value)} ({count})" for value, count in spectra[role])
-        for role, name in (("hamiltonian", "L over 2"), ("repair", "I minus L over 60"),
-                           ("precision", "L"))
-    )
-    level_text = ", ".join(f"{_surd_text(level)} ({count})" for _, level, count in levels)
-    reference = hopping[f"kappa_{kappas[1]}"]
-    return _save(
-        figure,
-        "fig_laplacian_roles.png",
-        "Panel A stacks three stem plots of one-load spectra over a shared axis of carrier Laplacian "
-        "eigenvalues, each eigenspace drawn with its own colour and marker and the stem height "
-        f"giving its multiplicity. Eigenvalues with multiplicities: {spectrum_text}. "
-        "Panel B plots, against exchange time from zero to four, the probability that no seam reads "
-        "both its ends occupied for two units started on the emitter seam: a solid blue curve at zero "
-        f"agreement energy and a dashed vermillion curve near zero at kappa {kappas[1]}. At unit time "
-        f"filled dots mark this package's certified values {hopping['separated_read']} and "
-        f"{hopping['reference_read']}, and open squares mark OPH's printed values {zero['published']} "
-        f"and {reference['published']}, which coincide with them. Panel C plots the scalar law's "
-        f"squared seam levels with multiplicities, {level_text}, with a top axis of seam Gram "
-        f"eigenvalues; the {flat_count}-fold orange band at {_surd_text(flat_level)} is spanned by the "
-        f"{cage['rings']} cage rings and gives the clock {cage['clock_frequency']:.6f}, against OPH's "
-        f"printed {cage['published']}.",
         tight=False,
     )
 
@@ -4505,6 +4309,7 @@ def write_registry() -> Path:
 def main() -> int:
     """Render every figure, then the registry, and print each written path."""
     _style()
+    ALT_TEXT.clear()
     builders = (
         carrier_figure,
         registry_figure,
@@ -4538,7 +4343,6 @@ def main() -> int:
         jitterbug_figure,
         jitterbug_observation_figure,
         readout_transfer_figure,
-        laplacian_roles_figure,
         federation_figure,
         reciprocal_readers_figure,
     )
@@ -4554,6 +4358,8 @@ def main() -> int:
     for builder in builders:
         print(builder())
     print(write_registry())
+    for suffix in (".png", ".pdf"):
+        (FIGURES / f"fig_laplacian_roles{suffix}").unlink(missing_ok=True)
     return 0
 
 

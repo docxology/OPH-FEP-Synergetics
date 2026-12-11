@@ -5,36 +5,30 @@ coincide only under additional assumptions. They separate confluence from
 termination, interface energy from surprisal, stationary laws from drifts,
 and shared counts from geometric identity.
 
-## The ungated native relation admits cycles {#sec:pr01}
+## The ungated fair-coin relation admits cycles {#sec:pr01}
 
-OPH's premise PR-01 asks for a confluent terminating repair contract, and OPH
-scores it separately for each candidate law. For the contrast-memory reference
-law, whose classical event is the native seam event, strict writes lower the
-squared load while overlaps and the termination of accepted transactions remain
-open [@oph]. In the Lean library, `confluence_of_commuting_enabled_moves` derives
-confluence from site updates that commute whenever both fire, and
-`demoCarrier_not_confluent` and `demoCarrier_terminates` concern a separate
-Boolean copy-repair example. Native repair instead fails termination
-on the carrier's total-load-two shell. At mismatch one a native attempt waits or
-swaps the odd unit; the swap changes the state at constant load energy
-[@mueller2026agreement, sec. 6.2]. Registered as `pr01-obstruction`.
+The fair-coin comparison holds or swaps an odd unit. A swap changes the
+configuration at constant quadratic load energy. The ungated relation
+therefore admits cycles. Reciprocal Seam preserves the two stocks on a
+quiet contact. Its journal theorem concerns immutable records on a fixed
+enrolled preparation [@sec:reciprocal-tests]. The key `pr01-obstruction`
+identifies the comparison probe.
 
 ::: {#prop:census .proposition}
 Over the {{SHELL_TOTAL_TWO}} configurations of $\Sigma_2$, the
-{{CARRIER_SEAMS}} seams and the two coins, native repair has
+{{CARRIER_SEAMS}} seams and the two coins, fair-coin repair has
 {{SHELL_TRANSITIONS}} transitions. Of these, {{SHELL_STRICT_DESCENT}} strictly
 lower [@eq:energy], {{SHELL_ZERO_DESCENT}} leave it unchanged, and
 {{SHELL_NOOP}} leave the configuration unchanged. The state-changing
 zero-descent transitions outnumber the strict descents, and
-the multiplicities of the native transitions take exactly the values
+the multiplicities of the comparison transitions take exactly the values
 {{SHELL_MULTIPLICITIES}}.
 :::
 
-The mechanism is [@eq:repair] itself, and the energy identity is [@prop:descent]. At $\lvert d\rvert = 1$ the parity correction absorbs
-the whole of the move: coin zero's current is {{PR01_COIN_ZERO_CURRENT}} and coin
-one's is {{PR01_COIN_ONE_CURRENT}}, so one coin performs a swap at constant energy
-and the other does
-nothing. The probe reports both currents and both energy decreases, which
+The mechanism is [@eq:repair] itself, and the energy identity is [@prop:descent]. At $d=+1$ the parity correction gives current {{PR01_COIN_ZERO_CURRENT}} on
+coin zero and {{PR01_COIN_ONE_CURRENT}} on coin one. One coin performs a swap
+at constant energy and the other leaves the configuration unchanged. At
+$d=-1$ the currents in coin order are ${{PR01_COIN_ONE_CURRENT}}$ and $-{{PR01_COIN_ZERO_CURRENT}}$. The probe reports both currents and both energy decreases, which
 are {{PR01_COIN_ZERO_DECREASE}} and {{PR01_COIN_ONE_DECREASE}}. [@fig:descent]
 shows the census and an excursion. [@fig:ga-descent] pairs the census with the
 lattice example in [@sec:shell-energy].
@@ -45,16 +39,15 @@ is a uniform seam and a fair coin. The configuration stays where it is with
 probability {{PR01_STAY_PROBABILITY}} and moves to each of {{PR01_HOP_TARGETS}}
 neighbouring configurations with probability {{PR01_HOP_PROBABILITY}}, and every
 draw leaves [@eq:energy] unchanged. Two transitions with the same energy decrease
-differ in surprisal, so no coefficient converts the path surprisal of native
-repair into its energy decrease. OPH runs the same binary kernel as its
-Mamenas–Visser native flight, which holds the marker word or transposes the
-endpoints of a uniformly chosen seam with equal probability, and its test
-asserts the stay probability from two adjacent markers [@oph]. The probe enumerates the draws and checks the
+differ in surprisal, so no coefficient converts the path surprisal of fair-coin
+repair into its energy decrease. A hop can preserve adjacency, so the probability
+of retaining the same configuration differs from that of remaining in the
+adjacent class. The probe enumerates the draws and checks the
 result against a count of the seams that meet exactly one of the two occupied
 ports.
 
 ![A repair attempt can move the unit at constant load energy. A: the
-{{SHELL_TRANSITIONS}} native repair transitions of the load shell, partitioned into
+{{SHELL_TRANSITIONS}} fair-coin repair transitions of the load shell, partitioned into
 {{SHELL_STRICT_DESCENT}} strict descents, {{SHELL_ZERO_DESCENT}} zero descents and
 {{SHELL_NOOP}} no-ops, with the fraction of all attempts in each category.
 B: occupied port by step in a one-unit excursion at constant quadratic
@@ -290,7 +283,7 @@ sum at least $\tfrac{2}{3}$, and the three blocks together need at least two uni
 of trace against the target's $1 + 3\varepsilon$. Sufficiency is an explicit
 decomposition, and at $\varepsilon = {{MEDIATOR_THRESHOLD}}$ every block in it is
 rank one: the pairwise form sits on the boundary of the semidefinite cone there,
-and below it the cone is left. Two further disagreements belong with
+and below it the cone is left. The printed decimal ${{MEDIATOR_PRINTED_THRESHOLD}} < {{MEDIATOR_THRESHOLD}}$ gives a strictly negative margin. Two further disagreements belong with
 it. In Mueller's reduction control [@mueller2026agreement, proposition 4],
 the two criteria disagree: the same observation scores
 {{REDUCTION_SAME_OBSERVATION}}, the first criterion scores {{REDUCTION_FIRST_AFTER}}
@@ -298,13 +291,13 @@ afterwards and the second {{REDUCTION_SECOND_AFTER}}, the response distance is
 {{REDUCTION_RESPONSE_DISTANCE}}, and the worst-case error has a lower bound of {{REDUCTION_WORST_CASE}}
 — so the choice of criterion changes the verdict rather than the precision. And
 the iteration schedule is not a detail: the centred contrast after twelve steps
-differs between the full and the half-damped schedules by exactly
+differs between the full and the half-damped schedules by approximately
 ${{SCHEDULE_AFFINE_CONTRAST}}$ in absolute value, so a claim about "the"
 schedule path has to name the schedule [@mueller2026agreement].
 [@fig:schedule] shows how the trajectories separate before converging. Registered as
 `mediator-obstruction`, with `reduction-criterion` and `schedule-path` beside it.
 
-The same reduction test applies to native repair itself, through the two-event
+The same reduction test applies to fair-coin repair itself, through the two-event
 observer that the OPH book and *Agreement and Surprise* describe
 [@oph, book chapter 19; @mueller2026agreement]. No OPH code runs this observer;
 the probe's enumeration is the evidence. The source is uniform over the binary

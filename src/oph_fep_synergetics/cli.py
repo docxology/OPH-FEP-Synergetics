@@ -10,7 +10,7 @@ from pathlib import Path
 from typing import Sequence
 
 from . import __version__
-from .analysis import DEFAULT_SOURCES, check_pins, load_sources, summary, verify
+from .analysis import DEFAULT_SOURCES, check_pins, display_kind, load_sources, summary, verify
 from .core import icosahedral_carrier, shell_gap
 from .geometry import (
     MAX_SHELL,
@@ -81,12 +81,12 @@ def _cmd_verify(args: argparse.Namespace) -> int:
     else:
         for result in results:
             mark = "PASS" if result.passed else "FAIL"
-            print(f"[{mark}] {result.pair:<16} {result.kind:<16} {result.status:<16} {result.key}")
+            print(f"[{mark}] {result.pair:<16} {display_kind(result.kind):<16} {result.status:<16} {result.key}")
         print(f"\n{report['passed']}/{report['total']} probes passed")
         for pair, bucket in report["by_pair"].items():
             print(f"  {pair:<18} {bucket['passed']} passed, {bucket['failed']} failed")
         for kind, bucket in report["by_kind"].items():
-            print(f"  {kind:<18} {bucket['passed']} passed, {bucket['failed']} failed")
+            print(f"  {display_kind(kind):<18} {bucket['passed']} passed, {bucket['failed']} failed")
         if report["failures"]:
             print("failed: " + ", ".join(report["failures"]))
     return 0 if report["failed"] == 0 else 1
@@ -250,7 +250,7 @@ def _build_parser() -> argparse.ArgumentParser:
         "--kind",
         action="append",
         default=[],
-        help="run only this kind of claim (isomorphism, disagreement, complementarity); repeatable",
+        help="run only this kind of claim (identification, disagreement, complementarity); isomorphism is an alias; repeatable",
     )
     verify_parser.add_argument("--json", action="store_true", help="emit machine-readable output")
     verify_parser.set_defaults(handler=_cmd_verify)

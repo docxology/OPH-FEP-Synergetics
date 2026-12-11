@@ -3,8 +3,9 @@
 ## Three programmes, one comparison
 
 Observer Patch Holography (OPH) investigates discrete reconstruction from local
-patches. We use one cell of its carrier and its native seam event on integer loads
-[@oph; @mueller2026observers]. The Free Energy Principle (FEP)
+patches. We follow what observers in OPH measure, record and compare
+[@ophexecutable; @ophrelease]. One port chart also supplies the graph for our
+Gaussian and fair-coin comparisons [@mueller2026observers]. The Free Energy Principle (FEP)
 motivates a variational description of inference and a statistical account of
 boundaries. We use a recognition density to bound record surprisal in a specified
 generative model [@friston2010; @friston2013life; @parr2022active]. From
@@ -47,7 +48,7 @@ arithmetic from numerical corroboration at a stated tolerance.
    [@prop:ve]. Two Gaussian chains share the record density and have
    different interior responses to the same record change [@sec:collision].
    On the binary load shell, with a uniform reference and a fair coin,
-   native repair is Bayesian conditioning, and its random-seam Dirichlet
+   fair-coin resampling equals Bayesian conditioning, and its random-seam Dirichlet
    form is the mean conditional variance
    [@prop:conditioning; @prop:binary-conditional-variance].
 3. **Dynamical obstructions.** We check the mediator threshold, the solenoidal
@@ -111,10 +112,13 @@ arithmetic from numerical corroboration at a stated tolerance.
 The scope is mathematical verification of finite models. The identifications
 under test are proposed here, and the dynamical controls follow
 *Agreement and Surprise* [@mueller2026agreement]. We reproduce the source's
-quantities for native repair, whose protocols OPH also states [@sec:scope].
-OPH treats the choice of repair law as open and compares no laboratory dataset
-with its model's records [@oph]; the empirical adequacy of the programmes is
-not assessed here.
+values for a fair-coin comparison on the port graph. OPH also constructs
+a simulator in which local patches act as observers in a spherical federation.
+By comparing their measurement records, the observers recover a shared causal
+history that admits a curved four-dimensional spacetime description. With
+calibrated, convergent regional measurements, each observer can also
+reconstruct an effective quantum field on its accessible region of that spacetime, with three spatial
+dimensions and one time dimension [@cqgpreprint].
 
 ## Related work and positioning
 

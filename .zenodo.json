@@ -12,10 +12,10 @@
       "orcid": "0009-0002-5638-6240"
     }
   ],
-  "description": "<p>An observer can receive every record in its connected component while still being unable to distinguish two preparations. We compare this distinction across Observer Patch Holography's Reciprocal Seam candidate, finite Bayesian decision theory, and Fuller's geometry. On independently generated Goldberg graphs, journal updates agree with shortest-path arrival times. For coherent and dephased preparations, changing the reader reduces the optimal error under equal prior odds from one-half to one-quarter. An area-weighted field step preserves a Gaussian on trivalent charts, while an alternating cuboctahedral mode exhibits a failure of stability transfer. A separate post-release control localizes a bridge flux invisible to a distant receiver. Code, source readings and counterexamples accompany the manuscript.</p>",
+  "description": "<p>Observers working on the same network can receive every enrolled record and still differ in what they can infer. We distinguish the strict repair and quiet contact of Reciprocal Seam from a fair-coin control on the icosahedral port graph. On matched fresh preparations a link reader has minimum error one-half under equal priors, and a joint phase reader has error one-quarter. Fixed-enrollment journals recover graph-distance arrival times. Signed field observations and a synthetic bridge control show how receiver placement limits detection. The comparison specifies the Gaussian precisions, chart geometry, readouts and calibration assumptions for each claim.</p>",
   "access_right": "open",
   "license": "mit",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "keywords": [
     "free energy principle",
     "active inference",
@@ -40,6 +40,11 @@
       "identifier": "10.5281/zenodo.16887791",
       "relation": "cites",
       "resource_type": "software"
+    },
+    {
+      "identifier": "10.5281/zenodo.25034103",
+      "relation": "cites",
+      "resource_type": "dataset"
     }
   ],
   "communities": [
@@ -48,5 +53,6 @@
     }
   ],
   "upload_type": "publication",
-  "publication_type": "preprint"
+  "publication_type": "preprint",
+  "publication_date": "2026-12-11"
 }

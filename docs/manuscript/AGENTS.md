@@ -9,3 +9,5 @@
 - Follow the [render verification guide](../VERIFICATION.md#render-the-manuscript)
   when manuscript inputs change. Check the resolved references and the layout
   of any changed pages in the new output.
+
+- Use “identification” for the displayed kind and the historical key for replay commands. Bind local calculations to their probes. Enter a quoted archival reading in the archived-observation bindings and cite the source edition and preparation in the manuscript.

@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "This citation identifies the archived v0.2.0 edition. Include the Git commit URL when citing the illustrated working revision."
+message: "Cite this version DOI for the co-authored manuscript and its corresponding GitHub release."
 title: >-
   Observers, Blankets, and Screens: Executable Correspondences, Obstructions, and Complementarities across Observer Patch Holography, the Free Energy Principle, and Fuller's Synergetics
 authors:
@@ -12,13 +12,13 @@ authors:
     given-names: Bernhard
     affiliation: Pragma Research and Active Inference Institute
     orcid: "https://orcid.org/0009-0002-5638-6240"
-version: "0.2.0"
+version: "0.3.0"
 license: MIT
 repository-code: "https://github.com/docxology/OPH-FEP-Synergetics"
-doi: "10.5281/zenodo.25072949"
-date-released: 2026-12-10
+doi: "10.5281/zenodo.25090846"
+date-released: 2026-12-11
 abstract: >-
-  An observer can receive every record in its connected component while still being unable to distinguish two preparations. We compare this distinction across Observer Patch Holography's Reciprocal Seam candidate, finite Bayesian decision theory, and Fuller's geometry. On independently generated Goldberg graphs, journal updates agree with shortest-path arrival times. For coherent and dephased preparations, changing the reader reduces the optimal error under equal prior odds from one-half to one-quarter. An area-weighted field step preserves a Gaussian on trivalent charts, while an alternating cuboctahedral mode exhibits a failure of stability transfer. A separate post-release control localizes a bridge flux invisible to a distant receiver. Code, source readings and counterexamples accompany the manuscript.
+  Observers working on the same network can receive every enrolled record and still differ in what they can infer. We distinguish the strict repair and quiet contact of Reciprocal Seam from a fair-coin control on the icosahedral port graph. On matched fresh preparations a link reader has minimum error one-half under equal priors, and a joint phase reader has error one-quarter. Fixed-enrollment journals recover graph-distance arrival times. Signed field observations and a synthetic bridge control show how receiver placement limits detection. The comparison specifies the Gaussian precisions, chart geometry, readouts and calibration assumptions for each claim.
 keywords:
   - free energy principle
   - cellular sheaves

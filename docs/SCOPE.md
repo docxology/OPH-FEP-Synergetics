@@ -13,20 +13,20 @@ its probe.
 | Geometry and step size | [Reciprocal field](CORRESPONDENCES.md#reciprocal-field-gaussian) · [Cuboctahedral instability](CORRESPONDENCES.md#cuboctahedral-field-stability) | Which incidence matrices enter the update, and is the conserved quadratic form positive? |
 | Boundary and normalization | [FCC heat comparison](CORRESPONDENCES.md#fcc-heat-mass-obstruction) | Which matrix advances mass? Are vertex degrees equal throughout the graph? |
 
-A registry entry names both a **kind** and a **status**. An isomorphism tests an identification, a disagreement tests where one breaks down, and a complementarity pairs readings that supply different information. Status states how far the conclusion reaches. The probe's pass/fail flag records the outcome of this implementation. An obstruction passes when its reported witness meets the criterion. [Executable registry](CORRESPONDENCES.md)
+A registry entry names both a **kind** and a **status**. An identification tests a specified identity or map, a disagreement tests where one breaks down, and a complementarity pairs readings that supply different information. Status states how far the conclusion reaches. The probe's pass/fail flag records the outcome of this implementation. An obstruction passes when its reported witness meets the criterion. [Executable registry](CORRESPONDENCES.md)
 
 ## Tested here
 
 | subject | how |
 | --- | --- |
 | OPH's twelve-port carrier | adjacency is derived from OPH's `ORIENTED_FACES`. The 20 graph triangles recover the face vertex sets, and the derived seams equal OPH's `CELL_SEAMS`. |
-| OPH's native seam event | reimplemented on exact Python integers by two routes, the current across the mismatch and OPH's split of the seam total; conservation, the energy identity and the agreement of the routes are checked on every one of the 4680 shell transitions |
-| binary repair as inference | fair repair resamples the uniform binary reference conditioned on the preserved seam record. Uniformly sampled seams give a repair Dirichlet form equal to the mean conditional variance. |
+| Fair-coin port-load control | exact integer routes give the current across a mismatch and the split of the endpoint total. Conservation, the energy identity and the agreement of the routes are checked on every one of the 4680 shell transitions |
+| binary fair-coin repair as inference | fair repair resamples the uniform binary reference conditioned on the preserved seam record. Uniformly sampled seams give a repair Dirichlet form equal to the mean conditional variance. |
 | Reciprocal Seam and observation | test journal closure, two instruments on coherent and dephased states, conservation of the Gaussian on trivalent charts, a cuboctahedral stability failure, and local versus distant bridge readings |
-| finite pieces of OPH's candidate laws | compare native repair with the averaged SWAP kernel on the binary shell; check free exchange, the Mamenas–Visser sector service and Green function, the bare-hopping first read, and the scalar cage clock on one cell |
-| the classical shadow of the contrast-memory write | reimplement the finite seam channel, check that tracing out its memory recovers native repair on diagonal inputs on the total-two shell, and identify which equal-contrast coherences survive |
+| Strict-birth reader | transport the coherent preparation and phase effect under the same change of basis, check charge–flux balance for the two connected words, and compute the optimal error from each declared instrument's likelihoods |
+| Averaged binary exchange | compare the fair-coin control with the average of holding and swapping on a selected seam. Verify every binary transition and the doubled-state failure |
 | finite federation graphs and Gaussian blankets | rebuild the 20-, 80- and 320-cell Goldberg duals from the carrier faces; check graph counts, spanning trees and seam orbits, derive cell blankets for specified gateway rules, and compare the resulting Gaussian normalisers |
-| PR-01 | the obstruction is reproduced exhaustively: 120 strict descents, 600 zero-descent mismatch-one moves, 3960 no-ops |
+| Fair-coin reachability | the total-two port-load census gives 120 strict descents, 600 zero-descent mismatch-one moves, 3960 no-ops |
 | patch agreement as a sheaf condition | a cellular sheaf over the carrier whose Laplacian is asserted equal to the carrier Laplacian |
 | the free-energy dictionary | on the carrier with a Gaussian record prior, and on a chain control: harmonic extension, a separate KKT solve, Schur complement, three surprises, and two routes to variational free energy |
 | obstruction and dynamics controls | the D-stability family, the mediator reduction, the reduction criterion, the two-node orbits, the solenoidal family, the four-cycle trap, the replicator potential |
@@ -49,16 +49,8 @@ A registry entry names both a **kind** and a **status**. An isomorphism tests an
 
 ## Outside the executable scope
 
-- **Full OPH candidate-law dynamics and quantum event algebra.** The one-cell
-  component calculations and the contrast-write shadow do not reproduce the
-  full laws, on one cell or on a federation. The federation probes test journal exchange, the declared field step,
-  graph structure and specified Gaussian models. Complete candidate-law evolution
-  on a federation remains open. The finite channel calculation does not test the full
-  quantum event algebra.
-- **Continuum OPH and empirical comparisons.** No continuum limit is taken
-  and no comparison against empirical observations is performed. Comparing
-  computed finite examples with OPH's published numerical values is not
-  empirical validation.
+- **Native records and local calculations.** The release's strict and quiet services, clock readings, field assays and received reports come from published preparations. Our probes independently reconstruct finite journal, reader and field comparisons on stated charts. Each home counts its own committed records from its home reading. Comparing elapsed times needs a calibrated clock.
+- **Physical interpretation.** A curved four-dimensional realization of the finite records preserves the causal order and admitted protocol probabilities. Reconstructing effective fields requires calibrated regional measurements and convergence. A curvature-response claim further needs a measured source and a response rule. See the [scope discussion](manuscript/08_00_scope.md).
 - **General FEP methods.** The Gaussian inference model is linear with
   quadratic energies. An asymmetric seam gives a non-Gaussian control and the
   binary shell gives a finite Bayesian example. General nonlinear inference,
@@ -68,15 +60,10 @@ A registry entry names both a **kind** and a **status**. An isomorphism tests an
   needs are here: quadray coordinates, the IVM, the vector-equilibrium shell,
   volume ratios, subdivision counts, and the fixed-bar Jitterbug branch
   through octahedral coalescence.
-- **OPH's consensus contracts.** PR-01, OPH's confluent terminating repair
-  contract, is scored per candidate law, and the Lean library proves
-  confluence for moves that commute whenever both fire. This package tests
-  native repair itself: on the total-two shell its ungated relation is
-  confluent without terminating, and its gated relation terminates without
-  unique normal forms ([PROVENANCE.md](PROVENANCE.md#how-oph-is-read)).
+- **Consensus and reachability.** On fixed enrolled graphs the journal horizon is a distance ball, and the first empty comparison seals it. The source theorem concerns complete versioned journals under maximal admitted dispatch. The separate fair-coin control studies reachability of port loads with and without a broken-seam gate. [How OPH is read](PROVENANCE.md#how-oph-is-read)
 - **Equilibrium propagation as a training method.** It appears here as a
   complementarity from energy-based learning, which the FEP reaches through
-  predictive coding: it supplies the parameter gradient that native repair
+  predictive coding: it supplies the parameter gradient that fair-coin repair
   does not define. No learning is implemented, and the probe is a scalar
   energy model.
 - **Other Jitterbug motion branches.** Fuller and Stachel describe a separate
@@ -86,12 +73,12 @@ A registry entry names both a **kind** and a **status**. An isomorphism tests an
 
 ## Three source quantities and their protocols
 
-*Agreement and Surprise* states three numbers for native repair. Each protocol
+*Agreement and Surprise* states three quantities for fair-coin controls. Each protocol
 is also stated by OPH, and each number is reproduced exactly by a probe:
 
 | quantity | protocol | OPH source | probe |
 | --- | --- | --- | --- |
-| `13/15` and `1/60` | one attempt, a uniform seam and a fair coin (sixty equally likely draws), from `(1, 1, 0, ..., 0)`; `13/15` is the self-transition and `1/60` is one particular hop, both at zero quadratic decrease | the Mamenas–Visser native flight: `exact_law` at transposition rate one half is the same binary kernel, and `test_single_marker_harmonics_and_adjacent_pair` asserts the `13/15` stay from two adjacent markers | `pr01-obstruction` |
+| `13/15` and `1/60` | one attempt, a uniform seam and a fair coin (sixty equally likely draws), from `(1, 1, 0, ..., 0)`; `13/15` is the self-transition and `1/60` is one particular hop, both at zero quadratic decrease | the historical port-load comparison’s `exact_law` at transposition rate one half is the same binary kernel, and `test_single_marker_harmonics_and_adjacent_pair` asserts the `13/15` stay from two adjacent markers | `pr01-obstruction` |
 | `35/264` | uniform over the 66 binary configurations; event one repairs `(0, 1)` and records the signed current; event two repairs `(0, 5)` when that current is positive and `(0, 1)` otherwise; the readout is the mean final load at port zero over the 264 paths; `1/6` with the selector disconnected or independent | the OPH book, `book/20-chapter-19.md:157-163`, which states the protocol and both values; no OPH code runs it | `reduction-criterion` |
 
 The cited lines are recorded in `data/sources.json`. The `1/60` hop is not
@@ -110,10 +97,10 @@ states; no entry carries it.
    and the same record prior give equal normalised record densities and
    different interior posterior divergences under the same record change.
 2. **Respect OPH's premise discipline.** On the total-load-two shell the ungated
-   native-repair relation is confluent without termination. Gating at broken
+   fair-coin port-load relation is confluent without termination. Gating at broken
    seams gives termination with several normal forms reachable from each
    doubled state. The separate Lean copy-repair example does not characterize
-   native repair. The `pr01-obstruction` probe distinguishes constant pathwise load
+   fair-coin repair. The `pr01-obstruction` probe distinguishes constant pathwise load
    energy from the binary ensemble's nonincreasing relative entropy.
 3. **Specify the objects being counted.** The IVM shell count, Goldberg face
    count, and geodesic vertex count each give `10k^2 + 2` on the stated
@@ -129,7 +116,7 @@ states; no entry carries it.
    in specified finite Gaussian models; they do not identify arbitrary OPH
    patch boundaries with FEP blankets or extend those models to a continuum.
 
-## Domain limits on the isomorphism claims
+## Domain limits on the identifications
 
 The registry records the domain of each conditional identity. The following
 examples spell out the assumptions that make the Gaussian and repair identities

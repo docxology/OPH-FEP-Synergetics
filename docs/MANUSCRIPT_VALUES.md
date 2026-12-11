@@ -32,7 +32,8 @@ gives one; `Note` records what is measured rather than quoted.
 | `ivm.shell_counts` | (1, 12, 42, 92, 162) | `1 for k = 0; 10k^2 + 2 for k >= 1` | geometry/lattice.py shell_count |  |
 | `ivm.cumulative_counts` | (1, 13, 55, 147, 309) |  | geometry/lattice.py cumulative_count |  |
 | `ivm.volume_ratios` | tetrahedron=1, cube=3, octahedron=4, rhombic_dodecahedron=6, cuboctahedron=20, truncated_octahedron=96 |  | geometry/exact.py derived_volume_ratios: exact volumes from explicit vertex sets | unit IVM tetrahedron = 1 |
-| `mediator.threshold` | 0.333333333 | `1/3` | 'Agreement and Surprise' Proposition 8 | a pairwise representation of the reduced boundary exists exactly when epsilon >= 1/3 |
+| `mediator.threshold` | 1/3 | `1/3` | core/controls.py mediator_threshold_from_certificate; 'Agreement and Surprise' Proposition 8 | a pairwise representation of the reduced boundary exists exactly when epsilon >= 1/3 |
+| `mediator.printed_threshold` | 0.3333333 |  | core/controls.py mediator_threshold_from_certificate, rounded to seven decimal places | the printed decimal lies strictly below the certified threshold |
 | `directed_gradient.direct` | (1, 0) | `-J^{-1} c` | 'Agreement and Surprise' Appendix B |  |
 | `directed_gradient.adjoint` | (1, 2) | `-J^{-T} c` | 'Agreement and Surprise' Appendix B |  |
 | `fep_formal.topics` | 168 | `168` | FEP_Formal config/catalogue_metadata.yaml, roster fep-001 .. fep-168 |  |
@@ -41,14 +42,14 @@ gives one; `Note` records what is measured rather than quoted.
 | `two_node.relaxation_min_radius_measured` | 0.840070778 |  | two_node_relaxation_orbit, measured in this package | minimum over the finite post-transient relaxation sample |
 | `two_node.relaxation_max_radius` | 1.05339124 |  | two_node_relaxation_orbit, measured in this package | maximum over the finite post-transient relaxation sample |
 | `two_node.relaxation_period_measured` | 7.575911 |  | two_node_relaxation_orbit, measured in this package by RK4 at dt = 5e-4 | mean interval between interpolated upward crossings of the positive x axis after 40 time units of transient; within 1e-7 of the closed-form cycle of two_node_relaxation_cycle |
-| `registry.entries` | 109 | `109` | analysis/registry.py CORRESPONDENCES |  |
-| `registry.isomorphisms` | 51 | `51` | analysis/registry.py CORRESPONDENCES |  |
-| `registry.disagreements` | 45 | `45` | analysis/registry.py CORRESPONDENCES |  |
-| `registry.complementarities` | 13 | `13` | analysis/registry.py CORRESPONDENCES |  |
-| `registry.oph_fep` | 38 |  | analysis/registry.py CORRESPONDENCES, pairwise scope oph-fep |  |
+| `registry.entries` | 101 | `101` | analysis/registry.py CORRESPONDENCES |  |
+| `registry.isomorphisms` | 47 | `47` | analysis/registry.py CORRESPONDENCES |  |
+| `registry.disagreements` | 42 | `42` | analysis/registry.py CORRESPONDENCES |  |
+| `registry.complementarities` | 12 | `12` | analysis/registry.py CORRESPONDENCES |  |
+| `registry.oph_fep` | 33 |  | analysis/registry.py CORRESPONDENCES, pairwise scope oph-fep |  |
 | `registry.fep_synergetics` | 5 |  | analysis/registry.py CORRESPONDENCES, pairwise scope fep-synergetics |  |
-| `registry.synergetics_oph` | 20 |  | analysis/registry.py CORRESPONDENCES, pairwise scope synergetics-oph |  |
-| `registry.three_way` | 46 |  | analysis/registry.py CORRESPONDENCES, pairwise scope three-way |  |
+| `registry.synergetics_oph` | 19 |  | analysis/registry.py CORRESPONDENCES, pairwise scope synergetics-oph |  |
+| `registry.three_way` | 44 |  | analysis/registry.py CORRESPONDENCES, pairwise scope three-way |  |
 | `carrier.tree_number` | 5184000 | `5184000` | core/invariants.py, Kirchhoff: the exact reduced-Laplacian determinant |  |
 | `gmrf.marginal_variance` | 0.194444444 | `7/36` | core/invariants.py, the reciprocal spectrum summed exactly in the rationals |  |
 | `gmrf.blanket_size` | 5 | `five` | core/invariants.py: the Markov blanket of a port is its neighbours |  |
@@ -330,41 +331,6 @@ gives one; `Note` records what is measured rather than quoted.
 | `candidate.move_probability` | 1/60 |  | probe:comparison-native-kernel:move_probabilities:0 |  |
 | `candidate.doubled_rows` | 12 |  | probe:comparison-native-kernel:full_shell_rows_differing |  |
 | `candidate.one_load_multiplicities` | (1, 3, 5, 3) |  | probe:comparison-native-kernel:one_load_multiplicity_sequence |  |
-| `candidate.kraus_nonzero` | 10 |  | probe:contrast-write-classical-reduction:nonzero_kraus_operators |  |
-| `candidate.write_basis_matches` | 9 |  | probe:contrast-write-classical-reduction:basis_inputs_matching_native |  |
-| `candidate.write_state_seam_pairs` | 2340 |  | probe:contrast-write-classical-reduction:state_seam_pairs_matching_native |  |
-| `candidate.input_coherences` | 36 |  | probe:contrast-write-classical-reduction:input_coherences |  |
-| `candidate.surviving_coherences` | 5 |  | probe:contrast-write-classical-reduction:surviving_coherences |  |
-| `candidate.exchange_swaps` | 2340 |  | probe:free-exchange-load-energy:swaps_preserving_sum_of_squares |  |
-| `candidate.native_branches` | 4680 |  | probe:free-exchange-load-energy:native_branches |  |
-| `candidate.strict_branches` | 120 |  | probe:free-exchange-load-energy:strict_branches |  |
-| `candidate.agreement_values` | (8, 10, 20) |  | probe:free-exchange-load-energy:agreement_values |  |
-| `candidate.agreement_counts` | (30, 36, 12) |  | probe:free-exchange-load-energy:agreement_counts |  |
-| `candidate.hamiltonian_multiplicities` | (1, 3, 5, 3) |  | probe:exchange-laplacian-roles:hamiltonian_multiplicity_sequence |  |
-| `candidate.one_load_agreement` | 6 |  | probe:exchange-laplacian-roles:one_load_agreement_values:0 |  |
-| `candidate.gated_pairs` | 540 |  | probe:commuting-moves-obstruction:gated_enabled_pairs |  |
-| `candidate.gated_noncommuting` | 480 |  | probe:commuting-moves-obstruction:gated_noncommuting_pairs |  |
-| `candidate.ungated_pairs` | 3000 |  | probe:commuting-moves-obstruction:ungated_enabled_pairs |  |
-| `candidate.ungated_noncommuting` | 1560 |  | probe:commuting-moves-obstruction:ungated_noncommuting_pairs |  |
-| `candidate.service_seams` | 30 |  | probe:sector-service-freeze:seams_with_block_diagonal_terms |  |
-| `candidate.service_runs` | 120 |  | probe:sector-service-freeze:service_runs |  |
-| `candidate.green_values` | (7/36, 1/90, -7/180, -1/18) |  | probe:comparison-green-coulomb:green_sequence |  |
-| `candidate.distance_shells` | (1, 5, 5, 1) |  | probe:comparison-green-coulomb:distance_shells |  |
-| `candidate.cut_multiplicities` | (5, 10, 5) |  | probe:comparison-green-coulomb:cut_multiplicities |  |
-| `candidate.pair_states` | 66 |  | probe:bare-hopping-first-read:pair_states |  |
-| `candidate.bare_hopping_read` | 0.459486341793 |  | probe:bare-hopping-first-read:separated_read |  |
-| `candidate.bare_hopping_radius` | 2.73091019e-31 |  | probe:bare-hopping-first-read:enclosure_radius |  |
-| `candidate.reference_read` | 0.007388114538 |  | probe:bare-hopping-first-read:reference_read |  |
-| `candidate.pair_discriminants` | (20, 48, 40, 8) |  | probe:bare-hopping-first-read:quadratic_discriminants |  |
-| `candidate.cage_wedges` | 120 |  | probe:cage-flat-band-clock:wedges |  |
-| `candidate.cage_rings` | 30 |  | probe:cage-flat-band-clock:rings |  |
-| `candidate.cage_flat_dimension` | 18 |  | probe:cage-flat-band-clock:ring_profile_rank |  |
-| `candidate.cage_flat_level` | 6 |  | probe:cage-flat-band-clock:flat_level_squared |  |
-| `candidate.cage_clock_squared` | 24 |  | probe:cage-flat-band-clock:clock_frequency_squared |  |
-| `candidate.cage_clock` | 4.89897949 |  | probe:cage-flat-band-clock:clock_frequency |  |
-| `candidate.bare_hopping_published` | 0.459486341793 |  | OPH model/candidate_laws/null_hopping/README.md (two-load discriminator table) | quoted for comparison only; the probe never computes with it |
-| `candidate.reference_published` | 0.007388114538 |  | OPH model/candidate_laws/null_hopping/README.md (two-load discriminator table) | quoted for comparison only; the probe never computes with it |
-| `candidate.cage_published` | 4.89898 |  | OPH model/candidate_laws/CANDIDATE.md (scalar channel example) | the register's printed mean of a sampled clock; the law value is derived by the probe |
 | `federation.cells` | (20, 80, 320) |  | probe:federation-geodesic-dual:cells |  |
 | `federation.links` | (30, 120, 480) |  | probe:federation-geodesic-dual:cell_links |  |
 | `federation.faces` | (12, 42, 162) |  | probe:federation-geodesic-dual:goldberg_faces |  |
@@ -393,7 +359,7 @@ gives one; `Note` records what is measured rather than quoted.
 | `carrier.chart_9` | 1, 3, 4, 5, 8 |  | core/carrier.py OPH_NEIGHBOURS: the port chart derived from OPH's ORIENTED_FACES | the five neighbours of port 9 |
 | `carrier.chart_10` | 0, 2, 6, 7, 11 |  | core/carrier.py OPH_NEIGHBOURS: the port chart derived from OPH's ORIENTED_FACES | the five neighbours of port 10 |
 | `carrier.chart_11` | 0, 2, 4, 5, 10 |  | core/carrier.py OPH_NEIGHBOURS: the port chart derived from OPH's ORIENTED_FACES | the five neighbours of port 11 |
-| `sources.oph.cited_identifiers` | 54 |  | data/sources.json, cited_identifiers of the Observer Patch Holography pin | each identifier names a file, a line range and a symbol at the pinned commit |
+| `sources.oph.cited_identifiers` | 57 |  | data/sources.json, cited_identifiers of the Observer Patch Holography pin | each identifier names a file, a line range and a symbol at the pinned commit |
 | `sources.fep_formal.cited_identifiers` | 15 |  | data/sources.json, cited_identifiers of the FEP_Formal pin | each identifier names a file, a line range and a symbol at the pinned commit |
 | `sources.quadmath.cited_identifiers` | 9 |  | data/sources.json, cited_identifiers of the QuadMath (Synergetics) pin | each identifier names a file, a line range and a symbol at the pinned commit |
 | `reciprocal.small_seal` | 6 |  | probe:journal-distance-closure:level0_seal |  |
@@ -413,3 +379,32 @@ gives one; `Note` records what is measured rather than quoted.
 | `reciprocal.symmetric_mass` | 1.09153222 |  | probe:fcc-heat-mass-obstruction:symmetric_mass |  |
 | `reciprocal.bridge_local` | 1 |  | probe:bridge-reader-obstruction:bridge_local_change |  |
 | `reciprocal.face_first` | -1/9 |  | probe:bridge-reader-obstruction:same_face_first |  |
+| `archive.field_levels` | (1, 3, 4) |  | https://github.com/muellerberndt/large-defect-collider/blob/1d5fe72ac6401e4d49f2d2e230ff6b69b5324b87/docs/data/evidence/checks/signed_pulses_checks.json levels |  |
+| `archive.level_owner_counts` | (80, 1280, 5120) |  | Complete triangulations have 20·4^level owners; levels from https://github.com/muellerberndt/large-defect-collider/blob/1d5fe72ac6401e4d49f2d2e230ff6b69b5324b87/docs/data/evidence/checks/signed_pulses_checks.json |  |
+| `archive.contact_level` | 1 |  | https://dovybzrnzxfo1.cloudfront.net/local-replays/joined-law/20261203-electric-seams-v1/observations/level1/manifest.json (SHA-256 af8af2c44fbe1e488c101cc5c00c36b556d5525c22e1cf24106615b139a4c7f3) run |  |
+| `archive.contact_seed` | 2026120113 |  | https://dovybzrnzxfo1.cloudfront.net/local-replays/joined-law/20261203-electric-seams-v1/observations/level1/manifest.json (SHA-256 af8af2c44fbe1e488c101cc5c00c36b556d5525c22e1cf24106615b139a4c7f3) seed |  |
+| `archive.quiet_pair` | (0, 16) |  | https://dovybzrnzxfo1.cloudfront.net/local-replays/joined-law/20261203-electric-seams-v1/observations/level1/manifest.json (SHA-256 af8af2c44fbe1e488c101cc5c00c36b556d5525c22e1cf24106615b139a4c7f3) material/rows.u8, paired via material/neighbors.u32 and reverse.u8 owner/slot (0,0) and (16,2) |  |
+| `archive.strict_pair` | (1, 3) |  | https://dovybzrnzxfo1.cloudfront.net/local-replays/joined-law/20261203-electric-seams-v1/observations/level1/manifest.json (SHA-256 af8af2c44fbe1e488c101cc5c00c36b556d5525c22e1cf24106615b139a4c7f3) material/rows.u8, paired via material/neighbors.u32 and reverse.u8 owner/slot (1,1) and (3,0) |  |
+| `archive.gateways` | 120 |  | https://dovybzrnzxfo1.cloudfront.net/local-replays/joined-law/20261203-electric-seams-v1/observations/level1/manifest.json (SHA-256 af8af2c44fbe1e488c101cc5c00c36b556d5525c22e1cf24106615b139a4c7f3) material/rows.u8, paired via material/neighbors.u32 and reverse.u8 all paired verdicts |  |
+| `archive.enrolled_gateways` | 105 |  | https://dovybzrnzxfo1.cloudfront.net/local-replays/joined-law/20261203-electric-seams-v1/observations/level1/manifest.json (SHA-256 af8af2c44fbe1e488c101cc5c00c36b556d5525c22e1cf24106615b139a4c7f3) material/rows.u8, paired via material/neighbors.u32 and reverse.u8 positive matched dependency depth |  |
+| `archive.quiet_single_vacancy` | 22 |  | https://dovybzrnzxfo1.cloudfront.net/local-replays/joined-law/20261203-electric-seams-v1/observations/level1/manifest.json (SHA-256 af8af2c44fbe1e488c101cc5c00c36b556d5525c22e1cf24106615b139a4c7f3) material/rows.u8, paired via material/neighbors.u32 and reverse.u8 quiet with unordered loads (0,1) |  |
+| `archive.strict_double_vacancy` | 3 |  | https://dovybzrnzxfo1.cloudfront.net/local-replays/joined-law/20261203-electric-seams-v1/observations/level1/manifest.json (SHA-256 af8af2c44fbe1e488c101cc5c00c36b556d5525c22e1cf24106615b139a4c7f3) material/rows.u8, paired via material/neighbors.u32 and reverse.u8 strict with unordered loads (0,2) |  |
+| `archive.journal_owners` | 320 |  | https://github.com/FloatingPragma/observer-patch-holography/blob/42f54e442259800cb70ab63aee11ae0b5e8b0e8a/model/candidate_laws/reciprocal_seam/experiments/causal_order/versioned_repair_results.json owners |  |
+| `archive.journal_schedules` | 8 |  | https://github.com/FloatingPragma/observer-patch-holography/blob/42f54e442259800cb70ab63aee11ae0b5e8b0e8a/model/candidate_laws/reciprocal_seam/experiments/causal_order/versioned_repair_results.json distinct_dispatches |  |
+| `archive.journal_home` | 0 |  | https://github.com/FloatingPragma/observer-patch-holography/blob/42f54e442259800cb70ab63aee11ae0b5e8b0e8a/model/candidate_laws/reciprocal_seam/experiments/causal_order/versioned_repair_results.json origins_in_owner_zero_first_comparison |  |
+| `archive.journal_ascending` | 4 |  | https://github.com/FloatingPragma/observer-patch-holography/blob/42f54e442259800cb70ab63aee11ae0b5e8b0e8a/model/candidate_laws/reciprocal_seam/experiments/causal_order/versioned_repair_results.json size of ascending first-comparison origin list |  |
+| `archive.journal_descending` | 317 |  | https://github.com/FloatingPragma/observer-patch-holography/blob/42f54e442259800cb70ab63aee11ae0b5e8b0e8a/model/candidate_laws/reciprocal_seam/experiments/causal_order/versioned_repair_results.json size of descending first-comparison origin list |  |
+| `archive.pulse_level` | 4 |  | https://github.com/muellerberndt/large-defect-collider/blob/1d5fe72ac6401e4d49f2d2e230ff6b69b5324b87/docs/data/evidence/checks/signed_pulses_checks.json records[level=4,seed=2026120113].probe |  |
+| `archive.pulse_source` | (0, 1024) |  | https://github.com/muellerberndt/large-defect-collider/blob/1d5fe72ac6401e4d49f2d2e230ff6b69b5324b87/docs/data/evidence/checks/signed_pulses_checks.json records[level=4,seed=2026120113].probe.sourceOwners |  |
+| `archive.pulse_receivers` | (1, 3) |  | https://github.com/muellerberndt/large-defect-collider/blob/1d5fe72ac6401e4d49f2d2e230ff6b69b5324b87/docs/data/evidence/checks/signed_pulses_checks.json records[level=4,seed=2026120113].probe.receiverOwners |  |
+| `archive.forward_change` | -1/9 |  | https://github.com/muellerberndt/large-defect-collider/blob/1d5fe72ac6401e4d49f2d2e230ff6b69b5324b87/docs/data/evidence/checks/signed_pulses_checks.json records[level=4,seed=2026120113].probe.loadedKicked[0] minus loaded[0] |  |
+| `archive.reverse_change` | 1/9 |  | https://github.com/muellerberndt/large-defect-collider/blob/1d5fe72ac6401e4d49f2d2e230ff6b69b5324b87/docs/data/evidence/checks/signed_pulses_checks.json records[level=4,seed=2026120113].probe.loadedKicked[1] minus loaded[1] |  |
+| `archive.pulse_comparisons` | 48 |  | https://github.com/muellerberndt/large-defect-collider/blob/1d5fe72ac6401e4d49f2d2e230ff6b69b5324b87/docs/data/evidence/checks/signed_pulses_checks.json seed_series × levels |  |
+| `archive.receiver_level` | 202 |  | https://github.com/FloatingPragma/observer-patch-holography/blob/fb6b60582afdddabdfadd140697fa510e84dd68c/model/candidate_laws/reciprocal_seam/openwave/experiments/native_record_provenance/readings.json level |  |
+| `archive.receiver_home` | 0 |  | https://github.com/FloatingPragma/observer-patch-holography/blob/fb6b60582afdddabdfadd140697fa510e84dd68c/model/candidate_laws/reciprocal_seam/openwave/experiments/native_record_provenance/readings.json journal.observer_0_version_0_origin |  |
+| `archive.journal_versions` | 13 |  | https://github.com/FloatingPragma/observer-patch-holography/blob/fb6b60582afdddabdfadd140697fa510e84dd68c/model/candidate_laws/reciprocal_seam/openwave/experiments/native_record_provenance/readings.json journal.origin_reports_versions_0_through_12 |  |
+| `archive.origin_reports` | 194 |  | https://github.com/FloatingPragma/observer-patch-holography/blob/fb6b60582afdddabdfadd140697fa510e84dd68c/model/candidate_laws/reciprocal_seam/openwave/experiments/native_record_provenance/readings.json journal.reported_by_settled_load_0_1_2 |  |
+| `archive.changed_origins` | 19 |  | https://github.com/FloatingPragma/observer-patch-holography/blob/fb6b60582afdddabdfadd140697fa510e84dd68c/model/candidate_laws/reciprocal_seam/openwave/experiments/native_record_provenance/readings.json journal.reported_by_settled_load_0_1_2 (off-diagonal total) |  |
+| `archive.receiver_radius` | 3000 |  | https://github.com/FloatingPragma/observer-patch-holography/blob/fb6b60582afdddabdfadd140697fa510e84dd68c/model/candidate_laws/reciprocal_seam/openwave/experiments/native_record_provenance/readings.json slice_manifest_sha256.3000 |  |
+| `archive.resolved_sources` | 4 |  | https://github.com/FloatingPragma/observer-patch-holography/blob/fb6b60582afdddabdfadd140697fa510e84dd68c/model/candidate_laws/reciprocal_seam/openwave/experiments/native_record_provenance/readings.json strict_primary_transfers minus unobservable_source_indices_at_all_ticks |  |
+| `archive.strict_sources` | 6 |  | https://github.com/FloatingPragma/observer-patch-holography/blob/fb6b60582afdddabdfadd140697fa510e84dd68c/model/candidate_laws/reciprocal_seam/openwave/experiments/native_record_provenance/readings.json length of strict_primary_transfers |  |

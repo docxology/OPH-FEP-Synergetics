@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import math
+from fractions import Fraction
 import re
 
 import pytest
@@ -40,6 +41,39 @@ from oph_fep_synergetics.manuscript_variables import MANUSCRIPT_VALUES, as_dict
 from oph_fep_synergetics.manuscript_variables import values as manuscript_values
 from oph_fep_synergetics.manuscript_variables.values import _value
 
+# Numeric readings transcribed from the cited preparations in the coauthor edition.
+EXPECTED_ARCHIVE = {
+    "archive.field_levels": (1, 3, 4),
+    "archive.level_owner_counts": (80, 1280, 5120),
+    "archive.contact_level": 1,
+    "archive.contact_seed": 2026120113,
+    "archive.quiet_pair": (0, 16),
+    "archive.strict_pair": (1, 3),
+    "archive.gateways": 120,
+    "archive.enrolled_gateways": 105,
+    "archive.quiet_single_vacancy": 22,
+    "archive.strict_double_vacancy": 3,
+    "archive.journal_owners": 320,
+    "archive.journal_schedules": 8,
+    "archive.journal_home": 0,
+    "archive.journal_ascending": 4,
+    "archive.journal_descending": 317,
+    "archive.pulse_level": 4,
+    "archive.pulse_source": (0, 1024),
+    "archive.pulse_receivers": (1, 3),
+    "archive.forward_change": "-1/9",
+    "archive.reverse_change": "1/9",
+    "archive.pulse_comparisons": 48,
+    "archive.receiver_level": 202,
+    "archive.receiver_home": 0,
+    "archive.journal_versions": 13,
+    "archive.origin_reports": 194,
+    "archive.changed_origins": 19,
+    "archive.receiver_radius": 3000,
+    "archive.resolved_sources": 4,
+    "archive.strict_sources": 6,
+}
+
 EXPECTED_KEYS = {
     "reciprocal.small_seal",
     "reciprocal.large_seal",
@@ -58,47 +92,12 @@ EXPECTED_KEYS = {
     "reciprocal.symmetric_mass",
     "reciprocal.bridge_local",
     "reciprocal.face_first",
-    "candidate.agreement_counts",
-    "candidate.agreement_values",
-    "candidate.bare_hopping_published",
-    "candidate.bare_hopping_radius",
-    "candidate.bare_hopping_read",
-    "candidate.cage_clock",
-    "candidate.cage_clock_squared",
-    "candidate.cage_flat_dimension",
-    "candidate.cage_flat_level",
-    "candidate.cage_published",
-    "candidate.cage_rings",
-    "candidate.cage_wedges",
-    "candidate.cut_multiplicities",
-    "candidate.distance_shells",
     "candidate.doubled_rows",
-    "candidate.exchange_swaps",
-    "candidate.gated_noncommuting",
-    "candidate.gated_pairs",
-    "candidate.green_values",
-    "candidate.hamiltonian_multiplicities",
-    "candidate.input_coherences",
     "candidate.kernel_entries",
-    "candidate.kraus_nonzero",
     "candidate.move_probability",
-    "candidate.native_branches",
-    "candidate.one_load_agreement",
     "candidate.one_load_multiplicities",
-    "candidate.pair_discriminants",
-    "candidate.pair_states",
-    "candidate.reference_published",
-    "candidate.reference_read",
-    "candidate.service_runs",
-    "candidate.service_seams",
     "candidate.stay_adjacent",
     "candidate.stay_separated",
-    "candidate.strict_branches",
-    "candidate.surviving_coherences",
-    "candidate.ungated_noncommuting",
-    "candidate.ungated_pairs",
-    "candidate.write_basis_matches",
-    "candidate.write_state_seam_pairs",
     "federation.automorphisms",
     "federation.blanket_cells",
     "federation.blanket_size",
@@ -252,6 +251,7 @@ EXPECTED_KEYS = {
     "mediator.margin_at",
     "mediator.margin_below",
     "mediator.threshold",
+    "mediator.printed_threshold",
     "packing.ball_tetravolume",
     "packing.cell_tetravolume",
     "packing.density",
@@ -499,8 +499,12 @@ def test_probe_derived_values_match_the_executed_probes():
 
 def test_the_bound_value_set_is_exactly_the_documented_one():
     keys = {entry.key for entry in MANUSCRIPT_VALUES}
-    assert keys == EXPECTED_KEYS
+    assert keys == EXPECTED_KEYS | EXPECTED_ARCHIVE.keys()
     assert len(MANUSCRIPT_VALUES) == len(keys)
+    for key, expected in EXPECTED_ARCHIVE.items():
+        entry = _value(key)
+        assert entry.value == expected, key
+        assert re.search(r"/blob/[a-f0-9]{40}/|SHA-256 [a-f0-9]{64}", entry.source), key
 
 
 def test_every_value_names_its_source():
@@ -570,7 +574,11 @@ def test_control_values_match_the_executed_controls():
     assert _value("d_stability.lyapunov_determinant").value == float(
         d_stability_free_energy_form()["exact_determinant"]
     )
-    assert _value("mediator.threshold").value == 1.0 / 3.0
+    assert _value("mediator.threshold").value == Fraction(1, 3)
+    assert manuscript_values.as_tokens()["MEDIATOR_THRESHOLD"] == "1/3"
+    printed_threshold = _value("mediator.printed_threshold").value
+    assert printed_threshold == "0.3333333"
+    assert Fraction(printed_threshold) < _value("mediator.threshold").value
     assert tuple(_value("directed_gradient.direct").value) == (1.0, 0.0)
     assert tuple(_value("directed_gradient.adjoint").value) == (1.0, 2.0)
 
@@ -746,18 +754,14 @@ def test_source_pin_counts_match_the_pin_file():
     for source in raw["sources"]:
         bound = _value(f"sources.{source['id']}.cited_identifiers").value
         assert bound == len(source["cited_identifiers"])
-    assert _value("sources.oph.cited_identifiers").value == 54
+    assert _value("sources.oph.cited_identifiers").value == 57
 
 
 def test_candidate_law_values_match_the_executed_probes():
     from oph_fep_synergetics.analysis.registry import by_key
 
-    hopping = by_key()["bare-hopping-first-read"].run().values
-    assert _value("candidate.bare_hopping_read").value == _value("candidate.bare_hopping_published").value
-    assert _value("candidate.reference_read").value == _value("candidate.reference_published").value
-    assert _value("candidate.bare_hopping_radius").value == hopping["kappa_0"]["enclosure_radius"]
-    assert _value("candidate.cage_clock").value == pytest.approx(2 * math.sqrt(6), abs=1e-15)
-    assert f"{_value('candidate.cage_clock').value:.5f}" == _value("candidate.cage_published").value
+    kernel = by_key()["comparison-native-kernel"].run().values
+    assert _value("candidate.kernel_entries").value == kernel["entries_equal"]
     assert _value("candidate.one_load_multiplicities").value == (1, 3, 5, 3)
     assert _value("candidate.stay_adjacent").value == "13/15"
     assert _value("federation.cells").value == (20, 80, 320)

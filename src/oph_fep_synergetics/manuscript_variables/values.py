@@ -17,6 +17,7 @@ import math
 from dataclasses import dataclass
 from fractions import Fraction
 
+from .archived_observations import ARCHIVED_OBSERVATIONS
 from ..analysis import registry as registry_module
 from ..analysis.provenance import load_sources
 from ..core import cohomology_dimensions, controls as control_module, icosahedral_carrier
@@ -474,7 +475,7 @@ def _jitterbug_registry_values() -> tuple[BoundValue, ...]:
 
 
 def _reciprocal_values() -> tuple[BoundValue, ...]:
-    """Bind results of the two frozen OPH readings to their actual probes."""
+    """Bind the independently computed reciprocal comparisons to their probes."""
     fields = (
         ("journal-distance-closure", (
             ("small_seal", "level0_seal"),
@@ -527,17 +528,9 @@ def _source_pin_values() -> tuple["BoundValue", ...]:
     )
 
 
-def _candidate_law_values() -> tuple[BoundValue, ...]:
-    """Bind the quantities quoted in the candidate-law chapter."""
+def _fair_coin_values() -> tuple[BoundValue, ...]:
+    """Bind the fair-coin binary control to its retained probe."""
     kernel = _probe_values("comparison-native-kernel")
-    write = _probe_values("contrast-write-classical-reduction")
-    exchange = _probe_values("free-exchange-load-energy")
-    roles = _probe_values("exchange-laplacian-roles")
-    moves = _probe_values("commuting-moves-obstruction")
-    service = _probe_values("sector-service-freeze")
-    hopping = _probe_values("bare-hopping-first-read")
-    cage = _probe_values("cage-flat-band-clock")
-    green = _probe_values("comparison-green-coulomb")
     rows = (
         ("candidate.kernel_entries", kernel["kernel_entries"], "comparison-native-kernel:kernel_entries"),
         ("candidate.stay_adjacent", kernel["stay_adjacent"][0], "comparison-native-kernel:stay_adjacent:0"),
@@ -545,65 +538,12 @@ def _candidate_law_values() -> tuple[BoundValue, ...]:
         ("candidate.move_probability", kernel["move_probabilities"][0], "comparison-native-kernel:move_probabilities:0"),
         ("candidate.doubled_rows", kernel["full_shell_rows_differing"], "comparison-native-kernel:full_shell_rows_differing"),
         ("candidate.one_load_multiplicities", kernel["one_load_multiplicity_sequence"], "comparison-native-kernel:one_load_multiplicity_sequence"),
-        ("candidate.kraus_nonzero", write["nonzero_kraus_operators"], "contrast-write-classical-reduction:nonzero_kraus_operators"),
-        ("candidate.write_basis_matches", write["basis_inputs_matching_native"], "contrast-write-classical-reduction:basis_inputs_matching_native"),
-        ("candidate.write_state_seam_pairs", write["state_seam_pairs_matching_native"], "contrast-write-classical-reduction:state_seam_pairs_matching_native"),
-        ("candidate.input_coherences", write["input_coherences"], "contrast-write-classical-reduction:input_coherences"),
-        ("candidate.surviving_coherences", write["surviving_coherences"], "contrast-write-classical-reduction:surviving_coherences"),
-        ("candidate.exchange_swaps", exchange["swaps_preserving_sum_of_squares"], "free-exchange-load-energy:swaps_preserving_sum_of_squares"),
-        ("candidate.native_branches", exchange["native_branches"], "free-exchange-load-energy:native_branches"),
-        ("candidate.strict_branches", exchange["strict_branches"], "free-exchange-load-energy:strict_branches"),
-        ("candidate.agreement_values", exchange["agreement_values"], "free-exchange-load-energy:agreement_values"),
-        ("candidate.agreement_counts", exchange["agreement_counts"], "free-exchange-load-energy:agreement_counts"),
-        ("candidate.hamiltonian_multiplicities", roles["hamiltonian_multiplicity_sequence"], "exchange-laplacian-roles:hamiltonian_multiplicity_sequence"),
-        ("candidate.one_load_agreement", roles["one_load_agreement_values"][0], "exchange-laplacian-roles:one_load_agreement_values:0"),
-        ("candidate.gated_pairs", moves["gated_enabled_pairs"], "commuting-moves-obstruction:gated_enabled_pairs"),
-        ("candidate.gated_noncommuting", moves["gated_noncommuting_pairs"], "commuting-moves-obstruction:gated_noncommuting_pairs"),
-        ("candidate.ungated_pairs", moves["ungated_enabled_pairs"], "commuting-moves-obstruction:ungated_enabled_pairs"),
-        ("candidate.ungated_noncommuting", moves["ungated_noncommuting_pairs"], "commuting-moves-obstruction:ungated_noncommuting_pairs"),
-        ("candidate.service_seams", service["seams_with_block_diagonal_terms"], "sector-service-freeze:seams_with_block_diagonal_terms"),
-        ("candidate.service_runs", service["service_runs"], "sector-service-freeze:service_runs"),
-        ("candidate.green_values", green["green_sequence"], "comparison-green-coulomb:green_sequence"),
-        ("candidate.distance_shells", green["distance_shells"], "comparison-green-coulomb:distance_shells"),
-        ("candidate.cut_multiplicities", green["cut_multiplicities"], "comparison-green-coulomb:cut_multiplicities"),
-        ("candidate.pair_states", hopping["pair_states"], "bare-hopping-first-read:pair_states"),
-        ("candidate.bare_hopping_read", hopping["separated_read"], "bare-hopping-first-read:separated_read"),
-        ("candidate.bare_hopping_radius", hopping["enclosure_radius"], "bare-hopping-first-read:enclosure_radius"),
-        ("candidate.reference_read", hopping["reference_read"], "bare-hopping-first-read:reference_read"),
-        ("candidate.pair_discriminants", hopping["quadratic_discriminants"], "bare-hopping-first-read:quadratic_discriminants"),
-        ("candidate.cage_wedges", cage["wedges"], "cage-flat-band-clock:wedges"),
-        ("candidate.cage_rings", cage["rings"], "cage-flat-band-clock:rings"),
-        ("candidate.cage_flat_dimension", cage["ring_profile_rank"], "cage-flat-band-clock:ring_profile_rank"),
-        ("candidate.cage_flat_level", cage["flat_level_squared"], "cage-flat-band-clock:flat_level_squared"),
-        ("candidate.cage_clock_squared", cage["clock_frequency_squared"], "cage-flat-band-clock:clock_frequency_squared"),
-        ("candidate.cage_clock", cage["clock_frequency"], "cage-flat-band-clock:clock_frequency"),
     )
-    entries = [BoundValue(key, value, f"probe:{source}") for key, value, source in rows]
-    entries += [
-        BoundValue(
-            "candidate.bare_hopping_published",
-            hopping["kappa_0"]["published"],
-            "OPH model/candidate_laws/null_hopping/README.md (two-load discriminator table)",
-            note="quoted for comparison only; the probe never computes with it",
-        ),
-        BoundValue(
-            "candidate.reference_published",
-            hopping["kappa_8"]["published"],
-            "OPH model/candidate_laws/null_hopping/README.md (two-load discriminator table)",
-            note="quoted for comparison only; the probe never computes with it",
-        ),
-        BoundValue(
-            "candidate.cage_published",
-            cage["published"],
-            "OPH model/candidate_laws/CANDIDATE.md (scalar channel example)",
-            note="the register's printed mean of a sampled clock; the law value is derived by the probe",
-        ),
-    ]
-    return tuple(entries)
+    return tuple(BoundValue(key, value, f"probe:{source}") for key, value, source in rows)
 
 
 def _federation_values() -> tuple[BoundValue, ...]:
-    """Bind the federation quantities quoted in the candidate-law chapter."""
+    """Bind the federation quantities quoted in the federation section."""
     dual = _probe_values("federation-geodesic-dual")
     blanket = _probe_values("federation-cell-blanket")
     trees = _probe_values("federation-dual-tree-number")
@@ -769,10 +709,16 @@ MANUSCRIPT_VALUES: tuple[BoundValue, ...] = (
     ),
     BoundValue(
         "mediator.threshold",
-        0.3333333333333333,
-        "'Agreement and Surprise' Proposition 8",
+        control_module.mediator_threshold_from_certificate(),
+        "core/controls.py mediator_threshold_from_certificate; 'Agreement and Surprise' Proposition 8",
         "1/3",
         note="a pairwise representation of the reduced boundary exists exactly when epsilon >= 1/3",
+    ),
+    BoundValue(
+        "mediator.printed_threshold",
+        f"{float(control_module.mediator_threshold_from_certificate()):.7f}",
+        "core/controls.py mediator_threshold_from_certificate, rounded to seven decimal places",
+        note="the printed decimal lies strictly below the certified threshold",
     ),
     BoundValue(
         "directed_gradient.direct",
@@ -1794,11 +1740,12 @@ MANUSCRIPT_VALUES: tuple[BoundValue, ...] = (
     *_transfer_values(),
     *_jitterbug_values(),
     *_readout_transfer_values(),
-    *_candidate_law_values(),
+    *_fair_coin_values(),
     *_federation_values(),
     *_chart_values(),
     *_source_pin_values(),
     *_reciprocal_values(),
+    *(BoundValue(key, value, source) for key, (value, source) in ARCHIVED_OBSERVATIONS.items()),
 )
 
 MANUSCRIPT_TOKENS: dict[str, str] = as_tokens()

@@ -142,7 +142,6 @@ def test_the_bare_hopping_first_read_reproduces_the_published_table(monkeypatch)
         assert read["published_within_rounding"] is True
         assert read["enclosure_radius"] < 1e-25
         assert read["float_route"] == pytest.approx(read["exact_enclosure"], abs=1e-12)
-    assert by_key()["bare-hopping-first-read"].run().passed is True
 
 
 def test_the_first_read_curve_starts_on_the_seam_and_meets_the_certified_value():
@@ -227,46 +226,18 @@ def test_the_exact_rank_helpers_agree_on_a_singular_matrix():
     assert cl._integer_rank([]) == 0 and cl._rank([]) == 0
 
 
-@pytest.mark.parametrize(
-    "key",
-    [
-        "comparison-native-kernel",
-        "contrast-write-classical-reduction",
-        "free-exchange-load-energy",
-        "exchange-laplacian-roles",
-        "commuting-moves-obstruction",
-        "sector-service-freeze",
-        "bare-hopping-first-read",
-        "cage-flat-band-clock",
-        "comparison-green-coulomb",
-    ],
-)
-def test_candidate_law_probes_pass(key):
-    result = by_key()[key].run()
-    assert result.passed is True
-    assert result.values
-
-
-def test_candidate_law_probe_statuses():
-    statuses = {
-        key: (by_key()[key].kind, by_key()[key].pair, by_key()[key].status)
-        for key in (
-            "comparison-native-kernel", "contrast-write-classical-reduction", "free-exchange-load-energy",
-            "exchange-laplacian-roles", "commuting-moves-obstruction", "sector-service-freeze",
-            "bare-hopping-first-read", "cage-flat-band-clock", "comparison-green-coulomb",
-        )
+def test_fair_coin_kernel_stays_registered_as_a_control():
+    control = by_key()["comparison-native-kernel"]
+    assert (control.kind, control.pair, control.status) == ("isomorphism", "oph-fep", "exact-on-domain")
+    result = control.run()
+    assert result.passed
+    assert result.values["entries_equal"] == 4356
+    other_candidate_keys = {
+        "contrast-write-classical-reduction", "free-exchange-load-energy", "exchange-laplacian-roles",
+        "commuting-moves-obstruction", "sector-service-freeze", "bare-hopping-first-read",
+        "cage-flat-band-clock", "comparison-green-coulomb",
     }
-    assert statuses == {
-        "comparison-native-kernel": ("isomorphism", "oph-fep", "exact-on-domain"),
-        "contrast-write-classical-reduction": ("isomorphism", "oph-fep", "exact-on-domain"),
-        "free-exchange-load-energy": ("disagreement", "oph-fep", "obstructed"),
-        "exchange-laplacian-roles": ("complementarity", "three-way", "exact"),
-        "commuting-moves-obstruction": ("disagreement", "oph-fep", "obstructed"),
-        "sector-service-freeze": ("disagreement", "oph-fep", "obstructed"),
-        "bare-hopping-first-read": ("isomorphism", "synergetics-oph", "exact"),
-        "cage-flat-band-clock": ("isomorphism", "three-way", "exact"),
-        "comparison-green-coulomb": ("isomorphism", "oph-fep", "exact"),
-    }
+    assert other_candidate_keys.isdisjoint(by_key())
 
 
 def test_run_all_lists_every_census():
