@@ -4444,11 +4444,12 @@ def reciprocal_readers_figure() -> Path:
                        color="#D9E6EE", zorder=1)
     risks.axvline(float(threshold), color=GREY, linestyle=":", linewidth=1.15)
     risks.axvline(float(equal), color=GREY, linestyle=":", linewidth=1.15)
-    for reader, ys, colour, linestyle, marker, offset in (
-        ("Link", link, INK, "--", "o", (8, 0)), ("Phase", phase, BLUE, "-", "s", (9, 7)),
+    for reader, ys, colour, linestyle, marker, offset, layer in (
+        ("Link", link, INK, "--", "o", (8, 0), 3.5),
+        ("Phase", phase, BLUE, "-", "s", (9, 7), 3),
     ):
         risks.plot(xs, [float(y) for y in ys], color=colour, linestyle=linestyle,
-                   linewidth=2.25, label=f"{reader} reader", zorder=3)
+                   linewidth=2.25, label=f"{reader} reader", zorder=layer)
         risk = readings[f"{reader.lower()}_risk"]
         risks.scatter(float(equal), float(risk), s=50, marker=marker, facecolor="white",
                       edgecolor=colour, linewidths=1.6, zorder=4)

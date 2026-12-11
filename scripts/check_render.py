@@ -6,7 +6,8 @@ The manuscript makes five promises that only a rendered artefact can keep:
 1. page 1 is the cover, pages 2 to 6 are the five panels of the graphical
    abstract, and the contents page follows the front matter;
 2. each panel page carries its own figure caption, and the PDF includes every
-   authored figure and table caption exactly once;
+   authored figure and table caption exactly once. The print build uses the
+   vector companion for each figure and the cover;
 3. every registry key appears in the printed text, which is what shows that the
    registry table is the registry rather than a summary of it;
 4. the text margin is the narrow one the manuscript claims, measured from the
@@ -197,6 +198,7 @@ def check(
     references = index_references(read_sections(PROJECT / "docs/manuscript"))
     figure_labels = set(references.labels("fig"))
     table_labels = set(references.labels("tbl"))
+    expected = {figure.label: figure.filename for figure in references.figures} | {"fig:cover": "fig_cover.png"}
     for kind, labels in (("Figure", figure_labels), ("Table", table_labels)):
         ok, report = caption_inventory(pages, kind, len(labels))
         lines.append(report)
@@ -207,7 +209,6 @@ def check(
         if registry_file.is_file():
             payload = json.loads(registry_file.read_text(encoding="utf-8"))
             entries = payload["figures"]
-            expected = {figure.label: figure.filename for figure in references.figures} | {"fig:cover": "fig_cover.png"}
             observed = {entry["label"]: entry["filename"] for entry in entries}
             registry_ok = len(entries) == len(observed) and expected == observed and all(entry.get("alt") for entry in entries)
             lines.append(f"accessibility registry matches image declarations: {'ok' if registry_ok else 'FAIL'}")
@@ -256,7 +257,16 @@ def check(
         lines.append("log: not requested for the standalone PDF check")
     else:
         if log.is_file():
-            findings = log_findings(log.read_text(encoding="utf-8", errors="replace"))
+            log_text = log.read_text(encoding="utf-8", errors="replace")
+            # LuaTeX wraps long filenames at its log line limit.
+            print_sources = set(re.findall(r"<use \.\./figures/([^<>/]+\.pdf)>", "".join(log_text.splitlines())))
+            expected_sources = {Path(name).with_suffix(".pdf").name for name in expected.values()}
+            missing = sorted(expected_sources - print_sources)
+            lines.append(f"vector print sources: {len(expected_sources) - len(missing)}/{len(expected_sources)}")
+            if missing:
+                lines.append("  missing vector figures: " + ", ".join(missing))
+            passed &= not missing
+            findings = log_findings(log_text)
             lines.append(
                 "log: {overfull} overfull boxes, undefined citations {undefined_citations}, "
                 "undefined references {undefined_references}, unresolved tokens {unresolved_tokens}".format(

@@ -4,7 +4,7 @@
 
 **[Read the illustrated working revision](output/pdf/OPH-FEP-Synergetics_combined.pdf)** · [Browse the evidence](docs/CORRESPONDENCES.md) · [Reproduce a result](docs/VERIFICATION.md#replay-a-reader-comparison)
 
-When does a shared record let two observers draw the same inference? On the studied Goldberg graphs, exchanging journals eventually brings every enrolled origin within reach. The measurement still matters. With equal prior odds, two preparations yield identical readings on a link instrument. A phase-sensitive instrument distinguishes them often enough to reduce the minimum classification error from one-half to one-quarter. [Journal closure](docs/CORRESPONDENCES.md#journal-distance-closure) · [Reader likelihoods](docs/CORRESPONDENCES.md#fresh-pair-reader-risk)
+When does a shared record let two observers draw the same inference? On the studied Goldberg graphs, exchanging journals eventually brings every enrolled origin within reach. The measurement still matters. Both preparations give the link reader the same outcome distribution. With equal prior odds, the phase reader reduces the minimum classification error from one-half to one-quarter. [Journal closure](docs/CORRESPONDENCES.md#journal-distance-closure) · [Reader likelihoods](docs/CORRESPONDENCES.md#fresh-pair-reader-risk)
 
 The project compares three mathematical descriptions on specified finite models.
 

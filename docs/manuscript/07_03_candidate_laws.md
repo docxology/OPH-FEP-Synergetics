@@ -80,7 +80,7 @@ discard the observation and toss a fair coin. Reversing that construction
 would require one postprocessor to turn identical link distributions into
 distinct phase distributions [@fepformal; @ophrelease].
 
-![The link and phase readers see the same pair through different measurements. A gives the positive-outcome probability conditional on each preparation. B gives minimum classification error as the coherent prior varies. The phase decision changes at {{RECIPROCAL_PHASE_THRESHOLD}}. The marked equal-prior errors are {{RECIPROCAL_LINK_RISK}} for link and {{RECIPROCAL_PHASE_RISK}} for phase.](../../output/figures/fig_reciprocal_readers.png){#fig:reciprocal-readers width=95%}
+![The link and phase readers see the same pair through different measurements. A gives the positive-outcome probability conditional on each preparation. B gives minimum classification error as the coherent prior varies. Both readers give the same error from zero through {{RECIPROCAL_PHASE_THRESHOLD}}, where the phase decision changes. The marked equal-prior errors are {{RECIPROCAL_LINK_RISK}} for link and {{RECIPROCAL_PHASE_RISK}} for phase.](../../output/figures/fig_reciprocal_readers.png){#fig:reciprocal-readers width=95%}
 
 **Which energy is conserved?** On an oriented Goldberg chart let $C$ be the
 seam-by-face incidence, $D$ the vertex-by-seam boundary and $A$ the diagonal

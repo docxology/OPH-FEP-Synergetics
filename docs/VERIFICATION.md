@@ -276,13 +276,13 @@ Each figure builder writes a vector PDF for print and a PNG for HTML from the sa
 
 The suite checks the tracked PDF on a fresh checkout. A local
 `scripts/build.py` run also checks the LaTeX log for unresolved tokens,
-overfull boxes and undefined citations or references. Rasterise the pages
+overfull boxes and undefined citations or references. It matches each expected print figure against the vector files LuaTeX actually used. Rasterise the pages
 that contain changed figures at page size and inspect text, markers and
 legends for overlap. The figure registry binds each generated PNG to an
 alternative description for the tagged PDF.
 
 The figure-only build `.venv/bin/python scripts/make_figures.py` produces
-the Jitterbug PNG used on page 6 and the standalone vector poster at
+the Jitterbug web PNG, the vector plate used on page 6 and the standalone poster at
 `output/figures/OPH-FEP-Synergetics_Jitterbug_Poster.pdf`.
 
 ## Render the manuscript
