@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Check a rendered PDF against the front-matter and reference contract.
 
-The manuscript makes five promises that only a rendered artefact can keep:
+The manuscript makes six promises that only a rendered artefact can keep:
 
 1. page 1 is the cover, pages 2 to 6 are the five panels of the graphical
    abstract, and the contents page follows the front matter;
@@ -13,7 +13,9 @@ The manuscript makes five promises that only a rendered artefact can keep:
 4. the text margin is the narrow one the manuscript claims, measured from the
    PDF's own word bounding boxes rather than read back from the preamble;
 5. numbered references, citations and manuscript tokens resolved, and the
-   LaTeX log carries no overfull box.
+   LaTeX log carries no overfull box;
+6. the two plates and the short reproduction guide called out in the co-author
+   revision each share a page with their explanatory text.
 
 The layout and printed marker checks read the PDF. With no arguments, the
 release check also requires the LaTeX log, its companion .aux file and the
@@ -202,6 +204,31 @@ def check(
     for kind, labels in (("Figure", figure_labels), ("Table", table_labels)):
         ok, report = caption_inventory(pages, kind, len(labels))
         lines.append(report)
+        passed &= ok
+
+    # These editorial groupings must survive repagination and figure renumbering.
+    blocks = {
+        "carrier plate and conclusion": (
+            "graph distance organizes contrast variances",
+            "Which part of the model agrees?",
+            "the location of an equilibrium",
+        ),
+        "extensions plate and introduction": (
+            "A doubled load gives an exact first-entry law",
+            "connects the exact transition coefficients",
+        ),
+        "reader comparison instructions": (
+            "Reproducing the reader comparison",
+            "verify --key bridge-reader-obstruction",
+            "when comparing the implementation with the cited source",
+        ),
+    }
+    normalized_pages = [" ".join(page.split()) for page in pages]
+    for name, phrases in blocks.items():
+        matches = [index for index, page in enumerate(normalized_pages, 1)
+                   if all(phrase in page for phrase in phrases)]
+        ok = len(matches) == 1
+        lines.append(f"{name} together: {f'page {matches[0]}' if ok else 'FAIL'}")
         passed &= ok
 
     registry_file = pdf.parent.parent / "figures" / "figure_registry.json"

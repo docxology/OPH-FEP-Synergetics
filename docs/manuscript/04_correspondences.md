@@ -528,7 +528,13 @@ across every pair and finds different ratios as graph distance increases.
 The same lowest modes give the slowest nonconstant decay of the OPH mean-load
 operator. Registered as `carrier-spectral-chords`.
 
+\clearpage
+
+\floatplacement{figure}{H}
+
 ![The carrier's graph distance organizes contrast variances and shell populations. High modes contribute to the full resistance. A compares the full Gaussian contrast variance (effective resistance) with the lowest-mode contribution for each graph distance. B distinguishes the graph-distance shells by marker shape and gives the intersection array. C plots the subgraph counts alongside the face count. D shows the FCC Voronoi cell and its cuboctahedral dual with exact tetravolumes.](../../output/figures/fig_network.png){#fig:network width=100%}
+
+\floatplacement{figure}{tbp}
 
 ## Which part of the model agrees?
 

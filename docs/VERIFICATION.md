@@ -321,6 +321,8 @@ The replay places the tagged PDF at `output/pdf/OPH-FEP-Synergetics_combined.pdf
 and the HTML at `output/web/index.html` in the disposable project. Stage 04
 writes validation reports and rendered provenance under `output/reports/`.
 
+The PDF check also verifies three page groupings from the co-author’s change notes. The carrier plate shares its page with the closing comparison, the extensions plate shares its page with its introduction, and the reader-reproduction subsection keeps its commands and provenance note together. These checks follow the text across changes in pagination.
+
 To verify the PDF tracked by a particular Git commit, run the following from that checkout. The two SHA-256 values should agree for a checked-out, committed render. Comparing the Git blob avoids depending on a previous download or cached output.
 
 ```sh

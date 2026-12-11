@@ -2,14 +2,17 @@
 
 from fractions import Fraction
 
+from ..analysis.provenance import bundled_sources_path, load_sources
+
+_OPH = next(pin for pin in load_sources(bundled_sources_path()) if pin.id == "oph")
+
 _LEVEL_ONE = (
     "https://dovybzrnzxfo1.cloudfront.net/local-replays/joined-law/"
     "20261203-electric-seams-v1/observations/level1/manifest.json "
     "(SHA-256 af8af2c44fbe1e488c101cc5c00c36b556d5525c22e1cf24106615b139a4c7f3)"
 )
 _JOURNAL = (
-    "https://github.com/FloatingPragma/observer-patch-holography/blob/"
-    "42f54e442259800cb70ab63aee11ae0b5e8b0e8a/model/candidate_laws/"
+    f"{_OPH.url}/blob/{_OPH.revisions['r2081']}/model/candidate_laws/"
     "reciprocal_seam/experiments/causal_order/versioned_repair_results.json"
 )
 _PULSES = (
@@ -18,8 +21,7 @@ _PULSES = (
     "signed_pulses_checks.json"
 )
 _RECEIVER = (
-    "https://github.com/FloatingPragma/observer-patch-holography/blob/"
-    "fb6b60582afdddabdfadd140697fa510e84dd68c/model/candidate_laws/"
+    f"{_OPH.url}/blob/{_OPH.revisions['post-r2081']}/model/candidate_laws/"
     "reciprocal_seam/openwave/experiments/native_record_provenance/readings.json"
 )
 

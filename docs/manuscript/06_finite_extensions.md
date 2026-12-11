@@ -197,6 +197,10 @@ at the same graph distance. The icosahedral carrier of
 [@prop:carrier-spectral-chords] gives one variance per distance class,
 so its distance-only formula needs that graph's structure.
 
+\clearpage
+
+\floatplacement{figure}{H}
+
 [@fig:extensions] connects the exact transition coefficients, Gaussian record
 design, planar dual covariance and shell geometry in the same finite models.
 
@@ -207,3 +211,5 @@ and optimal choices. C shows the diagonal of the matched edge covariance
 decomposition on the carrier and FCC dual pairs. D compares full Gaussian
 contrast variance and lowest-mode variance over the FCC shell's four pair
 classes. Generated from the exact model censuses.](../../output/figures/fig_extensions.png){#fig:extensions width=100%}
+
+\floatplacement{figure}{tbp}
