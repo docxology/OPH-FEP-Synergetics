@@ -14,17 +14,20 @@ repair dynamics on the same graph continue to agree? The answers are
 [@tbl:jitterbug-ledger]. Each has a formal statement below, a proof or proof
 sketch, and an account of what its executable probe computes.
 
-The supplement is self-contained apart from four ingredients of the main
-text. The repair model is fair binary repair with each seam sampled in
-proportion to its conductance ([@sec:lag-closure-transfer]). The Gaussian
-model is the centred intrinsic scalar field whose precision is the weighted
-graph Laplacian ([@sec:framework]). The criterion for closure of linear lag
-covariances is [@prop:lag-closure-transfer], and its generalisation to moving
-readouts is [@prop:moving-readout-history]. The ontology supplement gives the
-reading of each Jitterbug term in the three programmes
-([@tbl:ontology-jitterbug-linkage]). [@sec:jitterbug-connections] returns
-the results to the main argument and [@sec:jitterbug-limits] states their
-limits.
+For the geometric construction, follow the fixed bars, changing hull and
+nearest pairs from [@sec:jitterbug-rigid-path] into [@sec:jitterbug-graph].
+For inference at a held pose, the model is the centred Gaussian with
+weighted graph Laplacian as precision [@sec:framework]. Fair binary repair
+samples a seam in proportion to its conductance [@sec:lag-closure-transfer].
+At a moving pose, test the covariance criterion against the *history* of
+readouts [@prop:lag-closure-transfer; @prop:moving-readout-history].
+At coalescence, specify whether the observation is a pair mean or a
+pair load and which clock is held fixed [@sec:jitterbug-octahedral-reductions].
+
+The terminology concordance gives the programme-specific reading of the
+linkage objects [@tbl:ontology-jitterbug-linkage]. The final sections relate
+the results to the main text [@sec:jitterbug-connections] and state which
+assumptions govern the limits [@sec:jitterbug-limits].
 
 | Entry | Kind and scope | Statement | What the probe computes |
 |:----------------------------------------------|:----------------------|:------------------|:----------------------------------|
@@ -303,7 +306,7 @@ diagonals, confirms the squared diagonal length $4t^2$, and checks that the
 bar and diagonal lengths agree exactly in $\mathbb{Q}(\sqrt5)$ at the
 regular pose.
 
-![Fuller's Jitterbug at a common bar length. A: the bars keep their incidences,
+![Fuller's Jitterbug keeps its bars fixed as hull-diagonal lengths and the covariance-preserving conductance change. A: the bars keep their incidences,
 and dashed lines mark the hull diagonals. Beyond the regular icosahedron the
 diagonals are shorter than the bars. B: the length ratio. C: the conductance
 that preserves coordinate lag covariance against inverse-square weighting and
@@ -866,7 +869,7 @@ closing weight, while the one-attempt clock lag defect decays with inverse
 weight squared. The separate finite pair-load memory result is tested in
 [@prop:jitterbug-pair-load-memory].
 
-![Two tests of Jitterbug readouts. A: with the two departure poses fixed, contraction gives a negative residual in the Gaussian Markov covariance identity. A hold gives zero, and reversal gives a positive residual. B: the finite pair-mean precision has a positive opposite-site entry and the pair-total lag covariance has a positive defect on odd opposite-site modes and zero on even modes. The highlighted conductance is the tuned weight at the middle pose.](../../output/figures/fig_jitterbug_observation_limits.png){#fig:jitterbug-observation-limits width=100%}
+![The sign of the moving-readout residual depends on the pose schedule. Pair means and pair loads have distinct finite-weight reductions. A: with the two departure poses fixed, contraction gives a negative residual in the Gaussian Markov covariance identity. A hold gives zero, and reversal gives a positive residual. B: the finite pair-mean precision has a positive opposite-site entry and the pair-total lag covariance has a positive defect on odd opposite-site modes and zero on even modes. The highlighted conductance is the tuned weight at the middle pose.](../../output/figures/fig_jitterbug_observation_limits.png){#fig:jitterbug-observation-limits width=100%}
 
 ## Connections to the main text {#sec:jitterbug-connections}
 

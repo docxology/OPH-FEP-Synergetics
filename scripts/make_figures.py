@@ -18,6 +18,7 @@ import itertools
 import json
 import math
 import os
+import shutil
 import sys
 from collections import Counter
 from collections.abc import Iterable
@@ -84,7 +85,7 @@ from oph_fep_synergetics.manuscript_variables import as_dict, format_value  # no
 
 FIGURES: Path = ROOT / "output" / "figures"
 
-# Okabe-Ito colour-blind-safe palette, used for every figure except the dark cover.
+# Okabe-Ito palette for data marks; small coloured type uses the darker text shades.
 BLUE = "#0072B2"
 VERMILLION = "#D55E00"
 GREEN = "#009E73"
@@ -107,13 +108,12 @@ STATUS_MARKERS = {"exact": "o", "exact-on-domain": "s", "obstructed": "X"}
 #: five graphical-abstract panels and the Jitterbug poster) uses them for every
 #: programme-specific mark. The hues are Okabe-Ito vermillion, blue and bluish
 #: green; ``PROGRAMME_TEXT`` darkens each for small type on white (contrast at
-#: least 5:1) and ``PROGRAMME_TINTS`` lightens each for the cover's dark field.
+#: least 5:1).
 #: The marker repeats the colour, so a reader who cannot tell the hues apart
 #: still tells the programmes apart.
 PROGRAMMES = ("OPH", "FEP", "Synergetics")
 PROGRAMME_COLOURS = {"OPH": VERMILLION, "FEP": BLUE, "Synergetics": GREEN}
 PROGRAMME_TEXT = {"OPH": "#B34B00", "FEP": BLUE, "Synergetics": "#00785A"}
-PROGRAMME_TINTS = {"OPH": "#FFA46E", "FEP": "#86C8F5", "Synergetics": "#62D9B5"}
 PROGRAMME_MARKERS = {"OPH": "D", "FEP": "o", "Synergetics": "^"}
 PROGRAMME_GLYPHS = {"OPH": "◆", "FEP": "●", "Synergetics": "▲"}
 ALT_TEXT: dict[str, str] = {}
@@ -145,6 +145,14 @@ def _style() -> None:
             "axes.labelcolor": INK,
             "axes.edgecolor": "#718192",
             "axes.titlepad": 9,
+            "axes.linewidth": 0.8,
+            "xtick.direction": "out",
+            "ytick.direction": "out",
+            "xtick.major.size": 3.5,
+            "ytick.major.size": 3.5,
+            "axes.labelpad": 5,
+            "legend.handlelength": 1.75,
+            "hatch.linewidth": 0.7,
             "axes.axisbelow": True,
             "xtick.labelsize": 10,
             "ytick.labelsize": 10,
@@ -155,12 +163,31 @@ def _style() -> None:
             "axes.spines.top": False,
             "axes.spines.right": False,
             "axes.grid": True,
-            "grid.color": "#A2AFBD",
-            "grid.alpha": 0.32,
-            "grid.linewidth": 0.6,
+            "grid.color": "#C1CAD2",
+            "grid.alpha": 0.75,
+            "grid.linewidth": 0.55,
             "legend.frameon": False,
         }
     )
+
+
+def _write_graphic(figure: plt.Figure, target: Path, *, crop: bool = False,
+                   title: str | None = None, **options: object) -> None:
+    """Write matching web and print views. Measure the crop once on the raster canvas.
+
+    The shared physical bounds keep the two formats at the same scale in the page.
+    TrueType fonts preserve searchable labels and the PDF has no wall-clock date.
+    """
+    target.parent.mkdir(parents=True, exist_ok=True)
+    if crop:
+        figure.canvas.draw()
+        bounds = figure.get_tightbbox(figure.canvas.get_renderer())
+        options["bbox_inches"] = bounds.padded(plt.rcParams["savefig.pad_inches"])
+    figure.savefig(target, **options)
+    metadata = {"CreationDate": None, "Author": "Daniel Ari Friedman, Bernhard Mueller",
+                "Title": title or target.stem}
+    with matplotlib.rc_context({"pdf.fonttype": 42}):
+        figure.savefig(target.with_suffix(".pdf"), metadata=metadata, **options)
 
 
 def _save(
@@ -175,7 +202,7 @@ def _save(
     target = FIGURES / name
     if tight:
         figure.tight_layout()
-    figure.savefig(target, bbox_inches="tight", facecolor=facecolor)
+    _write_graphic(figure, target, crop=True, facecolor=facecolor)
     plt.close(figure)
     ALT_TEXT[name] = alt
     return target
@@ -502,6 +529,11 @@ def registry_figure() -> Path:
                       style="italic", color=INK)
             y += status_row
             axis.hlines(y, left, right, color=colour, linewidth=0.9, alpha=0.7)
+            # Short bands help the eye track long blocks of fixed-width identifiers.
+            for first in range(5, len(keys), 10):
+                count = min(5, len(keys) - first)
+                axis.add_patch(plt.Rectangle((left, y + first * pitch), right - left,
+                                             count * pitch, facecolor=INK, alpha=0.045, lw=0))
             for row, key in enumerate(keys):
                 centre = y + (row + 0.62) * pitch
                 axis.scatter(left + 0.10, centre, marker=marker, s=30, color=colour,
@@ -565,7 +597,10 @@ def descent_figure() -> Path:
     labels = ("Strict descent", "Zero descent", "No-op")
     values = [census["strict"], census["zero"], census["noop"]]
     total = sum(values)
-    bars = left.barh(labels, values, color=[GREEN, ORANGE, GREY], height=0.54)
+    bars = left.barh(labels, values, color=[GREEN, ORANGE, "white"], height=0.54,
+                     edgecolor=INK, linewidth=0.8)
+    for bar, hatch in zip(bars, ("", "//", ".."), strict=True):
+        bar.set_hatch(hatch)
     for bar, value in zip(bars, values):
         left.annotate(
             f"{_count_text(value)}  ({value / total:.1%})",
@@ -599,7 +634,8 @@ def descent_figure() -> Path:
         figure,
         "fig_descent.png",
         f"Panel A: counts and percentages for {values[0]} strict descents, {values[1]} zero "
-        f"descents and {values[2]} no-ops out of {total} native repair attempts on the load "
+        f"descents and {values[2]} no-ops, drawn as solid, striped and dotted bars, respectively, "
+        f"out of {total} native repair attempts on the load "
         f"shell. Panel B: discrete steps of "
         f"a one-unit excursion visit ports {_enumerated(ports)} in order. Dotted segments "
         f"guide the eye between consecutive steps. The load energy remains {energy:g}.",
@@ -625,7 +661,8 @@ def dstability_figure() -> Path:
     )
     cmap = plt.get_cmap("viridis")
     handles = []
-    for k, position in zip(samples, np.linspace(0.14, 0.84, len(samples)), strict=True):
+    markers = ("o", "s", "^", "D", "v")
+    for k, position, marker in zip(samples, np.linspace(0.14, 0.84, len(samples)), markers, strict=True):
         colour = cmap(position)
         eigenvalues = spectra[k]
         stable = eigenvalues.real <= 1e-9
@@ -633,6 +670,7 @@ def dstability_figure() -> Path:
             eigenvalues.real[stable],
             eigenvalues.imag[stable],
             s=62,
+            marker=marker,
             color=colour,
             edgecolor=INK,
             linewidth=0.7,
@@ -649,7 +687,7 @@ def dstability_figure() -> Path:
             zorder=3,
         )
         handles.append(
-            plt.Line2D([], [], marker="o", linestyle="", color=colour, markeredgecolor=INK,
+            plt.Line2D([], [], marker=marker, linestyle="", color=colour, markeredgecolor=INK,
                        markersize=7, label=f"{k:g}")
         )
     handles.append(
@@ -710,7 +748,7 @@ def dstability_figure() -> Path:
         "fig_dstability.png",
         "Two panels. Panel A: the eigenvalues of D sub k times A in the complex plane for "
         f"{len(samples)} couplings. The real axis uses a symmetric log scale to open the region "
-        "near zero. Coupling is distinguished by colour and the positive-real-part samples use "
+        "near zero. Couplings use distinct colours and marker shapes on the stable side. The positive-real-part samples use "
         "cross markers on the shaded side. "
         "Panel B: the third Routh entry, twice the quantity ten minus k squared divided by "
         "the quantity k plus two, against the "
@@ -1123,16 +1161,12 @@ KIND_SHADES = {
     "disagreement": ("#A9B4C0", "#A9B4C0", "■"),
     "complementarity": ("white", INK, "□"),
 }
-#: The federation drawn on the cover and in panel 4, on a light or a dark ground.
+#: The federation uses the same face and neighbour cues on the cover and in panel 4.
 GOLDBERG_LIGHT = {
     "disc": "#F3F6F9", "rim": "#A2AFBD", "pentagon": "#5FBF9F", "hexagon": "#BFE6D8",
     "link": INK, "edge": INK, "OPH": VERMILLION, "FEP": BLUE,
 }
-GOLDBERG_DARK = {
-    "disc": "#0C2230", "rim": "#3E5568", "pentagon": "#1C8A6B", "hexagon": "#145646",
-    "link": "#A8EBD6", "edge": "#07101C", "OPH": PROGRAMME_TINTS["OPH"],
-    "FEP": PROGRAMME_TINTS["FEP"],
-}
+
 
 
 def _rich_text(axis: plt.Axes, x: float, y: float, pieces: Iterable[tuple[str, dict]],
@@ -1206,7 +1240,7 @@ def _save_panel(figure: plt.Figure, name: str, alt: str) -> Path:
     """Write a front-matter panel uncropped, so that it prints at the common scale."""
     FIGURES.mkdir(parents=True, exist_ok=True)
     target = FIGURES / name
-    figure.savefig(target, facecolor="white")
+    _write_graphic(figure, target, facecolor="white")
     plt.close(figure)
     ALT_TEXT[name] = alt
     return target
@@ -1300,8 +1334,8 @@ def _cover_solid(
             normal = -normal
         if normal[2] <= 0:
             continue
-        brightness = 0.36 + 0.62 * max(0.0, float(normal @ light))
-        axis.fill(polygon[:, 0], polygon[:, 1], color=np.clip(rgb * brightness, 0, 1),
+        tint = 0.18 + 0.28 * max(0.0, float(normal @ light))
+        axis.fill(polygon[:, 0], polygon[:, 1], color=(1 - tint) + tint * rgb,
                   linewidth=0, zorder=2)
         foreground_edges.update(
             tuple(sorted((port, face[index - 1]))) for index, port in enumerate(face)
@@ -1316,18 +1350,16 @@ def _cover_solid(
                   linestyle=(0, (2, 3)), zorder=3)
     for edge in sorted(foreground_edges):
         start, end = flat[list(edge)].T
-        axis.plot(start, end, color=line_color, alpha=0.20, linewidth=5.4,
-                  solid_capstyle="round", zorder=4)
         axis.plot(start, end, color=line_color, linewidth=1.6, solid_capstyle="round", zorder=5)
     for port, (x, y) in enumerate(flat):
         foreground = port in foreground_ports
         axis.scatter(
-            x, y, s=470 if label_size else 46, color="#0D202C",
-            edgecolor=line_color if foreground else "#A8B8BF", linewidth=1.3, zorder=6,
+            x, y, s=470 if label_size else 46, color="white",
+            edgecolor=line_color if foreground else GREY, linewidth=1.3, zorder=6,
         )
         if label_size:
             axis.text(x, y, str(port), ha="center", va="center", fontsize=label_size,
-                      color="#F3FBFA", fontweight="bold", zorder=7)
+                      color=INK, fontweight="bold", zorder=7)
 
 
 def _kind_phrases(counts: Counter) -> list[str]:
@@ -1362,7 +1394,7 @@ def cover_figure() -> Path:
     if (conditioning.pair, conditioning.status) != (OPH_FEP, "exact-on-domain"):
         raise ValueError("the cover reads repair-is-conditioning as an exact-on-domain OPH-FEP claim")
     width, height = 13.5, 9.0
-    paper, secondary, rule = "#F5F7F9", "#C3D3E2", "#89A9BB"
+    secondary, rule = GA_MUTED, "#A5B0BC"
     # Three equal columns between the margins at 0.52 and 12.98 inches.
     dividers = (4.673, 8.827)
     centres = {"OPH": 2.597, "FEP": 6.75, "Synergetics": 10.903}
@@ -1372,23 +1404,7 @@ def cover_figure() -> Path:
     axis.set_axis_off()
     axis.set(xlim=(0, width), ylim=(0, height), aspect="equal")
 
-    # A night field lit behind each column in its programme's hue. Every stroke
-    # on the two drawings traces an edge of the carrier or of the cell graph.
-    x, y = np.meshgrid(np.linspace(0, width, 810), np.linspace(0, height, 540))
-    field = np.broadcast_to(np.array([7, 16, 28]), (*x.shape, 3)).astype(float).copy()
-    for programme, colour in (("OPH", (58, 24, 6)), ("FEP", (8, 30, 58)),
-                              ("Synergetics", (4, 44, 36))):
-        glow = np.exp(-((x - centres[programme]) ** 2 + (y - visual_y) ** 2) / 4.6)
-        field += glow[..., None] * colour
-    axis.imshow(np.clip(field, 0, 255).astype(np.uint8), origin="lower",
-                extent=(0, width, 0, height), interpolation="bilinear", zorder=0)
-
-    span = 12.46 / len(PROGRAMMES)
-    for index, programme in enumerate(PROGRAMMES):
-        axis.add_patch(matplotlib.patches.Rectangle(
-            (0.52 + index * span, 8.74), span - 0.04, 0.07,
-            facecolor=PROGRAMME_TINTS[programme], edgecolor="none", zorder=1))
-    axis.text(0.50, 8.25, "One cell, three readings", va="center", color=paper, fontsize=30,
+    axis.text(0.50, 8.25, "One cell, three readings", va="center", color=INK, fontsize=30,
               fontweight="bold")
     axis.text(0.53, 7.77, f"OPH's {carrier.port_count}-port cell as a repair graph, a Gaussian "
               "model and the seed of geodesic federations", va="center", color=secondary,
@@ -1402,29 +1418,29 @@ def cover_figure() -> Path:
         ("Synergetics", "FULLER'S SYNERGETICS", "Geodesic federations"),
     ):
         _rich_text(axis, centres[programme], 7.12,
-                   _programme_pieces(programme, name=name, size=14, text=PROGRAMME_TINTS,
-                                     marks=PROGRAMME_TINTS),
+                   _programme_pieces(programme, name=name, size=14, text=PROGRAMME_TEXT,
+                                     marks=PROGRAMME_COLOURS),
                    align="center", va="center")
-        axis.text(centres[programme], 6.70, title, ha="center", va="center", color=paper,
+        axis.text(centres[programme], 6.70, title, ha="center", va="center", color=INK,
                   fontsize=19, fontweight="bold")
 
     # OPH: the numbered carrier.
     _cover_solid(axis, view * (1.32 / np.linalg.norm(view[0])), carrier.faces, carrier.edges,
-                 (centres["OPH"], visual_y), "#A2481A", PROGRAMME_TINTS["OPH"], label_size=13.5)
+                 (centres["OPH"], visual_y), VERMILLION, PROGRAMME_TEXT["OPH"], label_size=13.5)
 
     # FEP: the carrier Laplacian's spectrum, which every role shares.
     chart = figure.add_axes((4.86 / width, 4.00 / height, 3.78 / width, 2.28 / height))
     chart.patch.set_alpha(0)
     chart.set_axis_off()
-    tint = PROGRAMME_TINTS["FEP"]
+    tint = PROGRAMME_TEXT["FEP"]
     eigenvalues = [float(value) for value, _ in spectrum]
     for (value, count), position in zip(spectrum, eigenvalues, strict=True):
         chart.vlines(position, 0, count, color=tint, linewidth=3.4, zorder=2)
         chart.scatter(position, count, s=110, marker=PROGRAMME_MARKERS["FEP"], color=tint,
-                      edgecolor="#07101C", linewidth=1.2, zorder=3)
+                      edgecolor="white", linewidth=1.2, zorder=3)
         chart.text(position, count + 0.55, str(count), ha="center", va="bottom", color=tint,
                    fontsize=14, fontweight="bold")
-        chart.text(position, -0.55, _surd_text(value), ha="center", va="top", color=paper,
+        chart.text(position, -0.55, _surd_text(value), ha="center", va="top", color=INK,
                    fontsize=13.5)
     chart.hlines(0, -0.9, 8.1, color="#8AA0B4", linewidth=1.1)
     chart.set(xlim=(-0.9, 8.1), ylim=(-2.6, 6.5))
@@ -1436,7 +1452,7 @@ def cover_figure() -> Path:
     highlight, rotation = _federation_rotation(level)
     sphere = figure.add_axes(((centres["Synergetics"] - 1.36) / width, (visual_y - 1.36) / height,
                               2.72 / width, 2.72 / height))
-    faces, _ = _goldberg_front(sphere, level, highlight, rotation, GOLDBERG_DARK, scale=1.35)
+    faces, _ = _goldberg_front(sphere, level, highlight, rotation, GOLDBERG_LIGHT, scale=1.35)
     if dict(sorted(faces.items())) != dual[level]["goldberg_face_sizes"]:
         raise ValueError("the drawn Goldberg faces must be the census faces")
 
@@ -1464,39 +1480,38 @@ def cover_figure() -> Path:
     for programme in PROGRAMMES:
         cx = centres[programme]
         first, second = stats[programme]
-        axis.text(cx, 3.42, first, ha="center", va="center", color=paper, fontsize=14)
+        axis.text(cx, 3.42, first, ha="center", va="center", color=INK, fontsize=14)
         axis.text(cx, 3.10, second, ha="center", va="center", color=secondary, fontsize=13.5)
         finding, lines = findings[programme]
-        axis.text(cx, 2.47, finding, ha="center", va="center", color=PROGRAMME_TINTS[programme],
+        axis.text(cx, 2.47, finding, ha="center", va="center", color=PROGRAMME_TEXT[programme],
                   fontsize=15.5, fontweight="bold")
         for y_value, line in zip((2.09, 1.79), lines, strict=True):
-            axis.text(cx, y_value, line, ha="center", va="center", color=paper, fontsize=13.5)
+            axis.text(cx, y_value, line, ha="center", va="center", color=INK, fontsize=13.5)
 
     total = sum(kinds.values())
-    axis.text(0.52, 1.14, f"{total} executable claims", va="center", color=paper,
+    axis.text(0.52, 1.14, f"{total} executable claims", va="center", color=INK,
               fontsize=17, fontweight="bold")
     pairs = (OPH_FEP, SYNERGETICS_OPH, FEP_SYNERGETICS, THREE_WAY)
     axis.text(12.98, 1.14, "  ·  ".join(f"{_pair_label(pair)} {len(grouped[pair])}" for pair in pairs),
               ha="right", va="center", color=secondary, fontsize=13.5)
     start = 0.52
-    shades = {"isomorphism": ("#E8EEF3", paper), "disagreement": ("#7F93A6", "#B4C3D2"),
-              "complementarity": ("none", paper)}
+    shades = {"isomorphism": INK, "disagreement": "#9AAAB7", "complementarity": "white"}
     for kind in KINDS:
         count = kinds[kind]
         span = 12.46 * count / total
-        face, label = shades[kind]
+        face = shades[kind]
         axis.add_patch(matplotlib.patches.Rectangle(
             (start, 0.40), span - 0.05, 0.16, facecolor=face,
-            edgecolor=paper if face == "none" else "none", linewidth=1.2, zorder=2))
+            edgecolor=INK, linewidth=1.2, zorder=2))
         x_value, align = (12.93, "right") if kind == "complementarity" else (start, "left")
         axis.text(x_value, 0.77, _counted(count, kind, kind[:-1] + "ies" if kind.endswith("y") else kind + "s"),
-                  ha=align, va="center", color=label, fontsize=13.5)
+                  ha=align, va="center", color=INK, fontsize=13.5)
         start += span
 
     filename = "fig_cover.png"
     FIGURES.mkdir(parents=True, exist_ok=True)
     target = FIGURES / filename
-    figure.savefig(target, dpi=260, facecolor="#07101C")
+    _write_graphic(figure, target, dpi=260, facecolor="white", title="One cell, three readings")
     plt.close(figure)
     eigen_text = _enumerated(_surd_text(value) for value, _ in spectrum)
     multiplicity_text = _enumerated(count for _, count in spectrum)
@@ -4381,49 +4396,82 @@ def jitterbug_poster_figure() -> Path:
     )
     FIGURES.mkdir(parents=True, exist_ok=True)
     target = FIGURES / "fig_ga_jitterbug.png"
-    figure.savefig(target, dpi=300)
-    with matplotlib.rc_context({"pdf.fonttype": 42}):
-        figure.savefig(
-            FIGURES / "OPH-FEP-Synergetics_Jitterbug_Poster.pdf",
-            metadata={"Title": "Fuller's Jitterbug: From an FCC shell to paired octahedral sites",
-                      "Author": "Daniel Ari Friedman, Bernhard Mueller", "CreationDate": None},
-        )
+    _write_graphic(figure, target, dpi=300,
+                   title="Fuller's Jitterbug: From an FCC shell to paired octahedral sites")
+    shutil.copyfile(target.with_suffix(".pdf"), FIGURES / "OPH-FEP-Synergetics_Jitterbug_Poster.pdf")
     plt.close(figure)
     ALT_TEXT[target.name] = alt
     return target
 
 
 def reciprocal_readers_figure() -> Path:
-    """Display the experiment's two likelihoods beside the resulting Bayes risks."""
+    """Show the conditional signals and their decision value across preparation priors."""
     readings = by_key()["fresh-pair-reader-risk"].run().values
-    figure, (likelihoods, risks) = plt.subplots(1, 2, figsize=(9.6, 3.8), layout="constrained")
-    positions = np.arange(2)
-    for offset, state, colour, hatch in (
-        (-0.17, "coherent", PROGRAMME_COLOURS["OPH"], ""),
-        (0.17, "dephased", PROGRAMME_COLOURS["FEP"], "///"),
+    figure, (signals, risks) = plt.subplots(
+        1, 2, figsize=(10.0, 3.85), layout="constrained",
+        gridspec_kw={"width_ratios": [0.94, 1.16]},
+    )
+
+    for state, label, offset, marker, colour, fill in (
+        ("coherent", "Coherent pair", 0.13, "o", BLUE, BLUE),
+        ("dephased", "Dephased pair", -0.13, "s", INK, "white"),
     ):
         values = [readings[f"{reader}_{state}"] for reader in ("link", "phase")]
-        bars = likelihoods.bar(positions + offset, [float(value) for value in values],
-                               width=0.32, color=colour, hatch=hatch, edgecolor="white",
-                               label=state.capitalize())
-        likelihoods.bar_label(bars, labels=[str(value) for value in values], padding=2)
-    likelihoods.set_title("Probability of a positive reading", loc="left")
-    likelihoods.legend(loc="upper left", frameon=False)
-    values = [readings[f"{reader}_risk"] for reader in ("link", "phase")]
-    bars = risks.bar(positions, [float(value) for value in values], width=0.48,
-                     color=PROGRAMME_COLOURS["FEP"])
-    risks.bar_label(bars, labels=[str(value) for value in values], padding=2)
-    risks.set_title("Minimum classification error", loc="left")
-    for axis in (likelihoods, risks):
-        axis.set_xticks(positions, ("Link reader", "Phase reader"))
-        axis.set_ylim(0, 1.15)
-        axis.set_yticks([0, 0.25, 0.5, 0.75, 1])
-        axis.set_axisbelow(True)
-        axis.grid(axis="y", alpha=0.18)
-    alt = (f"The link reader gives positive probability {readings['link_coherent']} for both states. "
-           f"The phase reader gives {readings['phase_coherent']} for the coherent pair and "
-           f"{readings['phase_dephased']} for its dephased control. Minimum error falls "
-           f"from {readings['link_risk']} to {readings['phase_risk']} under equal priors.")
+        ys = np.array([1, 0]) + offset
+        signals.scatter([float(value) for value in values], ys, s=67, marker=marker,
+                        edgecolor=colour, facecolor=fill, linewidths=1.6, label=label, zorder=3)
+        for value, y in zip(values, ys, strict=True):
+            # Place the endpoint label inside the unit interval.
+            right = value == 1
+            signals.annotate(str(value), (float(value), y), xytext=(-9 if right else 9, 0),
+                             textcoords="offset points", ha="right" if right else "left",
+                             va="center", color=INK, fontsize=10)
+    signals.axhline(0.50, color=GA_RULE, lw=0.8)
+    signals.grid(False, axis="y")
+    signals.legend(loc="lower left", borderpad=0, labelspacing=0.3, handletextpad=0.45)
+    signals.set(xlim=(-0.055, 1.055), ylim=(-0.88, 1.48),
+                xlabel="Probability of a positive reading")
+    signals.set_xticks((0, 0.5, 1), ("0", "½", "1"))
+    signals.set_yticks((1, 0), ("Link reader", "Phase reader"))
+    _panel_title(signals, "A", "Signal given the preparation")
+
+    curve = readings["prior_curve"]
+    prior, link, phase = zip(*curve, strict=True)
+    threshold = readings["phase_threshold"]
+    equal = Fraction(1, 2)
+    xs = np.array(prior, dtype=float)
+    risks.fill_between(xs, np.array(phase, dtype=float), np.array(link, dtype=float),
+                       color="#D9E6EE", zorder=1)
+    risks.axvline(float(threshold), color=GREY, linestyle=":", linewidth=1.15)
+    risks.axvline(float(equal), color=GREY, linestyle=":", linewidth=1.15)
+    for reader, ys, colour, linestyle, marker, offset in (
+        ("Link", link, INK, "--", "o", (8, 0)), ("Phase", phase, BLUE, "-", "s", (9, 7)),
+    ):
+        risks.plot(xs, [float(y) for y in ys], color=colour, linestyle=linestyle,
+                   linewidth=2.25, label=f"{reader} reader", zorder=3)
+        risk = readings[f"{reader.lower()}_risk"]
+        risks.scatter(float(equal), float(risk), s=50, marker=marker, facecolor="white",
+                      edgecolor=colour, linewidths=1.6, zorder=4)
+        risks.annotate(str(risk), (float(equal), float(risk)), xytext=offset,
+                       textcoords="offset points", ha="left", va="center", color=INK)
+    risks.set(xlabel="Prior probability of a coherent pair", ylabel="Minimum error",
+              xlim=(-0.025, 1.025), ylim=(-0.024, 0.605))
+    risks.set_xticks((0, float(threshold), float(equal), 1),
+                     ("0", f"{threshold}\nswitch", "1/2\nequal odds", "1"))
+    risks.set_yticks((0, 0.25, 0.5), ("0", "1/4", "1/2"))
+    risks.grid(False, axis="x")
+    risks.legend(loc="upper right", fontsize=9.5, borderpad=0, labelspacing=0.3)
+    _panel_title(risks, "B", "Decision error across priors")
+    alt = (
+        f"Panel A. Filled circles represent coherent preparations and open squares dephased "
+        f"controls. The link reader gives positive probability {readings['link_coherent']} "
+        f"for both. The phase reader gives {readings['phase_coherent']} for the coherent pair "
+        f"and {readings['phase_dephased']} for its dephased control. Panel B. The dashed link "
+        f"risk and solid phase risk coincide up to coherent prior {threshold}. The shaded "
+        f"vertical gap is the reduction in optimal error with the phase reader. At equal "
+        f"prior odds the two marked risks are {readings['link_risk']} and {readings['phase_risk']}, "
+        f"respectively. Both risks reach zero when the preparation is certain."
+    )
     return _save_panel(figure, "fig_reciprocal_readers.png", alt)
 
 

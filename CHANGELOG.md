@@ -1,5 +1,10 @@
 # Changelog
 
+## Illustrated Git revision after v0.2.0
+
+- Plot exact classification risk across preparation priors and compare the observed journal trace with its finite reach.
+- Rebuild the manuscript figures for vector print and accessible web reading. Add claim-level navigation and guide readers from questions to probes, controls and source readings.
+
 ## v0.2.0 — 2026-12-10
 
 - Re-read the OPH release and its subsequent observer experiment, the FEP_Formal decision catalogue and QuadMath lattice heat. Record candidate roles and immutable source readings.

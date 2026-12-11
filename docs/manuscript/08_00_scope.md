@@ -83,22 +83,26 @@ survival of selected coherences [@sec:candidate-laws]. These component
 results leave the dynamics of the complete candidate and the empirical
 interpretation of its apparatus open.
 
-## What is not tested
+## Limits of the models
 
-Several parts of the three programmes lie outside this comparison. The finite readers and field charts cover selected components of the event algebra.
-The complete dynamics and continuum limit remain open. Journal consensus and
-native repair are checked under separate update rules [@sec:pr01; @sec:reciprocal-tests]. On the FEP side the
-inference models are linear-Gaussian with quadratic energies, together with
-one non-Gaussian boundary control and the finite Bayesian examples on the
-binary shell. General nonlinear inference, path-integral formulations and
-stochastic thermodynamics beyond the stated diffusion families are not
-treated. From Synergetics the comparison uses quadray coordinates, the IVM,
-the vector-equilibrium shell, the tetravolume table, subdivision counts and,
-in the supplement in [@sec:jitterbug], the fixed-bar Jitterbug branch to
-octahedral coalescence. Other Jitterbug continuations are not followed
-[@stachel1994heureka], and [@sec:jitterbug-limits] states the limits of the
-Jitterbug results. Equilibrium propagation enters as a scalar identity, and
-no learning is implemented.
+**OPH.** The finite readers and field charts cover specified components of
+the event algebra. Complete candidate dynamics, continuum behaviour and
+empirical interpretation remain open. The journal moves records between homes.
+The native repair event redistributes load across a seam. Each has a separate
+reachability question [@sec:pr01; @sec:reciprocal-tests].
+
+**FEP.** The inference results concern linear-Gaussian models with quadratic
+energies, a non-Gaussian boundary control and the finite Bayesian comparisons
+on the binary shell and with the pair readers. The stationary-diffusion
+controls assume the drifts and diffusion matrices specified in their
+propositions. Equilibrium propagation enters through a scalar gradient
+identity [@prop:ep].
+
+**Synergetics.** The constructions use quadrays, the IVM, its vector-equilibrium
+shell, tetrahedral volume units and geodesic subdivision. The Jitterbug
+supplement follows the fixed-bar branch to octahedral coalescence
+[@sec:jitterbug; @sec:jitterbug-limits]. Other continuations of the linkage
+are described in [@stachel1994heureka].
 
 ## Distinctions used in the comparisons
 
@@ -107,7 +111,7 @@ keeping them apart.
 
 **Free energy.** At fixed records, name the minimum interface
 energy, the unnormalised record potential, or the normalised record surprisal
-that bounds variational free energy [@sec:collision].
+that variational free energy bounds from above [@sec:collision].
 
 **Repair rules.** OPH scores its PR-01 contract for each candidate law, and it
 remains open for the contrast-memory reference law; native repair has no

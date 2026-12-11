@@ -27,6 +27,18 @@ def test_rendered_registry_document_is_current():
     renderer = _load_renderer()
     current = (ROOT / "docs" / "CORRESPONDENCES.md").read_text(encoding="utf-8")
     assert current == renderer.render_registry()
+    keys = {entry.key for entry in renderer.CORRESPONDENCES}
+    headings = re.findall(r"^## `([a-z0-9-]+)`$", current, re.M)
+    index = re.findall(r"^\| \[`([a-z0-9-]+)`\]\(#\1\)", current, re.M)
+    assert len(index) == len(headings) == len(keys)
+    assert set(headings) == set(index) == keys
+    for entry in renderer.CORRESPONDENCES:
+        assert f"[`{entry.key}`](#{entry.key})" in current
+        code = entry.probe.__code__
+        path = Path("src", *entry.probe.__module__.split(".")).with_suffix(".py")
+        assert f"[`{entry.probe.__name__}`](../{path.as_posix()}#L{code.co_firstlineno})" in current
+        declaration = (ROOT / path).read_text().splitlines()[code.co_firstlineno - 1]
+        assert entry.probe.__name__ in declaration
 
 
 def test_rendered_values_document_is_current():
@@ -92,6 +104,7 @@ def test_every_claim_is_named_by_some_section():
 
 def test_check_mode_reports_stale_documents(tmp_path, monkeypatch, capsys):
     renderer = _load_renderer()
+    monkeypatch.setattr(renderer, "OVERVIEW_DOC", tmp_path / "missing-overview.svg")
     monkeypatch.setattr(renderer, "REGISTRY_DOC", tmp_path / "missing-registry.md")
     monkeypatch.setattr(renderer, "VALUES_DOC", tmp_path / "missing-values.md")
     monkeypatch.setattr(renderer, "CONCORDANCE_DOC", tmp_path / "missing-concordance.md")
@@ -105,12 +118,14 @@ def test_check_mode_reports_stale_documents(tmp_path, monkeypatch, capsys):
 def test_write_mode_creates_missing_documents(tmp_path, monkeypatch, capsys):
     renderer = _load_renderer()
     target = tmp_path / "nested" / "registry.md"
+    monkeypatch.setattr(renderer, "OVERVIEW_DOC", tmp_path / "overview.svg")
     monkeypatch.setattr(renderer, "REGISTRY_DOC", target)
     monkeypatch.setattr(renderer, "VALUES_DOC", tmp_path / "values.md")
     monkeypatch.setattr(renderer, "CONCORDANCE_DOC", tmp_path / "concordance.md")
     supplement = tmp_path / "ontology.md"
     monkeypatch.setattr(renderer, "ONTOLOGY_DOC", supplement)
     assert renderer.main([]) == 0
+    assert (tmp_path / "overview.svg").read_text() == renderer.render_overview()
     assert target.is_file()
     assert target.read_text(encoding="utf-8") == renderer.render_registry()
     assert supplement.read_text(encoding="utf-8") == renderer.render_ontology()
@@ -158,7 +173,13 @@ def test_registry_measurements_hide_only_insignificant_float_differences():
 
 def test_every_relative_link_in_the_guides_resolves():
     broken = []
-    for guide in (ROOT / "README.md", ROOT / "AGENTS.md"):
+    guides = [
+        "README.md", "AGENTS.md", "docs/README.md", "docs/SCOPE.md",
+        "docs/PROVENANCE.md", "docs/VERIFICATION.md", "docs/manuscript/README.md",
+        "docs/manuscript/MANUSCRIPT_STATUS.md",
+    ]
+    for relative_path in guides:
+        guide = ROOT / relative_path
         text = guide.read_text(encoding="utf-8")
         links = re.findall(r"\]\(([^)]+)\)", text)
         assert links, f"{guide.name} should link somewhere"
@@ -166,8 +187,8 @@ def test_every_relative_link_in_the_guides_resolves():
             if link.startswith(("http://", "https://", "#", "mailto:")):
                 continue
             target = link.split("#", 1)[0]
-            if not (ROOT / target).exists():
-                broken.append(f"{guide.name}: {link}")
+            if not (guide.parent / target).exists():
+                broken.append(f"{relative_path}: {link}")
     assert broken == []
 
 

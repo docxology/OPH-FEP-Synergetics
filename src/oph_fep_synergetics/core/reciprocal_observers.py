@@ -11,6 +11,7 @@ from collections import deque
 from fractions import Fraction
 from functools import lru_cache
 from itertools import product
+from typing import TypedDict
 
 from .federation import cell_graph
 
@@ -58,7 +59,18 @@ def _distances(peers: Peers, start: int) -> dict[int, int]:
     return distance
 
 
-def _journal_check(peers: Peers) -> dict[str, int]:
+class _JournalCheck(TypedDict):
+    homes: int
+    min_seal: int
+    max_seal: int
+    ties: int
+    versions_checked: int
+    bfs_defects: int
+    schedule_defects: int
+    home_zero_origin_counts: tuple[int, ...]
+
+
+def _journal_check(peers: Peers) -> _JournalCheck:
     owners = tuple(range(len(peers)))
     histories = _exchange(peers, owners)
     reverse = _exchange(peers, owners[::-1])
@@ -81,6 +93,7 @@ def _journal_check(peers: Peers) -> dict[str, int]:
             comparisons += 1
     return {
         "homes": len(peers),
+        "home_zero_origin_counts": tuple(len(records) for records in histories[0]),
         "min_seal": min(len(h) - 1 for h in histories),
         "max_seal": max(len(h) - 1 for h in histories),
         "ties": ties,
@@ -91,14 +104,14 @@ def _journal_check(peers: Peers) -> dict[str, int]:
 
 
 @lru_cache(maxsize=1)
-def _goldberg_journal_results() -> tuple[dict[str, int], ...]:
+def _goldberg_journal_results() -> tuple[_JournalCheck, ...]:
     return tuple(
         _journal_check(tuple(tuple(peer for _, peer in row) for row in cell_graph(level)))
         for level in (0, 1)
     )
 
 
-def journal_census() -> dict[str, int]:
+def journal_census() -> dict[str, int | tuple[int, ...]]:
     """Check every origin, arrival side, reading and version on two duals."""
     small, large = _goldberg_journal_results()
     # A diamond with an isolated vertex gives a tied route and a singleton.
@@ -106,6 +119,7 @@ def journal_census() -> dict[str, int]:
     control = _journal_check(disconnected)
     restricted = _exchange(disconnected, tuple(range(len(disconnected))))
     return {
+        "level0_origin_counts": small["home_zero_origin_counts"],
         "level0_homes": small["homes"], "level1_homes": large["homes"],
         "level0_seal": small["max_seal"], "level1_seal": large["max_seal"],
         "level0_min_seal": small["min_seal"], "level1_min_seal": large["min_seal"],
@@ -118,14 +132,25 @@ def journal_census() -> dict[str, int]:
     }
 
 
-def reader_census() -> dict[str, Fraction]:
-    """Compare Born readings and equal-prior, zero-one decision risks exactly."""
+def _reader_risk(prior: Fraction, yes: tuple[Fraction, Fraction]) -> Fraction:
+    """Minimum zero-one risk, summing the smaller joint mass for each outcome."""
+    coherent, dephased = yes
+    other = 1 - prior
+    return min(prior * coherent, other * dephased) + min(
+        prior * (1 - coherent), other * (1 - dephased)
+    )
+
+
+def reader_census() -> dict[str, Fraction | tuple[tuple[Fraction, Fraction, Fraction], ...]]:
+    """Derive Born likelihoods and the exact binary decision curves from them."""
     half = Fraction(1, 2)
     coherent = ((half, half), (half, half))
     dephased = ((half, 0), (0, half))
     link_zero = ((1, 0), (0, 0))
     events = {"link": link_zero, "phase": coherent}
     result = {}
+    positive = {}
+    breakpoints = {Fraction(0), Fraction(1)}
     for name, event in events.items():
         channels = []
         for label, state in (("coherent", coherent), ("dephased", dephased)):
@@ -134,12 +159,24 @@ def reader_census() -> dict[str, Fraction]:
             channels.append((yes, 1 - yes))
         # MAP and exhaustive decision-rule enumeration are separate routes.
         joint = [[half * p for p in row] for row in channels]
-        result[f"{name}_risk"] = sum(min(column) for column in zip(*joint, strict=True))
+        positive[name] = channels[0][0], channels[1][0]
+        result[f"{name}_risk"] = _reader_risk(half, positive[name])
+        # The MAP action can change only where the two joint masses cross.
+        for coherent_likelihood, dephased_likelihood in zip(*channels, strict=True):
+            total = coherent_likelihood + dephased_likelihood
+            if total:
+                breakpoints.add(dephased_likelihood / total)
         result[f"{name}_enumerated_risk"] = min(
             sum(joint[state][y] for state, y in product(range(2), repeat=2) if rule[y] != state)
             for rule in product(range(2), repeat=2)
         )
         result[f"{name}_posterior_yes"] = joint[0][0] / (joint[0][0] + joint[1][0])
+    phase_yes, dephased_yes = positive["phase"]
+    result["phase_threshold"] = dephased_yes / (phase_yes + dephased_yes)
+    result["prior_curve"] = tuple(
+        (p, _reader_risk(p, positive["link"]), _reader_risk(p, positive["phase"]))
+        for p in sorted(breakpoints)
+    )
     # A reader-independent fair coin discards the phase outcome. Both
     # preparations must then produce the same two link probabilities.
     for state in ("coherent", "dephased"):

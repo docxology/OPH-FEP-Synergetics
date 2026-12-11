@@ -11,115 +11,115 @@ argue by key.
 
 | key | kind | status | pair | named in prose (outside the registry table) | outlined in |
 | --- | --- | --- | --- | --- | --- |
-| `carrier-port-chart` | isomorphism | exact | synergetics-oph | `02_framework.md` | yes |
-| `spectral-gap` | isomorphism | exact | oph-fep | `02_framework.md` | yes |
-| `shell-counts` | isomorphism | exact | oph-fep | `02_framework.md` | yes |
-| `native-repair-law` | isomorphism | exact | oph-fep | `02_framework.md`, `04_correspondences.md` | yes |
-| `variational-equivalence` | isomorphism | exact-on-domain | oph-fep | `02_framework.md` | yes |
-| `free-energy-dictionary` | isomorphism | exact-on-domain | oph-fep | `04_correspondences.md` | yes |
-| `sheaf-agreement` | isomorphism | exact | oph-fep | `02_framework.md`, `04_correspondences.md` | yes |
-| `certificate-species` | isomorphism | exact | oph-fep | `04_correspondences.md` | yes |
-| `tree-number` | isomorphism | exact | oph-fep | `04_correspondences.md` | yes |
-| `gmrf-independence` | isomorphism | exact | oph-fep | `02_framework.md` | yes |
-| `sheaf-cohomology` | isomorphism | exact | oph-fep | `02_framework.md` | yes |
-| `icosahedral-symmetry` | isomorphism | exact | synergetics-oph | `04_correspondences.md` | yes |
-| `eigenspace-irreducibility` | isomorphism | exact | synergetics-oph | `04_correspondences.md` | yes |
-| `law-equivariance` | isomorphism | exact | synergetics-oph | `04_correspondences.md` | yes |
-| `kl-lattice-metric` | isomorphism | exact | fep-synergetics | `02_framework.md` | yes |
-| `pr01-obstruction` | disagreement | obstructed | oph-fep | `05_disagreements.md`, `08_00_scope.md` | yes |
-| `free-energy-name-collision` | disagreement | obstructed | oph-fep | `05_disagreements.md` | yes |
-| `mediator-obstruction` | disagreement | obstructed | oph-fep | `05_disagreements.md` | yes |
-| `stationary-blanket` | disagreement | obstructed | oph-fep | `05_disagreements.md` | yes |
-| `solenoidal-freedom` | disagreement | obstructed | oph-fep | `05_disagreements.md` | yes |
-| `d-stability` | disagreement | obstructed | oph-fep | `05_disagreements.md` | yes |
-| `schedule-path` | disagreement | obstructed | oph-fep | `05_disagreements.md` | yes |
-| `reduction-criterion` | disagreement | obstructed | oph-fep | `05_disagreements.md`, `08_00_scope.md` | yes |
-| `existence-without-reachability` | disagreement | obstructed | oph-fep | `05_disagreements.md` | yes |
-| `directed-gradient` | disagreement | obstructed | oph-fep | `05_disagreements.md` | yes |
-| `four-cycle-local-minimum` | disagreement | obstructed | oph-fep | `05_disagreements.md` | yes |
-| `cuboctahedron-vs-icosahedron` | disagreement | obstructed | synergetics-oph | `02_framework.md`, `05_disagreements.md` | yes |
-| `shell-vs-free-energy` | disagreement | obstructed | fep-synergetics | `00_00_graphical_abstract.md`, `05_disagreements.md` | yes |
-| `quadray-ivm` | complementarity | exact | synergetics-oph | `06_complementarities.md` | yes |
-| `equilibrium-propagation` | complementarity | exact | oph-fep | `06_complementarities.md` | yes |
-| `replicator-potential` | complementarity | exact | oph-fep | `06_complementarities.md` | yes |
-| `kissing-twelve` | complementarity | exact | synergetics-oph | `02_framework.md`, `06_complementarities.md` | yes |
-| `icosahedron-tetravolume` | complementarity | exact | synergetics-oph | `02_framework.md` | yes |
-| `packing-density` | complementarity | exact | synergetics-oph | `02_framework.md` | yes |
-| `tetravolume-arithmetic` | complementarity | exact | three-way | `02_framework.md` | yes |
-| `effective-resistance` | complementarity | exact | oph-fep | `06_complementarities.md` | yes |
-| `two-record-resistance` | isomorphism | exact | oph-fep | `06_complementarities.md` | yes |
-| `vertex-shells` | disagreement | obstructed | synergetics-oph | `05_disagreements.md` | yes |
-| `subgraph-census` | isomorphism | exact | synergetics-oph | `04_correspondences.md` | yes |
-| `angle-defect` | isomorphism | exact | synergetics-oph | `04_correspondences.md` | yes |
-| `twelve-around-one-families` | disagreement | obstructed | synergetics-oph | `05_disagreements.md` | yes |
-| `dual-cells` | complementarity | exact | synergetics-oph | `06_complementarities.md` | yes |
-| `conjugation-norm` | complementarity | exact | three-way | `06_complementarities.md` | yes |
-| `repair-is-conditioning` | isomorphism | exact-on-domain | oph-fep | `02_framework.md`, `04_correspondences.md` | yes |
-| `binary-conditional-variance` | isomorphism | exact-on-domain | oph-fep | `04_correspondences.md` | yes |
-| `carrier-spectral-chords` | isomorphism | exact | fep-synergetics | `04_correspondences.md` | yes |
-| `repair-first-entry` | isomorphism | exact-on-domain | oph-fep | `06_finite_extensions.md` | yes |
-| `repair-distance-lumping` | isomorphism | exact-on-domain | oph-fep | `06_finite_extensions.md` | yes |
-| `grounded-forest-precision` | isomorphism | exact-on-domain | oph-fep | `06_finite_extensions.md` | yes |
-| `greedy-record-placement` | disagreement | obstructed | oph-fep | `06_finite_extensions.md` | yes |
-| `planar-dual-covariance` | isomorphism | exact-on-domain | three-way | `06_finite_extensions.md` | yes |
-| `cuboctahedral-spectral-chords` | isomorphism | exact-on-domain | fep-synergetics | `06_finite_extensions.md` | yes |
-| `cuboctahedral-distance-split` | disagreement | obstructed | fep-synergetics | `06_finite_extensions.md` | yes |
-| `repair-contrast-quotient` | isomorphism | exact-on-domain | three-way | `07_00_three_way_limits.md` | yes |
-| `repair-distance-counterexample` | disagreement | obstructed | three-way | `07_00_three_way_limits.md` | yes |
-| `reciprocal-dual-weights` | isomorphism | exact-on-domain | three-way | `07_00_three_way_limits.md` | yes |
-| `copied-dual-weight-obstruction` | disagreement | obstructed | three-way | `07_00_three_way_limits.md` | yes |
-| `quadratic-even-field` | isomorphism | exact-on-domain | three-way | `07_00_three_way_limits.md` | yes |
-| `quadratic-isotropy-obstruction` | disagreement | obstructed | three-way | `07_00_three_way_limits.md` | yes |
-| `central-plane-screening` | disagreement | obstructed | three-way | `07_00_three_way_limits.md` | yes |
-| `repair-centroid-memory` | disagreement | obstructed | three-way | `07_00_three_way_limits.md` | yes |
-| `distance-regular-repair` | isomorphism | exact-on-domain | three-way | `07_01_transfer_criteria.md` | yes |
-| `bipartite-contrast-collision` | disagreement | obstructed | three-way | `07_01_transfer_criteria.md` | yes |
-| `periodic-fcc-contrast-collision` | disagreement | obstructed | three-way | `07_01_transfer_criteria.md` | yes |
-| `linear-lag-closure` | isomorphism | exact-on-domain | three-way | `07_01_transfer_criteria.md` | yes |
-| `single-seam-lag-obstruction` | disagreement | obstructed | three-way | `07_01_transfer_criteria.md` | yes |
-| `surface-harmonic-covariance` | isomorphism | exact-on-domain | three-way | `07_01_transfer_criteria.md` | yes |
-| `copied-surface-weight-obstruction` | disagreement | obstructed | three-way | `07_01_transfer_criteria.md` | yes |
-| `root-shell-quadratic-precision` | isomorphism | exact-on-domain | three-way | `07_01_transfer_criteria.md` | yes |
-| `fcc-plane-screen-transfer` | isomorphism | exact-on-domain | three-way | `07_01_transfer_criteria.md` | yes |
-| `centered-gaussian-screen-obstruction` | disagreement | obstructed | three-way | `07_01_transfer_criteria.md` | yes |
-| `jitterbug-rigid-motion` | isomorphism | exact-on-domain | synergetics-oph | `02_framework.md`, `91_supplement_jitterbug.md` | yes |
-| `jitterbug-graph-obstruction` | disagreement | obstructed | synergetics-oph | `91_supplement_jitterbug.md` | yes |
-| `jitterbug-weighted-precision` | isomorphism | exact-on-domain | three-way | `91_supplement_jitterbug.md` | yes |
-| `jitterbug-coordinate-closure` | isomorphism | exact-on-domain | three-way | `91_supplement_jitterbug.md` | yes |
-| `jitterbug-nearest-only-obstruction` | disagreement | obstructed | three-way | `91_supplement_jitterbug.md` | yes |
-| `jitterbug-weight-policy-obstruction` | disagreement | obstructed | three-way | `91_supplement_jitterbug.md` | yes |
-| `jitterbug-octahedral-gaussian-limit` | isomorphism | exact-on-domain | three-way | `91_supplement_jitterbug.md` | yes |
-| `jitterbug-pair-load-memory` | disagreement | obstructed | three-way | `91_supplement_jitterbug.md` | yes |
-| `jitterbug-averaged-repair-limit` | isomorphism | exact-on-domain | three-way | `91_supplement_jitterbug.md` | yes |
-| `jitterbug-moving-closure-obstruction` | disagreement | obstructed | three-way | `91_supplement_jitterbug.md` | yes |
-| `jitterbug-augmented-lag-realization` | isomorphism | exact-on-domain | three-way | `91_supplement_jitterbug.md` | yes |
-| `jitterbug-pair-projection-defect` | disagreement | obstructed | three-way | `91_supplement_jitterbug.md` | yes |
-| `moving-readout-history` | isomorphism | exact-on-domain | three-way | `07_01_transfer_criteria.md` | yes |
-| `consecutive-readout-obstruction` | disagreement | obstructed | three-way | `07_01_transfer_criteria.md` | yes |
-| `balanced-pair-transfer` | isomorphism | exact-on-domain | three-way | `07_01_transfer_criteria.md` | yes |
-| `pair-precision-sign-obstruction` | disagreement | obstructed | three-way | `07_01_transfer_criteria.md` | yes |
-| `pair-count-lumpability-obstruction` | disagreement | obstructed | three-way | `07_01_transfer_criteria.md` | yes |
-| `switching-pair-obstruction` | disagreement | obstructed | three-way | `07_01_transfer_criteria.md` | yes |
-| `comparison-native-kernel` | isomorphism | exact-on-domain | oph-fep | `00_00_graphical_abstract.md`, `07_03_candidate_laws.md` | yes |
-| `contrast-write-classical-reduction` | isomorphism | exact-on-domain | oph-fep | `07_03_candidate_laws.md` | yes |
-| `free-exchange-load-energy` | disagreement | obstructed | oph-fep | `07_03_candidate_laws.md` | yes |
-| `exchange-laplacian-roles` | complementarity | exact | three-way | `00_00_graphical_abstract.md`, `07_03_candidate_laws.md` | yes |
-| `commuting-moves-obstruction` | disagreement | obstructed | oph-fep | `07_03_candidate_laws.md` | yes |
-| `sector-service-freeze` | disagreement | obstructed | oph-fep | `07_03_candidate_laws.md` | yes |
-| `bare-hopping-first-read` | isomorphism | exact | synergetics-oph | `07_03_candidate_laws.md` | yes |
-| `cage-flat-band-clock` | isomorphism | exact | three-way | `07_03_candidate_laws.md` | yes |
-| `comparison-green-coulomb` | isomorphism | exact | oph-fep | `07_03_candidate_laws.md` | yes |
-| `federation-geodesic-dual` | isomorphism | exact | synergetics-oph | `00_00_graphical_abstract.md`, `07_03_candidate_laws.md` | yes |
-| `federation-cell-blanket` | isomorphism | exact | three-way | `07_03_candidate_laws.md` | yes |
-| `federation-dual-tree-number` | isomorphism | exact | three-way | `07_03_candidate_laws.md` | yes |
-| `gateway-labelling-obstruction` | disagreement | obstructed | three-way | `07_03_candidate_laws.md` | yes |
-| `federation-seam-orbits` | disagreement | obstructed | synergetics-oph | `07_03_candidate_laws.md` | yes |
-| `journal-distance-closure` | isomorphism | exact-on-domain | synergetics-oph | `07_03_candidate_laws.md` | yes |
-| `fresh-pair-reader-risk` | complementarity | exact-on-domain | oph-fep | `07_03_candidate_laws.md` | yes |
-| `reciprocal-field-gaussian` | complementarity | exact-on-domain | three-way | `07_03_candidate_laws.md` | yes |
-| `cuboctahedral-field-stability` | disagreement | obstructed | three-way | `07_03_candidate_laws.md` | yes |
-| `bridge-reader-obstruction` | disagreement | obstructed | three-way | `92_supplement_records.md` | yes |
-| `fcc-heat-mass-obstruction` | disagreement | obstructed | three-way | `07_03_candidate_laws.md` | yes |
+| [`carrier-port-chart`](CORRESPONDENCES.md#carrier-port-chart) | isomorphism | exact | synergetics-oph | [`02_framework.md`](manuscript/02_framework.md) | yes |
+| [`spectral-gap`](CORRESPONDENCES.md#spectral-gap) | isomorphism | exact | oph-fep | [`02_framework.md`](manuscript/02_framework.md) | yes |
+| [`shell-counts`](CORRESPONDENCES.md#shell-counts) | isomorphism | exact | oph-fep | [`02_framework.md`](manuscript/02_framework.md) | yes |
+| [`native-repair-law`](CORRESPONDENCES.md#native-repair-law) | isomorphism | exact | oph-fep | [`02_framework.md`](manuscript/02_framework.md), [`04_correspondences.md`](manuscript/04_correspondences.md) | yes |
+| [`variational-equivalence`](CORRESPONDENCES.md#variational-equivalence) | isomorphism | exact-on-domain | oph-fep | [`02_framework.md`](manuscript/02_framework.md) | yes |
+| [`free-energy-dictionary`](CORRESPONDENCES.md#free-energy-dictionary) | isomorphism | exact-on-domain | oph-fep | [`04_correspondences.md`](manuscript/04_correspondences.md) | yes |
+| [`sheaf-agreement`](CORRESPONDENCES.md#sheaf-agreement) | isomorphism | exact | oph-fep | [`02_framework.md`](manuscript/02_framework.md), [`04_correspondences.md`](manuscript/04_correspondences.md) | yes |
+| [`certificate-species`](CORRESPONDENCES.md#certificate-species) | isomorphism | exact | oph-fep | [`04_correspondences.md`](manuscript/04_correspondences.md) | yes |
+| [`tree-number`](CORRESPONDENCES.md#tree-number) | isomorphism | exact | oph-fep | [`04_correspondences.md`](manuscript/04_correspondences.md) | yes |
+| [`gmrf-independence`](CORRESPONDENCES.md#gmrf-independence) | isomorphism | exact | oph-fep | [`02_framework.md`](manuscript/02_framework.md) | yes |
+| [`sheaf-cohomology`](CORRESPONDENCES.md#sheaf-cohomology) | isomorphism | exact | oph-fep | [`02_framework.md`](manuscript/02_framework.md) | yes |
+| [`icosahedral-symmetry`](CORRESPONDENCES.md#icosahedral-symmetry) | isomorphism | exact | synergetics-oph | [`04_correspondences.md`](manuscript/04_correspondences.md) | yes |
+| [`eigenspace-irreducibility`](CORRESPONDENCES.md#eigenspace-irreducibility) | isomorphism | exact | synergetics-oph | [`04_correspondences.md`](manuscript/04_correspondences.md) | yes |
+| [`law-equivariance`](CORRESPONDENCES.md#law-equivariance) | isomorphism | exact | synergetics-oph | [`04_correspondences.md`](manuscript/04_correspondences.md) | yes |
+| [`kl-lattice-metric`](CORRESPONDENCES.md#kl-lattice-metric) | isomorphism | exact | fep-synergetics | [`02_framework.md`](manuscript/02_framework.md) | yes |
+| [`pr01-obstruction`](CORRESPONDENCES.md#pr01-obstruction) | disagreement | obstructed | oph-fep | [`05_disagreements.md`](manuscript/05_disagreements.md), [`08_00_scope.md`](manuscript/08_00_scope.md) | yes |
+| [`free-energy-name-collision`](CORRESPONDENCES.md#free-energy-name-collision) | disagreement | obstructed | oph-fep | [`05_disagreements.md`](manuscript/05_disagreements.md) | yes |
+| [`mediator-obstruction`](CORRESPONDENCES.md#mediator-obstruction) | disagreement | obstructed | oph-fep | [`05_disagreements.md`](manuscript/05_disagreements.md) | yes |
+| [`stationary-blanket`](CORRESPONDENCES.md#stationary-blanket) | disagreement | obstructed | oph-fep | [`05_disagreements.md`](manuscript/05_disagreements.md) | yes |
+| [`solenoidal-freedom`](CORRESPONDENCES.md#solenoidal-freedom) | disagreement | obstructed | oph-fep | [`05_disagreements.md`](manuscript/05_disagreements.md) | yes |
+| [`d-stability`](CORRESPONDENCES.md#d-stability) | disagreement | obstructed | oph-fep | [`05_disagreements.md`](manuscript/05_disagreements.md) | yes |
+| [`schedule-path`](CORRESPONDENCES.md#schedule-path) | disagreement | obstructed | oph-fep | [`05_disagreements.md`](manuscript/05_disagreements.md) | yes |
+| [`reduction-criterion`](CORRESPONDENCES.md#reduction-criterion) | disagreement | obstructed | oph-fep | [`05_disagreements.md`](manuscript/05_disagreements.md), [`08_00_scope.md`](manuscript/08_00_scope.md) | yes |
+| [`existence-without-reachability`](CORRESPONDENCES.md#existence-without-reachability) | disagreement | obstructed | oph-fep | [`05_disagreements.md`](manuscript/05_disagreements.md) | yes |
+| [`directed-gradient`](CORRESPONDENCES.md#directed-gradient) | disagreement | obstructed | oph-fep | [`05_disagreements.md`](manuscript/05_disagreements.md) | yes |
+| [`four-cycle-local-minimum`](CORRESPONDENCES.md#four-cycle-local-minimum) | disagreement | obstructed | oph-fep | [`05_disagreements.md`](manuscript/05_disagreements.md) | yes |
+| [`cuboctahedron-vs-icosahedron`](CORRESPONDENCES.md#cuboctahedron-vs-icosahedron) | disagreement | obstructed | synergetics-oph | [`02_framework.md`](manuscript/02_framework.md), [`05_disagreements.md`](manuscript/05_disagreements.md) | yes |
+| [`shell-vs-free-energy`](CORRESPONDENCES.md#shell-vs-free-energy) | disagreement | obstructed | fep-synergetics | [`00_00_graphical_abstract.md`](manuscript/00_00_graphical_abstract.md), [`05_disagreements.md`](manuscript/05_disagreements.md) | yes |
+| [`quadray-ivm`](CORRESPONDENCES.md#quadray-ivm) | complementarity | exact | synergetics-oph | [`06_complementarities.md`](manuscript/06_complementarities.md) | yes |
+| [`equilibrium-propagation`](CORRESPONDENCES.md#equilibrium-propagation) | complementarity | exact | oph-fep | [`06_complementarities.md`](manuscript/06_complementarities.md) | yes |
+| [`replicator-potential`](CORRESPONDENCES.md#replicator-potential) | complementarity | exact | oph-fep | [`06_complementarities.md`](manuscript/06_complementarities.md) | yes |
+| [`kissing-twelve`](CORRESPONDENCES.md#kissing-twelve) | complementarity | exact | synergetics-oph | [`02_framework.md`](manuscript/02_framework.md), [`06_complementarities.md`](manuscript/06_complementarities.md) | yes |
+| [`icosahedron-tetravolume`](CORRESPONDENCES.md#icosahedron-tetravolume) | complementarity | exact | synergetics-oph | [`02_framework.md`](manuscript/02_framework.md) | yes |
+| [`packing-density`](CORRESPONDENCES.md#packing-density) | complementarity | exact | synergetics-oph | [`02_framework.md`](manuscript/02_framework.md) | yes |
+| [`tetravolume-arithmetic`](CORRESPONDENCES.md#tetravolume-arithmetic) | complementarity | exact | three-way | [`02_framework.md`](manuscript/02_framework.md) | yes |
+| [`effective-resistance`](CORRESPONDENCES.md#effective-resistance) | complementarity | exact | oph-fep | [`06_complementarities.md`](manuscript/06_complementarities.md) | yes |
+| [`two-record-resistance`](CORRESPONDENCES.md#two-record-resistance) | isomorphism | exact | oph-fep | [`06_complementarities.md`](manuscript/06_complementarities.md) | yes |
+| [`vertex-shells`](CORRESPONDENCES.md#vertex-shells) | disagreement | obstructed | synergetics-oph | [`05_disagreements.md`](manuscript/05_disagreements.md) | yes |
+| [`subgraph-census`](CORRESPONDENCES.md#subgraph-census) | isomorphism | exact | synergetics-oph | [`04_correspondences.md`](manuscript/04_correspondences.md) | yes |
+| [`angle-defect`](CORRESPONDENCES.md#angle-defect) | isomorphism | exact | synergetics-oph | [`04_correspondences.md`](manuscript/04_correspondences.md) | yes |
+| [`twelve-around-one-families`](CORRESPONDENCES.md#twelve-around-one-families) | disagreement | obstructed | synergetics-oph | [`05_disagreements.md`](manuscript/05_disagreements.md) | yes |
+| [`dual-cells`](CORRESPONDENCES.md#dual-cells) | complementarity | exact | synergetics-oph | [`06_complementarities.md`](manuscript/06_complementarities.md) | yes |
+| [`conjugation-norm`](CORRESPONDENCES.md#conjugation-norm) | complementarity | exact | three-way | [`06_complementarities.md`](manuscript/06_complementarities.md) | yes |
+| [`repair-is-conditioning`](CORRESPONDENCES.md#repair-is-conditioning) | isomorphism | exact-on-domain | oph-fep | [`02_framework.md`](manuscript/02_framework.md), [`04_correspondences.md`](manuscript/04_correspondences.md) | yes |
+| [`binary-conditional-variance`](CORRESPONDENCES.md#binary-conditional-variance) | isomorphism | exact-on-domain | oph-fep | [`04_correspondences.md`](manuscript/04_correspondences.md) | yes |
+| [`carrier-spectral-chords`](CORRESPONDENCES.md#carrier-spectral-chords) | isomorphism | exact | fep-synergetics | [`04_correspondences.md`](manuscript/04_correspondences.md) | yes |
+| [`repair-first-entry`](CORRESPONDENCES.md#repair-first-entry) | isomorphism | exact-on-domain | oph-fep | [`06_finite_extensions.md`](manuscript/06_finite_extensions.md) | yes |
+| [`repair-distance-lumping`](CORRESPONDENCES.md#repair-distance-lumping) | isomorphism | exact-on-domain | oph-fep | [`06_finite_extensions.md`](manuscript/06_finite_extensions.md) | yes |
+| [`grounded-forest-precision`](CORRESPONDENCES.md#grounded-forest-precision) | isomorphism | exact-on-domain | oph-fep | [`06_finite_extensions.md`](manuscript/06_finite_extensions.md) | yes |
+| [`greedy-record-placement`](CORRESPONDENCES.md#greedy-record-placement) | disagreement | obstructed | oph-fep | [`06_finite_extensions.md`](manuscript/06_finite_extensions.md) | yes |
+| [`planar-dual-covariance`](CORRESPONDENCES.md#planar-dual-covariance) | isomorphism | exact-on-domain | three-way | [`06_finite_extensions.md`](manuscript/06_finite_extensions.md) | yes |
+| [`cuboctahedral-spectral-chords`](CORRESPONDENCES.md#cuboctahedral-spectral-chords) | isomorphism | exact-on-domain | fep-synergetics | [`06_finite_extensions.md`](manuscript/06_finite_extensions.md) | yes |
+| [`cuboctahedral-distance-split`](CORRESPONDENCES.md#cuboctahedral-distance-split) | disagreement | obstructed | fep-synergetics | [`06_finite_extensions.md`](manuscript/06_finite_extensions.md) | yes |
+| [`repair-contrast-quotient`](CORRESPONDENCES.md#repair-contrast-quotient) | isomorphism | exact-on-domain | three-way | [`07_00_three_way_limits.md`](manuscript/07_00_three_way_limits.md) | yes |
+| [`repair-distance-counterexample`](CORRESPONDENCES.md#repair-distance-counterexample) | disagreement | obstructed | three-way | [`07_00_three_way_limits.md`](manuscript/07_00_three_way_limits.md) | yes |
+| [`reciprocal-dual-weights`](CORRESPONDENCES.md#reciprocal-dual-weights) | isomorphism | exact-on-domain | three-way | [`07_00_three_way_limits.md`](manuscript/07_00_three_way_limits.md) | yes |
+| [`copied-dual-weight-obstruction`](CORRESPONDENCES.md#copied-dual-weight-obstruction) | disagreement | obstructed | three-way | [`07_00_three_way_limits.md`](manuscript/07_00_three_way_limits.md) | yes |
+| [`quadratic-even-field`](CORRESPONDENCES.md#quadratic-even-field) | isomorphism | exact-on-domain | three-way | [`07_00_three_way_limits.md`](manuscript/07_00_three_way_limits.md) | yes |
+| [`quadratic-isotropy-obstruction`](CORRESPONDENCES.md#quadratic-isotropy-obstruction) | disagreement | obstructed | three-way | [`07_00_three_way_limits.md`](manuscript/07_00_three_way_limits.md) | yes |
+| [`central-plane-screening`](CORRESPONDENCES.md#central-plane-screening) | disagreement | obstructed | three-way | [`07_00_three_way_limits.md`](manuscript/07_00_three_way_limits.md) | yes |
+| [`repair-centroid-memory`](CORRESPONDENCES.md#repair-centroid-memory) | disagreement | obstructed | three-way | [`07_00_three_way_limits.md`](manuscript/07_00_three_way_limits.md) | yes |
+| [`distance-regular-repair`](CORRESPONDENCES.md#distance-regular-repair) | isomorphism | exact-on-domain | three-way | [`07_01_transfer_criteria.md`](manuscript/07_01_transfer_criteria.md) | yes |
+| [`bipartite-contrast-collision`](CORRESPONDENCES.md#bipartite-contrast-collision) | disagreement | obstructed | three-way | [`07_01_transfer_criteria.md`](manuscript/07_01_transfer_criteria.md) | yes |
+| [`periodic-fcc-contrast-collision`](CORRESPONDENCES.md#periodic-fcc-contrast-collision) | disagreement | obstructed | three-way | [`07_01_transfer_criteria.md`](manuscript/07_01_transfer_criteria.md) | yes |
+| [`linear-lag-closure`](CORRESPONDENCES.md#linear-lag-closure) | isomorphism | exact-on-domain | three-way | [`07_01_transfer_criteria.md`](manuscript/07_01_transfer_criteria.md) | yes |
+| [`single-seam-lag-obstruction`](CORRESPONDENCES.md#single-seam-lag-obstruction) | disagreement | obstructed | three-way | [`07_01_transfer_criteria.md`](manuscript/07_01_transfer_criteria.md) | yes |
+| [`surface-harmonic-covariance`](CORRESPONDENCES.md#surface-harmonic-covariance) | isomorphism | exact-on-domain | three-way | [`07_01_transfer_criteria.md`](manuscript/07_01_transfer_criteria.md) | yes |
+| [`copied-surface-weight-obstruction`](CORRESPONDENCES.md#copied-surface-weight-obstruction) | disagreement | obstructed | three-way | [`07_01_transfer_criteria.md`](manuscript/07_01_transfer_criteria.md) | yes |
+| [`root-shell-quadratic-precision`](CORRESPONDENCES.md#root-shell-quadratic-precision) | isomorphism | exact-on-domain | three-way | [`07_01_transfer_criteria.md`](manuscript/07_01_transfer_criteria.md) | yes |
+| [`fcc-plane-screen-transfer`](CORRESPONDENCES.md#fcc-plane-screen-transfer) | isomorphism | exact-on-domain | three-way | [`07_01_transfer_criteria.md`](manuscript/07_01_transfer_criteria.md) | yes |
+| [`centered-gaussian-screen-obstruction`](CORRESPONDENCES.md#centered-gaussian-screen-obstruction) | disagreement | obstructed | three-way | [`07_01_transfer_criteria.md`](manuscript/07_01_transfer_criteria.md) | yes |
+| [`jitterbug-rigid-motion`](CORRESPONDENCES.md#jitterbug-rigid-motion) | isomorphism | exact-on-domain | synergetics-oph | [`02_framework.md`](manuscript/02_framework.md), [`91_supplement_jitterbug.md`](manuscript/91_supplement_jitterbug.md) | yes |
+| [`jitterbug-graph-obstruction`](CORRESPONDENCES.md#jitterbug-graph-obstruction) | disagreement | obstructed | synergetics-oph | [`91_supplement_jitterbug.md`](manuscript/91_supplement_jitterbug.md) | yes |
+| [`jitterbug-weighted-precision`](CORRESPONDENCES.md#jitterbug-weighted-precision) | isomorphism | exact-on-domain | three-way | [`91_supplement_jitterbug.md`](manuscript/91_supplement_jitterbug.md) | yes |
+| [`jitterbug-coordinate-closure`](CORRESPONDENCES.md#jitterbug-coordinate-closure) | isomorphism | exact-on-domain | three-way | [`91_supplement_jitterbug.md`](manuscript/91_supplement_jitterbug.md) | yes |
+| [`jitterbug-nearest-only-obstruction`](CORRESPONDENCES.md#jitterbug-nearest-only-obstruction) | disagreement | obstructed | three-way | [`91_supplement_jitterbug.md`](manuscript/91_supplement_jitterbug.md) | yes |
+| [`jitterbug-weight-policy-obstruction`](CORRESPONDENCES.md#jitterbug-weight-policy-obstruction) | disagreement | obstructed | three-way | [`91_supplement_jitterbug.md`](manuscript/91_supplement_jitterbug.md) | yes |
+| [`jitterbug-octahedral-gaussian-limit`](CORRESPONDENCES.md#jitterbug-octahedral-gaussian-limit) | isomorphism | exact-on-domain | three-way | [`91_supplement_jitterbug.md`](manuscript/91_supplement_jitterbug.md) | yes |
+| [`jitterbug-pair-load-memory`](CORRESPONDENCES.md#jitterbug-pair-load-memory) | disagreement | obstructed | three-way | [`91_supplement_jitterbug.md`](manuscript/91_supplement_jitterbug.md) | yes |
+| [`jitterbug-averaged-repair-limit`](CORRESPONDENCES.md#jitterbug-averaged-repair-limit) | isomorphism | exact-on-domain | three-way | [`91_supplement_jitterbug.md`](manuscript/91_supplement_jitterbug.md) | yes |
+| [`jitterbug-moving-closure-obstruction`](CORRESPONDENCES.md#jitterbug-moving-closure-obstruction) | disagreement | obstructed | three-way | [`91_supplement_jitterbug.md`](manuscript/91_supplement_jitterbug.md) | yes |
+| [`jitterbug-augmented-lag-realization`](CORRESPONDENCES.md#jitterbug-augmented-lag-realization) | isomorphism | exact-on-domain | three-way | [`91_supplement_jitterbug.md`](manuscript/91_supplement_jitterbug.md) | yes |
+| [`jitterbug-pair-projection-defect`](CORRESPONDENCES.md#jitterbug-pair-projection-defect) | disagreement | obstructed | three-way | [`91_supplement_jitterbug.md`](manuscript/91_supplement_jitterbug.md) | yes |
+| [`moving-readout-history`](CORRESPONDENCES.md#moving-readout-history) | isomorphism | exact-on-domain | three-way | [`07_01_transfer_criteria.md`](manuscript/07_01_transfer_criteria.md) | yes |
+| [`consecutive-readout-obstruction`](CORRESPONDENCES.md#consecutive-readout-obstruction) | disagreement | obstructed | three-way | [`07_01_transfer_criteria.md`](manuscript/07_01_transfer_criteria.md) | yes |
+| [`balanced-pair-transfer`](CORRESPONDENCES.md#balanced-pair-transfer) | isomorphism | exact-on-domain | three-way | [`07_01_transfer_criteria.md`](manuscript/07_01_transfer_criteria.md) | yes |
+| [`pair-precision-sign-obstruction`](CORRESPONDENCES.md#pair-precision-sign-obstruction) | disagreement | obstructed | three-way | [`07_01_transfer_criteria.md`](manuscript/07_01_transfer_criteria.md) | yes |
+| [`pair-count-lumpability-obstruction`](CORRESPONDENCES.md#pair-count-lumpability-obstruction) | disagreement | obstructed | three-way | [`07_01_transfer_criteria.md`](manuscript/07_01_transfer_criteria.md) | yes |
+| [`switching-pair-obstruction`](CORRESPONDENCES.md#switching-pair-obstruction) | disagreement | obstructed | three-way | [`07_01_transfer_criteria.md`](manuscript/07_01_transfer_criteria.md) | yes |
+| [`comparison-native-kernel`](CORRESPONDENCES.md#comparison-native-kernel) | isomorphism | exact-on-domain | oph-fep | [`00_00_graphical_abstract.md`](manuscript/00_00_graphical_abstract.md), [`07_03_candidate_laws.md`](manuscript/07_03_candidate_laws.md) | yes |
+| [`contrast-write-classical-reduction`](CORRESPONDENCES.md#contrast-write-classical-reduction) | isomorphism | exact-on-domain | oph-fep | [`07_03_candidate_laws.md`](manuscript/07_03_candidate_laws.md) | yes |
+| [`free-exchange-load-energy`](CORRESPONDENCES.md#free-exchange-load-energy) | disagreement | obstructed | oph-fep | [`07_03_candidate_laws.md`](manuscript/07_03_candidate_laws.md) | yes |
+| [`exchange-laplacian-roles`](CORRESPONDENCES.md#exchange-laplacian-roles) | complementarity | exact | three-way | [`00_00_graphical_abstract.md`](manuscript/00_00_graphical_abstract.md), [`07_03_candidate_laws.md`](manuscript/07_03_candidate_laws.md) | yes |
+| [`commuting-moves-obstruction`](CORRESPONDENCES.md#commuting-moves-obstruction) | disagreement | obstructed | oph-fep | [`07_03_candidate_laws.md`](manuscript/07_03_candidate_laws.md) | yes |
+| [`sector-service-freeze`](CORRESPONDENCES.md#sector-service-freeze) | disagreement | obstructed | oph-fep | [`07_03_candidate_laws.md`](manuscript/07_03_candidate_laws.md) | yes |
+| [`bare-hopping-first-read`](CORRESPONDENCES.md#bare-hopping-first-read) | isomorphism | exact | synergetics-oph | [`07_03_candidate_laws.md`](manuscript/07_03_candidate_laws.md) | yes |
+| [`cage-flat-band-clock`](CORRESPONDENCES.md#cage-flat-band-clock) | isomorphism | exact | three-way | [`07_03_candidate_laws.md`](manuscript/07_03_candidate_laws.md) | yes |
+| [`comparison-green-coulomb`](CORRESPONDENCES.md#comparison-green-coulomb) | isomorphism | exact | oph-fep | [`07_03_candidate_laws.md`](manuscript/07_03_candidate_laws.md) | yes |
+| [`federation-geodesic-dual`](CORRESPONDENCES.md#federation-geodesic-dual) | isomorphism | exact | synergetics-oph | [`00_00_graphical_abstract.md`](manuscript/00_00_graphical_abstract.md), [`07_03_candidate_laws.md`](manuscript/07_03_candidate_laws.md) | yes |
+| [`federation-cell-blanket`](CORRESPONDENCES.md#federation-cell-blanket) | isomorphism | exact | three-way | [`07_03_candidate_laws.md`](manuscript/07_03_candidate_laws.md) | yes |
+| [`federation-dual-tree-number`](CORRESPONDENCES.md#federation-dual-tree-number) | isomorphism | exact | three-way | [`07_03_candidate_laws.md`](manuscript/07_03_candidate_laws.md) | yes |
+| [`gateway-labelling-obstruction`](CORRESPONDENCES.md#gateway-labelling-obstruction) | disagreement | obstructed | three-way | [`07_03_candidate_laws.md`](manuscript/07_03_candidate_laws.md) | yes |
+| [`federation-seam-orbits`](CORRESPONDENCES.md#federation-seam-orbits) | disagreement | obstructed | synergetics-oph | [`07_03_candidate_laws.md`](manuscript/07_03_candidate_laws.md) | yes |
+| [`journal-distance-closure`](CORRESPONDENCES.md#journal-distance-closure) | isomorphism | exact-on-domain | synergetics-oph | [`03_method.md`](manuscript/03_method.md), [`07_03_candidate_laws.md`](manuscript/07_03_candidate_laws.md) | yes |
+| [`fresh-pair-reader-risk`](CORRESPONDENCES.md#fresh-pair-reader-risk) | complementarity | exact-on-domain | oph-fep | [`07_03_candidate_laws.md`](manuscript/07_03_candidate_laws.md) | yes |
+| [`reciprocal-field-gaussian`](CORRESPONDENCES.md#reciprocal-field-gaussian) | complementarity | exact-on-domain | three-way | [`07_03_candidate_laws.md`](manuscript/07_03_candidate_laws.md) | yes |
+| [`cuboctahedral-field-stability`](CORRESPONDENCES.md#cuboctahedral-field-stability) | disagreement | obstructed | three-way | [`07_03_candidate_laws.md`](manuscript/07_03_candidate_laws.md) | yes |
+| [`bridge-reader-obstruction`](CORRESPONDENCES.md#bridge-reader-obstruction) | disagreement | obstructed | three-way | [`03_method.md`](manuscript/03_method.md), [`92_supplement_records.md`](manuscript/92_supplement_records.md) | yes |
+| [`fcc-heat-mass-obstruction`](CORRESPONDENCES.md#fcc-heat-mass-obstruction) | disagreement | obstructed | three-way | [`07_03_candidate_laws.md`](manuscript/07_03_candidate_laws.md) | yes |
 
 109 of 109 claims are named by at least one section's prose.
 
@@ -127,23 +127,23 @@ argue by key.
 
 | section | claims its prose names |
 | --- | --- |
-| `00_00_graphical_abstract.md` | `shell-vs-free-energy`, `comparison-native-kernel`, `exchange-laplacian-roles`, `federation-geodesic-dual` |
-| `00_abstract.md` | *none* |
-| `01_introduction.md` | *none* |
-| `02_framework.md` | `carrier-port-chart`, `spectral-gap`, `shell-counts`, `native-repair-law`, `variational-equivalence`, `sheaf-agreement`, `gmrf-independence`, `sheaf-cohomology`, `kl-lattice-metric`, `cuboctahedron-vs-icosahedron`, `kissing-twelve`, `icosahedron-tetravolume`, `packing-density`, `tetravolume-arithmetic`, `repair-is-conditioning`, `jitterbug-rigid-motion` |
-| `03_method.md` | *none* |
-| `04_correspondences.md` | `native-repair-law`, `free-energy-dictionary`, `sheaf-agreement`, `certificate-species`, `tree-number`, `icosahedral-symmetry`, `eigenspace-irreducibility`, `law-equivariance`, `subgraph-census`, `angle-defect`, `repair-is-conditioning`, `binary-conditional-variance`, `carrier-spectral-chords` |
-| `05_disagreements.md` | `pr01-obstruction`, `free-energy-name-collision`, `mediator-obstruction`, `stationary-blanket`, `solenoidal-freedom`, `d-stability`, `schedule-path`, `reduction-criterion`, `existence-without-reachability`, `directed-gradient`, `four-cycle-local-minimum`, `cuboctahedron-vs-icosahedron`, `shell-vs-free-energy`, `vertex-shells`, `twelve-around-one-families` |
-| `06_complementarities.md` | `quadray-ivm`, `equilibrium-propagation`, `replicator-potential`, `kissing-twelve`, `effective-resistance`, `two-record-resistance`, `dual-cells`, `conjugation-norm` |
-| `06_finite_extensions.md` | `repair-first-entry`, `repair-distance-lumping`, `grounded-forest-precision`, `greedy-record-placement`, `planar-dual-covariance`, `cuboctahedral-spectral-chords`, `cuboctahedral-distance-split` |
-| `07_00_three_way_limits.md` | `repair-contrast-quotient`, `repair-distance-counterexample`, `reciprocal-dual-weights`, `copied-dual-weight-obstruction`, `quadratic-even-field`, `quadratic-isotropy-obstruction`, `central-plane-screening`, `repair-centroid-memory` |
-| `07_01_transfer_criteria.md` | `distance-regular-repair`, `bipartite-contrast-collision`, `periodic-fcc-contrast-collision`, `linear-lag-closure`, `single-seam-lag-obstruction`, `surface-harmonic-covariance`, `copied-surface-weight-obstruction`, `root-shell-quadratic-precision`, `fcc-plane-screen-transfer`, `centered-gaussian-screen-obstruction`, `moving-readout-history`, `consecutive-readout-obstruction`, `balanced-pair-transfer`, `pair-precision-sign-obstruction`, `pair-count-lumpability-obstruction`, `switching-pair-obstruction` |
-| `07_03_candidate_laws.md` | `comparison-native-kernel`, `contrast-write-classical-reduction`, `free-exchange-load-energy`, `exchange-laplacian-roles`, `commuting-moves-obstruction`, `sector-service-freeze`, `bare-hopping-first-read`, `cage-flat-band-clock`, `comparison-green-coulomb`, `federation-geodesic-dual`, `federation-cell-blanket`, `federation-dual-tree-number`, `gateway-labelling-obstruction`, `federation-seam-orbits`, `journal-distance-closure`, `fresh-pair-reader-risk`, `reciprocal-field-gaussian`, `cuboctahedral-field-stability`, `fcc-heat-mass-obstruction` |
-| `08_00_scope.md` | `pr01-obstruction`, `reduction-criterion` |
-| `08_reproducibility.md` | *none* |
-| `91_supplement_jitterbug.md` | `jitterbug-rigid-motion`, `jitterbug-graph-obstruction`, `jitterbug-weighted-precision`, `jitterbug-coordinate-closure`, `jitterbug-nearest-only-obstruction`, `jitterbug-weight-policy-obstruction`, `jitterbug-octahedral-gaussian-limit`, `jitterbug-pair-load-memory`, `jitterbug-averaged-repair-limit`, `jitterbug-moving-closure-obstruction`, `jitterbug-augmented-lag-realization`, `jitterbug-pair-projection-defect` |
-| `92_supplement_records.md` | `bridge-reader-obstruction` |
-| `99_references.md` | *none* |
+| [`00_00_graphical_abstract.md`](manuscript/00_00_graphical_abstract.md) | [`shell-vs-free-energy`](CORRESPONDENCES.md#shell-vs-free-energy), [`comparison-native-kernel`](CORRESPONDENCES.md#comparison-native-kernel), [`exchange-laplacian-roles`](CORRESPONDENCES.md#exchange-laplacian-roles), [`federation-geodesic-dual`](CORRESPONDENCES.md#federation-geodesic-dual) |
+| [`00_abstract.md`](manuscript/00_abstract.md) | *none* |
+| [`01_introduction.md`](manuscript/01_introduction.md) | *none* |
+| [`02_framework.md`](manuscript/02_framework.md) | [`carrier-port-chart`](CORRESPONDENCES.md#carrier-port-chart), [`spectral-gap`](CORRESPONDENCES.md#spectral-gap), [`shell-counts`](CORRESPONDENCES.md#shell-counts), [`native-repair-law`](CORRESPONDENCES.md#native-repair-law), [`variational-equivalence`](CORRESPONDENCES.md#variational-equivalence), [`sheaf-agreement`](CORRESPONDENCES.md#sheaf-agreement), [`gmrf-independence`](CORRESPONDENCES.md#gmrf-independence), [`sheaf-cohomology`](CORRESPONDENCES.md#sheaf-cohomology), [`kl-lattice-metric`](CORRESPONDENCES.md#kl-lattice-metric), [`cuboctahedron-vs-icosahedron`](CORRESPONDENCES.md#cuboctahedron-vs-icosahedron), [`kissing-twelve`](CORRESPONDENCES.md#kissing-twelve), [`icosahedron-tetravolume`](CORRESPONDENCES.md#icosahedron-tetravolume), [`packing-density`](CORRESPONDENCES.md#packing-density), [`tetravolume-arithmetic`](CORRESPONDENCES.md#tetravolume-arithmetic), [`repair-is-conditioning`](CORRESPONDENCES.md#repair-is-conditioning), [`jitterbug-rigid-motion`](CORRESPONDENCES.md#jitterbug-rigid-motion) |
+| [`03_method.md`](manuscript/03_method.md) | [`journal-distance-closure`](CORRESPONDENCES.md#journal-distance-closure), [`bridge-reader-obstruction`](CORRESPONDENCES.md#bridge-reader-obstruction) |
+| [`04_correspondences.md`](manuscript/04_correspondences.md) | [`native-repair-law`](CORRESPONDENCES.md#native-repair-law), [`free-energy-dictionary`](CORRESPONDENCES.md#free-energy-dictionary), [`sheaf-agreement`](CORRESPONDENCES.md#sheaf-agreement), [`certificate-species`](CORRESPONDENCES.md#certificate-species), [`tree-number`](CORRESPONDENCES.md#tree-number), [`icosahedral-symmetry`](CORRESPONDENCES.md#icosahedral-symmetry), [`eigenspace-irreducibility`](CORRESPONDENCES.md#eigenspace-irreducibility), [`law-equivariance`](CORRESPONDENCES.md#law-equivariance), [`subgraph-census`](CORRESPONDENCES.md#subgraph-census), [`angle-defect`](CORRESPONDENCES.md#angle-defect), [`repair-is-conditioning`](CORRESPONDENCES.md#repair-is-conditioning), [`binary-conditional-variance`](CORRESPONDENCES.md#binary-conditional-variance), [`carrier-spectral-chords`](CORRESPONDENCES.md#carrier-spectral-chords) |
+| [`05_disagreements.md`](manuscript/05_disagreements.md) | [`pr01-obstruction`](CORRESPONDENCES.md#pr01-obstruction), [`free-energy-name-collision`](CORRESPONDENCES.md#free-energy-name-collision), [`mediator-obstruction`](CORRESPONDENCES.md#mediator-obstruction), [`stationary-blanket`](CORRESPONDENCES.md#stationary-blanket), [`solenoidal-freedom`](CORRESPONDENCES.md#solenoidal-freedom), [`d-stability`](CORRESPONDENCES.md#d-stability), [`schedule-path`](CORRESPONDENCES.md#schedule-path), [`reduction-criterion`](CORRESPONDENCES.md#reduction-criterion), [`existence-without-reachability`](CORRESPONDENCES.md#existence-without-reachability), [`directed-gradient`](CORRESPONDENCES.md#directed-gradient), [`four-cycle-local-minimum`](CORRESPONDENCES.md#four-cycle-local-minimum), [`cuboctahedron-vs-icosahedron`](CORRESPONDENCES.md#cuboctahedron-vs-icosahedron), [`shell-vs-free-energy`](CORRESPONDENCES.md#shell-vs-free-energy), [`vertex-shells`](CORRESPONDENCES.md#vertex-shells), [`twelve-around-one-families`](CORRESPONDENCES.md#twelve-around-one-families) |
+| [`06_complementarities.md`](manuscript/06_complementarities.md) | [`quadray-ivm`](CORRESPONDENCES.md#quadray-ivm), [`equilibrium-propagation`](CORRESPONDENCES.md#equilibrium-propagation), [`replicator-potential`](CORRESPONDENCES.md#replicator-potential), [`kissing-twelve`](CORRESPONDENCES.md#kissing-twelve), [`effective-resistance`](CORRESPONDENCES.md#effective-resistance), [`two-record-resistance`](CORRESPONDENCES.md#two-record-resistance), [`dual-cells`](CORRESPONDENCES.md#dual-cells), [`conjugation-norm`](CORRESPONDENCES.md#conjugation-norm) |
+| [`06_finite_extensions.md`](manuscript/06_finite_extensions.md) | [`repair-first-entry`](CORRESPONDENCES.md#repair-first-entry), [`repair-distance-lumping`](CORRESPONDENCES.md#repair-distance-lumping), [`grounded-forest-precision`](CORRESPONDENCES.md#grounded-forest-precision), [`greedy-record-placement`](CORRESPONDENCES.md#greedy-record-placement), [`planar-dual-covariance`](CORRESPONDENCES.md#planar-dual-covariance), [`cuboctahedral-spectral-chords`](CORRESPONDENCES.md#cuboctahedral-spectral-chords), [`cuboctahedral-distance-split`](CORRESPONDENCES.md#cuboctahedral-distance-split) |
+| [`07_00_three_way_limits.md`](manuscript/07_00_three_way_limits.md) | [`repair-contrast-quotient`](CORRESPONDENCES.md#repair-contrast-quotient), [`repair-distance-counterexample`](CORRESPONDENCES.md#repair-distance-counterexample), [`reciprocal-dual-weights`](CORRESPONDENCES.md#reciprocal-dual-weights), [`copied-dual-weight-obstruction`](CORRESPONDENCES.md#copied-dual-weight-obstruction), [`quadratic-even-field`](CORRESPONDENCES.md#quadratic-even-field), [`quadratic-isotropy-obstruction`](CORRESPONDENCES.md#quadratic-isotropy-obstruction), [`central-plane-screening`](CORRESPONDENCES.md#central-plane-screening), [`repair-centroid-memory`](CORRESPONDENCES.md#repair-centroid-memory) |
+| [`07_01_transfer_criteria.md`](manuscript/07_01_transfer_criteria.md) | [`distance-regular-repair`](CORRESPONDENCES.md#distance-regular-repair), [`bipartite-contrast-collision`](CORRESPONDENCES.md#bipartite-contrast-collision), [`periodic-fcc-contrast-collision`](CORRESPONDENCES.md#periodic-fcc-contrast-collision), [`linear-lag-closure`](CORRESPONDENCES.md#linear-lag-closure), [`single-seam-lag-obstruction`](CORRESPONDENCES.md#single-seam-lag-obstruction), [`surface-harmonic-covariance`](CORRESPONDENCES.md#surface-harmonic-covariance), [`copied-surface-weight-obstruction`](CORRESPONDENCES.md#copied-surface-weight-obstruction), [`root-shell-quadratic-precision`](CORRESPONDENCES.md#root-shell-quadratic-precision), [`fcc-plane-screen-transfer`](CORRESPONDENCES.md#fcc-plane-screen-transfer), [`centered-gaussian-screen-obstruction`](CORRESPONDENCES.md#centered-gaussian-screen-obstruction), [`moving-readout-history`](CORRESPONDENCES.md#moving-readout-history), [`consecutive-readout-obstruction`](CORRESPONDENCES.md#consecutive-readout-obstruction), [`balanced-pair-transfer`](CORRESPONDENCES.md#balanced-pair-transfer), [`pair-precision-sign-obstruction`](CORRESPONDENCES.md#pair-precision-sign-obstruction), [`pair-count-lumpability-obstruction`](CORRESPONDENCES.md#pair-count-lumpability-obstruction), [`switching-pair-obstruction`](CORRESPONDENCES.md#switching-pair-obstruction) |
+| [`07_03_candidate_laws.md`](manuscript/07_03_candidate_laws.md) | [`comparison-native-kernel`](CORRESPONDENCES.md#comparison-native-kernel), [`contrast-write-classical-reduction`](CORRESPONDENCES.md#contrast-write-classical-reduction), [`free-exchange-load-energy`](CORRESPONDENCES.md#free-exchange-load-energy), [`exchange-laplacian-roles`](CORRESPONDENCES.md#exchange-laplacian-roles), [`commuting-moves-obstruction`](CORRESPONDENCES.md#commuting-moves-obstruction), [`sector-service-freeze`](CORRESPONDENCES.md#sector-service-freeze), [`bare-hopping-first-read`](CORRESPONDENCES.md#bare-hopping-first-read), [`cage-flat-band-clock`](CORRESPONDENCES.md#cage-flat-band-clock), [`comparison-green-coulomb`](CORRESPONDENCES.md#comparison-green-coulomb), [`federation-geodesic-dual`](CORRESPONDENCES.md#federation-geodesic-dual), [`federation-cell-blanket`](CORRESPONDENCES.md#federation-cell-blanket), [`federation-dual-tree-number`](CORRESPONDENCES.md#federation-dual-tree-number), [`gateway-labelling-obstruction`](CORRESPONDENCES.md#gateway-labelling-obstruction), [`federation-seam-orbits`](CORRESPONDENCES.md#federation-seam-orbits), [`journal-distance-closure`](CORRESPONDENCES.md#journal-distance-closure), [`fresh-pair-reader-risk`](CORRESPONDENCES.md#fresh-pair-reader-risk), [`reciprocal-field-gaussian`](CORRESPONDENCES.md#reciprocal-field-gaussian), [`cuboctahedral-field-stability`](CORRESPONDENCES.md#cuboctahedral-field-stability), [`fcc-heat-mass-obstruction`](CORRESPONDENCES.md#fcc-heat-mass-obstruction) |
+| [`08_00_scope.md`](manuscript/08_00_scope.md) | [`pr01-obstruction`](CORRESPONDENCES.md#pr01-obstruction), [`reduction-criterion`](CORRESPONDENCES.md#reduction-criterion) |
+| [`08_reproducibility.md`](manuscript/08_reproducibility.md) | *none* |
+| [`91_supplement_jitterbug.md`](manuscript/91_supplement_jitterbug.md) | [`jitterbug-rigid-motion`](CORRESPONDENCES.md#jitterbug-rigid-motion), [`jitterbug-graph-obstruction`](CORRESPONDENCES.md#jitterbug-graph-obstruction), [`jitterbug-weighted-precision`](CORRESPONDENCES.md#jitterbug-weighted-precision), [`jitterbug-coordinate-closure`](CORRESPONDENCES.md#jitterbug-coordinate-closure), [`jitterbug-nearest-only-obstruction`](CORRESPONDENCES.md#jitterbug-nearest-only-obstruction), [`jitterbug-weight-policy-obstruction`](CORRESPONDENCES.md#jitterbug-weight-policy-obstruction), [`jitterbug-octahedral-gaussian-limit`](CORRESPONDENCES.md#jitterbug-octahedral-gaussian-limit), [`jitterbug-pair-load-memory`](CORRESPONDENCES.md#jitterbug-pair-load-memory), [`jitterbug-averaged-repair-limit`](CORRESPONDENCES.md#jitterbug-averaged-repair-limit), [`jitterbug-moving-closure-obstruction`](CORRESPONDENCES.md#jitterbug-moving-closure-obstruction), [`jitterbug-augmented-lag-realization`](CORRESPONDENCES.md#jitterbug-augmented-lag-realization), [`jitterbug-pair-projection-defect`](CORRESPONDENCES.md#jitterbug-pair-projection-defect) |
+| [`92_supplement_records.md`](manuscript/92_supplement_records.md) | [`bridge-reader-obstruction`](CORRESPONDENCES.md#bridge-reader-obstruction) |
+| [`99_references.md`](manuscript/99_references.md) | *none* |
 
 ## Figures
 
@@ -173,7 +173,7 @@ argue by key.
 | `fig:orbit` | [`05_disagreements.md`](manuscript/05_disagreements.md) | [`05_disagreements.md`](manuscript/05_disagreements.md) | `{{TWO_NODE_RELAXATION_MIN_RADIUS_MEASURED}}`: two_node_relaxation_orbit, measured in this package, `{{TWO_NODE_RELAXATION_MAX_RADIUS}}`: two_node_relaxation_orbit, measured in this package, `{{TWO_NODE_RELAXATION_PERIOD_MEASURED}}`: two_node_relaxation_orbit, measured in this package by RK4 at dt = 5e-4 |
 | `fig:pair-triangles` | [`04_correspondences.md`](manuscript/04_correspondences.md) | [`04_correspondences.md`](manuscript/04_correspondences.md) | *none* |
 | `fig:readout-transfer` | [`07_01_transfer_criteria.md`](manuscript/07_01_transfer_criteria.md) | [`00_00_graphical_abstract.md`](manuscript/00_00_graphical_abstract.md), [`07_01_transfer_criteria.md`](manuscript/07_01_transfer_criteria.md), [`91_supplement_jitterbug.md`](manuscript/91_supplement_jitterbug.md) | *none* |
-| `fig:reciprocal-readers` | [`07_03_candidate_laws.md`](manuscript/07_03_candidate_laws.md) | [`07_03_candidate_laws.md`](manuscript/07_03_candidate_laws.md) | *none* |
+| `fig:reciprocal-readers` | [`07_03_candidate_laws.md`](manuscript/07_03_candidate_laws.md) | [`07_03_candidate_laws.md`](manuscript/07_03_candidate_laws.md), [`08_reproducibility.md`](manuscript/08_reproducibility.md) | `{{RECIPROCAL_PHASE_THRESHOLD}}`: probe:fresh-pair-reader-risk:phase_threshold, `{{RECIPROCAL_LINK_RISK}}`: probe:fresh-pair-reader-risk:link_risk, `{{RECIPROCAL_PHASE_RISK}}`: probe:fresh-pair-reader-risk:phase_risk |
 | `fig:registry` | [`04_correspondences.md`](manuscript/04_correspondences.md) | [`04_correspondences.md`](manuscript/04_correspondences.md) | *none* |
 | `fig:repair-transfer` | [`07_01_transfer_criteria.md`](manuscript/07_01_transfer_criteria.md) | [`07_01_transfer_criteria.md`](manuscript/07_01_transfer_criteria.md) | `{{TRANSFER_PERIODIC_FCC_JUMPS}}`: probe:periodic-fcc-contrast-collision:periodic_fcc_jumps, `{{TRANSFER_24CELL_LAG_DEFECT}}`: probe:single-seam-lag-obstruction:24cell_lag_defect |
 | `fig:sandwich` | [`04_correspondences.md`](manuscript/04_correspondences.md) | [`04_correspondences.md`](manuscript/04_correspondences.md) | `{{FE_SANDWICH_LOWER}}`: probe:free-energy-dictionary:sandwich_lower, `{{FE_SANDWICH_UPPER}}`: probe:free-energy-dictionary:sandwich_upper, `{{FE_BAYESIAN}}`: probe:free-energy-dictionary:bayesian_surprise, `{{FE_INTERFACE}}`: probe:free-energy-name-collision:interface_energy_minimised_over_interior, `{{FE_RECORD_POTENTIAL}}`: probe:free-energy-name-collision:unnormalised_record_potential, `{{FE_VARIATIONAL_AT_POSTERIOR}}`: probe:free-energy-name-collision:variational_free_energy_at_posterior |
@@ -248,7 +248,7 @@ argue by key.
 | `prop:families` | prop | [`05_disagreements.md`](manuscript/05_disagreements.md) | [`05_disagreements.md`](manuscript/05_disagreements.md) |
 | `prop:quadray-ivm` | prop | [`06_complementarities.md`](manuscript/06_complementarities.md) | [`01_introduction.md`](manuscript/01_introduction.md), [`06_complementarities.md`](manuscript/06_complementarities.md) |
 | `prop:subdivision` | prop | [`06_complementarities.md`](manuscript/06_complementarities.md) | [`06_complementarities.md`](manuscript/06_complementarities.md), [`07_03_candidate_laws.md`](manuscript/07_03_candidate_laws.md) |
-| `prop:ep` | prop | [`06_complementarities.md`](manuscript/06_complementarities.md) | [`06_complementarities.md`](manuscript/06_complementarities.md) |
+| `prop:ep` | prop | [`06_complementarities.md`](manuscript/06_complementarities.md) | [`06_complementarities.md`](manuscript/06_complementarities.md), [`08_00_scope.md`](manuscript/08_00_scope.md) |
 | `prop:replicator` | prop | [`06_complementarities.md`](manuscript/06_complementarities.md) | [`06_complementarities.md`](manuscript/06_complementarities.md) |
 | `prop:ico-volume` | prop | [`06_complementarities.md`](manuscript/06_complementarities.md) | [`01_introduction.md`](manuscript/01_introduction.md), [`06_complementarities.md`](manuscript/06_complementarities.md) |
 | `prop:packing` | prop | [`06_complementarities.md`](manuscript/06_complementarities.md) | [`01_introduction.md`](manuscript/01_introduction.md), [`06_complementarities.md`](manuscript/06_complementarities.md) |
@@ -617,6 +617,7 @@ argue by key.
 | `{{RECIPROCAL_MODE_TRACE}}` | `07_03_candidate_laws.md` | probe:cuboctahedral-field-stability:mode_trace |
 | `{{RECIPROCAL_PHASE_POSTERIOR}}` | `07_03_candidate_laws.md` | probe:fresh-pair-reader-risk:phase_posterior_yes |
 | `{{RECIPROCAL_PHASE_RISK}}` | `00_abstract.md`, `07_03_candidate_laws.md` | probe:fresh-pair-reader-risk:phase_risk |
+| `{{RECIPROCAL_PHASE_THRESHOLD}}` | `07_03_candidate_laws.md` | probe:fresh-pair-reader-risk:phase_threshold |
 | `{{RECIPROCAL_SMALL_SEAL}}` | `07_03_candidate_laws.md` | probe:journal-distance-closure:level0_seal |
 | `{{RECIPROCAL_SYMMETRIC_MASS}}` | `07_03_candidate_laws.md` | probe:fcc-heat-mass-obstruction:symmetric_mass |
 | `{{REDUCTION_FIRST_AFTER}}` | `05_disagreements.md` | probe:reduction-criterion:first_after |
@@ -731,7 +732,7 @@ argue by key.
 | `{{VORONOI_FACES}}` | `00_00_graphical_abstract.md`, `03_method.md`, `06_complementarities.md` | geometry/lattice.py voronoi_cell |
 | `{{VORONOI_VERTICES}}` | `00_00_graphical_abstract.md`, `03_method.md`, `06_complementarities.md` | geometry/lattice.py voronoi_cell, the dual of the twelve neighbours |
 
-404 of the bound values are quoted by the prose. The cover is
+405 of the bound values are quoted by the prose. The cover is
 placed by `docs/manuscript/config.yaml`; the accessibility registry that gives
 each figure its alternative text is `output/figures/figure_registry.json`,
 written by `scripts/make_figures.py`.

@@ -64,11 +64,11 @@ def draw_jitterbug_observation_limits() -> tuple[plt.Figure, str]:
     reference_weight = reference["closing_weight"]
     opposite = reference["pair_mean_opposite_precision"]
     lag_defect = reference["odd_lag_two_defect"]
-    for axis, key, colour, marker, scale in (
-        (precision, "pair_mean_opposite_precision", BLUE, "s", 1),
-        (lag, "odd_lag_two_defect", GREEN, "o", 1000),
+    for axis, key, colour, marker, scale, line in (
+        (precision, "pair_mean_opposite_precision", BLUE, "s", 1, "-"),
+        (lag, "odd_lag_two_defect", GREEN, "o", 1000, "--"),
     ):
-        axis.plot(weights, [float(row[key] * scale) for row in samples], color=colour, linewidth=2.25)
+        axis.plot(weights, [float(row[key] * scale) for row in samples], color=colour, linestyle=line, linewidth=2.25)
         axis.axvline(float(reference_weight), color=GREY, linestyle=":", linewidth=1.0, zorder=1)
         value = reference[key]
         point = (float(reference_weight), float(value * scale))
@@ -77,7 +77,7 @@ def draw_jitterbug_observation_limits() -> tuple[plt.Figure, str]:
                       color=INK, fontsize=10.3, ha="left", va="bottom")
         axis.set_xlim(-0.2, 12.2)
         axis.grid(False, axis="x")
-    precision.set_title("B  Finite pair projections", loc="left", fontweight="bold", fontsize=12,
+    precision.set_title("B  Pair readouts at the same conductance", loc="left", fontweight="bold", fontsize=12,
                         color=INK)
     precision.set(ylabel="Opposite-site\nprecision entry", ylim=(0, 1.10))
     precision.set_yticks((0, 0.5, 1))
@@ -96,8 +96,8 @@ def draw_jitterbug_observation_limits() -> tuple[plt.Figure, str]:
         f"the departure poses {a} and {b}. The normalised Gaussian Markov covariance residual "
         f"is {contraction} for contraction to {controls[0][0]}, {hold} for holding the second "
         f"pose, and {reversal} for reversal to {a}. Panel B uses separate scales for the "
-        "positive opposite-site entry in the pair-mean precision and the normalised odd "
-        "lag-two covariance defect of pair totals. Both quantities decrease with matching "
+        "positive opposite-site entry in the pair-mean precision (solid line) and the normalised odd "
+        "lag-two covariance defect of pair totals (dashed line). Both quantities decrease with matching "
         f"conductance. At weight {reference_weight} they are {opposite} and {lag_defect}, "
         "respectively."
     )

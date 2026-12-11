@@ -46,6 +46,7 @@ EXPECTED_KEYS = {
     "reciprocal.link_risk",
     "reciprocal.phase_risk",
     "reciprocal.phase_posterior",
+    "reciprocal.phase_threshold",
     "reciprocal.displaced_kl",
     "reciprocal.field_step",
     "reciprocal.face_eigenvalue",

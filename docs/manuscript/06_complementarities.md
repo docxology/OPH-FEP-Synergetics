@@ -1,11 +1,12 @@
 # Complementarity: structures one programme supplies and another needs {#sec:complementarities}
 
-The {{REGISTRY_COMPLEMENTARITIES}} complementarities are not identifications and
-not failures. Each is a case where one programme supplies a structure that
-another needs and does not have, without either reducing to the other. They are
-the constructive part of the paper: most of them are geometric, the rest are a
-learning identity, a potential flow and a resistance metric, and two need all
-three vocabularies at once.
+A complementarity supplies a construction that makes a question in another
+programme computable. The carrier graph specifies which ports share a seam.
+To ask how much volume its solid encloses, we must also specify an embedding
+and a volume unit. The quadray construction and tetrahedral unit supply
+those inputs [@sec:quadray; @sec:tetravolume]. Other entries among the
+{{REGISTRY_COMPLEMENTARITIES}} complementarities supply a gradient, a
+metric, or an observation model.
 
 ## Synergetics supplies the accounting in which the carrier's geometry is exact {#sec:quadray}
 
@@ -52,7 +53,7 @@ holes. Exact pair distances between nearest sites verify the tetrahedra and
 octahedra in the `quadray-ivm` probe, giving a coordinate check of the
 packing geometry described by Fuller and Applewhite [@fuller1975synergetics].
 
-![The IVM accounting. A: coordination-shell sizes from the origin through
+![Coordination frequency indexes a shell population, while the reference tetrahedron fixes the volume unit. A: coordination-shell sizes from the origin through
 the displayed frequencies. The origin alone is shell zero and the positive
 frequencies follow `10k^2 + 2`. Cumulative site counts appear below each
 shell number. B: the six exact tetravolume ratios as labelled dots on a
@@ -92,7 +93,7 @@ of one is the face count of the other, and both are the IVM shell count of
 
 [@fig:subdivision] plots both sequences against frequency.
 
-![Three appearances of one sequence. The geodesic vertex count `10f^2 + 2`, the
+![Geodesic vertices, Goldberg faces and IVM shell sites share a counting sequence. The geodesic vertex count `10f^2 + 2`, the
 Goldberg face count, and the IVM shell count are the same function of the
 frequency, while the geodesic face count and the Goldberg vertex count are
 `20f^2`. The plot shows both sequences against $f$ and annotates the duality.
@@ -330,7 +331,7 @@ curiosity: a transcription error in either volume would break a product that is
 exactly rational. [@fig:conjugation] compares the fixed counts and the two volume
 values. Registered as `conjugation-norm`.
 
-![A: the counting invariants on a logarithmic axis that
+![Conjugation preserves the integer counts and changes the icosahedral volume. A: the counting invariants on a logarithmic axis that
 conjugating the square root of five fixes: the spanning-tree number
 {{CARRIER_TREE_NUMBER}}, the automorphism group order {{SYMMETRY_GROUP_ORDER}},
 the {{SHEAF_H1}} sheaf obstructions and the {{CARRIER_TRIANGLES}} triangles.
@@ -352,16 +353,17 @@ replicator equation, whose discrete form resembles Bayes' rule, gives a
 potential flow. Neither is a consequence of the FEP. OPH supplies a finite
 substrate and an explicit local update that neither of the others has.
 
-Each complement is stated as a numbered proposition: the quadray accounting
+The propositions in this section treat the quadray accounting
 ([@prop:quadray-ivm]), the subdivision identity ([@prop:subdivision]), the
 learning identity ([@prop:ep]), the replicator metric ([@prop:replicator]), the
 carrier's solid ([@prop:ico-volume]), the packing ([@prop:packing]), the three
 number systems ([@prop:currencies]), the resistance metric ([@prop:resistance]), the
 dual pair ([@prop:dual-cells]) and the conjugation check ([@prop:conjugation]).
 
-The synthesis that the complements suggest is therefore not a reduction but an
-assignment: the carrier is OPH's, the functional is the FEP's, and the accounting
-is Synergetics'. Two of the complements add a reading neither programme asks
-for and both can use: the precision's own resistance metric, and the
-conjugation that separates the counts from the volumes. [@sec:scope] states
-the limits of that assignment.
+The resistance metric is one example of information gained through a
+complementarity. For a unit current injected at one port and removed at
+another, the voltage difference equals the Gaussian variance of the
+corresponding port contrast [@prop:resistance]. Effective resistance and
+ordinary chord length then give two different ways to compare port pairs
+[@sec:spectral-chords]. [@sec:scope] specifies the Gaussian and conductance
+assumptions behind that comparison.

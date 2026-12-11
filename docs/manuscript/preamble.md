@@ -28,6 +28,16 @@ when that order changes.
 % body one size down keeps a key or a path inside its column instead of breaking
 % the token across lines.
 \usepackage{etoolbox}
+% Keep the tagged image and its alternative text; only substitute its print source.
+\makeatletter
+\let\oph@setfile\Gin@setfile
+\def\Gin@setfile#1#2#3{%
+  \ifstrequal{#1}{png}{%
+    \IfFileExists{\Gin@base.pdf}{\oph@setfile{pdf}{.pdf}{\Gin@base.pdf}}%
+                               {\oph@setfile{#1}{#2}{#3}}%
+  }{\oph@setfile{#1}{#2}{#3}}}
+\makeatother
+
 \AtBeginEnvironment{longtable}{\small}
 
 % Page 1 is the cover and pages 2 to 6 are the five panels of the graphical

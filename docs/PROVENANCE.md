@@ -3,6 +3,12 @@
 Three programs are read, cited and pinned. Nothing in this repository is
 relicensed, and no source prose or data is copied.
 
+## Trace one reading
+
+Start with a probe key in the [correspondence registry](CORRESPONDENCES.md). Its source line names the upstream object used, and the linked implementation shows the construction performed here. In the [source register](../data/sources.json), inspect the matching `cited_identifiers` entry's `path`, `lines`, `symbol` and `role`. Resolve the revision through the source's primary `commit`, or through its named supplementary reading when the identifier sets `reading`.
+
+For example, [journal-distance-closure](CORRESPONDENCES.md#journal-distance-closure) uses the OPH identifiers `journal renewal` and `observer_journal` at the primary r2081 reading. The local code reconstructs the graphs and compares synchronous record exchange with shortest-path distances. The [bridge experiment](CORRESPONDENCES.md#bridge-reader-obstruction) uses a later reading for the receiver assay. The [chronology](manuscript/92_supplement_records.md) identifies that change of source and the synthetic chart used for its control.
+
 ## The pins
 
 `data/sources.json` (schema 1) records one entry per source:

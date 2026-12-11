@@ -1,5 +1,10 @@
 # Reproducibility {#sec:reproducibility}
 
+This illustrated Git revision extends the [archived manuscript](https://doi.org/10.5281/zenodo.25072949).
+The commit containing the tracked PDF also identifies its figure builders, source register and decision curves.
+Cite that commit when reporting results from this revision.
+
+
 ## What this manuscript is made of
 
 The manuscript uses the `docxology/template` rendering pipeline [@template].
@@ -124,10 +129,20 @@ figure registry supplies the embedded alternative descriptions. In the template 
 built. The Python lock covers this project. The rendered PDF also depends on
 the template revision and the external toolchain.
 
-## What a reader should check first
+## Reproducing the reader comparison
 
-Start with `oph-fep-synergetics verify` for the probe verdicts and computed
-values. Run `oph-fep-synergetics sources --vault-root /path/to/vault` to
-compare the recorded pins with local checkouts. Run the test suite to check
-the package and manuscript bindings, and use `scripts/build.py` to validate
-a fresh render.
+After installing the locked environment, run the two probes below from the
+project root. In the first result, compare the outcome probabilities for each
+preparation with the risks in [@fig:reciprocal-readers]. In the second,
+check the local bridge reading and the neighbouring-face control as well as
+the distant receiver trace [@sec:post-release].
+
+```
+.venv/bin/oph-fep-synergetics verify --key fresh-pair-reader-risk --json
+.venv/bin/oph-fep-synergetics verify --key bridge-reader-obstruction --json
+```
+
+The reported values have different provenance. The reader calculation uses
+the paper-release reading of OPH, while the bridge receiver uses the later
+development reading. Consult the corresponding entries in `data/sources.json`
+when comparing the implementation with the cited source.

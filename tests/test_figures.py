@@ -4,7 +4,7 @@ The generator is a thin orchestrator over the package's own functions, so the
 figures cannot disagree with the probes. The checks here cover the properties the
 suite can assert without a human looking at the images: every builder exists,
 the labels and file names agree with the manuscript, and a sample of builders
-really writes non-trivial PNG files.
+writes both a PNG and a matching vector PDF.
 """
 
 from __future__ import annotations
@@ -55,11 +55,13 @@ def test_a_sample_of_builders_writes_figures_and_the_registry(tmp_path, monkeypa
         make_figures.jitterbug_figure(),
         make_figures.jitterbug_observation_figure(),
         make_figures.readout_transfer_figure(),
+        make_figures.reciprocal_readers_figure(),
         make_figures.jitterbug_poster_figure(),
         make_figures.cover_figure(),
     ]
     for path in written:
         assert path.parent == tmp_path
+        assert path.with_suffix(".pdf").read_bytes().startswith(b"%PDF-")
         assert path.stat().st_size > 10_000
 
     payload = json.loads(make_figures.write_registry().read_text(encoding="utf-8"))
@@ -78,6 +80,7 @@ def test_a_sample_of_builders_writes_figures_and_the_registry(tmp_path, monkeypa
         "fig:jitterbug",
         "fig:jitterbug-observation-limits",
         "fig:readout-transfer",
+        "fig:reciprocal-readers",
         "fig:ga-jitterbug",
         "fig:cover",
     }
@@ -105,7 +108,10 @@ def test_a_sample_of_builders_writes_figures_and_the_registry(tmp_path, monkeypa
     transfer = next(entry for entry in payload["figures"] if entry["label"] == "fig:readout-transfer")
     assert all(value in transfer["alt"] for value in ("25/54", "4/35", "4/9", "11/20"))
     assert all(value in poster["alt"] for value in ("25/54", "4/9", "1/16", "1/8"))
+    readers = next(entry for entry in payload["figures"] if entry["label"] == "fig:reciprocal-readers")
+    assert all(value in readers["alt"] for value in ("prior 1/3", "equal prior odds", "1/2 and 1/4"))
     standalone = tmp_path / "OPH-FEP-Synergetics_Jitterbug_Poster.pdf"
+    assert standalone.read_bytes() == (tmp_path / "fig_ga_jitterbug.pdf").read_bytes()
     assert standalone.stat().st_size > 10_000
     assert standalone.read_bytes().startswith(b"%PDF-")
     height, width, _ = make_figures.plt.imread(triangles).shape
@@ -217,6 +223,9 @@ def test_the_same_builder_is_byte_deterministic(tmp_path, monkeypatch):
     """A rebuilt figure is byte-identical, so the delivered copy stays identical."""
     monkeypatch.setattr(make_figures, "FIGURES", tmp_path)
     monkeypatch.setattr(make_figures, "ALT_TEXT", {})
-    first = make_figures.descent_figure().read_bytes()
-    second = make_figures.descent_figure().read_bytes()
-    assert second == first
+    path = make_figures.descent_figure()
+    first_png = path.read_bytes()
+    first_pdf = path.with_suffix(".pdf").read_bytes()
+    make_figures.descent_figure()
+    assert path.read_bytes() == first_png
+    assert path.with_suffix(".pdf").read_bytes() == first_pdf

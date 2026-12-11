@@ -71,30 +71,40 @@ arithmetic from numerical corroboration at a stated tolerance.
    Jitterbug from the FCC shell through the carrier to the octahedron, where
    the constrained Gaussian and accelerated repair reach different limits
    [@sec:jitterbug].
-6. **Executable provenance.** The registry links each comparison to its
-   probe. The source register records software commits and the identifiers
-   used in each reimplementation [@sec:reproducibility].
+6. **Reciprocal Seam observations.** On independently generated Goldberg
+   graphs we compare the record arriving at each local version with a
+   shortest-path calculation. For a prepared pair we derive each reader's
+   decision error as the prior varies. The field and lattice controls test
+   the positivity and conservation assumptions behind a Gaussian or a
+   probability interpretation [@sec:reciprocal-tests].
+7. **Executable provenance.** Each comparison has a named probe. The source
+   register records the software revisions and the identifiers used in the
+   reimplementation [@sec:reproducibility].
 
-[@sec:framework] defines the carrier, native repair, the Gaussian model and
-the lattice conventions, and [@sec:method] defines a correspondence and its
-statuses. [@sec:correspondences], [@sec:disagreements] and
-[@sec:complementarities] report the identifications, obstructions and
-complementarities on the carrier and the first lattice shell.
-[@sec:finite-extensions] derives exact consequences for first passage,
-coarse-graining, record placement and dual geometry. [@sec:three-way-limits]
-and [@sec:transfer-criteria] compare the carrier with the FCC first shell and
-with larger graphs and cellulations. [@sec:candidate-laws] reads OPH's
-candidate laws on the cell and its Goldberg federations. In
-[@sec:reciprocal-tests] versions of a journal count distance, a choice of
-reader changes optimal risk, and the field step provides an invariant
-Gaussian with a geometric stability control.
-[@sec:scope] states the limits of the
-comparison, and [@sec:reproducibility] describes how to rerun it. Three
-supplements follow the main text. [@sec:ontology-concordance] compares what
-shared terms name in each model, and [@sec:jitterbug] follows Fuller's
-Jitterbug from the cuboctahedron through the carrier to the octahedron, with
-a statement and proof for each of its registry entries. [@sec:post-release]
-traces the later OPH changes and tests what a bridge receiver can distinguish.
+## Reading paths
+
+- **To follow a record from origin to decision**, start with the Reciprocal
+  Seam experiments in [@sec:reciprocal-tests]. A journal's version tells
+  which origins could have reached a home. A reader's outcome law tells
+  which preparations the home can distinguish. The distant receiver in
+  [@sec:post-release] tests what happens when an added seam flux is visible
+  only at its source.
+- **To compare the programmes on one object**, start from the port and seam
+  definitions in [@sec:framework]. Read the carrier identities in
+  [@sec:correspondences] alongside the counterexamples in
+  [@sec:disagreements] and the geometric constructions in
+  [@sec:complementarities]. The terminology concordance in
+  [@sec:ontology-concordance] identifies the model behind each use of
+  *blanket*, *shell* or *energy*.
+- **To test a transfer**, follow the distance record from its exact carrier
+  reduction in [@sec:finite-extensions] to the FCC shell in
+  [@sec:three-way-limits] and the graph criterion in [@sec:transfer-criteria].
+  For a continuous change of geometry, [@sec:jitterbug] varies the linkage
+  pose and seam weights. [@sec:candidate-laws] instead builds federations
+  from many fixed cells.
+- **To check a claim**, use its registry key in [@sec:method] to repeat the
+  probe in [@sec:reproducibility]. [@sec:scope] identifies which claims
+  have exhaustive finite checks, domain assumptions or numerical tolerances.
 
 ## Scope of the comparison
 
