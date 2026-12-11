@@ -218,20 +218,20 @@ registry.](../../output/figures/fig_scope_matrix.png){#fig:scope-matrix width=10
 | `exchange-laplacian-roles` | complementarity | `exact` | `three-way` | one Laplacian is the free Hamiltonian, the mean repair operator and the interface precision |
 | `commuting-moves-obstruction` | disagreement | `obstructed` | `oph-fep` | {{CANDIDATE_GATED_NONCOMMUTING}} of {{CANDIDATE_GATED_PAIRS}} gated enabled pairs fail the commuting-moves hypothesis |
 | `sector-service-freeze` | disagreement | `obstructed` | `oph-fep` | the Mamenas–Visser seam service preserves sector probabilities when outcomes are averaged, so opposite sectors stay opposite; recorded outcomes can still update beliefs |
-| `bare-hopping-first-read` | isomorphism | `exact` | `synergetics-oph` | a rational Taylor enclosure bounds the first read before rounding; the result agrees with OPH's {{CANDIDATE_BARE_HOPPING_PUBLISHED}} to its printed precision |
+| `bare-hopping-first-read` | isomorphism | `exact` | `synergetics-oph` | a rational Taylor bound recovers OPH's printed first read, {{CANDIDATE_BARE_HOPPING_PUBLISHED}} |
 | `cage-flat-band-clock` | isomorphism | `exact` | `three-way` | the cage rings span a flat band, and the clock swings at {{CANDIDATE_CAGE_CLOCK}} |
-| `comparison-green-coulomb` | isomorphism | `exact` | `oph-fep` | the centred Gaussian covariance is the comparison Green number at each graph distance |
-| `federation-geodesic-dual` | isomorphism | `exact` | `synergetics-oph` | the federation cell graphs are Goldberg duals with {{FEDERATION_FACES}} faces |
-| `federation-cell-blanket` | isomorphism | `exact` | `three-way` | a cell's Markov blanket is its {{FEDERATION_BLANKET_SIZE}} external partner ports |
-| `federation-dual-tree-number` | isomorphism | `exact` | `three-way` | each cell graph and its geodesic triangulation share a spanning-tree number and hence a grounded determinant, but not a full Gaussian normaliser |
-| `gateway-labelling-obstruction` | disagreement | `obstructed` | `three-way` | two gateway rules with one cell graph give different Gaussian normalisers |
-| `federation-seam-orbits` | disagreement | `obstructed` | `synergetics-oph` | federation seams are not one symmetry orbit, so equal-seam selection needs a reference |
-| `journal-distance-closure` | isomorphism | `exact-on-domain` | `synergetics-oph` | journal arrival versions equal geodesic distances on the enrolled graph |
-| `fresh-pair-reader-risk` | complementarity | `exact-on-domain` | `oph-fep` | link and phase readings induce different optimal decision risks |
-| `reciprocal-field-gaussian` | complementarity | `exact-on-domain` | `three-way` | the field step preserves its centred Gaussian on the tested trivalent charts |
-| `cuboctahedral-field-stability` | disagreement | `obstructed` | `three-way` | an alternating cuboctahedral face mode grows inside the trivalent stability interval |
-| `bridge-reader-obstruction` | disagreement | `obstructed` | `three-way` | a bridge perturbation changes its local record while the distant receiver is blind |
-| `fcc-heat-mass-obstruction` | disagreement | `obstructed` | `three-way` | conservative heat matches native repair, while symmetric normalization changes total mass |
+| `comparison-green-coulomb` | isomorphism | `exact` | `oph-fep` | centred covariance equals the Green number by distance |
+| `federation-geodesic-dual` | isomorphism | `exact` | `synergetics-oph` | Goldberg duals have {{FEDERATION_FACES}} faces |
+| `federation-cell-blanket` | isomorphism | `exact` | `three-way` | {{FEDERATION_BLANKET_SIZE}} partner ports form the cell blanket |
+| `federation-dual-tree-number` | isomorphism | `exact` | `three-way` | dual graphs share a grounded tree determinant even when Gaussian normalisers differ |
+| `gateway-labelling-obstruction` | disagreement | `obstructed` | `three-way` | two gateway rules on one graph give different normalisers |
+| `federation-seam-orbits` | disagreement | `obstructed` | `synergetics-oph` | multiple seam orbits make equal-seam selection reference-dependent |
+| `journal-distance-closure` | isomorphism | `exact-on-domain` | `synergetics-oph` | journal arrivals equal enrolled graph distances |
+| `fresh-pair-reader-risk` | complementarity | `exact-on-domain` | `oph-fep` | reader choice changes optimal risk |
+| `reciprocal-field-gaussian` | complementarity | `exact-on-domain` | `three-way` | the tested trivalent steps preserve the centred Gaussian |
+| `cuboctahedral-field-stability` | disagreement | `obstructed` | `three-way` | a cuboctahedral mode grows in the trivalent stability interval |
+| `bridge-reader-obstruction` | disagreement | `obstructed` | `three-way` | a local bridge change escapes the distant reader |
+| `fcc-heat-mass-obstruction` | disagreement | `obstructed` | `three-way` | conservative heat matches repair. Symmetric normalisation changes mass |
 
 : The {{REGISTRY_ENTRIES}} correspondences, in registry order:
 {{REGISTRY_ISOMORPHISMS}} isomorphisms, {{REGISTRY_DISAGREEMENTS}}
