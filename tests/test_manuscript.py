@@ -12,7 +12,7 @@ from pathlib import Path
 
 import pytest
 
-from oph_fep_synergetics.analysis.registry import CORRESPONDENCES
+from oph_fep_synergetics.analysis.registry import CORRESPONDENCES, display_kind
 from oph_fep_synergetics.manuscript_variables import MANUSCRIPT_TOKENS
 from scripts.manuscript_refs import formal_claim_ledger, index_references, read_sections
 from scripts.render_docs import render_concordance
@@ -239,16 +239,18 @@ def test_the_registry_table_matches_the_registry_in_order():
         if not line.startswith("|"):
             break
         rows.append(tuple(cell.strip().strip("`") for cell in line.split("|")[1:5]))
-    assert rows == [(entry.key, entry.kind, entry.status, entry.pair) for entry in CORRESPONDENCES]
+    assert rows == [(entry.key, display_kind(entry.kind), entry.status, entry.pair) for entry in CORRESPONDENCES]
 
 
 def test_concordance_reports_provenance_for_each_caption_token():
     report = render_concordance().splitlines()
-    figure = next(line for line in report if line.startswith("| `fig:laplacian-roles` |"))
-    assert "`{{CANDIDATE_BARE_HOPPING_READ}}`: probe:bare-hopping-first-read:separated_read" in figure
-    citation = "OPH model/candidate_laws/null_hopping/README.md (two-load discriminator table)"
-    assert f"`{{{{CANDIDATE_BARE_HOPPING_PUBLISHED}}}}`: {citation}" in figure
-    assert f"`{{{{CANDIDATE_REFERENCE_PUBLISHED}}}}`: {citation}" in figure
+    figure = next(line for line in report if line.startswith("| `fig:reciprocal-readers` |"))
+    for token, measurement in (
+        ("RECIPROCAL_PHASE_THRESHOLD", "phase_threshold"),
+        ("RECIPROCAL_LINK_RISK", "link_risk"),
+        ("RECIPROCAL_PHASE_RISK", "phase_risk"),
+    ):
+        assert f"`{{{{{token}}}}}`: probe:fresh-pair-reader-risk:{measurement}" in figure
     table_caption_token = next(line for line in report if line.startswith("| `{{CARRIER_DEGREE}}` |"))
     assert "`02_framework.md`" in table_caption_token
     assert "book/44-appendix-a.md:45" in table_caption_token
@@ -259,7 +261,7 @@ def test_concordance_reports_provenance_for_each_caption_token():
 def test_figure_links_match_the_accessibility_registry():
     references = index_references(read_sections(MANUSCRIPT))
     linked = {figure.label: figure.filename for figure in references.figures}
-    assert len(references.figures) == len(linked) == 34, sorted(linked)
+    assert len(references.figures) == len(linked) == 33, sorted(linked)
     assert set(linked) == set(references.labels("fig"))
     registry = PROJECT / "output" / "figures" / "figure_registry.json"
     if not registry.is_file():  # the figures are generated artefacts

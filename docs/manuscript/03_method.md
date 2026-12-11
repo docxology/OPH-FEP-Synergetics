@@ -123,21 +123,21 @@ registry.](../../output/figures/fig_scope_matrix.png){#fig:scope-matrix width=10
 
 | Key | Kind | Status | Pair | What it tests |
 |:-----------------------------------|:----------------|:-------------------|:-----------------|:-------------------------------|
-| `carrier-port-chart` | isomorphism | `exact` | `synergetics-oph` | the triangles of the derived graph reproduce the vertex sets of the oriented faces, and its seams reproduce OPH's seam list |
-| `spectral-gap` | isomorphism | `exact` | `oph-fep` | one matrix read two ways (mean-repair generator and precision): $\lambda_1 = 5-\sqrt{5}$, normalised gap $(5-\sqrt{5})/60$ |
-| `shell-counts` | isomorphism | `exact` | `oph-fep` | the total-two load shell and its binary sub-shell, enumerated and checked against closed forms — the finite domain both oph-fep readings evaluate on |
-| `native-repair-law` | isomorphism | `exact` | `oph-fep` | OPH's native seam event reimplemented by two routes, with its closed-form energy drop |
-| `variational-equivalence` | isomorphism | `exact-on-domain` | `oph-fep` | harmonic extension, constrained (KKT) minimiser and perception flow coincide; free energy at the posterior equals the surprisal |
-| `free-energy-dictionary` | isomorphism | `exact-on-domain` | `oph-fep` | Gaussian carrier prior gives normalised surprisal, and the residual quadratic equals the KL between posteriors |
-| `sheaf-agreement` | isomorphism | `exact` | `oph-fep` | the cellular sheaf Laplacian is the carrier Laplacian |
-| `certificate-species` | isomorphism | `exact` | `oph-fep` | the certificate species of the shell and its spectral gap |
-| `tree-number` | isomorphism | `exact` | `oph-fep` | one determinant, two readings: {{CARRIER_TREE_NUMBER}} counts spanning trees and supplies the determinant factor in the grounded Gaussian interface integral |
-| `gmrf-independence` | isomorphism | `exact` | `oph-fep` | off-diagonal entries of the proper precision give dependence on seams and blanket size {{GMRF_BLANKET_SIZE}}; centred intrinsic variance {{GMRF_MARGINAL_VARIANCE}} |
-| `sheaf-cohomology` | isomorphism | `exact` | `oph-fep` | patch agreement is the global-section condition: $\dim H^0 = {{SHEAF_H0}}$, $\dim H^1 = {{SHEAF_H1}}$ on the graph; with the faces, Betti numbers {{SHEAF_SURFACE_BETTI}} |
-| `icosahedral-symmetry` | isomorphism | `exact` | `synergetics-oph` | order {{SYMMETRY_GROUP_ORDER}}, transitive on ports, seams and faces, with {{SYMMETRY_ROTATIONS}} rotations and {{SYMMETRY_REFLECTIONS}} orientation-reversing symmetries |
-| `eigenspace-irreducibility` | isomorphism | `exact` | `synergetics-oph` | the eigenspaces are the group's non-trivial real irreducibles: dimensions {{SYMMETRY_EIGENSPACE_DIMENSIONS}} forced by the group and established by the commutant test |
-| `law-equivariance` | isomorphism | `exact` | `synergetics-oph` | every transition commutes with every automorphism; {{SYMMETRY_ORBITS}} orbits, {{SYMMETRY_OUTCOME_MULTISETS}} outcome multisets |
-| `kl-lattice-metric` | isomorphism | `exact` | `fep-synergetics` | at unit covariance, the divergence of a neighbour displacement is four nats and a displacement of squared norm $8k^2$ gives $4k^2$ |
+| `carrier-port-chart` | identification | `exact` | `synergetics-oph` | the triangles of the derived graph reproduce the vertex sets of the oriented faces, and its seams reproduce OPH's seam list |
+| `spectral-gap` | identification | `exact` | `oph-fep` | one matrix read two ways (mean-repair generator and precision): $\lambda_1 = 5-\sqrt{5}$, normalised gap $(5-\sqrt{5})/60$ |
+| `shell-counts` | identification | `exact` | `oph-fep` | the total-two load shell and its binary sub-shell, enumerated and checked against closed forms — the finite domain both oph-fep readings evaluate on |
+| `native-repair-law` | identification | `exact` | `oph-fep` | the fair-coin comparison event implemented by two routes, with its closed-form energy drop |
+| `variational-equivalence` | identification | `exact-on-domain` | `oph-fep` | harmonic extension, constrained (KKT) minimiser and perception flow coincide; free energy at the posterior equals the surprisal |
+| `free-energy-dictionary` | identification | `exact-on-domain` | `oph-fep` | Gaussian carrier prior gives normalised surprisal, and the residual quadratic equals the KL between posteriors |
+| `sheaf-agreement` | identification | `exact` | `oph-fep` | the cellular sheaf Laplacian is the carrier Laplacian |
+| `certificate-species` | identification | `exact` | `oph-fep` | the certificate species of the shell and its spectral gap |
+| `tree-number` | identification | `exact` | `oph-fep` | one determinant, two readings: {{CARRIER_TREE_NUMBER}} counts spanning trees and supplies the determinant factor in the grounded Gaussian interface integral |
+| `gmrf-independence` | identification | `exact` | `oph-fep` | off-diagonal entries of the proper precision give dependence on seams and blanket size {{GMRF_BLANKET_SIZE}}; centred intrinsic variance {{GMRF_MARGINAL_VARIANCE}} |
+| `sheaf-cohomology` | identification | `exact` | `oph-fep` | patch agreement is the global-section condition: $\dim H^0 = {{SHEAF_H0}}$, $\dim H^1 = {{SHEAF_H1}}$ on the graph; with the faces, Betti numbers {{SHEAF_SURFACE_BETTI}} |
+| `icosahedral-symmetry` | identification | `exact` | `synergetics-oph` | order {{SYMMETRY_GROUP_ORDER}}, transitive on ports, seams and faces, with {{SYMMETRY_ROTATIONS}} rotations and {{SYMMETRY_REFLECTIONS}} orientation-reversing symmetries |
+| `eigenspace-irreducibility` | identification | `exact` | `synergetics-oph` | the eigenspaces are the group's non-trivial real irreducibles: dimensions {{SYMMETRY_EIGENSPACE_DIMENSIONS}} forced by the group and established by the commutant test |
+| `law-equivariance` | identification | `exact` | `synergetics-oph` | every transition commutes with every automorphism; {{SYMMETRY_ORBITS}} orbits, {{SYMMETRY_OUTCOME_MULTISETS}} outcome multisets |
+| `kl-lattice-metric` | identification | `exact` | `fep-synergetics` | at unit covariance, the divergence of a neighbour displacement is four nats and a displacement of squared norm $8k^2$ gives $4k^2$ |
 | `pr01-obstruction` | disagreement | `obstructed` | `oph-fep` | ungated repair does not terminate; the gate can give different normal forms |
 | `free-energy-name-collision` | disagreement | `obstructed` | `oph-fep` | equal record marginals can carry different interior posterior responses |
 | `mediator-obstruction` | disagreement | `obstructed` | `oph-fep` | pairwise boundary reduction needs a threshold |
@@ -159,82 +159,74 @@ registry.](../../output/figures/fig_scope_matrix.png){#fig:scope-matrix width=10
 | `packing-density` | complementarity | `exact` | `synergetics-oph` | Voronoi cell ${{VORONOI_VERTICES}}/{{VORONOI_FACES}}/{{VORONOI_EDGES}}$, tetravolume six, density $\pi/(3\sqrt{2})$ |
 | `tetravolume-arithmetic` | complementarity | `exact` | `three-way` | integer nats, a surd gap, and an integral table beside a non-integral carrier |
 | `effective-resistance` | complementarity | `exact` | `oph-fep` | effective resistance {{RESISTANCE_ADJACENT}}, {{RESISTANCE_DISTANCE_TWO}}, {{RESISTANCE_ANTIPODAL}} by distance class, Kirchhoff index {{RESISTANCE_KIRCHHOFF_INDEX}} twice over |
-| `two-record-resistance` | isomorphism | `exact` | `oph-fep` | the inverse effective resistance sets the Schur energy of a pair's record contrast |
+| `two-record-resistance` | identification | `exact` | `oph-fep` | the inverse effective resistance sets the Schur energy of a pair's record contrast |
 | `vertex-shells` | disagreement | `obstructed` | `synergetics-oph` | shells {{CARRIER_SHELL_SIZES}} against the lattice's {{LATTICE_SHELL_SIZES}}; intersection array {{CARRIER_INTERSECTION_ARRAY}} |
-| `subgraph-census` | isomorphism | `exact` | `synergetics-oph` | {{CARRIER_TRIANGLES}} triangles, {{CARRIER_PENTAGONS}} induced five-cycles, {{CARRIER_PERFECT_MATCHINGS}} perfect matchings and {{CARRIER_HAMILTONIAN_CYCLES}} Hamiltonian cycles |
-| `angle-defect` | isomorphism | `exact` | `synergetics-oph` | OPH's derived chart is the icosahedron's triangulation, so the angular-defect accounting applies unchanged: $\pi/3$ at each port, $4\pi$ in total, which is $2\pi\chi$ |
+| `subgraph-census` | identification | `exact` | `synergetics-oph` | {{CARRIER_TRIANGLES}} triangles, {{CARRIER_PENTAGONS}} induced five-cycles, {{CARRIER_PERFECT_MATCHINGS}} perfect matchings and {{CARRIER_HAMILTONIAN_CYCLES}} Hamiltonian cycles |
+| `angle-defect` | identification | `exact` | `synergetics-oph` | OPH's derived chart is the icosahedron's triangulation, so the angular-defect accounting applies unchanged: $\pi/3$ at each port, $4\pi$ in total, which is $2\pi\chi$ |
 | `twelve-around-one-families` | disagreement | `obstructed` | `synergetics-oph` | the phrase covers solids with {{CARRIER_TREE_NUMBER}} and ${{CUBOCTAHEDRON_SPANNING_TREES}} = {{CUBOCTAHEDRON_SPANNING_TREES_ROOT}}^2$ spanning trees |
 | `dual-cells` | complementarity | `exact` | `synergetics-oph` | the cell and the cuboctahedron, ${{VORONOI_VERTICES}}/{{VORONOI_FACES}}/{{VORONOI_EDGES}}$ against ${{CUBOCTAHEDRON_VERTICES}}/{{CUBOCTAHEDRON_FACES}}/{{CUBOCTAHEDRON_EDGES}}$, volumes {{PACKING_CELL_TETRAVOLUME}} and {{CUBOCTAHEDRON_TETRAVOLUME}} |
 | `conjugation-norm` | complementarity | `exact` | `three-way` | conjugation fixes the integer counts and moves the volume, whose norm is {{TETRAVOLUME_GALOIS_NORM}} |
-| `repair-is-conditioning` | isomorphism | `exact-on-domain` | `oph-fep` | binary repair conditions the uniform binary reference and minimises free energy over the fibre. Conditioning the uniform total-two reference fails in {{CONDITIONING_OFF_SHELL_FAILURES}} doubled-state/seam cases |
-| `binary-conditional-variance` | isomorphism | `exact-on-domain` | `oph-fep` | the binary repair Dirichlet form equals mean conditional variance over seam records |
-| `carrier-spectral-chords` | isomorphism | `exact` | `fep-synergetics` | squared chords equal {{CHORD_VARIANCE_FACTOR}} times the lowest-mode contrast variance, with different embedding ranks for the full variance and the chords |
-| `repair-first-entry` | isomorphism | `exact-on-domain` | `oph-fep` | doubled starts have a geometric first binary entry, with hazard {{ENTRY_HAZARD}}. Entry and stationarity have the same one-port marginals |
-| `repair-distance-lumping` | isomorphism | `exact-on-domain` | `oph-fep` | graph distance gives an exact Markov chain with class sizes {{DISTANCE_CLASS_SIZES}} |
-| `grounded-forest-precision` | isomorphism | `exact-on-domain` | `oph-fep` | grounded precision determinants count rooted forests and agree with contrast covariance minors on all record pairs and triples |
+| `repair-is-conditioning` | identification | `exact-on-domain` | `oph-fep` | binary repair conditions the uniform binary reference and minimises free energy over the fibre. Conditioning the uniform total-two reference fails in {{CONDITIONING_OFF_SHELL_FAILURES}} doubled-state/seam cases |
+| `binary-conditional-variance` | identification | `exact-on-domain` | `oph-fep` | the binary repair Dirichlet form equals mean conditional variance over seam records |
+| `carrier-spectral-chords` | identification | `exact` | `fep-synergetics` | squared chords equal {{CHORD_VARIANCE_FACTOR}} times the lowest-mode contrast variance, with different embedding ranks for the full variance and the chords |
+| `repair-first-entry` | identification | `exact-on-domain` | `oph-fep` | doubled starts have a geometric first binary entry, with hazard {{ENTRY_HAZARD}}. Entry and stationarity have the same one-port marginals |
+| `repair-distance-lumping` | identification | `exact-on-domain` | `oph-fep` | graph distance gives an exact Markov chain with class sizes {{DISTANCE_CLASS_SIZES}} |
+| `grounded-forest-precision` | identification | `exact-on-domain` | `oph-fep` | grounded precision determinants count rooted forests and agree with contrast covariance minors on all record pairs and triples |
 | `greedy-record-placement` | disagreement | `obstructed` | `oph-fep` | the best record pair cannot extend to a best triple under the conditional entropy criterion |
-| `planar-dual-covariance` | isomorphism | `exact-on-domain` | `three-way` | matched primal and dual Gaussian edge covariances sum to the identity on both dual pairs |
-| `cuboctahedral-spectral-chords` | isomorphism | `exact-on-domain` | `fep-synergetics` | on the FCC shell, squared chords equal {{FCC_CHORD_FACTOR}} times the lowest-mode contribution |
+| `planar-dual-covariance` | identification | `exact-on-domain` | `three-way` | matched primal and dual Gaussian edge covariances sum to the identity on both dual pairs |
+| `cuboctahedral-spectral-chords` | identification | `exact-on-domain` | `fep-synergetics` | on the FCC shell, squared chords equal {{FCC_CHORD_FACTOR}} times the lowest-mode contribution |
 | `cuboctahedral-distance-split` | disagreement | `obstructed` | `fep-synergetics` | two pair types at the same graph distance have different full Gaussian contrast variances |
-| `repair-contrast-quotient` | isomorphism | `exact-on-domain` | `three-way` | Gaussian contrast classes give an exact binary repair quotient on both shells |
+| `repair-contrast-quotient` | identification | `exact-on-domain` | `three-way` | Gaussian contrast classes give an exact binary repair quotient on both shells |
 | `repair-distance-counterexample` | disagreement | `obstructed` | `three-way` | merging the FCC middle classes leaves different transition rates for the same distance record |
-| `reciprocal-dual-weights` | isomorphism | `exact-on-domain` | `three-way` | weighted dual projectors sum to identity at constant matched weight product |
+| `reciprocal-dual-weights` | identification | `exact-on-domain` | `three-way` | weighted dual projectors sum to identity at constant matched weight product |
 | `copied-dual-weight-obstruction` | disagreement | `obstructed` | `three-way` | copying a nonuniform conductance pattern onto a dual breaks complementarity |
-| `quadratic-even-field` | isomorphism | `exact-on-domain` | `three-way` | trace-free quadratics parameterise centred even fields |
+| `quadratic-even-field` | identification | `exact-on-domain` | `three-way` | trace-free quadratics parameterise centred even fields |
 | `quadratic-isotropy-obstruction` | disagreement | `obstructed` | `three-way` | equal linear isotropy leaves different quadratic variances on the FCC shell |
 | `central-plane-screening` | disagreement | `obstructed` | `three-way` | cuboctahedral equators can screen while icosahedral equators leave dependence |
 | `repair-centroid-memory` | disagreement | `obstructed` | `three-way` | matching Gaussian lag covariances leaves non-Markov centroid probabilities |
-| `distance-regular-repair` | isomorphism | `exact-on-domain` | `three-way` | distance-regular graphs give the exact binary distance quotient, with variance as an equivalent record |
+| `distance-regular-repair` | identification | `exact-on-domain` | `three-way` | distance-regular graphs give the exact binary distance quotient, with variance as an equivalent record |
 | `bipartite-contrast-collision` | disagreement | `obstructed` | `three-way` | equal resistance on a complete bipartite family can hide different one-step repair rates |
 | `periodic-fcc-contrast-collision` | disagreement | `obstructed` | `three-way` | resistance, distance and common-neighbour counts fail to determine a repair quotient on a regular FCC graph |
-| `linear-lag-closure` | isomorphism | `exact-on-domain` | `three-way` | invariance of the linear observation space is necessary and sufficient for Gaussian Markov covariance closure |
+| `linear-lag-closure` | identification | `exact-on-domain` | `three-way` | invariance of the linear observation space is necessary and sufficient for Gaussian Markov covariance closure |
 | `single-seam-lag-obstruction` | disagreement | `obstructed` | `three-way` | changing a single seam weight on the twenty-four-cell yields a rank-one lag-two defect |
-| `surface-harmonic-covariance` | isomorphism | `exact-on-domain` | `three-way` | reciprocal edge weights leave a harmonic projector of rank twice the genus |
+| `surface-harmonic-covariance` | identification | `exact-on-domain` | `three-way` | reciprocal edge weights leave a harmonic projector of rank twice the genus |
 | `copied-surface-weight-obstruction` | disagreement | `obstructed` | `three-way` | copied weights can preserve the torus trace and break positivity |
-| `root-shell-quadratic-precision` | isomorphism | `exact-on-domain` | `three-way` | the quadratic covariance is isotropic only in the four-dimensional member of the root-shell family |
-| `fcc-plane-screen-transfer` | isomorphism | `exact-on-domain` | `three-way` | parity gives separating planes on FCC boundaries at all frequencies |
+| `root-shell-quadratic-precision` | identification | `exact-on-domain` | `three-way` | the quadratic covariance is isotropic only in the four-dimensional member of the root-shell family |
+| `fcc-plane-screen-transfer` | identification | `exact-on-domain` | `three-way` | parity gives separating planes on FCC boundaries at all frequencies |
 | `centered-gaussian-screen-obstruction` | disagreement | `obstructed` | `three-way` | conditioning on a total-field sum couples the strict sides of a seam cut |
-| `jitterbug-rigid-motion` | isomorphism | `exact-on-domain` | `synergetics-oph` | fixed bars carry the cuboctahedral joints through the regular carrier hull |
+| `jitterbug-rigid-motion` | identification | `exact-on-domain` | `synergetics-oph` | fixed bars carry the cuboctahedral joints through the regular carrier hull |
 | `jitterbug-graph-obstruction` | disagreement | `obstructed` | `synergetics-oph` | the icosahedral hull adds geometric seams to the fixed linkage |
-| `jitterbug-weighted-precision` | isomorphism | `exact-on-domain` | `three-way` | weighting the short diagonals yields an exact Gaussian determinant and contrast family |
-| `jitterbug-coordinate-closure` | isomorphism | `exact-on-domain` | `three-way` | a unique matching conductance preserves the coordinate modes at each fixed pose |
+| `jitterbug-weighted-precision` | identification | `exact-on-domain` | `three-way` | weighting the short diagonals yields an exact Gaussian determinant and contrast family |
+| `jitterbug-coordinate-closure` | identification | `exact-on-domain` | `three-way` | a unique matching conductance preserves the coordinate modes at each fixed pose |
 | `jitterbug-nearest-only-obstruction` | disagreement | `obstructed` | `three-way` | shortest-edge repair splits into dimers. Coalescence and graph construction depend on their order |
 | `jitterbug-weight-policy-obstruction` | disagreement | `obstructed` | `three-way` | unit hull and inverse-square weights can each break Gaussian lag closure |
-| `jitterbug-octahedral-gaussian-limit` | isomorphism | `exact-on-domain` | `three-way` | hard Gaussian equality within pairs adds the parallel bars in the octahedral precision |
+| `jitterbug-octahedral-gaussian-limit` | identification | `exact-on-domain` | `three-way` | hard Gaussian equality within pairs adds the parallel bars in the octahedral precision |
 | `jitterbug-pair-load-memory` | disagreement | `obstructed` | `three-way` | pair totals retain memory under stationary repair at finite matching weight |
-| `jitterbug-averaged-repair-limit` | isomorphism | `exact-on-domain` | `three-way` | rapid within-pair repair yields a two-capacity octahedral generator on the accelerated clock |
+| `jitterbug-averaged-repair-limit` | identification | `exact-on-domain` | `three-way` | rapid within-pair repair yields a two-capacity octahedral generator on the accelerated clock |
 | `jitterbug-moving-closure-obstruction` | disagreement | `obstructed` | `three-way` | posewise tuning leaves a signed covariance residual when the observation moves |
-| `jitterbug-augmented-lag-realization` | isomorphism | `exact-on-domain` | `three-way` | six invariant slots realise the lag covariances under an arbitrary weight schedule |
+| `jitterbug-augmented-lag-realization` | identification | `exact-on-domain` | `three-way` | six invariant slots realise the lag covariances under an arbitrary weight schedule |
 | `jitterbug-pair-projection-defect` | disagreement | `obstructed` | `three-way` | finite pair means have a positive precision entry and pair totals have a lag-two defect |
-| `moving-readout-history` | isomorphism | `exact-on-domain` | `three-way` | transported hidden components test each moving Gaussian covariance split |
+| `moving-readout-history` | identification | `exact-on-domain` | `three-way` | transported hidden components test each moving Gaussian covariance split |
 | `consecutive-readout-obstruction` | disagreement | `obstructed` | `three-way` | consecutive covariance checks can miss an endpoint residual |
-| `balanced-pair-transfer` | isomorphism | `exact-on-domain` | `three-way` | external equitability preserves marginal precision and linear lags |
+| `balanced-pair-transfer` | identification | `exact-on-domain` | `three-way` | external equitability preserves marginal precision and linear lags |
 | `pair-precision-sign-obstruction` | disagreement | `obstructed` | `three-way` | a site Laplacian can coexist with a lag defect on paired paths |
 | `pair-count-lumpability-obstruction` | disagreement | `obstructed` | `three-way` | pair counts at interior loads require uniform cross-pair weights |
 | `switching-pair-obstruction` | disagreement | `obstructed` | `three-way` | changing valid pair partitions can introduce memory |
-| `comparison-native-kernel` | isomorphism | `exact-on-domain` | `oph-fep` | native repair on the binary two-load shell is the averaged sharp SWAP comparison, entry by entry |
-| `contrast-write-classical-reduction` | isomorphism | `exact-on-domain` | `oph-fep` | tracing the contrast write over its memory leaves native repair, and coherence only within one signed contrast |
-| `free-exchange-load-energy` | disagreement | `obstructed` | `oph-fep` | the free exchange conserves the load energy that native repair lowers on {{CANDIDATE_STRICT_BRANCHES}} branches |
-| `exchange-laplacian-roles` | complementarity | `exact` | `three-way` | one Laplacian is the free Hamiltonian, the mean repair operator and the interface precision |
-| `commuting-moves-obstruction` | disagreement | `obstructed` | `oph-fep` | {{CANDIDATE_GATED_NONCOMMUTING}} of {{CANDIDATE_GATED_PAIRS}} gated enabled pairs fail the commuting-moves hypothesis |
-| `sector-service-freeze` | disagreement | `obstructed` | `oph-fep` | the Mamenas–Visser seam service preserves sector probabilities when outcomes are averaged, so opposite sectors stay opposite; recorded outcomes can still update beliefs |
-| `bare-hopping-first-read` | isomorphism | `exact` | `synergetics-oph` | a rational Taylor bound recovers OPH's printed first read, {{CANDIDATE_BARE_HOPPING_PUBLISHED}} |
-| `cage-flat-band-clock` | isomorphism | `exact` | `three-way` | the cage rings span a flat band, and the clock swings at {{CANDIDATE_CAGE_CLOCK}} |
-| `comparison-green-coulomb` | isomorphism | `exact` | `oph-fep` | centred covariance equals the Green number by distance |
-| `federation-geodesic-dual` | isomorphism | `exact` | `synergetics-oph` | Goldberg duals have {{FEDERATION_FACES}} faces |
-| `federation-cell-blanket` | isomorphism | `exact` | `three-way` | {{FEDERATION_BLANKET_SIZE}} partner ports form the cell blanket |
-| `federation-dual-tree-number` | isomorphism | `exact` | `three-way` | dual graphs share a grounded tree determinant even when Gaussian normalisers differ |
+| `comparison-native-kernel` | identification | `exact-on-domain` | `oph-fep` | fair-coin repair on the binary two-load shell is the averaged sharp SWAP comparison, entry by entry |
+| `federation-geodesic-dual` | identification | `exact` | `synergetics-oph` | Goldberg duals have {{FEDERATION_FACES}} faces |
+| `federation-cell-blanket` | identification | `exact` | `three-way` | {{FEDERATION_BLANKET_SIZE}} partner ports form the cell blanket |
+| `federation-dual-tree-number` | identification | `exact` | `three-way` | dual graphs share a grounded tree determinant even when Gaussian normalisers differ |
 | `gateway-labelling-obstruction` | disagreement | `obstructed` | `three-way` | two gateway rules on one graph give different normalisers |
 | `federation-seam-orbits` | disagreement | `obstructed` | `synergetics-oph` | multiple seam orbits make equal-seam selection reference-dependent |
-| `journal-distance-closure` | isomorphism | `exact-on-domain` | `synergetics-oph` | journal arrivals equal enrolled graph distances |
+| `journal-distance-closure` | identification | `exact-on-domain` | `synergetics-oph` | journal arrivals equal enrolled graph distances |
 | `fresh-pair-reader-risk` | complementarity | `exact-on-domain` | `oph-fep` | reader choice changes optimal risk |
 | `reciprocal-field-gaussian` | complementarity | `exact-on-domain` | `three-way` | the tested trivalent steps preserve the centred Gaussian |
 | `cuboctahedral-field-stability` | disagreement | `obstructed` | `three-way` | a cuboctahedral mode grows in the trivalent stability interval |
 | `bridge-reader-obstruction` | disagreement | `obstructed` | `three-way` | a local bridge change escapes the distant reader |
-| `fcc-heat-mass-obstruction` | disagreement | `obstructed` | `three-way` | conservative heat matches repair. Symmetric normalisation changes mass |
+| `fcc-heat-mass-obstruction` | disagreement | `obstructed` | `three-way` | conservative heat matches the fair-coin control. Symmetric normalisation changes mass |
 
 : The {{REGISTRY_ENTRIES}} correspondences, in registry order:
-{{REGISTRY_ISOMORPHISMS}} isomorphisms, {{REGISTRY_DISAGREEMENTS}}
+{{REGISTRY_ISOMORPHISMS}} identifications, {{REGISTRY_DISAGREEMENTS}}
 disagreements and {{REGISTRY_COMPLEMENTARITIES}} complementarities, scoped
 `oph-fep` {{REGISTRY_OPH_FEP}}, `synergetics-oph`
 {{REGISTRY_SYNERGETICS_OPH}}, `fep-synergetics`

@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.3.0 — 2026-12-11
+
+- Integrate the co-author’s revised manuscript throughout the editable paper, figure builders, source register and terminology concordance.
+- Distinguish native strict and quiet Reciprocal Seam records from the fair-coin comparison. Connect journal, phase-reader and field results to named upstream receipts.
+- Retain 101 joint claims, correct Gaussian and conditional-fibre calculations, and redraw the front matter around the reader experiment. The [revision ledger](docs/COAUTHOR-REVISION.md) lists the eight retired keys, source evidence and mathematical corrections.
+- Archive the re-rendered PDF under the [v0.3.0 DOI](https://doi.org/10.5281/zenodo.25090846).
+
 ## Illustrated Git revision after v0.2.0
 
 - Plot exact classification risk across preparation priors and compare the observed journal trace with its finite reach.

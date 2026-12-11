@@ -2,7 +2,7 @@
 
 Mapping the executable parts of Observer Patch Holography, the Free Energy
 Principle and Fuller's Synergetics onto one another, and reporting honestly
-where they are isomorphic, where they disagree, and where they merely
+where their finite models agree, where they disagree, and where they merely
 complement each other.
 
 Read [README.md](README.md) first, then [docs/SCOPE.md](docs/SCOPE.md). The
@@ -28,7 +28,7 @@ or manuscript sources and regenerate them with `scripts/render_docs.py`.
 
 ## Invariants
 
-1. **The registry is the source of truth.** Every isomorphism, disagreement or
+1. **The registry is the source of truth.** Every identification, disagreement or
    complementarity claim is one `Correspondence` with an executable probe that
    asserts exact values. A claim without a probe does not belong in the
    registry.
@@ -64,8 +64,9 @@ or manuscript sources and regenerate them with `scripts/render_docs.py`.
    this package states its own measured `0.8401` and `7.5759` alongside them.
    Where the source cannot be reproduced from its text, record
    `not-reproduced` and say why.
-9. **The prose quotes tokens, never numbers.** Every numeric claim in
-   `docs/manuscript/` is a `{{TOKEN}}` bound to a `BoundValue`. The hydration script
+9. **The prose quotes bound values.** Bind each computed quantity in
+   `docs/manuscript/` to its calculation. Bind an externally reported reading
+   to its original preparation and citation in `archived_observations.py`. The hydration script
    fails when a token survives, and a test asserts that the tokens the prose
    uses and the values the package publishes are the same set. Never paste a
    literal number into a section, and never widen a tolerance so that a token
@@ -93,10 +94,10 @@ or manuscript sources and regenerate them with `scripts/render_docs.py`.
     A literal such as `"integral": False` is not evidence.
 15. **Say which object a word names.** OPH's load shell fixes total load. The
     lattice coordination shell fixes the cuboctahedral gauge. The carrier
-    Laplacian determines the mean repair update. OPH's native seam event is the
-    integer update of one seam; native repair applies it at a uniformly chosen
-    seam with a fair coin. The native repair energy is
-    half the sum of squared port loads. The proper Gaussian model places its
+    Laplacian determines the mean update of the uniform fair-coin port-load
+    control, whose energy is half the sum of squared port loads. Distinguish
+    its results from the strict, quiet and abstaining services on enrolled
+    Reciprocal Seam gateways. The proper Gaussian model places its
     conditional dependencies on the seams. Use the relevant term in every
     claim and caption.
 16. **The front matter is placed on purpose, and the tests check the page
@@ -115,13 +116,13 @@ uv run --no-project --python 3.14 python scripts/check_local_ci.py  # local CI g
 python3 scripts/local_ci_receipts.py --install                     # pre-push hook
 .venv/bin/python -m pytest tests/ -q                  # the suite
 .venv/bin/python -m pytest tests/ -q --cov --cov-report=term-missing
-.venv/bin/oph-fep-synergetics verify                  # the registry, all 109 probes
+.venv/bin/oph-fep-synergetics verify                  # the registry, all 101 probes
 .venv/bin/oph-fep-synergetics verify --pair oph-fep   # one pairwise ledger
 .venv/bin/oph-fep-synergetics verify --kind disagreement   # one kind of claim
 .venv/bin/oph-fep-synergetics sources --vault-root /path/to/vault
 .venv/bin/python scripts/render_docs.py               # regenerate the reference docs and supplement
 .venv/bin/python scripts/render_docs.py --check       # fail when stale
-.venv/bin/python scripts/make_figures.py              # 35 figures, vector Jitterbug poster and registry
+.venv/bin/python scripts/make_figures.py              # the figure set, vector Jitterbug poster and registry
 .venv/bin/python scripts/build.py --template-root /path/to/template
 ```
 

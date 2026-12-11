@@ -2,10 +2,7 @@
 
 For the mathematical narrative, use the [reading guide](README.md). For a particular executable claim, start at the [registry index](../CORRESPONDENCES.md) and use the [concordance](../CONCORDANCE.md) to find the section that argues it.
 
-This outline records the evidence expected in each section. Every number in it is written as a bound key from
-`manuscript_variables/values.py`, so the text cannot quote a value the code does
-not produce. When a sentence needs a number, add or reuse a `BoundValue` and
-render [docs/MANUSCRIPT_VALUES.md](../MANUSCRIPT_VALUES.md).
+This outline links the scientific sections to the executable registry. Bind locally computed numbers in the manuscript through `manuscript_variables/values.py`. Bind reported archival values separately and cite the original edition and preparation. [Local numerical bindings](../MANUSCRIPT_VALUES.md)
 
 Each section names the registry entries it rests on. A section may not claim
 more than its entries' statuses.
@@ -23,13 +20,13 @@ statement.
 
 ## Reciprocal Seam edition
 
-The [candidate-law chapter](07_03_candidate_laws.md) adds independently reconstructed
+The [Reciprocal Seam chapter](07_03_candidate_laws.md) adds independently reconstructed
 journal exchange, the electric field's invariant Gaussian, its cuboctahedral failure
 of stability transfer, finite reader risk, and the FCC heat comparison. The
 [post-release supplement](92_supplement_records.md) follows the later observer
 experiment through positive and negative controls on a new chart.
 
-The release adds `journal-distance-closure`, `fresh-pair-reader-risk`,
+The coauthor edition retains `journal-distance-closure`, `fresh-pair-reader-risk`,
 `reciprocal-field-gaussian`, `cuboctahedral-field-stability`,
 `bridge-reader-obstruction` and `fcc-heat-mass-obstruction`.
 
@@ -94,7 +91,7 @@ non-Gaussian counterexample to equality of posterior mean and energy minimum.
 These are results, not caveats. Each is an executable demonstration that an
 identification that looks natural in prose fails as stated.
 
-- **Native repair permits motion at constant load energy.** The
+- **Fair-coin repair permits motion at constant load energy.** The
   `shell.zero_descent` changes at mismatch one can continue indefinitely.
   On the total-load-two shell the ungated relation is confluent with no normal
   forms, while the broken-seam gate terminates with multiple reachable normal
@@ -162,7 +159,7 @@ identification that looks natural in prose fails as stated.
   an exact energy identity and a sharp certificate — a spectral gap, not a
   sup-norm contraction.
 - **Energy-based learning**, which the FEP reaches through predictive coding,
-  supplies the parameter gradient native repair does not define. The
+  supplies the parameter gradient fair-coin repair does not define. The
   two-settle contrast is exactly `(theta - target) / (1 + beta)` and tends to
   the exact loss gradient as the nudge vanishes. This is a complementarity, not
   an equivalence: it extends the family rather than identifying a member.
@@ -199,7 +196,7 @@ forest counts, and test spectral geometry and planar duality on two solids.
 
 **Entries:** none — this section states what is *not* claimed.
 
-- The isomorphism claims are `exact-on-domain` where a domain restriction
+- The identifications are `exact-on-domain` where a domain restriction
   applies, and the domain is stated in the entry itself.
 - The inference results concern the stated Gaussian models, the asymmetric
   seam control and finite conditional repair. The treatment of general
@@ -212,11 +209,7 @@ forest counts, and test spectral geometry and planar duality on two solids.
   probabilities are reproduced exactly (`reduction-criterion`,
   `pr01-obstruction`); [docs/SCOPE.md](../SCOPE.md) names the OPH source that
   states each protocol.
-- The candidate-law chapter evaluates selected finite one-cell components,
-  the classical shadow of the coherent contrast-memory write, and
-  federation graph and Gaussian blanket calculations. It does not test
-  full candidate-law dynamics, the full quantum event algebra, continuum
-  OPH, or comparisons against empirical observations.
+- The Reciprocal Seam chapter attributes upstream reports to their records and tests specific journal, field, reader, binary and Gaussian constructions locally.
 
 See [docs/SCOPE.md](../SCOPE.md) for the full statement.
 
@@ -293,25 +286,10 @@ match for arbitrary nonnegative weight schedules. Finite pair means and
 pair totals expose the same hidden coupling in Gaussian precision and
 repair lag covariances. The new figure and revised poster show these tests.
 
-## Candidate laws and federations of the executable model
+## Reciprocal Seam, fair-coin controls and federations
 
-**Entries:** `comparison-native-kernel`, `contrast-write-classical-reduction`,
-`free-exchange-load-energy`, `exchange-laplacian-roles`,
-`commuting-moves-obstruction`, `sector-service-freeze`,
-`bare-hopping-first-read`, `cage-flat-band-clock`, `comparison-green-coulomb`,
-`federation-geodesic-dual`, `federation-cell-blanket`,
-`federation-dual-tree-number`, `gateway-labelling-obstruction`,
-`federation-seam-orbits`.
+**Entries:** `comparison-native-kernel`, `federation-geodesic-dual`,
+`federation-cell-blanket`, `federation-dual-tree-number`,
+`gateway-labelling-obstruction` and `federation-seam-orbits`.
 
-The chapter tests finite components of OPH's current candidate laws on one
-cell. The averaged SWAP comparison agrees with native repair on the binary
-shell. Marginalising the contrast-write memory recovers native repair on
-diagonal load states, while equal-contrast coherences survive. Free
-exchange preserves load energy and the Mamenas–Visser service preserves
-sector labels. Selected published one-cell values are compared with the
-computations, not with empirical observations. The reconstructed
-federations are Goldberg duals of geodesic spheres; under the specified
-Gaussian model they have nested cell blankets, and labelled gateways
-change the Gaussian normaliser. Two figures show the Laplacian's one-load
-roles, the bare-hopping read and the cage band, and illustrate the first
-two federations, one cell's blanket, and the counts by level.
+The chapter starts from protected journals, source-free field steps and matched reader preparations. A separate comparison gives the exact fair-coin binary kernel on one cell. Independent subdivisions produce synthetic Goldberg duals. External partner ports screen a cell in the declared proper Gaussian. The gateway rules illustrate how one cell graph can support different port graphs and Gaussian normalisers.

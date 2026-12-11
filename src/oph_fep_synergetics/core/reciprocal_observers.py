@@ -141,20 +141,48 @@ def _reader_risk(prior: Fraction, yes: tuple[Fraction, Fraction]) -> Fraction:
     )
 
 
-def reader_census() -> dict[str, Fraction | tuple[tuple[Fraction, Fraction, Fraction], ...]]:
+def _phase_coordinates(matrix: tuple, signs: tuple[int, int]) -> tuple:
+    """Conjugate a two-word density or effect by the signed basis change."""
+    return tuple(tuple(signs[i] * matrix[i][j] * signs[j] for j in range(2)) for i in range(2))
+
+
+def _born_hit(state: tuple, effect: tuple) -> Fraction:
+    return sum(state[i][j] * effect[j][i] for i, j in product(range(2), repeat=2))
+
+
+def _charge_residual(left: int, right: int, outgoing: int) -> tuple[int, int]:
+    """Charge minus signed outgoing seam flux, in units of e/3 at the two owners."""
+    return left - outgoing, right + outgoing
+
+
+def reader_census() -> dict:
     """Derive Born likelihoods and the exact binary decision curves from them."""
     half = Fraction(1, 2)
-    coherent = ((half, half), (half, half))
+    native_density = ((half, -half), (-half, half))
+    native_hit = ((half, -half), (-half, half))
+    signs = (1, -1)
+    coherent = _phase_coordinates(native_density, signs)
+    phase_hit = _phase_coordinates(native_hit, signs)
     dephased = ((half, 0), (0, half))
     link_zero = ((1, 0), (0, 0))
-    events = {"link": link_zero, "phase": coherent}
+    events = {"link": link_zero, "phase": phase_hit}
     result = {}
+    result["native_phase_hit"] = _born_hit(native_density, native_hit)
+    result["single_basis_flip_hit"] = _born_hit(coherent, native_hit)
+    # A double carries charge -3 on the left. A transfer raises the left
+    # charge by three, balanced by +3 in its signed outgoing reading.
+    result["word_flux_changes"] = (0, 3)
+    # Subtract the initial balances: an arbitrary background flux cancels at both ends.
+    result["word_balance_changes"] = tuple(
+        _charge_residual(left + 3, right, change)
+        for (left, right), change in zip(((-3, 0), (0, -3)), result["word_flux_changes"], strict=True)
+    )
     positive = {}
     breakpoints = {Fraction(0), Fraction(1)}
     for name, event in events.items():
         channels = []
         for label, state in (("coherent", coherent), ("dephased", dephased)):
-            yes = sum(state[i][j] * event[j][i] for i, j in product(range(2), repeat=2))
+            yes = _born_hit(state, event)
             result[f"{name}_{label}"] = yes
             channels.append((yes, 1 - yes))
         # MAP and exhaustive decision-rule enumeration are separate routes.

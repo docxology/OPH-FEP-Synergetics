@@ -1,9 +1,6 @@
 # Reproducibility {#sec:reproducibility}
 
-This illustrated Git revision extends the [archived manuscript](https://doi.org/10.5281/zenodo.25072949).
-The commit containing the tracked PDF also identifies its figure builders, source register and decision curves.
-Cite that commit when reporting results from this revision.
-
+This co-authored edition revises the [illustrated Git manuscript](https://github.com/docxology/OPH-FEP-Synergetics/tree/87a5490bd8f3d3bccfa04a447290c3e97926a7f5) and the [previous archived edition](https://doi.org/10.5281/zenodo.25072949). Cite the [version DOI](https://doi.org/10.5281/zenodo.25090846) for these results. Its GitHub tag identifies the corresponding source and figure builders.
 
 ## What this manuscript is made of
 
@@ -74,11 +71,9 @@ for a different commit, `absent` for a path without Git metadata, and
 command reports the recorded pins and leaves the live checks unavailable.
 
 A pin moves only when every cited identifier has been read again at the new
-commit. The OPH identifiers name the carrier and rotations of OPH's executable
-model, the native seam event of its contrast-memory reference law, the
-Mamenas–Visser comparison channel, the Lean theorems on mean repair,
-confluence and conditional resampling, the premise register and the book
-chapter that describes the two-event observer [@oph].
+commit. The OPH source register identifies the carrier chart, the Reciprocal Seam construction
+and the frozen receiver study. The comparisons using an independent fair-coin update
+give its equation and sampling assumptions [@ophexecutable; @ophconsensus; @cqgsupplement].
 
 ## The commands
 

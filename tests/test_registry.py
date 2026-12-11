@@ -30,8 +30,8 @@ assert KINDS == REGISTRY_KINDS, "the registry and its tests must agree on the ki
 
 
 def test_registry_entries_are_well_formed():
-    assert len(CORRESPONDENCES) == 109
-    assert len({entry.key for entry in CORRESPONDENCES}) == 109
+    assert len(CORRESPONDENCES) == 101
+    assert len({entry.key for entry in CORRESPONDENCES}) == 101
     for entry in CORRESPONDENCES:
         assert entry.kind in KINDS
         assert entry.pair in PAIRS
@@ -43,7 +43,7 @@ def test_registry_entries_are_well_formed():
 
 def test_registry_covers_all_three_relations():
     counts = {kind: sum(1 for entry in CORRESPONDENCES if entry.kind == kind) for kind in KINDS}
-    assert counts == {ISOMORPHISM: 51, DISAGREEMENT: 45, COMPLEMENTARITY: 13}
+    assert counts == {ISOMORPHISM: 47, DISAGREEMENT: 42, COMPLEMENTARITY: 12}
 
 
 def test_statuses_follow_their_kind():
@@ -66,7 +66,11 @@ def test_registry_covers_every_pairwise_scope():
     index = by_pair()
     assert set(index) == set(PAIRS)
     counts = {pair: len(entries) for pair, entries in index.items()}
-    assert counts == {OPH_FEP: 38, FEP_SYNERGETICS: 5, SYNERGETICS_OPH: 20, THREE_WAY: 46}
+    assert counts == {OPH_FEP: 33, FEP_SYNERGETICS: 5, SYNERGETICS_OPH: 19, THREE_WAY: 44}
+    cross_counts = {pair: tuple(sum(entry.kind == kind for entry in entries) for kind in KINDS)
+                    for pair, entries in index.items()}
+    assert cross_counts == {OPH_FEP: (17, 12, 4), FEP_SYNERGETICS: (3, 2, 0),
+                            SYNERGETICS_OPH: (9, 5, 5), THREE_WAY: (18, 23, 3)}
     assert sum(counts.values()) == len(CORRESPONDENCES)
     for pair, entries in index.items():
         assert all(entry.pair == pair for entry in entries)
@@ -90,24 +94,24 @@ def test_by_key_indexes_every_entry():
 
 def test_every_probe_passes_and_reports_values():
     results = verify()
-    assert len(results) == 109
+    assert len(results) == 101
     for result in results:
         assert result.passed is True
         assert result.pair in PAIRS
         assert result.values
     report = summary(results)
-    assert report["total"] == 109
-    assert report["passed"] == 109
+    assert report["total"] == 101
+    assert report["passed"] == 101
     assert report["failed"] == 0
     assert report["failures"] == ()
-    assert report["by_kind"][ISOMORPHISM] == {"passed": 51, "failed": 0}
-    assert report["by_kind"][DISAGREEMENT] == {"passed": 45, "failed": 0}
-    assert report["by_kind"][COMPLEMENTARITY] == {"passed": 13, "failed": 0}
+    assert report["by_kind"][ISOMORPHISM] == {"passed": 47, "failed": 0}
+    assert report["by_kind"][DISAGREEMENT] == {"passed": 42, "failed": 0}
+    assert report["by_kind"][COMPLEMENTARITY] == {"passed": 12, "failed": 0}
     assert report["pairs"] == PAIRS
-    assert report["by_pair"][OPH_FEP] == {"passed": 38, "failed": 0}
+    assert report["by_pair"][OPH_FEP] == {"passed": 33, "failed": 0}
     assert report["by_pair"][FEP_SYNERGETICS] == {"passed": 5, "failed": 0}
-    assert report["by_pair"][SYNERGETICS_OPH] == {"passed": 20, "failed": 0}
-    assert report["by_pair"][THREE_WAY] == {"passed": 46, "failed": 0}
+    assert report["by_pair"][SYNERGETICS_OPH] == {"passed": 19, "failed": 0}
+    assert report["by_pair"][THREE_WAY] == {"passed": 44, "failed": 0}
 
 
 def test_selection_limits_the_run():
@@ -133,7 +137,7 @@ def test_pair_selection_limits_the_run_to_one_pairwise_scope():
         "jitterbug-augmented-lag-realization", "jitterbug-pair-projection-defect",
         "moving-readout-history", "consecutive-readout-obstruction", "balanced-pair-transfer",
         "pair-precision-sign-obstruction", "pair-count-lumpability-obstruction", "switching-pair-obstruction",
-        "exchange-laplacian-roles", "cage-flat-band-clock", "federation-cell-blanket",
+        "federation-cell-blanket",
         "federation-dual-tree-number", "gateway-labelling-obstruction",
         "reciprocal-field-gaussian", "cuboctahedral-field-stability",
         "bridge-reader-obstruction", "fcc-heat-mass-obstruction",
@@ -506,6 +510,7 @@ def test_repair_is_conditioning_values():
     assert values["free_energy_at_repair_is_surprisal"] is True
     assert values["biased_coin_excess_is_divergence"] is True
     assert values["deterministic_excess"] == "log 2"
+    assert values["singleton_deterministic_excess"] == pytest.approx(0, abs=1e-12)
     assert values["deterministic_rule_pays_log_two"] is True
     assert values["entropy_identity_seams"] == 30
     assert values["entropy_identity_holds"] is True

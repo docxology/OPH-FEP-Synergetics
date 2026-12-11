@@ -1,54 +1,55 @@
-# Candidate laws and federations of the executable model {#sec:candidate-laws}
+# Reciprocal Seam and its geometry {#sec:candidate-laws}
 
-OPH's executable model fixes one cell and three federations, and lets
-several candidate laws act on them [@oph]. The cell is the carrier of
-[@sec:framework] with the same thirty seams, now listed in OPH's own
-labelling. The federations have {{FEDERATION_CELLS}} cells. This chapter
-registers the parts of that model whose one-cell generators or federation
-structure are finite and exactly computable. [@tbl:candidate-coverage]
-lists the ten registered candidates and how each enters the registry.
-The implementations below use independently generated inputs. OPH's candidate
-register designates Reciprocal Seam as main and retains contrast memory as the
-reference for shared seam dynamics. OpenWave's official Interval Echo model pin
-and OPH's local assessment of Reciprocal Seam describe different review stages
-[@ophrelease; @openwavecriteria].
-[@tbl:ontology-candidate-laws] compares the terms the chapter uses.
-
-| Candidate | OPH role | Finite object used here | Registry entries |
-|:--------------------------|:--------------|:--------------------------------------|:---------------------------------|
-| Interval Echo | experimental | the free exchange it inherits from contrast memory | `free-exchange-load-energy`, `exchange-laplacian-roles` |
-| Contrast memory | reference | the seam write, the free exchange and the pair sector | `contrast-write-classical-reduction`, `free-exchange-load-energy` |
-| Frame transport | experimental | none: its turn service acts on loads shared by two cells of a federation | none |
-| Interval Echo with partition repair | experimental | none: its repair acts on surveyed regions of a federation | none |
-| Interval Echo with published records | experimental | none: its archive and spherical material are supplied services | none |
-| Mamenas–Visser law | experimental | the seam service and the comparison lemmas | `sector-service-freeze`, `comparison-native-kernel`, `comparison-green-coulomb` |
-| Bare hopping | control | the pair sector at zero agreement energy | `bare-hopping-first-read` |
-| Private record walk | experimental | none: its sign aperture is defined on the smallest federation | none |
-| Reciprocal Seam | main | journal exchange, the field step, pair readers | [@sec:reciprocal-tests] |
-| Scalar channel | second | the seam–wedge law and its cages | `cage-flat-band-clock` |
-
-: The candidate laws in OPH's register and the finite objects this package
-takes from each. The federation entries `federation-geodesic-dual`,
-`federation-cell-blanket`, `federation-dual-tree-number`,
-`gateway-labelling-obstruction` and `federation-seam-orbits` apply to every
-law that runs on a federation, and `commuting-moves-obstruction` tests a
-hypothesis of OPH's Lean confluence theorem on the moves of native repair.
-{#tbl:candidate-coverage}
+Under OPH's Reciprocal Seam law, neighbours compare material loads, read
+electric flux and pass records to one another. The journal preserves readings
+under a fixed preparation. The field and pair readers test which source
+differences those records resolve. The three federations in [@sec:federations]
+are geometric examples. The CQG preparations include complete levels {{ARCHIVE_FIELD_LEVELS}},
+with {{ARCHIVE_LEVEL_OWNER_COUNTS}} owners, respectively [@cqgsupplement].
+[@tbl:ontology-candidate-laws] gives the terms used in these comparisons.
 
 ## Reciprocal Seam journals, fields and readers {#sec:reciprocal-tests}
+
+**What does an enrolled contact record?** The strict and quiet branches
+give different comparisons on a fixed preparation. In the released Level {{ARCHIVE_CONTACT_LEVEL}} run
+(seed {{ARCHIVE_CONTACT_SEED}}) the observers in {{ARCHIVE_QUIET_PAIR}} record vacancy and single in reciprocal
+order and both give the quiet verdict. The observers in {{ARCHIVE_STRICT_PAIR}} read double and
+vacancy in reciprocal order and both record a strict write. Of the {{ARCHIVE_GATEWAYS}}
+gateways, {{ARCHIVE_ENROLLED_GATEWAYS}} are mutually enrolled. Reading each enrollment once gives {{ARCHIVE_QUIET_SINGLE_VACANCY}}
+quiet single–vacancy contacts and {{ARCHIVE_STRICT_DOUBLE_VACANCY}} strict double–vacancy contacts. The
+[level manifest and receipts](https://dovybzrnzxfo1.cloudfront.net/local-replays/joined-law/20261203-electric-seams-v1/observations/level1/manifest.json)
+identify the archived preparation. The archive check reads paired receipts;
+the quiet result for every binary input follows separately from the service
+rule [@ophexecutable, sec. 3.2].
 
 **Which records arrive?** For `journal-distance-closure`, every enrolled origin
 starts with a private reading. A home admits records from its neighbours'
 preceding versions in local side order. Induction gives an interpretation of
 each version: its origins are exactly the graph-distance ball of that radius.
-The first empty comparison seals that home's journal after it has learned
-its component. We independently compute shortest distances and the available
-first-arrival sides, including ties.
-On the smaller and larger Goldberg duals the journals seal at versions
-{{RECIPROCAL_SMALL_SEAL}} and {{RECIPROCAL_LARGE_SEAL}}. Reversing the dispatch
-order gives the same journals. An isolated home seals with only its own
-reading. These statements concern the exchange of existing records; the
-material-repair confluence questions in [@sec:pr01] concern a different update.
+The first empty comparison seals that home's journal after it has learned its
+component. The journal retains each home record with its origin and supplying
+neighbour version. Comparing records across instruments also requires matching
+the run and measurement context. For a fixed enrolled graph and fixed home
+readings, the protected predecessor versions and slot order give the same
+complete journals under every maximal admitted dispatch. The proof is by
+induction on the version. Each commit writes its own slot and reads immutable
+predecessors. If work remains, an unfinished owner at least next version can
+advance, so a maximal schedule reaches the seal of every owner
+[@ophconsensus, thm. 3.9; @cqgsupplement].
+
+In a native control on {{ARCHIVE_JOURNAL_OWNERS}} owners, {{ARCHIVE_JOURNAL_SCHEDULES}} schedules give identical journals.
+Switch the version lookup to the latest available neighbour record and the
+terminal sets still agree, while observer {{ARCHIVE_JOURNAL_HOME}}'s first comparison contains {{ARCHIVE_JOURNAL_ASCENDING}}
+origins under ascending priority and {{ARCHIVE_JOURNAL_DESCENDING}} under descending priority
+([journal replay and control](https://github.com/FloatingPragma/observer-patch-holography/blob/42f54e442259800cb70ab63aee11ae0b5e8b0e8a/model/candidate_laws/reciprocal_seam/experiments/causal_order/VERSIONED_REPAIR.md)).
+We independently compute shortest distances and the available first-arrival
+sides, including ties, with synthetic home values on two independently built
+fully enrolled cell graphs. On the smaller and larger Goldberg duals the
+latest seals are at versions {{RECIPROCAL_SMALL_SEAL}} and
+{{RECIPROCAL_LARGE_SEAL}}. Reversing the dispatch order gives the same
+journals. An isolated home seals with only its own reading. This result
+concerns the exchange of protected records. [@sec:pr01] studies reachability
+under a fair-coin update on loads.
 
 **Which reader identifies the preparation?** In `fresh-pair-reader-risk`,
 the source prepares either a pure equal superposition or the mixture obtained
@@ -56,6 +57,23 @@ by discarding its off-diagonal entries. The link reader measures in the link
 basis. Both preparations give it the same distribution. The phase reader
 projects onto the prepared superposition: its positive outcome is certain
 for the coherent pair and occurs half the time for the mixture.
+
+The birth reader acts jointly on the stocks and link. In the written native
+basis its phase hit projects onto the negative superposition. Our likelihood
+calculation uses the positive superposition and the corresponding positive
+projector. Changing the sign of the second basis word carries both the
+preparation and effect into these coordinates. That change preserves the link
+likelihoods and the dephased preparation. The echo, flags, pointer readout and
+Born probability rule are premises of the declared measurement apparatus
+[@cqgsupplement]. Readers compare separate prepared copies.
+
+For a double on the left, take $f$ to be the outgoing flux from that endpoint
+in units of $e/3$. A connected measurement distinguishes two stock–link words.
+In one, the outgoing flux remains $f$ and the left stock carries the charge
+of the original double. In the other, the charge moves to the right stock and
+the outgoing flux becomes $f+3$. Both words preserve the difference between
+each owner's charge and its outgoing flux sum. The joint phase reader
+compares the two words within that same balance sector [@cqgsupplement].
 
 Let $p$ be the prior probability of the coherent preparation and assign unit
 loss to a wrong label. For each outcome $y$, choosing the label with larger
@@ -87,7 +105,8 @@ seam-by-face incidence, $D$ the vertex-by-seam boundary and $A$ the diagonal
 matrix of face areas in the declared corner units. Then $DC=0$.
 The two shears first update the face field $B'=B-h A^{-1} C^\top E$ and then
 the seam field $E'=E+h C B'$. The declared step is {{RECIPROCAL_FIELD_STEP}}.
-For the unsigned vertex-face incidence $T$, the identity
+Count repeated owner corners on merged faces in the unsigned matrix $T$.
+The identity
 $18A-2C^\top C=T^\top T$ bounds the largest area-normalized eigenvalue by nine.
 The modified energy $E^\top E+B^\top A B-h E^\top C B$ is therefore positive
 at the declared step.
@@ -101,6 +120,18 @@ before and after transport. A separate covariance pushforward checks this
 consequence numerically. The conservation result depends on the face areas
 and chosen step [@ophrelease].
 
+The registered receiver comparison in [@cqgsupplement] switches on a unit kick
+on one seam and compares the first readings on a disjoint seam sharing a face.
+For source $s$ and receiver $j$, the two receiving owners record opposite
+signs of $-h^2(CA^{-1}C^\top)_{js}$. On the registered Level {{ARCHIVE_PULSE_LEVEL}} chart,
+the first owner of {{ARCHIVE_PULSE_SOURCE}} kicks its link to the second.
+On receiving seam {{ARCHIVE_PULSE_RECEIVERS}}, the first owner reads a change
+of ${{ARCHIVE_FORWARD_CHANGE}}$ towards the second, which reads
+$+{{ARCHIVE_REVERSE_CHANGE}}$ in the reverse direction, in units of $e/3$.
+All {{ARCHIVE_PULSE_COMPARISONS}} paired tests on levels {{ARCHIVE_FIELD_LEVELS}} give the predicted differences on
+both reported backgrounds. The readout and its clock convention belong to
+the declared apparatus [@cqgsupplement].
+
 The cuboctahedron tests the geometric assumption in
 `cuboctahedral-field-stability`. Its triangles and squares form the two
 classes of the dual graph. Alternating face amplitudes give the
@@ -108,11 +139,14 @@ area-normalized eigenvalue {{RECIPROCAL_FACE_EIGENVALUE}}. At step
 {{RECIPROCAL_CONTROL_STEP}} the restricted update has unit determinant and
 trace {{RECIPROCAL_MODE_TRACE}}. A real multiplier has magnitude greater
 than one. The trivalent estimate therefore cannot certify stability or a
-positive Gaussian precision on this chart.
+positive Gaussian precision at that step. At the declared step
+$h={{RECIPROCAL_FIELD_STEP}}$, the alternating mode instead has trace
+$\operatorname{tr} S=2-{{RECIPROCAL_FACE_EIGENVALUE}}({{RECIPROCAL_FIELD_STEP}})^2=2/3$
+and determinant one.
 
 **Which lattice update transports probability?** In
 `fcc-heat-mass-obstruction` we put a marker at the centre of the finite FCC
-ball with {{RECIPROCAL_FCC_SITES}} sites and {{RECIPROCAL_FCC_SEAMS}} seams.
+ball in a separate fair-coin control with {{RECIPROCAL_FCC_SITES}} sites and {{RECIPROCAL_FCC_SEAMS}} seams.
 Enumeration of every seam and both fair outcomes gives the conservative
 heat matrix at coupling {{RECIPROCAL_HEAT_ALPHA}}. Its columns sum to one and
 the uniform law is stationary. Symmetric degree normalization sends the
@@ -120,18 +154,17 @@ same unit central load to total mass {{RECIPROCAL_SYMMETRIC_MASS}}. Both
 updates agree on a regular shell with coupling scaled to that graph's seam
 count. Unequal vertex degrees explain the discrepancy [@quadmath].
 
-The later bridge experiment changes the preparation and the observation site.
+The bridge experiment changes the preparation and the observation site.
 [@sec:post-release] gives the separate source reading and its controls.
 
-## Native repair is the averaged SWAP comparison {#sec:comparison-kernel}
+## A fair-coin control on binary loads {#sec:comparison-kernel}
 
 ::: {#prop:comparison-kernel .proposition}
-On the binary two-load shell, native repair, the native seam event at one uniformly
-drawn seam with a fair coin, has the kernel $K=\lvert E\rvert^{-1}\sum_e\tfrac12(I+S_e)$, where
+On the binary two-load shell, one uniform seam draw with a fair coin has the kernel $K=\lvert E\rvert^{-1}\sum_e\tfrac12(I+S_e)$, where
 $S_e$ exchanges the loads at the two ends of $e$. All
 {{CANDIDATE_KERNEL_ENTRIES}} entries agree. The kernel is symmetric and
-doubly stochastic. It keeps an adjacent pair with probability
-{{CANDIDATE_STAY_ADJACENT}}, keeps a separated pair with probability
+doubly stochastic. It keeps the same configuration of an adjacent pair with probability
+{{CANDIDATE_STAY_ADJACENT}}, keeps the same configuration of a separated pair with probability
 {{CANDIDATE_STAY_SEPARATED}}, and moves to each reachable pair with
 probability {{CANDIDATE_MOVE_PROBABILITY}}. On one load the same draw has
 mean operator $I-L/(2\lvert E\rvert)$, with eigenvalue multiplicities
@@ -139,220 +172,17 @@ mean operator $I-L/(2\lvert E\rvert)$, with eigenvalue multiplicities
 :::
 
 A seam with one occupied end moves the unit on one coin and keeps it on the
-other. A seam with zero or two units leaves the configuration alone. The
-fair draw is therefore the lazy interchange on each seam. This is OPH's
-Mamenas–Visser comparison lemma read on classical states: the two sharp
-SWAP branches $(1\pm S)/2$ average an input $X$ to $\tfrac12(X+SXS)$
-[@oph]. The `comparison-native-kernel` probe builds the native side from
-the native seam event and the comparison side from port permutations alone. It
+other. A seam with zero or two units leaves the configuration alone on the
+binary shell. The fair draw is therefore the lazy interchange on each seam.
+The `comparison-native-kernel` probe builds the integer-update kernel from
+the fair-coin seam event and the other kernel from port permutations alone. It
 checks the one-load spectrum by exact nullities over $\mathbb{Q}(\sqrt5)$
 and separately with a floating-point eigensolver. On the
-{{CANDIDATE_DOUBLED_ROWS}} doubled configurations native repair splits the
+{{CANDIDATE_DOUBLED_ROWS}} doubled configurations fair-coin repair splits the
 double and an exchange cannot, so the identification holds on the binary
 shell only. The FEP reading is the one of [@prop:conditioning]: the uniform
 binary reference is stationary, and each draw resamples within the fibre
 of its seam record.
-
-## The contrast write records a prediction error {#sec:contrast-write}
-
-OPH's reference law, contrast memory, stores loads in $\{0,1,2\}$ on the
-ports and an eleven-state memory on each seam. Its write is the isometry
-$W\lvert a,b\rangle=2^{-1/2}\sum_c\lvert c,a-b\rangle\lvert y_c\rangle$,
-where $y_c$ is the outcome of the native seam event for coin $c$ [@oph].
-
-::: {#prop:contrast-write .proposition}
-Let $K_\ell=(\langle\ell\rvert\otimes I)W$ for the memory labels $\ell$.
-The channel $\rho\mapsto\sum_\ell K_\ell\rho K_\ell^{\dagger}$ maps each
-diagonal two-port input to the distribution of native repair on that seam. It maps
-$\lvert x\rangle\langle x'\rvert$ to zero unless the load pairs $x$ and $x'$
-have the same signed contrast.
-:::
-
-The `contrast-write-classical-reduction` probe finds
-{{CANDIDATE_KRAUS_NONZERO}} nonzero Kraus operators. All
-{{CANDIDATE_WRITE_BASIS_MATCHES}} basis inputs and all
-{{CANDIDATE_WRITE_STATE_SEAM_PAIRS}} state–seam pairs of the total-two
-shell agree with this package's native repair. Of the
-{{CANDIDATE_INPUT_COHERENCES}} input coherences,
-{{CANDIDATE_SURVIVING_COHERENCES}} survive, exactly those between load pairs
-of equal contrast. [@prop:contrast-write] is the classical shadow of the
-reference law: once the record is marginalised, native repair remains. The
-FEP reading treats the signed contrast as the seam's prediction error. The
-memory keeps that error, and coherence survives only within one value of
-it.
-
-## The free exchange conserves the load energy {#sec:free-exchange}
-
-Contrast memory, Interval Echo and the bare-hopping control share the free
-generator $\tfrac12\sum_e(I-S_e)$ and add an agreement energy $\kappa$
-times $\sum_e(n_a-n_b)^2$ with a degree correction [@oph].
-
-::: {#prop:free-exchange .proposition}
-The free exchange $X=\sum_e(I-S_e)$ commutes with every symmetric function
-of the loads, in particular with $\sum_v n_v^2$. On one load $X=L$. The
-agreement term satisfies $\sum_e(n_a-n_b)^2=n^{\top}Ln$.
-:::
-
-On the total-two cell the `free-exchange-load-energy` probe checks
-[@prop:free-exchange] for the commutator as an integer matrix and, separately, all
-{{CANDIDATE_EXCHANGE_SWAPS}} swaps. Native repair lowers
-$\tfrac12\sum_v n_v^2$ by one on {{CANDIDATE_STRICT_BRANCHES}} of its
-{{CANDIDATE_NATIVE_BRANCHES}} branches, each of which splits a doubled
-port. The free exchange is therefore not a descent of the native repair
-energy. In the terms of a Helmholtz decomposition it acts within level
-sets of the load energy, like a solenoidal flow, and the dissipative part is
-native repair [@ao2004potential]. The agreement term takes the values
-{{CANDIDATE_AGREEMENT_VALUES}} on {{CANDIDATE_AGREEMENT_COUNTS}} states.
-
-The one-load case gives the complementarity `exchange-laplacian-roles`.
-The same matrix $L$ is the free Hamiltonian $L/2$, with eigenvalue
-multiplicities {{CANDIDATE_HAMILTONIAN_MULTIPLICITIES}}, the mean operator
-of native repair in [@prop:comparison-kernel], and the interface precision of
-[@sec:gmrf]. Panel A of [@fig:laplacian-roles] draws the three spectra over
-one eigenbasis. OPH's degree correction makes the agreement energy
-{{CANDIDATE_ONE_LOAD_AGREEMENT}} on every one-load state, so it shifts the
-one-load spectrum and leaves its eigenvectors alone. On two loads the
-exchange is the symmetric exclusion process of the carrier graph, a
-projection of its interchange process [@caputo2010proof].
-
-## Enabled moves of native repair do not commute {#sec:commuting-moves}
-
-OPH's Lean theorem `confluence_of_commuting_enabled_moves` joins two
-accepted schedules when every two enabled updates commute at every common
-firing state [@oph]. Take a move to be a seam with a coin, enabled when it
-changes the configuration.
-
-::: {#prop:commuting-moves .proposition}
-On the total-two shell, gated native repair has {{CANDIDATE_GATED_PAIRS}}
-pairs of distinct moves that are enabled together, and
-{{CANDIDATE_GATED_NONCOMMUTING}} of them do not commute. Without the gate
-there are {{CANDIDATE_UNGATED_PAIRS}} such pairs, of which
-{{CANDIDATE_UNGATED_NONCOMMUTING}} do not commute.
-:::
-
-With the gate, only a doubled port enables moves, on both coins of each of
-its seams. Repairing one seam leaves the other seams at mismatch one, below
-the gate, so every pair on distinct seams fails to commute. Without the
-gate, two moves fail to commute when they move the same unit or move both
-units onto a common neighbour, and at a doubled port only the coin pair
-that sends both units outward commutes. The `commuting-moves-obstruction`
-probe runs every pair and compares with these closed forms. By
-[@prop:commuting-moves] the hypothesis of the Lean theorem fails on both rules, in line with the
-nonconfluence of the gated rule in [@sec:pr01]. Bayesian updates on
-conditionally independent data commute. Repairs that share a port do not,
-so the attempt order is part of the model.
-
-## The Mamenas–Visser service fixes sector labels {#sec:sector-service}
-
-In the Mamenas–Visser law each port carries a six-level register split into
-two rank-three sectors. The port generator places the golden icosahedral
-frame in the first sector and its Galois conjugate in the second, and a
-seam service applies the same two-sector Kraus family at both ends [@oph].
-
-::: {#prop:sector-service .proposition}
-On every seam, both seam terms of the service commute with the sector
-projectors. With outcomes averaged over, a service of any contrast
-preserves each endpoint's sector probabilities. An opposite-sector pair
-therefore stays opposite with probability one.
-:::
-
-The `sector-service-freeze` probe checks [@prop:sector-service] through the
-block structure on all
-{{CANDIDATE_SERVICE_SEAMS}} seams exactly over $\mathbb{Q}(\sqrt5)$ and
-measures the survival probability on {{CANDIDATE_SERVICE_RUNS}} seam and
-contrast runs. The service still rotates states inside each sector. OPH
-itself records PR-01 as failing for this law. A recorded outcome can
-update posterior belief about an endpoint's sector without moving the
-state to another sector. The service therefore cannot repair a sector
-disagreement.
-
-The same comparison lemmas state Green numbers on the cell [@oph].
-
-::: {#prop:comparison-green .proposition}
-The pseudo-inverse $L^{+}$, the covariance of the centred intrinsic
-Gaussian field, takes one value per graph distance $d$, namely
-{{CANDIDATE_GREEN_VALUES}} for $d$ from zero to three. For $d\ge1$ the value
-is $1/(10d)-4/45$.
-:::
-
-The `comparison-green-coulomb` probe computes $L^{+}$ by an exact shifted
-inversion and again from Lagrange eigenprojectors over $\mathbb{Q}(\sqrt5)$.
-The distance shells have sizes {{CANDIDATE_DISTANCE_SHELLS}}, and the cuts
-between consecutive shells carry {{CANDIDATE_CUT_MULTIPLICITIES}} seams.
-Each cut carries one unit of current from an antipodal source to its sink.
-The resistances of [@prop:resistance] are twice the differences between the
-diagonal value and the off-diagonal values in [@prop:comparison-green].
-
-## Two published example numbers {#sec:example-numbers}
-
-OPH's candidate register gives one example number per law [@oph]. Two of
-them are one-cell computations from the stated generators. This package
-derives both and compares with the printed values only at the end.
-
-::: {#prop:bare-hopping .proposition}
-At zero agreement energy, put one unit at each end of the cell's emitter
-seam with every memory blank. After one unit of exchange time under
-$\tfrac12\sum_e(I-S_e)$ on the {{CANDIDATE_PAIR_STATES}} binary pairs, the
-probability that no seam reads both its ends occupied is
-approximately {{CANDIDATE_BARE_HOPPING_READ}} (rounded). The certified
-error bound {{CANDIDATE_BARE_HOPPING_RADIUS}} applies to the unrounded
-rational approximation, not to the displayed decimal.
-:::
-
-The `bare-hopping-first-read` probe establishes [@prop:bare-hopping] by
-summing the Taylor series of the evolution in rationals and bounding the
-tail using the generator's maximum absolute row sum. A float spectral
-route agrees. OPH prints {{CANDIDATE_BARE_HOPPING_PUBLISHED}}.
-Panel B of [@fig:laplacian-roles] follows the read over exchange time. The
-curve is the float route, a measurement; the rational certificate
-applies only at unit time.
-At the reference law's agreement energy the same computation gives
-{{CANDIDATE_REFERENCE_READ}}, and OPH prints
-{{CANDIDATE_REFERENCE_PUBLISHED}}. The control's spectrum is not golden.
-Twice the generator has a characteristic polynomial whose quadratic factors
-have discriminants {{CANDIDATE_PAIR_DISCRIMINANTS}}, together with an
-irreducible cubic. Only the first discriminant is five times a square, so
-part of the pair spectrum leaves $\mathbb{Q}(\sqrt5)$ although the one-load
-spectrum lies in it. The exact route is therefore a certified rational
-enclosure rather than an exact sum over golden eigenvalues.
-
-::: {#prop:cage-clock .proposition}
-Let $C$ be the signed seam–wedge incidence of the cell with its
-{{CANDIDATE_CAGE_WEDGES}} wedges, and $Q$ the unsigned port–seam incidence.
-The cell has {{CANDIDATE_CAGE_RINGS}} four-port rings, each made of two
-faces that share a seam. Their alternating profiles satisfy $Qe=0$ and
-$CC^{\top}e=10e$, and they span the kernel of $Q$, of dimension
-{{CANDIDATE_CAGE_FLAT_DIMENSION}}. For the scalar law with $m^2=1$ and
-$c^2=1/2$ the seam level $m^2+10c^2$ is {{CANDIDATE_CAGE_FLAT_LEVEL}} on
-this band. The squared clock frequency is {{CANDIDATE_CAGE_CLOCK_SQUARED}},
-so the cage clock swings at {{CANDIDATE_CAGE_CLOCK}}.
-:::
-
-The identity $CC^{\top}=\operatorname{diag}(d_a+d_b)-Q^{\top}Q$ holds in
-integers on any graph, and $Q$ has full rank on the non-bipartite carrier,
-so the band has the dimension of [@prop:cage-clock]. The
-`cage-flat-band-clock` probe checks these facts exactly and diagonalises
-the full seam–wedge law as a float route. OPH's register prints
-{{CANDIDATE_CAGE_PUBLISHED}}, a sampled mean, and its cage documentation
-states the law value $2\sqrt6$ [@oph]. The rings are indexed by seams, as
-the rhombic triacontahedron has one rhombus per icosahedron edge
-[@fuller1975synergetics]. In the FEP reading the flat band is the null
-space of the port-load readout, so no port observation informs it. Panel C
-of [@fig:laplacian-roles] places the band among the seam levels. Since
-$QQ^{\top}=5I+A=10I-L$ on the five-regular cell, the seam levels off the
-band repeat the eigenvalues and multiplicities of $L$, so the cage law reads
-the same Laplacian as the other candidates.
-
-![Shared eigenvectors connect the exchange, repair and inference operators on one cell. A: on one load, the free-exchange Hamiltonian $L/2$, the mean native repair update $I-L/60$, which is also the averaged SWAP comparison, and the interface precision $L$ of the proper Gaussian share one eigenbasis. Stem heights give the multiplicities, {{CANDIDATE_HAMILTONIAN_MULTIPLICITIES}} for the Hamiltonian and {{CANDIDATE_ONE_LOAD_MULTIPLICITIES}} for the repair update. B: the bare-hopping first read, the probability that no seam reads both its ends occupied, against exchange time from one unit at each end of the emitter seam, at zero agreement energy (solid) and at the reference law's agreement energy (dashed). At unit time the rounded values {{CANDIDATE_BARE_HOPPING_READ}} and {{CANDIDATE_REFERENCE_READ}} (dots) meet OPH's printed {{CANDIDATE_BARE_HOPPING_PUBLISHED}} and {{CANDIDATE_REFERENCE_PUBLISHED}} (squares). C: the scalar law's squared seam levels $m^2+c^2\mu$, with the seam Gram eigenvalue $\mu$ on the top axis. The {{CANDIDATE_CAGE_FLAT_DIMENSION}}-dimensional cage band sits at {{CANDIDATE_CAGE_FLAT_LEVEL}}, so the cage clock is {{CANDIDATE_CAGE_CLOCK}} against the register's {{CANDIDATE_CAGE_PUBLISHED}}. Generated by `scripts/make_figures.py` from `core/candidate_laws.py`.](../../output/figures/fig_laplacian_roles.png){#fig:laplacian-roles width=100%}
-
-The other example numbers are not attempted. Interval Echo's reunion ratio,
-the Mamenas–Visser click fraction and the published-records ratio are
-sampled measurements on supplied apparatus. Contrast memory's adjacency
-loss and the private record walk run on the smallest federation, whose
-labelled gateways are OPH data. [@prop:gateway-labelling] below shows that
-such numbers depend on that labelling. The partition-repair slope and the
-Reciprocal Seam count need regional surveys and refined slices. None of
-them is fitted.
 
 ## Federations are Goldberg duals of geodesic spheres {#sec:federations}
 
@@ -430,7 +260,7 @@ stand in the ratio {{FEDERATION_TREE_RATIO}}. Their Kron-reduced cell
 conductances are {{FEDERATION_KRON_CONDUCTANCES}}.
 :::
 
-The `gateway-labelling-obstruction` probe eliminates each cell's interior
+To check [@prop:gateway-labelling], the `gateway-labelling-obstruction` probe eliminates each cell's interior
 ports exactly and assembles the gateway Schur complement
 [@dorfler2013kron]. A float log determinant of the full grounded Laplacian
 gives the second route. The Gaussian normaliser, and with it the model

@@ -9,3 +9,5 @@
   installing the locked environment described in [verification](VERIFICATION.md).
 - Follow the [local CI guide](VERIFICATION.md#local-ci) for the gate on a
   committed candidate. Record the check against the exact commit it ran on.
+
+- Label native releases and archived observations with their source. Use a local probe key for independently generated controls.

@@ -8,6 +8,7 @@ import pytest
 
 from oph_fep_synergetics.core.federation import goldberg_faces
 from oph_fep_synergetics.core.reciprocal_fields import (
+    _incidences,
     cuboctahedral_field_control,
     fcc_heat_census,
     reciprocal_field_census,
@@ -110,3 +111,10 @@ def test_fcc_boundary_and_regular_control():
     assert outflow == pytest.approx(1 / sqrt(15))
     assert result["symmetric_mass"] == pytest.approx(float(result["centre_retention"]) + outflow)
     assert not result["symmetric_matches_native"]
+
+def test_merged_face_counts_each_corner_and_cancels_reversed_seams():
+    # A closed walk can revisit one owner and traverse the joining seam both ways.
+    divergence, boundary, corners = _incidences(((0, 1, 2, 0, 3, 4, 5, 3),))
+    assert tuple(corners[:, 0]) == (2, 1, 1, 2, 1, 1)
+    assert sorted(map(abs, boundary[:, 0])) == [0, 1, 1, 1, 1, 1, 1]
+    assert not np.any(divergence @ boundary)

@@ -36,25 +36,6 @@ report floating-point values, tolerances or residuals. The conjugation probe
 illustrates the difference between the integer counts and the algebraic
 volume [@sec:conjugation].
 
-## Three source quantities and their protocols
-
-The source states three numbers for native repair [@mueller2026agreement]. OPH
-states each protocol as well [@oph], and the registry reproduces all three
-exactly ([@tbl:reproduced]).
-
-| Quantity | Protocol | OPH statement | Probe |
-|:---------|:---------|:--------------|:------|
-| {{PR01_STAY_PROBABILITY}} and {{PR01_HOP_PROBABILITY}} | one attempt, a uniform seam and a fair coin, from the configuration with one unit on each of two adjacent ports: staying put, and one particular hop | the Mamenas–Visser native flight runs the same kernel; its test asserts the stay | `pr01-obstruction` |
-| {{FEEDBACK_PORT_ZERO_OCCUPATION}} | uniform binary source, two repair events, the second seam chosen from the first recorded current: the mean final load at port zero | the two-event observer of the OPH book | `reduction-criterion` |
-
-: The source quantities, the protocols that determine them and where OPH
-states each protocol. [@sec:pr01] and [@sec:mediator] report the values with
-their controls. {#tbl:reproduced}
-
-The status `not-reproduced` is reserved for a reported result whose derivation
-the package has yet to reproduce. The current ledger contains reproduced
-checks for all its entries.
-
 ## What the comparisons establish
 
 Three patterns recur. Identities hold where the programmes are given the same
@@ -68,28 +49,25 @@ covariances do not make an observed record Markov. Where the programmes
 complement one another, each supplies a construction the others lack, and
 none reduces to another.
 
-The results concern relations between the specified mathematical models.
-Empirical adequacy remains open. In particular, OPH's empirical status
-document reports no laboratory dataset compared with the executable model's
-records [@oph]. The contribution here is to bring established methods into one
-executable comparison and report both agreements and obstructions with their
-assumptions visible.
-
-The pinned OPH release designates Reciprocal Seam as the main candidate.
-We test journal exchange, components of the field step and specified
-quantum readers [@sec:reciprocal-tests]. Earlier checks of the coherent
-contrast write establish its classical shadow on diagonal loads and the
-survival of selected coherences [@sec:candidate-laws]. These component
-results leave the dynamics of the complete candidate and the empirical
-interpretation of its apparatus open.
+The results concern relations between specified finite models. Reciprocal Seam
+supplies signed receipts and schedule-independent journals. The instruments in
+this paper resolve designated alternatives under their stated preparations.
+A physical identification requires a laboratory or astronomical measurement of
+a specified premise of the finite implication, with a correspondence to the
+same instrument and domain [@ophexecutable; @cqgsupplement]. Once its
+hypotheses are established the implication gives its observable conclusion,
+including a prediction below the premise instrument's direct resolution.
 
 ## Limits of the models
 
-**OPH.** The finite readers and field charts cover specified components of
-the event algebra. Complete candidate dynamics, continuum behaviour and
-empirical interpretation remain open. The journal moves records between homes.
-The native repair event redistributes load across a seam. Each has a separate
-reachability question [@sec:pr01; @sec:reciprocal-tests].
+**OPH.** The CQG supplement supplies finite constructions and checks on the
+same executable law. Its smooth curved realization preserves a recorded causal
+order and the probabilities of an admitted measurement protocol. Several
+geometries can realize those comparisons. A claim that curvature responds
+to the field needs independently calibrated proper-area and stress readings
+on the same regions [@cqgsupplement]. The fair-coin control's reachability
+result in [@sec:pr01] concerns port loads. The record theorem in
+[@sec:reciprocal-tests] concerns public journal writes.
 
 **FEP.** The inference results concern linear-Gaussian models with quadratic
 energies, a non-Gaussian boundary control and the finite Bayesian comparisons
@@ -106,17 +84,12 @@ are described in [@stachel1994heureka].
 
 ## Distinctions used in the comparisons
 
-Four distinctions recur in the comparisons, and each result depends on
+Three distinctions recur in the comparisons, and each result depends on
 keeping them apart.
 
 **Free energy.** At fixed records, name the minimum interface
 energy, the unnormalised record potential, or the normalised record surprisal
 that variational free energy bounds from above [@sec:collision].
-
-**Repair rules.** OPH scores its PR-01 contract for each candidate law, and it
-remains open for the contrast-memory reference law; native repair has no
-consensus theorem of its own. The ungated and broken-seam relations
-have different reachability properties [@prop:native-rewrite].
 
 **Counting.** The cuboctahedron, rhombic dodecahedron, and icosahedron all have
 twelve-fold features. Identifying a solid requires specifying the feature and

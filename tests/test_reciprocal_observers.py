@@ -43,7 +43,10 @@ def test_detector_probabilities_risks_and_posterior_from_equal_amplitudes():
     # squared overlap with the normalized coherent vector give these weights.
     half = Fraction(1, 2)
     assert values["link_coherent"] == values["link_dephased"] == half
-    assert values["phase_coherent"] == 1
+    assert values["native_phase_hit"] == values["phase_coherent"] == 1
+    assert values["single_basis_flip_hit"] == 0
+    assert values["word_flux_changes"] == (0, 3)
+    assert values["word_balance_changes"] == ((0, 0), (0, 0))
     assert values["phase_dephased"] == half
     assert values["link_risk"] == values["link_enumerated_risk"] == half
     assert values["phase_risk"] == values["phase_enumerated_risk"] == Fraction(1, 4)

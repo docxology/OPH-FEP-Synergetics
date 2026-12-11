@@ -14,8 +14,15 @@
           "relation": "source-usage",
           "limit": "The finite carrier describes one local model. Patch extent and physical scale remain open.",
           "probes": [],
-          "citations": ["oph", "mueller2026observers"],
-          "pinned_sources": [{"id": "oph"}]
+          "citations": [
+            "oph",
+            "mueller2026observers"
+          ],
+          "pinned_sources": [
+            {
+              "id": "oph"
+            }
+          ]
         },
         {
           "id": "boundary",
@@ -28,8 +35,25 @@
           "relation": "distinction",
           "limit": "Access rules, conditional independence and geometric incidence define different boundary structures.",
           "probes": [],
-          "citations": ["oph", "fepformal", "pearl1988probabilistic", "quadmath"],
-          "pinned_sources": [{"id": "oph"}, {"id": "fep_formal", "symbol": "fep-139"}, {"id": "quadmath", "symbol": "volume ratios"}]
+          "citations": [
+            "oph",
+            "fepformal",
+            "pearl1988probabilistic",
+            "quadmath"
+          ],
+          "pinned_sources": [
+            {
+              "id": "oph"
+            },
+            {
+              "id": "fep_formal",
+              "symbol": "fep-139"
+            },
+            {
+              "id": "quadmath",
+              "symbol": "volume ratios"
+            }
+          ]
         },
         {
           "id": "port",
@@ -40,9 +64,20 @@
           },
           "relation": "model-correspondence",
           "limit": "The Gaussian state space uses the carrier's indexing. A choice of model specifies which ports are recorded.",
-          "probes": ["carrier-port-chart", "gmrf-independence"],
-          "citations": ["oph", "mueller2026agreement"],
-          "pinned_sources": [{"id": "oph", "symbol": "ORIENTED_FACES"}]
+          "probes": [
+            "carrier-port-chart",
+            "gmrf-independence"
+          ],
+          "citations": [
+            "oph",
+            "mueller2026agreement"
+          ],
+          "pinned_sources": [
+            {
+              "id": "oph",
+              "symbol": "ORIENTED_FACES"
+            }
+          ]
         },
         {
           "id": "seam",
@@ -53,9 +88,20 @@
           },
           "relation": "model-correspondence",
           "limit": "The same adjacency describes allowed local repairs and the conditional-dependence graph of the specified Gaussian.",
-          "probes": ["native-repair-law", "gmrf-independence"],
-          "citations": ["oph", "mueller2026agreement"],
-          "pinned_sources": [{"id": "oph", "symbol": "CELL_SEAMS"}]
+          "probes": [
+            "native-repair-law",
+            "gmrf-independence"
+          ],
+          "citations": [
+            "oph",
+            "mueller2026agreement"
+          ],
+          "pinned_sources": [
+            {
+              "id": "oph",
+              "symbol": "CELL_SEAMS"
+            }
+          ]
         },
         {
           "id": "blanket",
@@ -65,9 +111,29 @@
           },
           "relation": "counterexample",
           "limit": "The proper carrier Gaussian gives neighbour blankets. A stationary blanket can coexist with direct coupling in the drift.",
-          "probes": ["gmrf-independence", "stationary-blanket"],
-          "citations": ["fepformal", "pearl1988probabilistic", "mueller2026agreement"],
-          "pinned_sources": [{"id": "fep_formal", "symbol": "fep-139"}, {"id": "fep_formal", "symbol": "fep-141"}, {"id": "fep_formal", "symbol": "fep-163"}]
+          "probes": [
+            "gmrf-independence",
+            "stationary-blanket"
+          ],
+          "citations": [
+            "fepformal",
+            "pearl1988probabilistic",
+            "mueller2026agreement"
+          ],
+          "pinned_sources": [
+            {
+              "id": "fep_formal",
+              "symbol": "fep-139"
+            },
+            {
+              "id": "fep_formal",
+              "symbol": "fep-141"
+            },
+            {
+              "id": "fep_formal",
+              "symbol": "fep-163"
+            }
+          ]
         },
         {
           "id": "screen",
@@ -79,8 +145,15 @@
           "relation": "source-usage",
           "limit": "The executable comparison concerns one finite carrier. The screen constructions supply context.",
           "probes": [],
-          "citations": ["mueller2026observers", "fields2022generic"],
-          "pinned_sources": [{"id": "oph"}]
+          "citations": [
+            "mueller2026observers",
+            "fields2022generic"
+          ],
+          "pinned_sources": [
+            {
+              "id": "oph"
+            }
+          ]
         }
       ]
     },
@@ -92,27 +165,69 @@
           "id": "agreement",
           "term": "Agreement",
           "meanings": {
-            "oph": "Adjacent carrier values satisfy their seam restrictions.",
+            "oph": "The native journal preserves the same origin record across matching receipts. In the scalar sheaf comparison, adjacent values instead satisfy the specified restrictions.",
             "fep": "The same quadratic form penalises disagreement in the scalar Gaussian sheaf model."
           },
           "relation": "model-correspondence",
           "limit": "For the chosen restrictions, agreement is a global section. The condition specifies compatible assignments separately from their reachability.",
-          "probes": ["sheaf-agreement", "sheaf-cohomology"],
-          "citations": ["fepformal", "mueller2026agreement"],
-          "pinned_sources": [{"id": "fep_formal", "symbol": "fep-086"}]
+          "probes": [
+            "sheaf-agreement",
+            "sheaf-cohomology",
+            "journal-distance-closure"
+          ],
+          "citations": [
+            "fepformal",
+            "mueller2026agreement",
+            "ophconsensus"
+          ],
+          "pinned_sources": [
+            {
+              "id": "fep_formal",
+              "symbol": "fep-086"
+            }
+          ]
         },
         {
           "id": "repair",
-          "term": "Native repair",
+          "term": "Fair-coin resampling",
           "meanings": {
-            "oph": "The native seam event, applied at a uniformly chosen seam with a fair coin, moves integer load across that seam.",
+            "oph": "A comparison on the OPH port chart draws a seam uniformly and uses a fair coin.",
             "fep": "On the binary shell its law is conditional resampling of the reference at the preserved datum."
           },
           "relation": "conditional-identity",
           "limit": "The conditioning reading uses a fair coin and uniform binary reference. A doubled load supplies a counterexample for the uniform full shell.",
-          "probes": ["native-repair-law", "repair-is-conditioning", "binary-conditional-variance"],
-          "citations": ["oph", "fepformal", "mueller2026agreement"],
-          "pinned_sources": [{"id": "oph", "symbol": "native_event"}, {"id": "oph", "symbol": "fairSwap_eq_heatBath"}, {"id": "oph", "symbol": "PR-07"}, {"id": "fep_formal", "symbol": "fep-001"}, {"id": "fep_formal", "symbol": "fep-058"}]
+          "probes": [
+            "native-repair-law",
+            "repair-is-conditioning",
+            "binary-conditional-variance"
+          ],
+          "citations": [
+            "oph",
+            "fepformal",
+            "mueller2026agreement"
+          ],
+          "pinned_sources": [
+            {
+              "id": "oph",
+              "symbol": "native_event"
+            },
+            {
+              "id": "oph",
+              "symbol": "fairSwap_eq_heatBath"
+            },
+            {
+              "id": "oph",
+              "symbol": "PR-07"
+            },
+            {
+              "id": "fep_formal",
+              "symbol": "fep-001"
+            },
+            {
+              "id": "fep_formal",
+              "symbol": "fep-058"
+            }
+          ]
         },
         {
           "id": "descent",
@@ -123,22 +238,57 @@
           },
           "relation": "counterexample",
           "limit": "On the total-load-two shell, the ungated relation is confluent and can cycle. The gated relation terminates with multiple reachable normal forms.",
-          "probes": ["pr01-obstruction"],
-          "citations": ["oph", "fepformal", "mueller2026agreement"],
-          "pinned_sources": [{"id": "oph", "symbol": "PR-01"}, {"id": "fep_formal", "symbol": "fep-010"}, {"id": "fep_formal", "symbol": "fep-063"}]
+          "probes": [
+            "pr01-obstruction"
+          ],
+          "citations": [
+            "oph",
+            "fepformal",
+            "mueller2026agreement"
+          ],
+          "pinned_sources": [
+            {
+              "id": "oph",
+              "symbol": "PR-01"
+            },
+            {
+              "id": "fep_formal",
+              "symbol": "fep-010"
+            },
+            {
+              "id": "fep_formal",
+              "symbol": "fep-063"
+            }
+          ]
         },
         {
           "id": "record",
           "term": "Record",
           "meanings": {
-            "oph": "A declared observed quantity. For a fixed seam on the binary shell, the preserved datum is its total load and the loads elsewhere.",
+            "oph": "A committed reading with an origin and a version. The fair-coin control uses a supplied statistical datum consisting of seam total and off-seam loads.",
             "fep": "A conditioned variable in the inference model."
           },
           "relation": "conditional-identity",
           "limit": "The datum depends on the protocol. The selector control uses a signed current as a different record that can affect the next repair.",
-          "probes": ["repair-is-conditioning", "reduction-criterion"],
-          "citations": ["oph", "mueller2026agreement"],
-          "pinned_sources": [{"id": "oph", "symbol": "An observer on a laptop"}, {"id": "oph", "symbol": "PR-07"}]
+          "probes": [
+            "repair-is-conditioning",
+            "reduction-criterion"
+          ],
+          "citations": [
+            "oph",
+            "mueller2026agreement",
+            "ophexecutable"
+          ],
+          "pinned_sources": [
+            {
+              "id": "oph",
+              "symbol": "An observer on a laptop"
+            },
+            {
+              "id": "oph",
+              "symbol": "PR-07"
+            }
+          ]
         },
         {
           "id": "posterior",
@@ -149,9 +299,21 @@
           },
           "relation": "conditional-identity",
           "limit": "The carrier comparison fixes the likelihood model and record prior. The asymmetric nonquadratic control separates the energy minimum from the posterior mean.",
-          "probes": ["variational-equivalence", "two-record-resistance"],
-          "citations": ["fepformal", "friston2010", "mueller2026agreement"],
-          "pinned_sources": [{"id": "fep_formal", "symbol": "fep-001"}]
+          "probes": [
+            "variational-equivalence",
+            "two-record-resistance"
+          ],
+          "citations": [
+            "fepformal",
+            "friston2010",
+            "mueller2026agreement"
+          ],
+          "pinned_sources": [
+            {
+              "id": "fep_formal",
+              "symbol": "fep-001"
+            }
+          ]
         },
         {
           "id": "energy",
@@ -162,9 +324,26 @@
           },
           "relation": "distinction",
           "limit": "Fixed-record interface minima, unnormalised record potentials and normalised surprisals carry different normalisation terms.",
-          "probes": ["free-energy-name-collision", "free-energy-dictionary"],
-          "citations": ["oph", "fepformal", "friston2010", "mueller2026agreement"],
-          "pinned_sources": [{"id": "oph", "symbol": "selected_thirty_seam_repair"}, {"id": "fep_formal", "symbol": "fep-001"}]
+          "probes": [
+            "free-energy-name-collision",
+            "free-energy-dictionary"
+          ],
+          "citations": [
+            "oph",
+            "fepformal",
+            "friston2010",
+            "mueller2026agreement"
+          ],
+          "pinned_sources": [
+            {
+              "id": "oph",
+              "symbol": "selected_thirty_seam_repair"
+            },
+            {
+              "id": "fep_formal",
+              "symbol": "fep-001"
+            }
+          ]
         },
         {
           "id": "mean-and-ensemble",
@@ -175,9 +354,25 @@
           },
           "relation": "model-correspondence",
           "limit": "The two relaxation gaps agree under uniform seam attempts and a fair coin. The state spaces and their observables differ.",
-          "probes": ["spectral-gap", "certificate-species", "pr01-obstruction"],
-          "citations": ["oph", "mueller2026agreement"],
-          "pinned_sources": [{"id": "oph", "symbol": "selected_thirty_seam_repair"}, {"id": "oph", "symbol": "exact_law"}]
+          "probes": [
+            "spectral-gap",
+            "certificate-species",
+            "pr01-obstruction"
+          ],
+          "citations": [
+            "oph",
+            "mueller2026agreement"
+          ],
+          "pinned_sources": [
+            {
+              "id": "oph",
+              "symbol": "selected_thirty_seam_repair"
+            },
+            {
+              "id": "oph",
+              "symbol": "exact_law"
+            }
+          ]
         }
       ]
     },
@@ -194,9 +389,20 @@
           },
           "relation": "model-correspondence",
           "limit": "Shell membership concerns a full load configuration. The binary subset adds an occupancy restriction at each port.",
-          "probes": ["shell-counts", "repair-is-conditioning"],
-          "citations": ["oph", "mueller2026agreement"],
-          "pinned_sources": [{"id": "oph", "symbol": "cell"}]
+          "probes": [
+            "shell-counts",
+            "repair-is-conditioning"
+          ],
+          "citations": [
+            "oph",
+            "mueller2026agreement"
+          ],
+          "pinned_sources": [
+            {
+              "id": "oph",
+              "symbol": "cell"
+            }
+          ]
         },
         {
           "id": "port-distance-shell",
@@ -207,9 +413,23 @@
           },
           "relation": "counterexample",
           "limit": "The carrier's port-distance counts differ from coordination counts on the IVM lattice.",
-          "probes": ["vertex-shells"],
-          "citations": ["oph", "quadmath"],
-          "pinned_sources": [{"id": "oph", "symbol": "CELL_SEAMS"}, {"id": "quadmath", "symbol": "MAX_SHELL, shell_count"}]
+          "probes": [
+            "vertex-shells"
+          ],
+          "citations": [
+            "oph",
+            "quadmath"
+          ],
+          "pinned_sources": [
+            {
+              "id": "oph",
+              "symbol": "CELL_SEAMS"
+            },
+            {
+              "id": "quadmath",
+              "symbol": "MAX_SHELL, shell_count"
+            }
+          ]
         },
         {
           "id": "coordination-shell",
@@ -220,9 +440,24 @@
           },
           "relation": "counterexample",
           "limit": "The cuboctahedral gauge gives the coordination index. A shell contains multiple divergence levels, and a divergence level can intersect several shells.",
-          "probes": ["quadray-ivm", "shell-vs-free-energy"],
-          "citations": ["quadmath", "conway1997lowdim"],
-          "pinned_sources": [{"id": "quadmath", "symbol": "MAX_SHELL, shell_count"}, {"id": "quadmath", "symbol": "shellSites_card_target"}]
+          "probes": [
+            "quadray-ivm",
+            "shell-vs-free-energy"
+          ],
+          "citations": [
+            "quadmath",
+            "conway1997lowdim"
+          ],
+          "pinned_sources": [
+            {
+              "id": "quadmath",
+              "symbol": "MAX_SHELL, shell_count"
+            },
+            {
+              "id": "quadmath",
+              "symbol": "shellSites_card_target"
+            }
+          ]
         },
         {
           "id": "quadray",
@@ -232,9 +467,24 @@
           },
           "relation": "geometric-comparison",
           "limit": "The integer embedding identifies FCC sites and tetrahedral and octahedral holes by quadray residue. Gaussian displacement costs use its specified scale.",
-          "probes": ["quadray-ivm", "kl-lattice-metric"],
-          "citations": ["quadmath", "fuller1975synergetics"],
-          "pinned_sources": [{"id": "quadmath", "symbol": "IVM_NEIGHBOR_MOVES"}, {"id": "quadmath", "symbol": "DEFAULT_EMBEDDING"}]
+          "probes": [
+            "quadray-ivm",
+            "kl-lattice-metric"
+          ],
+          "citations": [
+            "quadmath",
+            "fuller1975synergetics"
+          ],
+          "pinned_sources": [
+            {
+              "id": "quadmath",
+              "symbol": "IVM_NEIGHBOR_MOVES"
+            },
+            {
+              "id": "quadmath",
+              "symbol": "DEFAULT_EMBEDDING"
+            }
+          ]
         },
         {
           "id": "kissing-arrangement",
@@ -245,9 +495,26 @@
           },
           "relation": "geometric-comparison",
           "limit": "Equal kissing counts allow different outer contacts and graph degrees. Geometric incidence distinguishes the solids.",
-          "probes": ["kissing-twelve", "cuboctahedron-vs-icosahedron", "carrier-spectral-chords"],
-          "citations": ["oph", "quadmath", "schutte1953dreizehn"],
-          "pinned_sources": [{"id": "oph", "symbol": "ORIENTED_FACES"}, {"id": "quadmath", "symbol": "volume ratios"}]
+          "probes": [
+            "kissing-twelve",
+            "cuboctahedron-vs-icosahedron",
+            "carrier-spectral-chords"
+          ],
+          "citations": [
+            "oph",
+            "quadmath",
+            "schutte1953dreizehn"
+          ],
+          "pinned_sources": [
+            {
+              "id": "oph",
+              "symbol": "ORIENTED_FACES"
+            },
+            {
+              "id": "quadmath",
+              "symbol": "volume ratios"
+            }
+          ]
         },
         {
           "id": "tetravolume",
@@ -258,9 +525,25 @@
           },
           "relation": "geometric-comparison",
           "limit": "A shared unit permits comparison between volumes of different solids. The rhombic-dodecahedral Voronoi cell belongs to the IVM lattice.",
-          "probes": ["icosahedron-tetravolume", "packing-density", "tetravolume-arithmetic"],
-          "citations": ["quadmath", "fuller1975synergetics"],
-          "pinned_sources": [{"id": "quadmath", "symbol": "integer_tetra_volume"}, {"id": "quadmath", "symbol": "volume ratios"}]
+          "probes": [
+            "icosahedron-tetravolume",
+            "packing-density",
+            "tetravolume-arithmetic"
+          ],
+          "citations": [
+            "quadmath",
+            "fuller1975synergetics"
+          ],
+          "pinned_sources": [
+            {
+              "id": "quadmath",
+              "symbol": "integer_tetra_volume"
+            },
+            {
+              "id": "quadmath",
+              "symbol": "volume ratios"
+            }
+          ]
         }
       ]
     },
@@ -277,8 +560,13 @@
           },
           "relation": "counterexample",
           "limit": "A uniform doubled start gives the same single-port marginals at entry as at stationarity. Their joint laws differ.",
-          "probes": ["repair-first-entry"],
-          "citations": ["oph", "kemeny1976finite"]
+          "probes": [
+            "repair-first-entry"
+          ],
+          "citations": [
+            "oph",
+            "kemeny1976finite"
+          ]
         },
         {
           "id": "distance-quotient",
@@ -290,8 +578,14 @@
           },
           "relation": "conditional-identity",
           "limit": "The quotient uses uniform seam choice and fair repair on the load-two shell. Exact reconstruction of the full law also uses class uniformity.",
-          "probes": ["repair-distance-lumping", "vertex-shells"],
-          "citations": ["oph", "kemeny1976finite"]
+          "probes": [
+            "repair-distance-lumping",
+            "vertex-shells"
+          ],
+          "citations": [
+            "oph",
+            "kemeny1976finite"
+          ]
         },
         {
           "id": "grounded-precision",
@@ -302,8 +596,14 @@
           },
           "relation": "conditional-identity",
           "limit": "Each counted spanning forest has one record in each component. Greedy placement can miss the least uncertain triple.",
-          "probes": ["grounded-forest-precision", "greedy-record-placement"],
-          "citations": ["oph", "chaiken1982minors"]
+          "probes": [
+            "grounded-forest-precision",
+            "greedy-record-placement"
+          ],
+          "citations": [
+            "oph",
+            "chaiken1982minors"
+          ]
         },
         {
           "id": "dual-edge-covariance",
@@ -315,8 +615,15 @@
           },
           "relation": "conditional-identity",
           "limit": "The projector sum uses unit edge precision and consistent edge orientations on the spherical complexes.",
-          "probes": ["planar-dual-covariance", "dual-cells"],
-          "citations": ["oph", "quadmath", "furrer2020resistors"]
+          "probes": [
+            "planar-dual-covariance",
+            "dual-cells"
+          ],
+          "citations": [
+            "oph",
+            "quadmath",
+            "furrer2020resistors"
+          ]
         },
         {
           "id": "spectral-chord",
@@ -328,8 +635,16 @@
           },
           "relation": "geometric-comparison",
           "limit": "The proportionality uses a projected covariance and a specified edge scale. On the FCC shell, full variance splits the middle graph-distance class.",
-          "probes": ["carrier-spectral-chords", "cuboctahedral-spectral-chords", "cuboctahedral-distance-split"],
-          "citations": ["quadmath", "klein1993resistance", "osting2023extremal"]
+          "probes": [
+            "carrier-spectral-chords",
+            "cuboctahedral-spectral-chords",
+            "cuboctahedral-distance-split"
+          ],
+          "citations": [
+            "quadmath",
+            "klein1993resistance",
+            "osting2023extremal"
+          ]
         }
       ]
     },
@@ -361,7 +676,7 @@
           "id": "centroid-memory",
           "term": "Centroid memory",
           "meanings": {
-            "oph": "Native repair evolves the occupied pair whose geometric centroid is observed.",
+            "oph": "The fair-coin comparison evolves the pair on the OPH port chart and exposes its geometric centroid.",
             "fep": "A sampled isotropic Gaussian diffusion matches all lag covariances. Three-time probabilities distinguish the repair process.",
             "synergetics": "Opposite loaded pairs collapse to the same centroid on both shells."
           },
@@ -741,8 +1056,13 @@
           },
           "relation": "counterexample",
           "limit": "Contracting the nearest graph removes its internal dimer edges. Rebuilding nearest neighbours on the distinct endpoint sites gives the octahedral graph.",
-          "probes": ["jitterbug-nearest-only-obstruction"],
-          "citations": ["oph", "fuller1975synergetics"]
+          "probes": [
+            "jitterbug-nearest-only-obstruction"
+          ],
+          "citations": [
+            "oph",
+            "fuller1975synergetics"
+          ]
         },
         {
           "id": "jitterbug-weight-policy",
@@ -754,8 +1074,13 @@
           },
           "relation": "counterexample",
           "limit": "Past regularity, the unit hull fails. Inverse-square weights close only at the half-ratio pose.",
-          "probes": ["jitterbug-weight-policy-obstruction"],
-          "citations": ["oph", "stachel1994heureka"]
+          "probes": [
+            "jitterbug-weight-policy-obstruction"
+          ],
+          "citations": [
+            "oph",
+            "stachel1994heureka"
+          ]
         },
         {
           "id": "jitterbug-gaussian-limit",
@@ -767,8 +1092,13 @@
           },
           "relation": "conditional-identity",
           "limit": "The model uses unit bars and a centred scalar field. The reduced coordinates are the common pair values.",
-          "probes": ["jitterbug-octahedral-gaussian-limit"],
-          "citations": ["fuller1975synergetics", "bolin2021sparse"]
+          "probes": [
+            "jitterbug-octahedral-gaussian-limit"
+          ],
+          "citations": [
+            "fuller1975synergetics",
+            "bolin2021sparse"
+          ]
         },
         {
           "id": "jitterbug-pair-load",
@@ -780,8 +1110,13 @@
           },
           "relation": "counterexample",
           "limit": "The witness uses finite matching weight and fair binary repair at the half-ratio pose.",
-          "probes": ["jitterbug-pair-load-memory"],
-          "citations": ["oph", "fuller1975synergetics"]
+          "probes": [
+            "jitterbug-pair-load-memory"
+          ],
+          "citations": [
+            "oph",
+            "fuller1975synergetics"
+          ]
         },
         {
           "id": "jitterbug-fast-repair",
@@ -793,8 +1128,14 @@
           },
           "relation": "conditional-identity",
           "limit": "Scale the clock by total attempt weight before sending the matching weight to infinity.",
-          "probes": ["jitterbug-averaged-repair-limit"],
-          "citations": ["oph", "stachel1994heureka", "giardina2009duality"]
+          "probes": [
+            "jitterbug-averaged-repair-limit"
+          ],
+          "citations": [
+            "oph",
+            "stachel1994heureka",
+            "giardina2009duality"
+          ]
         },
         {
           "id": "jitterbug-moving-readout",
@@ -806,8 +1147,13 @@
           },
           "relation": "counterexample",
           "limit": "Two attempts at prescribed distinct-joint departure poses with unit bars and individually tuned closing weights. Holding either leg fixed gives a zero residual.",
-          "probes": ["jitterbug-moving-closure-obstruction"],
-          "citations": ["oph", "stachel1994heureka"]
+          "probes": [
+            "jitterbug-moving-closure-obstruction"
+          ],
+          "citations": [
+            "oph",
+            "stachel1994heureka"
+          ]
         },
         {
           "id": "jitterbug-odd-slots",
@@ -819,8 +1165,14 @@
           },
           "relation": "conditional-identity",
           "limit": "Stationary marginal and lag covariances for prescribed finite schedules of nonnegative matching weights. The dimension bound applies to fixed linear spaces containing the coordinates at two poses.",
-          "probes": ["jitterbug-augmented-lag-realization"],
-          "citations": ["oph", "stachel1994heureka", "kalman1960filtering"]
+          "probes": [
+            "jitterbug-augmented-lag-realization"
+          ],
+          "citations": [
+            "oph",
+            "stachel1994heureka",
+            "kalman1960filtering"
+          ]
         },
         {
           "id": "jitterbug-pair-mean",
@@ -832,70 +1184,21 @@
           },
           "relation": "counterexample",
           "limit": "Unit bars, finite common matching conductance, a centred Gaussian field and fair repair on the binary two-token shell. The Gaussian sign test concerns literal arithmetic means.",
-          "probes": ["jitterbug-pair-projection-defect"],
-          "citations": ["oph", "fuller1975synergetics", "dorfler2013kron"]
+          "probes": [
+            "jitterbug-pair-projection-defect"
+          ],
+          "citations": [
+            "oph",
+            "fuller1975synergetics",
+            "dorfler2013kron"
+          ]
         }
       ]
     },
     {
       "id": "candidate-laws",
-      "title": "Candidate laws and federations",
+      "title": "Reciprocal Seam and federations",
       "entries": [
-        {
-          "id": "comparison-channel",
-          "term": "Comparison channel",
-          "meanings": {
-            "oph": "The average of the two sharp SWAP branches of a Mamenas-Visser seam comparison.",
-            "fep": "A symmetric update that keeps the uniform binary reference stationary and resamples within a seam record."
-          },
-          "relation": "conditional-identity",
-          "limit": "Equal to the fair native kernel on the binary two-load shell only. Native repair splits a doubled port and an exchange cannot.",
-          "probes": ["comparison-native-kernel", "contrast-write-classical-reduction"],
-          "citations": ["oph"],
-          "pinned_sources": [{"id": "oph", "symbol": "swap_branch_sum"}, {"id": "oph", "symbol": "measured_pair_mean"}]
-        },
-        {
-          "id": "free-exchange",
-          "term": "Free exchange",
-          "meanings": {
-            "oph": "The seam swap generator shared by contrast memory, Interval Echo and bare hopping.",
-            "fep": "A flow within level sets of the load energy rather than a descent of it.",
-            "synergetics": "On one load, the icosahedron's Laplacian with its golden spectrum."
-          },
-          "relation": "counterexample",
-          "limit": "The exchange commutes with the sum of squared loads on every sector. Native repair supplies the descent.",
-          "probes": ["free-exchange-load-energy", "exchange-laplacian-roles", "bare-hopping-first-read"],
-          "citations": ["oph", "ao2004potential", "caputo2010proof"],
-          "pinned_sources": [{"id": "oph", "symbol": "PairSector"}]
-        },
-        {
-          "id": "sector-label",
-          "term": "Sector label",
-          "meanings": {
-            "oph": "The rank-three sector of a Mamenas-Visser port register, read by its projector.",
-            "fep": "Sector probabilities are conserved when outcomes are averaged over. A recorded outcome can update posterior belief without changing the state’s sector.",
-            "synergetics": "The golden icosahedral frame and its Galois conjugate occupy the two sectors."
-          },
-          "relation": "counterexample",
-          "limit": "Holds for every booked contrast on every seam of one cell with zero port charge.",
-          "probes": ["sector-service-freeze"],
-          "citations": ["oph"],
-          "pinned_sources": [{"id": "oph", "symbol": "generators, seam_terms"}]
-        },
-        {
-          "id": "cage",
-          "term": "Cage",
-          "meanings": {
-            "oph": "A four-port ring profile that the scalar channel keeps and couples to nothing else.",
-            "fep": "A seam profile in the null space of the port-load readout.",
-            "synergetics": "One ring per icosahedron edge, as the rhombic triacontahedron has one rhombus per edge."
-          },
-          "relation": "geometric-comparison",
-          "limit": "One cell with five seams at every port of a ring. The clock frequency is the law value, not a sampled mean.",
-          "probes": ["cage-flat-band-clock"],
-          "citations": ["oph", "fuller1975synergetics"],
-          "pinned_sources": [{"id": "oph", "symbol": "incidences, line_graph_identity, ring_profile, rings"}]
-        },
         {
           "id": "federation",
           "term": "Federation",
@@ -906,23 +1209,117 @@
           },
           "relation": "geometric-comparison",
           "limit": "The geodesic description fixes the cell graph and every counted hypothesis, not which ports carry the external seams.",
-          "probes": ["federation-geodesic-dual", "federation-dual-tree-number", "gateway-labelling-obstruction", "federation-seam-orbits"],
-          "citations": ["oph", "goldberg1937multisymmetric", "fuller1975synergetics"],
-          "pinned_sources": [{"id": "oph", "symbol": "federation_checks"}, {"id": "oph", "symbol": "SphericalCarrier.census"}]
+          "probes": [
+            "federation-geodesic-dual",
+            "federation-dual-tree-number",
+            "gateway-labelling-obstruction",
+            "federation-seam-orbits"
+          ],
+          "citations": [
+            "oph",
+            "goldberg1937multisymmetric",
+            "fuller1975synergetics"
+          ],
+          "pinned_sources": [
+            {
+              "id": "oph",
+              "symbol": "federation_checks"
+            },
+            {
+              "id": "oph",
+              "symbol": "SphericalCarrier.census"
+            }
+          ]
         },
         {
           "id": "cell-blanket",
           "term": "Blanket of a cell",
           "meanings": {
-            "oph": "The external partner ports of a cell's three gateways.",
+            "oph": "Gateway partners in the specified federation graph. Reciprocal Seam journals record mutually enrolled neighbours.",
             "fep": "The ports that screen a cell in the proper Gaussian on the port graph.",
             "synergetics": "The three triangles across a geodesic triangle's sides."
           },
           "relation": "model-correspondence",
           "limit": "The proper Gaussian with precision equal to the federation Laplacian plus a multiple of the identity, under any gateway rule that forms a matching.",
-          "probes": ["federation-cell-blanket"],
-          "citations": ["oph", "pearl1988probabilistic"],
-          "pinned_sources": [{"id": "oph", "symbol": "federation_checks"}]
+          "probes": [
+            "federation-cell-blanket"
+          ],
+          "citations": [
+            "oph",
+            "pearl1988probabilistic"
+          ],
+          "pinned_sources": [
+            {
+              "id": "oph",
+              "symbol": "federation_checks"
+            }
+          ]
+        },
+        {
+          "id": "journal-receipt",
+          "term": "Journal receipt",
+          "meanings": {
+            "oph": "A home commits previously unseen origin records from fixed predecessor versions.",
+            "fep": "Data available for an inference depend on its receipt and readout."
+          },
+          "relation": "conditional-identity",
+          "limit": "The graph-ball theorem fixes received origins for a fixed enrolled graph and home readings.",
+          "probes": [
+            "journal-distance-closure"
+          ],
+          "citations": [
+            "ophconsensus"
+          ],
+          "pinned_sources": [
+            {
+              "id": "oph",
+              "symbol": "observer_journal"
+            }
+          ]
+        },
+        {
+          "id": "link-phase-readers",
+          "term": "Link and phase readers",
+          "meanings": {
+            "oph": "Two declared detectors of fresh stock–link copies after strict repair.",
+            "fep": "The likelihoods set the minimum decision error for stated priors."
+          },
+          "relation": "conditional-identity",
+          "limit": "Equal prior odds give errors one half and one quarter.",
+          "probes": [
+            "fresh-pair-reader-risk"
+          ],
+          "citations": [
+            "cqgsupplement"
+          ],
+          "pinned_sources": [
+            {
+              "id": "oph",
+              "symbol": "fresh_birth_reads"
+            }
+          ]
+        },
+        {
+          "id": "field-visibility",
+          "term": "Field visibility",
+          "meanings": {
+            "oph": "A receiver reads signed flux on a named seam of a face chart.",
+            "fep": "Two preparations have the same evidence if the reader gives them equal likelihoods."
+          },
+          "relation": "conditional-identity",
+          "limit": "A zero row in the incidence matrix makes a bridge kick invisible to the distant trace.",
+          "probes": [
+            "bridge-reader-obstruction"
+          ],
+          "citations": [
+            "ophprovenance"
+          ],
+          "pinned_sources": [
+            {
+              "id": "oph",
+              "symbol": "response, assay"
+            }
+          ]
         }
       ]
     }

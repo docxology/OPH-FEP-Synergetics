@@ -39,15 +39,12 @@ Read `bridge_remote_change = 0` alongside `bridge_local_change = 1`. The bridge 
 .venv/bin/oph-fep-synergetics verify --kind <kind>
 ```
 
-Each of the 109 entries carries an executable probe. Its return value
+Each of the 101 entries carries an executable probe. Its return value
 `(passed, values)` records both the verdict and the quantities checked.
 
-The [candidate-law chapter](manuscript/07_03_candidate_laws.md) verifies
-selected one-cell components and the classical shadow of the coherent
-contrast-memory write. Its federation probes reconstruct finite graphs and
-check their invariants and the blankets of specified Gaussian models. These
-probes do not verify full candidate-law dynamics, the full quantum event
-algebra, continuum OPH, or comparisons with empirical observations.
+Use `--kind identification` for the 47 identifications. The original `isomorphism` filter and schema 1.2 JSON value remain available to existing programs. The other kinds contain 42 disagreements and 12 complementarities.
+
+The [Reciprocal Seam chapter](manuscript/07_03_candidate_laws.md) distinguishes the published service, journal and field observations from the local experiments. The finite probes test journal closure on generated Goldberg duals, joint reader likelihoods, area-weighted field evolution and the limits of its transfer. The binary port-load control and proper-Gaussian blanket calculations state their own sampling and precision assumptions.
 
 Exit codes:
 
@@ -132,7 +129,7 @@ checks pushes made from that clone. Managed Dependabot operates on GitHub.
 .venv/bin/python -m pytest tests/ -q --cov --cov-report=term-missing
 ```
 
-633 tests. The suite runs offline from a fresh process and exercises the actual
+626 tests. The suite runs offline from a fresh process and exercises the actual
 scientific code paths.
 
 | file | what it pins down |
@@ -140,7 +137,7 @@ scientific code paths.
 | `test_carrier.py` | 12/30/20, five-regular, the derived port chart, the exact spectrum and gap, the 78/66 shell, the isomorphism witness, and the rejection cases |
 | `test_repair.py` | conservation and the energy identity over all 4680 transitions, the odd-unit coin, the argument guards, the gated schedule reaching rest, and an ungated move that lowers nothing |
 | `test_native_dynamics.py` | ungated confluence and nontermination, gated normal forms, binary-chain stationarity, gap and ensemble relaxation, equality of the conditional-variance forms, first binary entry, and the distance and contrast-variance quotients |
-| `test_candidate_laws.py` | the averaged SWAP kernel, the contrast-write shadow and surviving coherences, free exchange and the Laplacian's three roles, the commuting-moves counterexample, sector conservation, the first-read enclosure, the scalar cage clock, and Green values |
+| `test_candidate_laws.py` | the registered averaged SWAP control and compatibility tests of earlier low-level calculations, including the contrast-write shadow and surviving coherences, free exchange and the Laplacian's three roles, the commuting-moves counterexample, sector conservation, the first-read enclosure, the scalar cage clock, and Green values |
 | `test_federation.py` | the reconstructed Goldberg duals and their counts, gateway rules, Gaussian cell blankets, dual tree counts, the effect of labelling on port-graph tree counts, and seam symmetry orbits |
 | `test_sheaf.py` | laplacians, coboundaries, global sections, harmonic extension (including the fully-clamped case), record injectivity, diffusion, and every constructor guard |
 | `test_free_energy.py` | the KL closed forms, the Schur complement, the update-residual form of Bayesian surprise, the variational bound, rooted-forest enumeration for the record layouts, greedy clamping and the interior-free model |
@@ -158,7 +155,7 @@ scientific code paths.
 | `test_readout_motion.py` | exact signed and zero moving residuals, the missed longer lag, and invariant-span controls |
 | `test_pair_projection_transfer.py` | path marginals, pair balance, stationary count memory and switching pairings |
 | `test_jitterbug_motion.py` | exact contraction, expansion, two holds, reversal and the six-slot covariance match |
-| `test_jitterbug_projection.py` | exact finite Gaussian marginals, native repair lag defects and their common coupling |
+| `test_jitterbug_projection.py` | exact finite Gaussian marginals, fair-coin repair lag defects and their common coupling |
 | `test_jitterbug_repair.py` | finite-weight pair-load memory and exact averaged octahedral rates, balance and mean evolution |
 | `test_controls.py` | the descent census, the Routh column in closed form, the Lyapunov pair and its determinant, the mediator threshold, the affine contrast as an exact rational, the orbits, the four-cycle trap, and the replicator potential |
 | `test_geometry.py` | the twelve moves and their metric, the gauge, the exact xyz round-trip over shell sites, the shell sequence, the exact volumes, the vector equilibrium, and the subdivision identities |
@@ -178,7 +175,7 @@ scientific code paths.
 | `test_pre_push.py` | exact commit and Python receipt checks, destination filtering and safe hook installation |
 | `test_docs.py` | current generated documents and ontology supplement, registry mentions in the main prose, working relative links, and agreement on the stated test count |
 | `test_manuscript.py` | the authored and generated sections the renderer discovers and the placement of the three supplements before the references, token and citation coverage, an explicit label on each top-level heading, registry table order, and correspondence between figure links and the accessibility registry when artefacts exist |
-| `test_figures.py` | that every figure builder exists and is orchestrated, that a sample renders non-trivial PNGs plus a well-formed registry, and that the candidate-law figures fit within the figure height bound and name the probe values they plot (skipped without the `figures` extra) |
+| `test_figures.py` | that every figure builder exists and is orchestrated, that a sample renders non-trivial PNGs plus a well-formed registry, and that the journal and reader figures fit within the figure height bound and name the probe values they plot (skipped without the `figures` extra) |
 | `test_render_contract.py` | render diagnostics and the front matter, author attribution and ontology supplement in the tracked PDF |
 
 The provenance test builds its own temporary repository by writing a commit
@@ -205,6 +202,8 @@ uv sync --locked --extra dev --extra figures
 
 `docs/CORRESPONDENCES.md`, `docs/MANUSCRIPT_VALUES.md` and `docs/CONCORDANCE.md`
 are rendered from the registry, the manuscript value bindings and the text.
+The value table distinguishes local measurements from archival readings by
+their source. Each archival reading identifies its published preparation.
 The concordance records which authored sections refer to each numbered
 figure, table, equation and formal statement. Generated text does not count
 towards that coverage. The figure concordance links the referring chapters
@@ -231,7 +230,7 @@ oph-fep-synergetics verify --key journal-distance-closure --key fresh-pair-reade
     --key bridge-reader-obstruction --key fcc-heat-mass-obstruction --json
 ```
 
-The [post-release supplement](manuscript/92_supplement_records.md) identifies the development experiment and the deliberately different receiving instruments.
+The [receiver supplement](manuscript/92_supplement_records.md) cites the native detector reports. The local loop control measures a bridge flux and a separate receiver under a field perturbation.
 
 ## Live source pins
 
@@ -331,7 +330,7 @@ git show "HEAD:$paper" | shasum -a 256
 shasum -a 256 "$paper"
 ```
 
-The archive DOI identifies the published v0.2.0 PDF. The current Git blob and its commit identify the illustrated working revision.
+The version DOI identifies the v0.3.0 coauthor edition. Compare the released PDF and the Zenodo download against the digest of the tagged Git blob. [Edition DOI](https://doi.org/10.5281/zenodo.25090846) · [GitHub release](https://github.com/docxology/OPH-FEP-Synergetics/releases/tag/v0.3.0)
 
 ## Tolerances and platforms
 

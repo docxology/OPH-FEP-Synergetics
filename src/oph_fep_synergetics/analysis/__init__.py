@@ -1,7 +1,7 @@
 """The correspondence registry, the verification battery, and the provenance model.
 
 ``registry``
-    The catalogue of isomorphisms, disagreements and complementarities, each
+    The catalogue of identifications, disagreements and complementarities, each
     with an executable probe and a source.
 ``provenance``
     Source pins, licence terms and reuse policy for OPH, FEP_Formal and QuadMath.
@@ -34,6 +34,7 @@ from .registry import (
     Correspondence,
     CorrespondenceResult,
     by_key,
+    display_kind,
     by_kind,
     by_pair,
     summary,
@@ -60,6 +61,7 @@ __all__ = [
     "PinCheck",
     "SourcePin",
     "by_key",
+    "display_kind",
     "by_kind",
     "by_pair",
     "check_pins",

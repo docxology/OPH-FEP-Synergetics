@@ -27,7 +27,7 @@ probability $\deg(i)/\lvert E\rvert$. At a successful attempt all its
 incident seams have equal probability, for every value of $T$. The
 first-entry construction applies by stopping the chain at the first binary
 configuration [@kemeny1976finite, ch. 3]. The `repair-first-entry`
-probe compares the complete transient and entry blocks from native attempts
+probe compares the complete transient and entry blocks from fair-coin attempts
 with the incidence formula in [@prop:repair-first-entry].
 
 A uniform doubled start gives each seam two equally weighted ways to enter
@@ -69,7 +69,7 @@ At positive distance the intersection array counts the inward and outward
 seams for each unit. Each such move uses one of the two coins, and the seam
 joining two occupied neighbours leaves their loads unchanged. The doubled
 class uses the entry law of [@prop:repair-first-entry]. The
-`repair-distance-lumping` probe compares these counts with all native
+`repair-distance-lumping` probe compares these counts with all fair-coin
 transition rows and checks the eigenvalue coefficients. This is the
 row-sum criterion for strong lumpability [@kemeny1976finite, theorem 6.3.2].
 The probe checks the incoming coefficients after weighting by class size.
@@ -197,6 +197,9 @@ at the same graph distance. The icosahedral carrier of
 [@prop:carrier-spectral-chords] gives one variance per distance class,
 so its distance-only formula needs that graph's structure.
 
+[@fig:extensions] connects the exact transition coefficients, Gaussian record
+design, planar dual covariance and shell geometry in the same finite models.
+
 ![A doubled load gives an exact first-entry law, while greedy record selection can miss the best triple. A follows the distribution of graph
 distance from a doubled start through the repair quotient. B compares
 grounded determinants over triple record layouts and highlights the greedy
@@ -204,6 +207,3 @@ and optimal choices. C shows the diagonal of the matched edge covariance
 decomposition on the carrier and FCC dual pairs. D compares full Gaussian
 contrast variance and lowest-mode variance over the FCC shell's four pair
 classes. Generated from the exact model censuses.](../../output/figures/fig_extensions.png){#fig:extensions width=100%}
-
-[@fig:extensions] connects the exact transition coefficients, Gaussian record
-design, planar dual covariance and shell geometry in the same finite models.

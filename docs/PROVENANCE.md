@@ -7,7 +7,7 @@ relicensed, and no source prose or data is copied.
 
 Start with a probe key in the [correspondence registry](CORRESPONDENCES.md). Its source line names the upstream object used, and the linked implementation shows the construction performed here. In the [source register](../data/sources.json), inspect the matching `cited_identifiers` entry's `path`, `lines`, `symbol` and `role`. Resolve the revision through the source's primary `commit`, or through its named supplementary reading when the identifier sets `reading`.
 
-For example, [journal-distance-closure](CORRESPONDENCES.md#journal-distance-closure) uses the OPH identifiers `journal renewal` and `observer_journal` at the primary r2081 reading. The local code reconstructs the graphs and compares synchronous record exchange with shortest-path distances. The [bridge experiment](CORRESPONDENCES.md#bridge-reader-obstruction) uses a later reading for the receiver assay. The [chronology](manuscript/92_supplement_records.md) identifies that change of source and the synthetic chart used for its control.
+For example, [journal-distance-closure](CORRESPONDENCES.md#journal-distance-closure) uses the OPH identifiers `journal renewal` and `observer_journal` at the primary r2081 reading. The local code reconstructs the graphs and compares synchronous record exchange with shortest-path distances. The [bridge experiment](CORRESPONDENCES.md#bridge-reader-obstruction) uses a later reading for the receiver assay. The [receiver supplement](manuscript/92_supplement_records.md) identifies that change of source and the synthetic chart used for its control.
 
 ## The pins
 
@@ -36,8 +36,8 @@ OPH's licence is a genuine split and is recorded as one:
 - **CC BY-NC-SA 4.0** covers papers, documentation, figures, data and ledgers,
   evidenced at `LICENSE`.
 
-That means: reimplement the software with attribution, do not copy paper, book,
-documentation or figure text, and do not reuse the data or the ledgers.
+The package reimplements finite constructions with attribution. The manuscript
+cites selected published observations and links their evidence deposits.
 `LICENSE` places `Lean/`, `code/`, `tools/`, `model/`, `schemas/` and every
 other script and test suite under Apache-2.0, wherever it lives, and
 `code/LICENSE`, `Lean/LICENSE` and `tools/LICENSE` carry the identical text. The
@@ -83,7 +83,7 @@ Each `cited_identifiers` entry names where in the source a convention came from
 and what role it plays here. Examples from all three sources:
 
 - `oph` / `model/candidate_laws/contrast_memory_spherical_v1/law.py:29-33` /
-  `native_event` — the native seam event this package reimplements on exact
+  `native_event` — the historical port-load control this package reimplements on exact
   integers, by a second route that is checked against the first on every
   transition of the total-two shell.
 - `oph` / `evidence/source_net_causal_poset/build_causal_poset.py:76-81` /
@@ -126,32 +126,11 @@ source location and behavior used. Full revision IDs live in the source register
 
 ### How OPH is read
 
-OPH's executable model fixes the carrier and leaves the native repair law open
-(`model/README.md:14-16`). One cell has twelve ports, thirty seams and twenty
-faces. The federations of 20, 80 and 320 cells join complete cells by external
-seams (`model/executable_model/carrier.py`). At r2081 Reciprocal Seam is
-the main candidate, Interval Echo is experimental and contrast memory is the
-reference for shared seam dynamics (`model/candidate_laws/CANDIDATE.md:14-17`).
-At that release the upstream submission register still identified Interval Echo
-as OpenWave’s official M10 pin and marked the Reciprocal Seam submissions on
-hold. Large Defect Collider is the designated simulator. The charged-single
-and sphere instruments have distinct recorded simulator revisions. The probes
-here compute their inputs independently from finite graph and state definitions.
-The contrast-memory law writes the *native seam event*, `native_event`,
-coherently into a seam memory. This package applies the same classical event as
-a stochastic repair, at a uniformly chosen seam with a fair coin, and calls that
-dynamics *native repair*. The [candidate-law chapter](manuscript/07_03_candidate_laws.md)
-also reimplements selected finite one-cell components, including the
-averaged SWAP comparison, free exchange, the Mamenas–Visser sector service
-and Green function, the bare-hopping first read, and the scalar cage clock.
-For the contrast write it checks the reduced channel on diagonal load
-states and the survival of equal-contrast coherences. For federations it
-rebuilds the Goldberg cell graphs from the carrier faces, tests graph
-invariants, and derives Gaussian blankets and normalisers under specified
-gateway rules. It does not reuse OPH's federation arrays or retained
-ledgers. These are finite component and structural comparisons, not
-reproductions of full candidate-law dynamics, the full quantum event
-algebra, or continuum OPH, and not comparisons with empirical observations.
+The OPH reading centres on the r2081 Reciprocal Seam construction. Its twelve-port cells have three physical gateways. At a mutually enrolled blank seam, a strict double–vacancy service produces two correlated stock–link words. A quiet single–vacancy service keeps the stocks and flux. Missing mutual enrollment yields an abstention. Full exchange requires its own booking and receipt. A home's clock starts with its home reading and advances with committed records. [Reciprocal Seam and federations](manuscript/07_03_candidate_laws.md)
+
+The manuscript cites the native preparations, reports and interventions as upstream observations. The independent package starts from generated graphs and specified preparations. It compares journal renewal with graph distance, evaluates the two matched readers' Born probabilities, checks the conserved form on oriented trivalent surfaces and tests a bridge receiver on a separate two-loop chart. The archive's full records and data are available from their publishers. [Reciprocal Seam supplemental data](https://zenodo.org/records/25034103) · [Post-release receiver comparison](manuscript/92_supplement_records.md)
+
+The historical identifiers `native-repair-law` and `comparison-native-kernel` select the fair-coin port-load control. It chooses a seam uniformly, then applies its coin. The following earlier source comparisons establish its edge, enumeration and transition conventions.
 
 The earlier December 1 comparison ran the following pure-Python checks. The December 10 source audit confirmed the cited functions at r2081:
 
@@ -203,18 +182,17 @@ The present edition also cites the postprocessing theorem for finite-channel
 decision losses, and both heat operators on QuadMath's finite IVM graph.
 These additions ground the readout-information and truncated-lattice controls.
 
-## What this package does not take
+## Source observations and local calculations
 
-- No source prose, in any form.
-- No source data or ledgers, including OPH's retained evidence archives.
-- No vendored source files; the geometry conventions are reimplemented.
-- No claim that a source endorses any result here.
+The source publications and deposits hold the original reports and ledgers. The manuscript bindings attribute selected published values to their preparation and citation. The local probes construct their own finite inputs. Each probe reports measurements for those inputs, and the value table identifies the quantities derived from those measurements. [Manuscript values](MANUSCRIPT_VALUES.md)
 
 ## Paper sources
 
-The manuscript cites two public preprints of the OPH programme.
+The r2081 executable-observer paper supplies the material-service and clock protocols. The consensus paper specifies maximal admitted journal dispatch. The matched birth-reader preparations, calibrated field readings and curved-spacetime realization are documented in the finite-sphere article and its data deposit. The later record-provenance experiment supplies the native Level 202 reports. [Release papers](https://github.com/FloatingPragma/observer-patch-holography/releases/tag/r2081) · [Finite-sphere article](https://philpapers.org/rec/MUEEUO) · [Supplemental data](https://zenodo.org/records/25034103)
 
-The papers are OPH's synthesis paper, *Observers Who Read Their Universe into
+Earlier sources establish the model conventions and the independent fair-coin comparisons.
+
+These include OPH's synthesis paper, *Observers Who Read Their Universe into
 Existence* (`mueller2026observers`, PhilPapers record
 [MUEFOC](https://philpapers.org/rec/MUEFOC)), and *Agreement and Surprise: Local
 Repair, Dynamics and the Limits of Equilibrium* (Bernhard Mueller, Pragma
@@ -227,16 +205,10 @@ additional checks performed here. The registry source field credits Mueller's
 preprint where a probe reproduces one of its results or uses one of its
 examples. The manuscript also cites Da Costa et al. for the stationary blanket
 example and Hwang et al. and Lelièvre et al. for Gaussian diffusions with a common
-stationary law. Three quantities that Mueller reports for native repair are
+stationary law. Three quantities that Mueller reports for the fair-coin control are
 reproduced exactly; [SCOPE.md](SCOPE.md) names the source that states each protocol.
 
-The manuscript cites no unpublished work. Both preprints are public and are
-cited through their PhilPapers records. Every other bibliography entry is a
-published work, an arXiv preprint, a public web page or repository, or a
-DOI-registered deposit. The proposed
-identifications and the
-[four cautions](SCOPE.md#four-cautions-that-shape-the-results) are this
-paper's own and carry no citation.
+The [bibliography](manuscript/references.bib) gives the edition and locator for each paper, dataset and software source. The [scope guide](SCOPE.md#four-cautions-that-shape-the-results) explains how the project applies those conventions.
 
 ## The render pipeline
 
