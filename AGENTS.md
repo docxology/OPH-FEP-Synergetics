@@ -179,8 +179,8 @@ requires an interpreter that passes the template's bytecode audit.
   tokens and the PDF with the scripts and the template pipeline.
 - Publish only to the configured
   [docxology/OPH-FEP-Synergetics](https://github.com/docxology/OPH-FEP-Synergetics)
-  remote through the maintainer's approved workflow. In GitVault, follow the
-  owned-project publication procedure in the vault's operations guide. Complete
+  remote through the maintainer's approved workflow. Confirm the target and
+  writer from an isolated Git worktree. Complete
   the Python 3.14 local gate before pushing. Install the [pre-push hook](docs/VERIFICATION.md#pre-push-hook)
   in the publishing checkout and verify that the remote points to the tested
   commit. Project CI runs locally. Managed Dependabot operates separately.
