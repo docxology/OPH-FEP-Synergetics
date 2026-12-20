@@ -95,7 +95,7 @@ The exact commit must pass the Python 3.14 gate before publishing. Project CI
 runs locally. GitHub's managed Dependabot runs independently.
 
 The gate can install Python 3.14 and dependencies through uv. With Python 3.14
-available and the cache populated, set `UV_OFFLINE=1` for an offline run. On GitVault, use the qualified offline test runner and retain its receipt
+available and the cache populated, set `UV_OFFLINE=1` for an offline run. Use the bounded offline test runner and retain its receipt
 for the tested commit.
 
 ## Pre-push hook
@@ -109,15 +109,14 @@ python3 scripts/local_ci_receipts.py --install
 
 The installer puts an executable copy in the repository's default hooks
 directory. It preserves unrelated hooks and asks for review when Git uses a
-custom hooks path. Re-run the installer when the hook policy changes. In GitVault,
-run this command under the project repository lease before publishing.
+custom hooks path. Re-run the installer when the hook policy changes. Confirm writer ownership before installation and publication.
 
 The gate writes `output/local-ci/<commit>/3.14.json` in the checkout where it
 runs. The receipt records the full commit ID and the Python patch version.
 The hook checks the object being sent to `refs/heads/main`, including when the
 push uses an explicit SHA or a different local branch. The receipt must match
 that object. Run the gate for each new commit in the checkout that will push.
-In GitVault, the qualified local test runner can write this ignored output.
+Keep this ignored receipt with the tested worktree.
 
 This is a client-side hook. Each clone installs its own copy, and the hook
 checks pushes made from that clone. Managed Dependabot operates on GitHub.
