@@ -16,9 +16,9 @@ from oph_fep_synergetics import cli
 from oph_fep_synergetics.cli import main
 from oph_fep_synergetics.manuscript_variables import as_dict
 
-# The fallback path is the author's checkout layout; point OPH_FEP_VAULT_ROOT
-# elsewhere. The live-check tests skip when the root is not a mounted vault.
-VAULT_ROOT = Path(os.environ.get("OPH_FEP_VAULT_ROOT", "/Volumes/GitVault"))
+# Only an explicitly selected checkout is eligible for the live checks.
+root_setting = os.environ.get("OPH_FEP_WORKSPACE_ROOT")
+VAULT_ROOT = Path(root_setting) if root_setting else None
 
 
 def test_version_flag(capsys):
@@ -198,7 +198,7 @@ def test_sources_reports_absent_checkouts(capsys, tmp_path):
     assert capsys.readouterr().out.count("pin:     absent") == 3
 
 
-@pytest.mark.skipif(not VAULT_ROOT.is_dir(), reason="the vault checkout is not available")
+@pytest.mark.skipif(VAULT_ROOT is None or not VAULT_ROOT.is_dir(), reason="the vault checkout is not available")
 def test_sources_checks_a_live_vault(capsys):
     assert main(["sources", "--vault-root", str(VAULT_ROOT)]) == 0
     out = capsys.readouterr().out
