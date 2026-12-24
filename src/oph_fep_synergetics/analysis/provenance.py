@@ -126,6 +126,20 @@ class PinCheck:
         return self.status == "match"
 
 
+@dataclass(frozen=True)
+class SourceReceipt:
+    """An external observation identified by URL and content digest, not a commit."""
+
+    id: str
+    name: str
+    url: str
+    sha256: str
+    role: str
+    spdx: str
+    reuse_policy: str
+    raw: dict = field(default_factory=dict, repr=False)
+
+
 def _source_records(record: dict, field: str, *, optional: bool = False) -> list[dict] | tuple[()]:
     if optional and field not in record:
         return ()
@@ -217,6 +231,62 @@ def load_sources(path: Path | str = DEFAULT_SOURCES) -> tuple[SourcePin, ...]:
     return tuple(pins)
 
 
+def load_receipts(path: Path | str = DEFAULT_SOURCES) -> tuple[SourceReceipt, ...]:
+    """Read the external observation receipts in declaration order."""
+    document = json.loads(Path(path).read_text(encoding="utf-8"))
+    if not isinstance(document, dict):
+        raise TypeError("source register must be a JSON object")
+    schema = document.get("schema")
+    if type(schema) is not int or schema != 1:
+        raise ValueError("unsupported sources schema")
+    receipts: list[SourceReceipt] = []
+    for entry in _source_records(document, "receipts", optional=True):
+        receipt_id = _source_text(entry, "id")
+        sha256 = _source_text(entry, "sha256")
+        if not re.fullmatch(r"[a-f0-9]{64}", sha256):
+            raise ValueError(f"{receipt_id}: receipt requires a full SHA-256 digest")
+        receipts.append(
+            SourceReceipt(
+                id=receipt_id,
+                name=_source_text(entry, "name"),
+                url=_source_text(entry, "url"),
+                sha256=sha256,
+                role=_source_text(entry, "role"),
+                spdx=_source_text(entry, "license"),
+                reuse_policy=_source_text(entry, "reuse_policy"),
+                raw=entry,
+            )
+        )
+    return tuple(receipts)
+
+
+def _confined_checkout(root: Path, checkout: str) -> Path | None:
+    """Return ``checkout`` beneath ``root`` only when no path component escapes.
+
+    Symlinked components are refused so that a link inside an untrusted vault
+    cannot make Git observe a repository outside the selected vault root.
+    """
+    try:
+        resolved_root = root.resolve()
+    except OSError:
+        return None
+    candidate = resolved_root
+    for part in PureWindowsPath(checkout).parts:
+        candidate = candidate / part
+        try:
+            if candidate.is_symlink():
+                return None
+        except OSError:
+            return None
+    try:
+        resolved = candidate.resolve()
+    except OSError:
+        return None
+    if resolved == resolved_root or not resolved.is_relative_to(resolved_root):
+        return None
+    return candidate
+
+
 def head_of(checkout: Path) -> str | None:
     """Return the commit at ``HEAD`` of a checkout, or ``None`` when unavailable."""
     observed, _ = _read_checkout_head(checkout)
@@ -284,7 +354,12 @@ def check_pins(
             checks.append(PinCheck(pin.id, pin.checkout, pin.commit, None, "unavailable",
                                    dict.fromkeys(pin.revisions)))
             continue
-        observed, status = _read_checkout_head(root / pin.checkout)
+        confined = _confined_checkout(root, pin.checkout)
+        if confined is None:
+            checks.append(PinCheck(pin.id, pin.checkout, pin.commit, None, "unavailable",
+                                   dict.fromkeys(pin.revisions)))
+            continue
+        observed, status = _read_checkout_head(confined)
         if observed is not None:
             status = "match" if observed == pin.commit else "moved"
         available = dict.fromkeys(pin.revisions)
@@ -293,7 +368,7 @@ def check_pins(
                 if revision == observed:
                     available[name] = True
                 else:
-                    local, outcome = _resolve_commit(root / pin.checkout, revision)
+                    local, outcome = _resolve_commit(confined, revision)
                     available[name] = None if outcome == "unavailable" else local == revision
         checks.append(PinCheck(pin.id, pin.checkout, pin.commit, observed, status, available))
     return tuple(checks)

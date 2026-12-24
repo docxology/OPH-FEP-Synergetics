@@ -225,6 +225,89 @@ def test_a_missing_checkout_is_absent(tmp_path):
     assert all(check.status == "absent" for check in checks)
 
 
+def test_a_symlink_escaping_the_vault_is_unavailable_without_git(tmp_path, monkeypatch):
+    external = tmp_path / "external"
+    external.mkdir()
+    observed = _point_head_at_a_commit(external)
+    vault = tmp_path / "vault"
+    vault.mkdir()
+    (vault / "linked").symlink_to(external, target_is_directory=True)
+
+    def unexpected_observation(checkout):
+        pytest.fail(f"must not observe a checkout escaping the vault: {checkout}")
+
+    monkeypatch.setattr(provenance, "_read_checkout_head", unexpected_observation)
+    pin = SourcePin(
+        id="linked",
+        name="Linked source",
+        url="https://github.com/example/linked",
+        checkout="linked",
+        commit=observed,
+        branch="main",
+        spdx="Apache-2.0",
+        reuse_policy="reuse with notice",
+    )
+    check = check_pins((pin,), vault_root=vault)[0]
+    assert check.status == "unavailable"
+    assert check.observed is None
+    assert check.available_revisions == {"primary": None}
+
+
+def test_a_symlinked_component_inside_a_checkout_path_is_unavailable(tmp_path, monkeypatch):
+    external = tmp_path / "external"
+    external.mkdir()
+    observed = _point_head_at_a_commit(external)
+    vault = tmp_path / "vault"
+    (vault / "team").mkdir(parents=True)
+    (vault / "team" / "linked").symlink_to(external, target_is_directory=True)
+
+    def unexpected_observation(checkout):
+        pytest.fail(f"must not observe a checkout escaping the vault: {checkout}")
+
+    monkeypatch.setattr(provenance, "_read_checkout_head", unexpected_observation)
+    pin = SourcePin(
+        id="linked",
+        name="Linked source",
+        url="https://github.com/example/linked",
+        checkout="team/linked",
+        commit=observed,
+        branch="main",
+        spdx="Apache-2.0",
+        reuse_policy="reuse with notice",
+    )
+    check = check_pins((pin,), vault_root=vault)[0]
+    assert check.status == "unavailable"
+    assert check.observed is None
+
+
+def test_the_level_one_receipt_is_registered_and_feeds_the_archive_values():
+    from oph_fep_synergetics.analysis import load_receipts
+    from oph_fep_synergetics.manuscript_variables.archived_observations import ARCHIVED_OBSERVATIONS
+
+    receipts = load_receipts()
+    receipt, = receipts
+    assert receipt.id == "level_one_observations"
+    assert receipt.url.startswith("https://")
+    assert re.fullmatch(r"[a-f0-9]{64}", receipt.sha256)
+    assert receipt.role
+    assert receipt.spdx == "NOASSERTION"
+    assert receipt.reuse_policy
+    source = ARCHIVED_OBSERVATIONS["archive.contact_level"][1]
+    assert receipt.url in source
+    assert receipt.sha256 in source
+
+
+def test_a_receipt_requires_a_full_sha256(tmp_path):
+    from oph_fep_synergetics.analysis import load_receipts
+
+    raw = json.loads(DEFAULT_SOURCES.read_text(encoding="utf-8"))
+    raw["receipts"][0]["sha256"] = "not-a-digest"
+    path = tmp_path / "bad-receipt.json"
+    path.write_text(json.dumps(raw), encoding="utf-8")
+    with pytest.raises(ValueError, match="SHA-256"):
+        load_receipts(path)
+
+
 def _point_head_at_a_commit(checkout) -> str:
     """Create a repository with one resolvable commit, without an identity.
 

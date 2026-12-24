@@ -2,20 +2,19 @@
 
 from fractions import Fraction
 
-from ..analysis.provenance import bundled_sources_path, load_sources
+from ..analysis.provenance import bundled_sources_path, load_receipts, load_sources
 
 _SOURCES = {pin.id: pin for pin in load_sources(bundled_sources_path())}
+_RECEIPTS = {receipt.id: receipt for receipt in load_receipts(bundled_sources_path())}
 _OPH = _SOURCES["oph"]
 _ARCHIVE = _SOURCES["large_defect_collider"]
 
 # The Level 1 observations are served from a versioned CloudFront prefix rather
-# than a Git checkout, so they have no commit to pin. The manifest SHA-256
-# identifies the receipt; this package does not re-host or copy its material.
-_LEVEL_ONE = (
-    "https://dovybzrnzxfo1.cloudfront.net/local-replays/joined-law/"
-    "20261203-electric-seams-v1/observations/level1/manifest.json "
-    "(SHA-256 af8af2c44fbe1e488c101cc5c00c36b556d5525c22e1cf24106615b139a4c7f3)"
-)
+# than a Git checkout, so they carry a manifest digest instead of a commit. The
+# receipt is named in the source register; this package does not re-host or copy
+# its material.
+_LEVEL_ONE_RECEIPT = _RECEIPTS["level_one_observations"]
+_LEVEL_ONE = f"{_LEVEL_ONE_RECEIPT.url} (SHA-256 {_LEVEL_ONE_RECEIPT.sha256})"
 _JOURNAL = (
     f"{_OPH.url}/blob/{_OPH.revisions['r2081']}/model/candidate_laws/"
     "reciprocal_seam/experiments/causal_order/versioned_repair_results.json"

@@ -68,8 +68,8 @@ The archive receipt behind the signed pulse checks in [@sec:candidate-laws] is
 recorded beside them as `large_defect_collider`, with
 {{SOURCES_LARGE_DEFECT_COLLIDER_CITED_IDENTIFIERS}} cited identifier and no
 licence at its pinned commit. Its data is therefore cited rather than reused.
-The CloudFront observations have no Git revision and are identified by the
-manifest digest recorded with their readings.
+The CloudFront observations have no Git revision; they are registered as a
+receipt identified by the manifest URL and its recorded digest.
 
 The pin records the commit used for the reading. With `--vault-root`,
 `oph-fep-synergetics sources` reports `match` for the pinned commit, `moved`

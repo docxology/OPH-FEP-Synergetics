@@ -12,7 +12,8 @@ For example, [journal-distance-closure](CORRESPONDENCES.md#journal-distance-clos
 
 ## The pins
 
-`data/sources.json` (schema 1) records one entry per source:
+`data/sources.json` (schema 1) records one entry per Git source under
+`sources`, and external receipt-based observations under `receipts`:
 
 - `id`, `name`, `url`
 - `checkout` — the path relative to the vault root where the source was read; the path is vault-relative and meaningless outside a vault root
@@ -23,6 +24,13 @@ For example, [journal-distance-closure](CORRESPONDENCES.md#journal-distance-clos
 - `reuse_policy` — what this project may and may not take
 - `cited_identifiers` — every symbol this package relies on, as
   `kind` / `path` / `lines` / `symbol` / `role`
+
+A `receipts` entry names an external observation that has no Git commit:
+
+- `id`, `name`, `url` — the receipt identifier and its manifest URL
+- `sha256` — the recorded digest of the manifest
+- `role` — which bound values quote the receipt
+- `license`, `reuse_policy` — the reuse terms; the receipt is read, not re-hosted
 
 | id | source | licence |
 | --- | --- | --- |
@@ -59,11 +67,13 @@ licence file and GitHub reports no licence metadata, so the pin records the
 licence as `NOASSERTION`; its reuse policy is citation only, and the receipt is
 read rather than copied or reused.
 
-The Level 1 observations are a documented exception to the Git pins. They are
-served from a versioned CloudFront prefix rather than a checkout, so they have
-no commit; the manifest URL and its recorded SHA-256 identify the receipt. The
-material files the manifest names are not re-hosted here. Both forms of
-external observation are named in [the source register](../data/sources.json).
+The Level 1 observations are served from a versioned CloudFront prefix rather
+than a checkout, so they have no commit to pin; the register records the
+manifest URL and its SHA-256 as a `receipts` entry. The material files the
+manifest names are not re-hosted here. Both forms of external observation —
+Git pins under `sources` and digest receipts under `receipts` — are named in
+[the source register](../data/sources.json) and printed by
+`oph-fep-synergetics sources`.
 
 ## Checking the pins
 
@@ -83,7 +93,11 @@ compared against the verified `HEAD` of its Git checkout and reported as follows
 | `match` | the checkout is at the pinned commit |
 | `moved` | the checkout resolves to a different commit |
 | `absent` | the checkout has no Git metadata at the specified path |
-| `unavailable` | no vault root was given, or the checkout's Git metadata or `HEAD` could not be read |
+| `unavailable` | no vault root was given, the checkout is unavailable or escapes the vault root, or its Git metadata or `HEAD` could not be read |
+
+A checkout path must remain strictly beneath the resolved vault root; a
+symlinked path component that would escape it is reported `unavailable` without
+invoking Git.
 
 **A moved pin is a reading, not a failure.** `check_pins` reports it as `moved`
 and `verify` does not treat it as a broken claim. A pin records what was read on
@@ -137,6 +151,8 @@ The audit relocated the OPH premise and empirical-status references and three
 QuadMath coordinate references. It revised the candidate-role and premise
 descriptions against their new source text. Each new citation names the symbol,
 source location and behavior used. Full revision IDs live in the source register.
+The Level 1 CloudFront receipt was recorded in the `receipts` section on
+December 24, 2026.
 
 ### How OPH is read
 
