@@ -195,7 +195,7 @@ def test_sources_json_reports_register_errors_to_stderr(
 
 def test_sources_reports_absent_checkouts(capsys, tmp_path):
     assert main(["sources", "--vault-root", str(tmp_path)]) == 0
-    assert capsys.readouterr().out.count("pin:     absent") == 3
+    assert capsys.readouterr().out.count("pin:     absent") == 4
 
 
 @pytest.mark.skipif(VAULT_ROOT is None or not VAULT_ROOT.is_dir(), reason="the vault checkout is not available")
@@ -205,19 +205,21 @@ def test_sources_checks_a_live_vault(capsys):
     # A pin is a point-in-time reading, not a live requirement: an upstream
     # checkout that has moved since it was read is reported as moved, and the
     # package's own invariant is that this is a reading rather than a failure.
-    # What the live check must show is that all three sources are readable and
+    # What the live check must show is that all four sources are readable and
     # that each lands in the documented vocabulary.
     statuses = [chunk.split()[0] for chunk in out.split("pin:     ")[1:]]
-    assert len(statuses) == 3, out
+    assert len(statuses) == 4, out
     assert all(status in {"match", "moved", "absent", "unavailable"} for status in statuses), out
 
 
 def test_sources_json(capsys):
     assert main(["sources", "--json"]) == 0
     payload = json.loads(capsys.readouterr().out)
-    assert [source["id"] for source in payload["sources"]] == ["oph", "fep_formal", "quadmath"]
+    assert [source["id"] for source in payload["sources"]] == [
+        "oph", "fep_formal", "quadmath", "large_defect_collider",
+    ]
     assert all(source["cited"] > 0 for source in payload["sources"])
-    assert [check["status"] for check in payload["checks"]] == ["unavailable"] * 3
+    assert [check["status"] for check in payload["checks"]] == ["unavailable"] * 4
     oph = payload["sources"][0]
     assert oph["edition"] == "r2081"
     assert [r["id"] for r in oph["readings"]] == ["post-r2081"]

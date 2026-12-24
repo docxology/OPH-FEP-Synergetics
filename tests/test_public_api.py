@@ -82,7 +82,9 @@ def test_provenance_hashes_are_pinned_in_one_place():
     """
     if not DEFAULT_SOURCES.is_file():
         pytest.skip("the pin file is not part of this checkout")
-    pins = [source["commit"] for source in json.loads(DEFAULT_SOURCES.read_text("utf-8"))["sources"]]
+    sources = json.loads(DEFAULT_SOURCES.read_text("utf-8"))["sources"]
+    pins = [source["commit"] for source in sources]
+    pins += [reading["commit"] for source in sources for reading in source.get("readings", [])]
     assert pins and all(re.fullmatch(r"[0-9a-f]{40}", commit) for commit in pins)
     package_root = Path(oph_fep_synergetics.__file__).parent
     restated = []

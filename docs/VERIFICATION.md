@@ -95,8 +95,14 @@ The exact commit must pass the Python 3.14 gate before publishing. Project CI
 runs locally. GitHub's managed Dependabot runs independently.
 
 The gate can install Python 3.14 and dependencies through uv. With Python 3.14
-available and the cache populated, set `UV_OFFLINE=1` for an offline run. Use the bounded offline test runner and retain its receipt
-for the tested commit.
+available and the cache populated, set `UV_OFFLINE=1` for an offline run:
+
+```sh
+UV_OFFLINE=1 uv run --no-project --python 3.14 python scripts/check_local_ci.py
+```
+
+The gate writes a receipt for the tested commit to
+`output/local-ci/<commit>/3.14.json`; retain that receipt.
 
 ## Pre-push hook
 
@@ -238,8 +244,8 @@ The [receiver supplement](manuscript/92_supplement_records.md) cites the native 
 ```
 
 This command checks the source checkouts visible at the supplied vault root.
-`test_cli.py` uses `OPH_FEP_VAULT_ROOT` when set and otherwise looks for the
-author's local vault layout. If that root is unavailable, the live test skips.
+`test_cli.py` reads `OPH_FEP_WORKSPACE_ROOT` when set; it has no fallback to a
+local vault layout, so the live test skips unless that variable is set.
 A temporary-directory test independently exercises the `absent` result.
 
 A `moved` result is reported as `moved`. It is a reading, not a failure.

@@ -64,6 +64,13 @@ attributes to each source; each identifier names a file, a line range and a
 symbol, so that a reader can check the reading rather than trust it.
 {#tbl:pins}
 
+The archive receipt behind the signed pulse checks in [@sec:candidate-laws] is
+recorded beside them as `large_defect_collider`, with
+{{SOURCES_LARGE_DEFECT_COLLIDER_CITED_IDENTIFIERS}} cited identifier and no
+licence at its pinned commit. Its data is therefore cited rather than reused.
+The CloudFront observations have no Git revision and are identified by the
+manifest digest recorded with their readings.
+
 The pin records the commit used for the reading. With `--vault-root`,
 `oph-fep-synergetics sources` reports `match` for the pinned commit, `moved`
 for a different commit, `absent` for a path without Git metadata, and

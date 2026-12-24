@@ -4,8 +4,13 @@ from fractions import Fraction
 
 from ..analysis.provenance import bundled_sources_path, load_sources
 
-_OPH = next(pin for pin in load_sources(bundled_sources_path()) if pin.id == "oph")
+_SOURCES = {pin.id: pin for pin in load_sources(bundled_sources_path())}
+_OPH = _SOURCES["oph"]
+_ARCHIVE = _SOURCES["large_defect_collider"]
 
+# The Level 1 observations are served from a versioned CloudFront prefix rather
+# than a Git checkout, so they have no commit to pin. The manifest SHA-256
+# identifies the receipt; this package does not re-host or copy its material.
 _LEVEL_ONE = (
     "https://dovybzrnzxfo1.cloudfront.net/local-replays/joined-law/"
     "20261203-electric-seams-v1/observations/level1/manifest.json "
@@ -16,8 +21,7 @@ _JOURNAL = (
     "reciprocal_seam/experiments/causal_order/versioned_repair_results.json"
 )
 _PULSES = (
-    "https://github.com/muellerberndt/large-defect-collider/blob/"
-    "1d5fe72ac6401e4d49f2d2e230ff6b69b5324b87/docs/data/evidence/checks/"
+    f"{_ARCHIVE.url}/blob/{_ARCHIVE.commit}/docs/data/evidence/checks/"
     "signed_pulses_checks.json"
 )
 _RECEIVER = (

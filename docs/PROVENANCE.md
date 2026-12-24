@@ -1,7 +1,8 @@
 # Provenance and reuse
 
-Three programs are read, cited and pinned. Nothing in this repository is
-relicensed, and no source prose or data is copied.
+Three programs are read, cited and pinned, alongside one external archive
+receipt. Nothing in this repository is relicensed, and no source prose or data
+is copied.
 
 ## Trace one reading
 
@@ -28,6 +29,7 @@ For example, [journal-distance-closure](CORRESPONDENCES.md#journal-distance-clos
 | `oph` | FloatingPragma's Observer Patch Holography | `Apache-2.0 AND CC-BY-NC-SA-4.0` |
 | `fep_formal` | FEP_Formal | `CC-BY-4.0` |
 | `quadmath` | QuadMath | `Apache-2.0` |
+| `large_defect_collider` | Large Defect Collider archive | `NOASSERTION` (no licence file at the pinned commit) |
 
 OPH's licence is a genuine split and is recorded as one:
 
@@ -50,6 +52,18 @@ topic identifiers used must be cited.
 QuadMath is Apache-2.0: reuse with notice and attribution is permitted. This
 package nonetheless reimplements the constants it needs rather than vendoring
 the source.
+
+The archive receipt behind the signed pulse checks is read at a pinned commit
+of `muellerberndt/large-defect-collider`. Its commit contains no repository
+licence file and GitHub reports no licence metadata, so the pin records the
+licence as `NOASSERTION`; its reuse policy is citation only, and the receipt is
+read rather than copied or reused.
+
+The Level 1 observations are a documented exception to the Git pins. They are
+served from a versioned CloudFront prefix rather than a checkout, so they have
+no commit; the manifest URL and its recorded SHA-256 identify the receipt. The
+material files the manifest names are not re-hosted here. Both forms of
+external observation are named in [the source register](../data/sources.json).
 
 ## Checking the pins
 
@@ -80,7 +94,7 @@ The CLI also checks whether the checkout contains the commit object for each nam
 ## How a cited identifier is used
 
 Each `cited_identifiers` entry names where in the source a convention came from
-and what role it plays here. Examples from all three sources:
+and what role it plays here. Examples from all four sources:
 
 - `oph` / `model/candidate_laws/contrast_memory_spherical_v1/law.py:29-33` /
   `native_event` — the historical port-load control this package reimplements on exact
