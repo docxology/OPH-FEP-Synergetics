@@ -218,6 +218,7 @@ EXPECTED_KEYS = {
     "sources.oph.cited_identifiers",
     "sources.fep_formal.cited_identifiers",
     "sources.quadmath.cited_identifiers",
+    "sources.large_defect_collider.cited_identifiers",
     "four_cycle.violations",
     "gmrf.blanket_size",
     "gmrf.marginal_variance",

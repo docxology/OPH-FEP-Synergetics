@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "project": "oph-fep-synergetics",
-  "note": "Immutable readings of the three source programs, re-audited against their source files on 2026-12-10. OPH uses the r2081 paper release; identifiers bearing a reading name refer to the supplementary commit under that same source. FEP_Formal and QuadMath use their observed default branches. The source licenses apply to the upstream artifacts.",
+  "note": "Immutable readings of the three mapped source programs and one external archive receipt, re-audited against their source files on 2026-12-10. OPH uses the r2081 paper release; identifiers bearing a reading name refer to the supplementary commit under that same source. FEP_Formal and QuadMath use their observed default branches. The Large Defect Collider archive supplies published check receipts only and has no licence file at the pinned commit. The source licenses apply to the upstream artifacts.",
   "sources": [
     {
       "id": "oph",
@@ -638,6 +638,28 @@
           "lines": "312-333",
           "symbol": "heat_step",
           "role": "Applies the symmetrically degree-normalized adjacency mixed with the identity. Its contraction statement concerns the field norm."
+        }
+      ]
+    },
+    {
+      "id": "large_defect_collider",
+      "name": "Large Defect Collider",
+      "url": "https://github.com/muellerberndt/large-defect-collider",
+      "checkout": "Username/muellerberndt/large-defect-collider",
+      "commit": "1d5fe72ac6401e4d49f2d2e230ff6b69b5324b87",
+      "branch": "main",
+      "license": {
+        "spdx": "NOASSERTION",
+        "evidence": "The pinned commit contains no repository-level licence file and GitHub reports no licence metadata; only vendored third-party notices exist under docs/LSS/vendor/"
+      },
+      "reuse_policy": "No licence is granted at the pinned commit. Cite the published check receipt by its identifier and do not copy or reuse its data.",
+      "cited_identifiers": [
+        {
+          "kind": "json",
+          "path": "docs/data/evidence/checks/signed_pulses_checks.json",
+          "lines": "1-1880",
+          "symbol": "records",
+          "role": "the signed pulse check receipt quoted by the archive.pulse_* values and by archive.forward_change and archive.reverse_change; the receipt is read, not reused"
         }
       ]
     }

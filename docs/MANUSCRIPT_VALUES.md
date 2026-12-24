@@ -362,6 +362,7 @@ gives one; `Note` records what is measured rather than quoted.
 | `sources.oph.cited_identifiers` | 57 |  | data/sources.json, cited_identifiers of the Observer Patch Holography pin | each identifier names a file, a line range and a symbol at the pinned commit |
 | `sources.fep_formal.cited_identifiers` | 15 |  | data/sources.json, cited_identifiers of the FEP_Formal pin | each identifier names a file, a line range and a symbol at the pinned commit |
 | `sources.quadmath.cited_identifiers` | 9 |  | data/sources.json, cited_identifiers of the QuadMath (Synergetics) pin | each identifier names a file, a line range and a symbol at the pinned commit |
+| `sources.large_defect_collider.cited_identifiers` | 1 |  | data/sources.json, cited_identifiers of the Large Defect Collider pin | each identifier names a file, a line range and a symbol at the pinned commit |
 | `reciprocal.small_seal` | 6 |  | probe:journal-distance-closure:level0_seal |  |
 | `reciprocal.large_seal` | 12 |  | probe:journal-distance-closure:level1_seal |  |
 | `reciprocal.link_risk` | 1/2 |  | probe:fresh-pair-reader-risk:link_risk |  |

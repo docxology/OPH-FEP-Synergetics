@@ -639,6 +639,7 @@ argue by key.
 | `{{SOLENOIDAL_ENTROPY_PRODUCTION}}` | `05_disagreements.md` | probe:solenoidal-freedom:entropy_production |
 | `{{SOLENOIDAL_Q_GRID}}` | `05_disagreements.md` | probe:solenoidal-freedom:q_grid |
 | `{{SOURCES_FEP_FORMAL_CITED_IDENTIFIERS}}` | `08_reproducibility.md` | data/sources.json, cited_identifiers of the FEP_Formal pin |
+| `{{SOURCES_LARGE_DEFECT_COLLIDER_CITED_IDENTIFIERS}}` | `08_reproducibility.md` | data/sources.json, cited_identifiers of the Large Defect Collider pin |
 | `{{SOURCES_OPH_CITED_IDENTIFIERS}}` | `08_reproducibility.md` | data/sources.json, cited_identifiers of the Observer Patch Holography pin |
 | `{{SOURCES_QUADMATH_CITED_IDENTIFIERS}}` | `08_reproducibility.md` | data/sources.json, cited_identifiers of the QuadMath (Synergetics) pin |
 | `{{SPECTRAL_LAMBDA_MAX}}` | `04_correspondences.md` | probe:spectral-gap:spectrum:max |
@@ -708,7 +709,7 @@ argue by key.
 | `{{VORONOI_FACES}}` | `00_00_graphical_abstract.md`, `03_method.md`, `06_complementarities.md` | geometry/lattice.py voronoi_cell |
 | `{{VORONOI_VERTICES}}` | `00_00_graphical_abstract.md`, `03_method.md`, `06_complementarities.md` | geometry/lattice.py voronoi_cell, the dual of the twelve neighbours |
 
-400 of the bound values are quoted by the prose. The cover is
+401 of the bound values are quoted by the prose. The cover is
 placed by `docs/manuscript/config.yaml`; the accessibility registry that gives
 each figure its alternative text is `output/figures/figure_registry.json`,
 written by `scripts/make_figures.py`.

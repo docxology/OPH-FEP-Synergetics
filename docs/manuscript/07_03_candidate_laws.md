@@ -41,7 +41,7 @@ In a native control on {{ARCHIVE_JOURNAL_OWNERS}} owners, {{ARCHIVE_JOURNAL_SCHE
 Switch the version lookup to the latest available neighbour record and the
 terminal sets still agree, while observer {{ARCHIVE_JOURNAL_HOME}}'s first comparison contains {{ARCHIVE_JOURNAL_ASCENDING}}
 origins under ascending priority and {{ARCHIVE_JOURNAL_DESCENDING}} under descending priority
-([journal replay and control](https://github.com/FloatingPragma/observer-patch-holography/blob/42f54e442259800cb70ab63aee11ae0b5e8b0e8a/model/candidate_laws/reciprocal_seam/experiments/causal_order/VERSIONED_REPAIR.md)).
+([journal replay and control](https://github.com/FloatingPragma/observer-patch-holography/blob/r2081/model/candidate_laws/reciprocal_seam/experiments/causal_order/VERSIONED_REPAIR.md)).
 We independently compute shortest distances and the available first-arrival
 sides, including ties, with synthetic home values on two independently built
 fully enrolled cell graphs. On the smaller and larger Goldberg duals the

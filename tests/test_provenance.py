@@ -30,13 +30,14 @@ def test_the_committed_pin_file_is_found():
     assert SOURCES_ENV == "OPH_FEP_SYNERGETICS_SOURCES"
 
 
-def test_pins_record_the_three_cited_programs():
+def test_pins_record_the_cited_programs():
     pins = load_sources()
-    assert [pin.id for pin in pins] == ["oph", "fep_formal", "quadmath"]
+    assert [pin.id for pin in pins] == ["oph", "fep_formal", "quadmath", "large_defect_collider"]
     by_id = {pin.id: pin for pin in pins}
     assert by_id["oph"].spdx == "Apache-2.0 AND CC-BY-NC-SA-4.0"
     assert by_id["fep_formal"].spdx == "CC-BY-4.0"
     assert by_id["quadmath"].spdx == "Apache-2.0"
+    assert by_id["large_defect_collider"].spdx == "NOASSERTION"
     for pin in pins:
         assert len(pin.commit) == 40
         assert pin.branch
@@ -213,7 +214,7 @@ def test_local_ci_requires_the_archived_packaged_register(
 
 def test_without_a_vault_root_every_pin_is_unavailable():
     checks = check_pins(load_sources())
-    assert len(checks) == 3
+    assert len(checks) == 4
     assert all(check.status == "unavailable" for check in checks)
     assert all(check.observed is None for check in checks)
     assert not any(check.matched for check in checks)
