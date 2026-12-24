@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "project": "oph-fep-synergetics",
-  "note": "Immutable readings of the three mapped source programs and one external archive receipt, re-audited against their source files on 2026-12-10. OPH uses the r2081 paper release; identifiers bearing a reading name refer to the supplementary commit under that same source. FEP_Formal and QuadMath use their observed default branches. The Large Defect Collider archive supplies published check receipts only and has no licence file at the pinned commit. The source licenses apply to the upstream artifacts.",
+  "note": "Immutable readings of the three mapped source programs and one external Git archive receipt, re-audited against their source files on 2026-12-10; the Level 1 CloudFront receipt was recorded on 2026-12-24. OPH uses the r2081 paper release; identifiers bearing a reading name refer to the supplementary commit under that same source. FEP_Formal and QuadMath use their observed default branches. The Large Defect Collider archive supplies published check receipts only and has no licence file at the pinned commit. The source licenses apply to the upstream artifacts.",
   "sources": [
     {
       "id": "oph",
@@ -662,6 +662,17 @@
           "role": "the signed pulse check receipt quoted by the archive.pulse_* values and by archive.forward_change and archive.reverse_change; the receipt is read, not reused"
         }
       ]
+    }
+  ],
+  "receipts": [
+    {
+      "id": "level_one_observations",
+      "name": "Level 1 reciprocal-seam observations",
+      "url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/joined-law/20261203-electric-seams-v1/observations/level1/manifest.json",
+      "sha256": "af8af2c44fbe1e488c101cc5c00c36b556d5525c22e1cf24106615b139a4c7f3",
+      "role": "the Level 1 contact and gateway observations quoted by the archive.contact_*, archive.quiet_*, archive.strict_* and archive.gateways values; the manifest and its material are read, not re-hosted",
+      "license": "NOASSERTION",
+      "reuse_policy": "Cite the manifest URL and its recorded SHA-256. Do not copy or re-host the manifest or its material files."
     }
   ]
 }

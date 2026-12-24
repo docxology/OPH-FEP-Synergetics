@@ -161,6 +161,8 @@ def test_sources_report_pins_and_licences(capsys):
     assert "Apache-2.0 AND CC-BY-NC-SA-4.0" in out
     assert "CC-BY-4.0" in out
     assert "pin:     unavailable" in out
+    assert "level_one_observations" in out
+    assert "cloudfront.net" in out
 
 
 @pytest.mark.parametrize(
@@ -225,6 +227,11 @@ def test_sources_json(capsys):
     assert [r["id"] for r in oph["readings"]] == ["post-r2081"]
     assert oph["readings"][0]["cited"] == ["response, assay", "native origin and receiver reports"]
     assert payload["checks"][0]["available_revisions"] == {"r2081": None, "post-r2081": None}
+    receipt, = payload["receipts"]
+    assert receipt["id"] == "level_one_observations"
+    assert receipt["url"].endswith("/observations/level1/manifest.json")
+    assert len(receipt["sha256"]) == 64
+    assert receipt["spdx"] == "NOASSERTION"
 
 
 def test_values_lists_every_bound_value(capsys):

@@ -10,7 +10,7 @@ from pathlib import Path
 from typing import Sequence
 
 from . import __version__
-from .analysis import DEFAULT_SOURCES, check_pins, display_kind, load_sources, summary, verify
+from .analysis import DEFAULT_SOURCES, check_pins, display_kind, load_receipts, load_sources, summary, verify
 from .core import icosahedral_carrier, shell_gap
 from .geometry import (
     MAX_SHELL,
@@ -96,6 +96,7 @@ def _cmd_sources(args: argparse.Namespace) -> int:
     root = Path(args.vault_root) if args.vault_root else None
     try:
         pins = load_sources(DEFAULT_SOURCES)
+        receipts = load_receipts(DEFAULT_SOURCES)
         checks = check_pins(pins, vault_root=root)
     except (OSError, ValueError, KeyError, TypeError) as error:
         print(f"error: source register {DEFAULT_SOURCES}: {error}", file=sys.stderr)
@@ -126,6 +127,18 @@ def _cmd_sources(args: argparse.Namespace) -> int:
                         }
                         for pin in pins
                     ],
+                    "receipts": [
+                        {
+                            "id": receipt.id,
+                            "name": receipt.name,
+                            "url": receipt.url,
+                            "sha256": receipt.sha256,
+                            "role": receipt.role,
+                            "spdx": receipt.spdx,
+                            "reuse_policy": receipt.reuse_policy,
+                        }
+                        for receipt in receipts
+                    ],
                     "checks": [
                         {
                             "source_id": check.source_id,
@@ -140,6 +153,13 @@ def _cmd_sources(args: argparse.Namespace) -> int:
             )
         )
         return 0
+    for receipt in receipts:
+        print(f"{receipt.id} ({receipt.name})")
+        print(f"  url:     {receipt.url}")
+        print(f"  sha256:  {receipt.sha256}")
+        print(f"  licence: {receipt.spdx}")
+        print(f"  reuse:   {receipt.reuse_policy}")
+        print(f"  role:    {receipt.role}")
     for pin, check in zip(pins, checks):
         print(f"{pin.id} ({pin.name})")
         print(f"  url:     {pin.url}")
