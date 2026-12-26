@@ -1,5 +1,11 @@
 # Changelog
 
+
+## [0.3.0] - 2026-12-25
+
+### Changed
+
+- Align version metadata and repository standard files.
 ## v0.3.0 — 2026-12-11
 
 - Integrate the co-author’s revised manuscript throughout the editable paper, figure builders, source register and terminology concordance.
