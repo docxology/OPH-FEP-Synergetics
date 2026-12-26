@@ -1,4 +1,4 @@
-# Documentation index — compliance-OPH-FEP-Synergetics
+# Documentation index — OPH-FEP-Synergetics
 
 | Document | Purpose |
 | --- | --- |
