@@ -1,6 +1,8 @@
 # Changelog
 
-## v0.3.0 — 2026-12-11
+## [Unreleased]
+
+## [0.3.0] — 2026-12-11
 
 - Integrate the co-author’s revised manuscript throughout the editable paper, figure builders, source register and terminology concordance.
 - Distinguish native strict and quiet Reciprocal Seam records from the fair-coin comparison. Connect journal, phase-reader and field results to named upstream receipts.
