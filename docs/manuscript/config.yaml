@@ -106,3 +106,9 @@ project_config:
     - "Observer Patch Holography"
     - "FEP_Formal"
     - "QuadMath (Synergetics)"
+
+files:
+  - "standard_overview.md"
+  - "01_introduction.md"
+  - "90_ontology_concordance.md"
+  - "99_references.md"
