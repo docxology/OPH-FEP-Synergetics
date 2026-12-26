@@ -30,11 +30,9 @@ from threading import Lock
 from typing import Iterator
 
 from .quadray import (
-    EMBEDDING,
     Quadray,
     _to_xyz_int,
     is_ivm_site,
-    neighbor_moves,
     neighbor_sites,
     squared_distance,
     squared_norm,

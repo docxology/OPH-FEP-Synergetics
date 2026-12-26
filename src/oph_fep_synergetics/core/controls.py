@@ -52,7 +52,6 @@ from .repair import (
     mismatch,
     native_repair,
     predict_energy_decrease,
-    shell_gap,
 )
 
 
