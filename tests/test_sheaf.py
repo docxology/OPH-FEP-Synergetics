@@ -104,7 +104,6 @@ def test_harmonic_extension_interpolates_between_records():
 def test_harmonic_extension_matches_the_sheaf_laplacian_solve():
     sheaf = linear_chain_sheaf(5)
     nodes = sheaf.harmonic_extension({0: [1.0], 4: [5.0]})
-    free = [1, 2, 3]
     laplacian = sheaf.laplacian()[1:4, 1:4]
     rhs = -(sheaf.laplacian()[1:4, [0, 4]] @ np.array([1.0, 5.0]))
     assert np.allclose([float(node[0]) for node in nodes][1:4], np.linalg.solve(laplacian, rhs))

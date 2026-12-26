@@ -28,7 +28,6 @@ an exact value only as a measurement.
 
 from __future__ import annotations
 
-import itertools
 import math
 from collections import Counter
 from copy import deepcopy

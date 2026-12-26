@@ -334,8 +334,8 @@ class GaussianSheafModel:
         laplacian = self.sheaf.laplacian()
         total = laplacian.shape[0]
         selector = np.zeros((self.record_dim, total))
-        for row, index in enumerate(self._record_indices):
-            selector[row, index] = 1.0
+        for row, column in enumerate(self._record_indices):
+            selector[row, column] = 1.0
         kkt = np.block(
             [
                 [laplacian, selector.T],

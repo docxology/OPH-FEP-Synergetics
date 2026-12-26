@@ -24,3 +24,7 @@ Start with the question you want to answer. The executable registry supplies eac
 | Render the paper | [Manuscript sources](manuscript/README.md) · [Figure builders](../scripts/make_figures.py) · [Build script](../scripts/build.py) | A checked, tagged PDF with resolved captions and references |
 
 For a concrete route through the stages, start with the [finite reader experiment](../src/oph_fep_synergetics/core/reciprocal_observers.py), open its [measured result](CORRESPONDENCES.md#fresh-pair-reader-risk), and read the [Reciprocal Seam and federation chapter](manuscript/07_03_candidate_laws.md). The [archives and citation](../README.md#read-build-and-cite) identify the published edition and Git source.
+
+## API reference
+
+- [API reference](api/README.md) — generated module and entry-point index in [api/index.md](api/index.md).

@@ -35,7 +35,6 @@ from ..geometry import (
     derived_volume_ratios,
     generate_shell,
     icosahedron_tetravolume,
-    neighbor_moves,
     packing_density,
     shell_count,
     squared_norm,
