@@ -1,4 +1,4 @@
-# API index — compliance-OPH-FEP-Synergetics
+# API index — OPH-FEP-Synergetics
 
 Generated-by-hand starting point; refine with the repository's real public API.
 

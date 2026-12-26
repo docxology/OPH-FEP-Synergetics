@@ -1,4 +1,4 @@
-# Verification — compliance-OPH-FEP-Synergetics
+# Verification — OPH-FEP-Synergetics
 
 Run these checks from a clean checkout:
 
