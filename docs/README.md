@@ -8,10 +8,10 @@ Start with the question you want to answer. The executable registry supplies eac
 | Which claims compare my two programmes? | [Correspondence registry](CORRESPONDENCES.md) | Select a scope. Each key opens a detailed claim and its executable implementation. |
 | Where is a claim argued or illustrated? | [Concordance](CONCORDANCE.md) | Find the key in the chapter index, or look up a figure, table or formal statement. |
 | What assumptions enter a result? | [Scope and assumptions](SCOPE.md) | Check the graph or shell, law, observation and reference distribution. |
-| How can I reproduce a result? | [Reader-risk walkthrough](VERIFICATION.md#replay-a-reader-comparison) · [Complete verification guide](VERIFICATION.md) | Match the reported values under the stated inputs, then inspect the control. |
+| How can I reproduce a result? | [Reader-risk walkthrough](verification.md#replay-a-reader-comparison) · [Complete verification guide](verification.md) | Match the reported values under the stated inputs, then inspect the control. |
 | Where did a number or term come from? | [Bound manuscript values](MANUSCRIPT_VALUES.md) · [Ontology concordance](manuscript/90_ontology_concordance.md) | Trace a computed value to its source or compare programme-specific meanings of a term. |
 | Which upstream text was used? | [Provenance](PROVENANCE.md) · [Source register](../data/sources.json) | Each cited identifier has a revision, source location and role. |
-| How do I regenerate the paper? | [Render the manuscript](VERIFICATION.md#render-the-manuscript) | Follow the project and Template commands, then inspect the PDF and its validation report. |
+| How do I regenerate the paper? | [Render the manuscript](verification.md#render-the-manuscript) | Follow the project and Template commands, then inspect the PDF and its validation report. |
 
 ## From code to paper
 

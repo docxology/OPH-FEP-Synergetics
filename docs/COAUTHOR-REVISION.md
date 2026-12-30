@@ -20,7 +20,7 @@ The released 80-owner preparation uses seed 2026120113. Pair the two owners’ r
 
 ## Registry and reproducibility
 
-The active inventory holds 101 claims, comprising 47 identifications, 42 disagreements and 12 complementarities. In OPH–FEP, FEP–Synergetics, Synergetics–OPH and three-way order the counts are 33, 5, 19 and 44. The binary fair-coin SWAP identity remains under its stable key `comparison-native-kernel`. The machine value `isomorphism` remains compatible with older exports. [Active registry](CORRESPONDENCES.md) · [Verification commands](VERIFICATION.md)
+The active inventory holds 101 claims, comprising 47 identifications, 42 disagreements and 12 complementarities. In OPH–FEP, FEP–Synergetics, Synergetics–OPH and three-way order the counts are 33, 5, 19 and 44. The binary fair-coin SWAP identity remains under its stable key `comparison-native-kernel`. The machine value `isomorphism` remains compatible with older exports. [Active registry](CORRESPONDENCES.md) · [Verification commands](verification.md)
 
 Eight comparisons from the illustrated edition are outside this paper’s joint argument. The predecessor retains their original statements and measurements.
 

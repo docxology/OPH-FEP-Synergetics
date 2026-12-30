@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+- Honor the positive `probes` limit independently for each nontrivial Laplacian eigenspace.
+- Consolidate the verification checklist, publication gate and render procedure
+  in [one guide](docs/verification.md) for case-insensitive filesystems.
+
 ## [0.3.0] — 2026-12-11
 
 - Integrate the co-author’s revised manuscript throughout the editable paper, figure builders, source register and terminology concordance.

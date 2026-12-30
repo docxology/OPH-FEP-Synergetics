@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+from collections import Counter
+
+import numpy as np
 import pytest
 
 from oph_fep_synergetics.core import (
@@ -109,6 +112,36 @@ def test_eigenspaces_are_irreducible_under_the_group():
         assert entry["orbit_rank"] == entry["dim"]
         if "min_orbit_rank" in entry:
             assert entry["min_orbit_rank"] <= entry["orbit_rank"]
+
+
+def test_probe_budget_bounds_real_orbit_rank_calculations(monkeypatch):
+    rank = np.linalg.matrix_rank
+    laplacian = icosahedral_carrier().laplacian()
+    calls = Counter()
+
+    def measure(orbit, *args, **kwargs):
+        # Identify the eigenspace independently via the Rayleigh quotient.
+        vector = orbit[0]
+        eigenvalue = float((vector @ laplacian @ vector) / (vector @ vector))
+        calls[round(eigenvalue, 6)] += 1
+        return rank(orbit, *args, **kwargs)
+
+    monkeypatch.setattr(np.linalg, "matrix_rank", measure)
+    # Three nontrivial eigenspaces have 27 available seeds each.
+    for options, count in (({"probes": 1}, 1), ({}, 4), ({"probes": 100}, 27)):
+        calls.clear()
+        report = eigenspace_irreducibility(**options)
+        assert calls == {2.763932: count, 6.0: count, 7.236068: count}
+        assert sorted(item["orbit_rank"] for item in report.values()) == [1, 3, 3, 5]
+
+
+def test_probe_budget_requires_a_positive_integer():
+    for probes in (0, -1):
+        with pytest.raises(ValueError, match="probes"):
+            eigenspace_irreducibility(probes=probes)
+    for probes in (True, 1.5):
+        with pytest.raises(TypeError, match="probes"):
+            eigenspace_irreducibility(probes=probes)
 
 
 def test_eigenspace_characters_decide_irreducibility_exactly():
