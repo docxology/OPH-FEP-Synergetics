@@ -2,7 +2,7 @@
 
 **Observers, Blankets, and Screens** · Daniel Ari Friedman and Bernhard Mueller
 
-**[Read the illustrated coauthor edition](output/pdf/OPH-FEP-Synergetics_combined.pdf)** · [Browse the evidence](docs/CORRESPONDENCES.md) · [Reproduce a result](docs/VERIFICATION.md#replay-a-reader-comparison)
+**[Read the illustrated coauthor edition](output/pdf/OPH-FEP-Synergetics_combined.pdf)** · [Browse the evidence](docs/CORRESPONDENCES.md) · [Reproduce a result](docs/verification.md#replay-a-reader-comparison)
 
 When does a shared record let two observers draw the same inference? On the studied Goldberg graphs, exchanging journals eventually brings every enrolled origin within reach. The measurement still matters. Both preparations give the link reader the same outcome distribution. With equal prior odds, the phase reader reduces the minimum classification error from one-half to one-quarter. [Journal closure](docs/CORRESPONDENCES.md#journal-distance-closure) · [Reader likelihoods](docs/CORRESPONDENCES.md#fresh-pair-reader-risk)
 
@@ -37,7 +37,7 @@ uv sync --locked --python 3.14 --extra dev --extra figures
 .venv/bin/oph-fep-synergetics verify --key fresh-pair-reader-risk --json
 ```
 
-The result reports `link_risk = 1/2`, `phase_risk = 1/4` and `phase_posterior_yes = 2/3`. Exact fractions appear as strings in JSON. The verification guide works through the posterior calculation and the independent decision-rule check. [Replay this experiment](docs/VERIFICATION.md#replay-a-reader-comparison)
+The result reports `link_risk = 1/2`, `phase_risk = 1/4` and `phase_posterior_yes = 2/3`. Exact fractions appear as strings in JSON. The verification guide works through the posterior calculation and the independent decision-rule check. [Replay this experiment](docs/verification.md#replay-a-reader-comparison)
 
 | Task | Command after activating the environment |
 | --- | --- |
@@ -54,8 +54,8 @@ The package requires Python 3.14 or newer and NumPy. The `dev` extra adds the te
 
 - **Read in order.** The [manuscript guide](docs/manuscript/README.md) links the graphical abstract, main argument, counterexamples and three supplements. The [concordance](docs/CONCORDANCE.md) finds the section that argues a particular claim.
 - **Inspect the implementation.** Use the [documentation index](docs/README.md) to move between the mathematical modules, executable probes, manuscript values and figure builders.
-- **Rebuild.** The [render procedure](docs/VERIFICATION.md#render-the-manuscript) uses the pinned Template toolchain to generate the figures, tagged PDF and HTML. Only the [combined PDF](output/pdf/OPH-FEP-Synergetics_combined.pdf) is tracked under `output/`.
-- **Test.** The publication gate runs 630 tests with a 90% coverage threshold, the installed CLI, the full probe registry and the generated documents on a clean archive of the candidate commit. [Verification and local CI](docs/VERIFICATION.md#local-ci)
+- **Rebuild.** The [render procedure](docs/verification.md#render-the-manuscript) uses the pinned Template toolchain to generate the figures, tagged PDF and HTML. Only the [combined PDF](output/pdf/OPH-FEP-Synergetics_combined.pdf) is tracked under `output/`.
+- **Test.** The publication gate runs 633 tests with a 90% coverage threshold, the installed CLI, the full probe registry and the generated documents on a clean archive of the candidate commit. [Verification and local CI](docs/verification.md#local-ci)
 - **Cite.** Daniel Ari Friedman and Bernhard Mueller, *Observers, Blankets, and Screens*, v0.3.0. Cite the version DOI for the article and use the release tag to recover its source. [Version DOI](https://doi.org/10.5281/zenodo.25090846) · [GitHub v0.3.0](https://github.com/docxology/OPH-FEP-Synergetics/releases/tag/v0.3.0) · [Citation metadata](CITATION.cff) · [Edition history](CHANGELOG.md)
 
 ## Sources and reuse

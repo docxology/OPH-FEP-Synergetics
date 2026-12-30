@@ -203,7 +203,13 @@ def eigenspace_irreducibility(
     probe vectors is kept as an independent necessary check -- a cyclic action
     is implied by irreducibility, so a short orbit rank refutes it outright --
     and ``probes`` bounds how many deterministic seeds are tried per eigenspace.
+    Supply a positive integer. Each nontrivial eigenspace uses the first
+    ``probes`` seeds or the entire finite grid if it contains fewer seeds.
     """
+    if isinstance(probes, bool) or not isinstance(probes, (int, np.integer)):
+        raise TypeError("probes must be an integer")
+    if probes < 1:
+        raise ValueError("probes must be positive")
     carrier = carrier or icosahedral_carrier()
     group = carrier_automorphisms(carrier)
     laplacian = carrier.laplacian()
@@ -225,7 +231,8 @@ def eigenspace_irreducibility(
         basis = eigenvectors[:, indices]
         commutant_dim = _commutant_dimension(basis, group)
         ranks: list[int] = []
-        for weights in product((1.0, -0.5, 2.0), repeat=min(dimension, 3)):
+        seeds = product((1.0, -0.5, 2.0), repeat=min(dimension, 3))
+        for _, weights in zip(range(probes), seeds):
             seed = np.array(list(weights) + [0.0] * (dimension - len(weights)))[:dimension]
             if not np.any(seed):
                 seed[0] = 1.0

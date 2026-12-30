@@ -16,7 +16,7 @@ For an `obstructed` claim, the test succeeds when it reproduces the counterexamp
 | [`three-way`](#scope-three-way) | 18 | 23 | 3 | 44 |
 
 The [manuscript concordance](CONCORDANCE.md) links each key to its argument.
-The [verification guide](VERIFICATION.md#replay-a-reader-comparison) walks through a replay.
+The [verification guide](verification.md#replay-a-reader-comparison) walks through a replay.
 
 ### Scope `oph-fep`
 

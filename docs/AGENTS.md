@@ -6,8 +6,8 @@
 - Update the underlying source of generated correspondence, value, or
   concordance tables. Check their freshness with
   `.venv/bin/python scripts/render_docs.py --check` from the project root after
-  installing the locked environment described in [verification](VERIFICATION.md).
-- Follow the [local CI guide](VERIFICATION.md#local-ci) for the gate on a
+  installing the locked environment described in [verification](verification.md).
+- Follow the [local CI guide](verification.md#local-ci) for the gate on a
   committed candidate. Record the check against the exact commit it ran on.
 
 - Label native releases and archived observations with their source. Use a local probe key for independently generated controls.

@@ -146,7 +146,7 @@ requires an interpreter that passes the template's bytecode audit.
 
 ## Definition of done
 
-- The [local CI gate](docs/VERIFICATION.md#local-ci) passes on Python 3.14 for
+- The [local CI gate](docs/verification.md#local-ci) passes on Python 3.14 for
   the exact candidate commit. It installs the locked package, checks the
   installed source register, runs the tests at the 90% coverage gate, verifies
   all probes and checks the generated documents.
@@ -160,7 +160,7 @@ requires an interpreter that passes the template's bytecode audit.
   manuscript inventory.
   Check the cover and changed figure pages at page size. The tagged PDF uses
   the alternative descriptions in the figure registry and cover configuration.
-- The test count in `README.md` and `docs/VERIFICATION.md` matches the collected
+- The test count in `README.md` and `docs/verification.md` matches the collected
   count; `test_docs.py` fails when it does not.
 
 ## Do not
@@ -181,7 +181,7 @@ requires an interpreter that passes the template's bytecode audit.
   [docxology/OPH-FEP-Synergetics](https://github.com/docxology/OPH-FEP-Synergetics)
   remote through the maintainer's approved workflow. Confirm the target and
   writer from an isolated Git worktree. Complete
-  the Python 3.14 local gate before pushing. Install the [pre-push hook](docs/VERIFICATION.md#pre-push-hook)
+  the Python 3.14 local gate before pushing. Install the [pre-push hook](docs/verification.md#pre-push-hook)
   in the publishing checkout and verify that the remote points to the tested
   commit. Project CI runs locally. Managed Dependabot operates separately.
   Never force-push.

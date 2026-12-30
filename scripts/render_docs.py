@@ -110,7 +110,7 @@ def render_registry() -> str:
     lines += [
         "",
         "The [manuscript concordance](CONCORDANCE.md) links each key to its argument.",
-        "The [verification guide](VERIFICATION.md#replay-a-reader-comparison) walks through a replay.",
+        "The [verification guide](verification.md#replay-a-reader-comparison) walks through a replay.",
     ]
     for pair in report["pairs"]:
         lines += ["", f"### Scope `{pair}`", "", "| Probe | Kind | Status |", "| --- | --- | --- |"]

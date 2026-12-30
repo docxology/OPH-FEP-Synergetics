@@ -171,11 +171,20 @@ def test_registry_measurements_hide_only_insignificant_float_differences():
     )
 
 
+def test_verification_guide_has_one_portable_name():
+    docs = ROOT / "docs"
+    names = [p.name for p in docs.iterdir() if p.name.casefold() == "verification.md"]
+    assert names == ["verification.md"]
+    guide = (docs / names[0]).read_text(encoding="utf-8")
+    for heading in ("Quick checks", "Local CI", "Replay a reader comparison", "Render the manuscript"):
+        assert f"## {heading}\n" in guide
+
+
 def test_every_relative_link_in_the_guides_resolves():
     broken = []
     guides = [
         "README.md", "AGENTS.md", "docs/README.md", "docs/SCOPE.md",
-        "docs/PROVENANCE.md", "docs/VERIFICATION.md", "docs/manuscript/README.md",
+        "docs/PROVENANCE.md", "docs/verification.md", "docs/manuscript/README.md",
         "docs/manuscript/MANUSCRIPT_STATUS.md",
     ]
     for relative_path in guides:
@@ -206,9 +215,9 @@ def test_the_guides_name_the_project_commands():
 def test_the_guides_agree_on_the_test_count(request):
     """Focused runs check the guides; the publication gate checks collection."""
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
-    verification = (ROOT / "docs" / "VERIFICATION.md").read_text(encoding="utf-8")
+    verification = (ROOT / "docs" / "verification.md").read_text(encoding="utf-8")
     stated_counts = set(re.findall(r"\b([0-9]+) tests\b", verification))
-    assert len(stated_counts) == 1, "VERIFICATION.md must state one test count"
+    assert len(stated_counts) == 1, "verification.md must state one test count"
     assert set(re.findall(r"\b([0-9]+) tests\b", readme)) == stated_counts
     if os.environ.get("OPH_FEP_PUBLICATION_GATE") == "1":
         assert stated_counts == {str(request.session.testscollected)}
