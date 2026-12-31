@@ -23,14 +23,19 @@ Record the commands and results against the tested revision. See the
 Run the lint and type diagnostics separately with Python 3.14.
 
 ```sh
-uv run --no-project --python 3.14 --with ruff ruff check src tests scripts
-uv run --no-project --python 3.14 --with numpy --with mypy mypy src
+uv run --no-project --python 3.14 --with ruff==0.17.8 ruff check src tests scripts
+uv run --no-project --python 3.14 --with numpy==2.5.4 --with mypy==2.5.0 python -m mypy src
 ```
 
-The local publication script enforces coverage, source provenance, probe
-results and generated documents. It does not run Ruff or mypy. The type
-errors and hosted workflow status remain tracked in
-[issue #26](https://github.com/docxology/OPH-FEP-Synergetics/issues/26).
+The [CI workflow](../.github/workflows/ci.yml) runs Ruff, mypy over all of
+`src/`, the test suite with a 90% coverage floor, and manuscript source
+validation. The figures extra enables the figure tests. Poppler supplies
+`pdftotext` for the tracked PDF test. Keep the NumPy version used for type
+checking aligned with `uv.lock`.
+
+The local publication gate remains required for the exact commit. It checks
+source provenance, coverage, probe results and generated documents. Run the
+lint and typing commands separately before submitting changes.
 
 ## Replay a reader comparison
 
