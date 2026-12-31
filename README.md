@@ -52,10 +52,16 @@ The package requires Python 3.14 or newer and NumPy. The `dev` extra adds the te
 
 ## Read, build and cite
 
+Development targets **2026.12.31**. This software version is unreleased.
+To reproduce a development result, record the exact Git commit alongside
+the CLI version. New manuscript builds carry the draft label.
+The [version guide](docs/guides/versioning-and-releases.md)
+explains how to retrieve the archived paper and identify the later PDF rebuild.
+
 - **Read in order.** The [manuscript guide](docs/manuscript/README.md) links the graphical abstract, main argument, counterexamples and three supplements. The [concordance](docs/CONCORDANCE.md) finds the section that argues a particular claim.
 - **Inspect the implementation.** Use the [documentation index](docs/README.md) to move between the mathematical modules, executable probes, manuscript values and figure builders.
 - **Rebuild.** The [render procedure](docs/verification.md#render-the-manuscript) uses the pinned Template toolchain to generate the figures, tagged PDF and HTML. Only the [combined PDF](output/pdf/OPH-FEP-Synergetics_combined.pdf) is tracked under `output/`.
-- **Test.** The publication gate runs 633 tests with a 90% coverage threshold, the installed CLI, the full probe registry and the generated documents on a clean archive of the candidate commit. [Verification and local CI](docs/verification.md#local-ci)
+- **Test.** The publication gate runs 636 tests with a 90% coverage threshold, the installed CLI, the full probe registry and the generated documents on a clean archive of the candidate commit. [Verification and local CI](docs/verification.md#local-ci)
 - **Cite.** Daniel Ari Friedman and Bernhard Mueller, *Observers, Blankets, and Screens*, v0.3.0. Cite the version DOI for the article and use the release tag to recover its source. [Version DOI](https://doi.org/10.5281/zenodo.25090846) · [GitHub v0.3.0](https://github.com/docxology/OPH-FEP-Synergetics/releases/tag/v0.3.0) · [Citation metadata](CITATION.cff) · [Edition history](CHANGELOG.md)
 
 ## Sources and reuse

@@ -162,7 +162,7 @@ checks pushes made from that clone. Managed Dependabot operates on GitHub.
 .venv/bin/python -m pytest tests/ -q --cov --cov-report=term-missing
 ```
 
-633 tests. The suite runs offline from a fresh process and exercises the actual
+636 tests. The suite runs offline from a fresh process and exercises the actual
 scientific code paths.
 
 | file | what it pins down |
@@ -206,7 +206,7 @@ scientific code paths.
 | `test_cli.py` | every subcommand, the JSON payloads, the exit codes, and the console-script declaration |
 | `test_public_api.py` | that every exported name resolves, and that no prefix of a pinned commit appears anywhere in the package |
 | `test_pre_push.py` | exact commit and Python receipt checks, destination filtering and safe hook installation |
-| `test_docs.py` | current generated documents and ontology supplement, registry mentions in the main prose, working relative links, and agreement on the stated test count |
+| `test_docs.py` | current generated documents and ontology supplement, registry mentions in the main prose, working relative links, the stated test count, development and archived versions, numerical source bindings and their exact arithmetic |
 | `test_manuscript.py` | the authored and generated sections the renderer discovers and the placement of the three supplements before the references, token and citation coverage, an explicit label on each top-level heading, registry table order, and correspondence between figure links and the accessibility registry when artefacts exist |
 | `test_figures.py` | that every figure builder exists and is orchestrated, that a sample renders non-trivial PNGs plus a well-formed registry, and that the journal and reader figures fit within the figure height bound and name the probe values they plot (skipped without the `figures` extra) |
 | `test_render_contract.py` | render diagnostics and the front matter, author attribution and ontology supplement in the tracked PDF |
@@ -321,8 +321,10 @@ the Jitterbug web PNG, the vector plate used on page 6 and the standalone poster
 
 The [canonical source](manuscript/README.md) lives under `docs/manuscript/`.
 Use a disposable project checkout at `projects/working/OPH-FEP-Synergetics`
-in [Template at commit `87704feae0a4490ef7dad9c931d268e8c30273c2`](https://github.com/docxology/template/tree/87704feae0a4490ef7dad9c931d268e8c30273c2).
+in [Template at commit `71637a295fbdd1dc996c330f67a230b35f719756`](https://github.com/docxology/template/tree/71637a295fbdd1dc996c330f67a230b35f719756).
 The disposable checkout keeps the tracked PDF in your source checkout intact.
+For the pre-CalVer build on main, use its original project revision and
+[earlier Template commit](https://github.com/docxology/template/tree/87704feae0a4490ef7dad9c931d268e8c30273c2).
 
 From the project checkout, use Python 3.14 and run:
 
@@ -340,6 +342,22 @@ the exact formula components used by the method table to
 the declaration in its authored section. Hydration fails on unresolved
 references or duplicate declarations before writing the ledger.
 
+### Check numerical evidence
+
+The [numerical claim ledger](../data/manuscript_claim_ledger.json) gives
+source locations for mathematical constants, citation locators and page
+references in the existing text. A section number identifies the cited
+passage. It carries no measurement or experimental meaning.
+
+Each entry applies only to the stated file and the SHA-256 of the trimmed
+UTF-8 line. The count limits repeated uses on that line. If a line changes,
+recheck the cited source, calculation or layout before updating its digest.
+Run the documentation tests and repeat Stage 04. The claim ledger supplements
+the formal labels and generated formula evidence. Computed quantities still
+come from [bound values](MANUSCRIPT_VALUES.md).
+
+### Validate the rendered manuscript
+
 Prepare the Template environment first with `uv sync --locked`. The renderer needs
 compatible Pandoc and pandoc-crossref, Poppler, and TeX with LuaLaTeX and
 support for tagged PDFs.
@@ -350,7 +368,8 @@ Run the shared validation stage from the Template checkout:
 uv run --no-sync python scripts/pipeline/stage_04_validate.py --project working/OPH-FEP-Synergetics
 ```
 
-The replay places the tagged PDF at `output/pdf/OPH-FEP-Synergetics_combined.pdf`
+The replay labels the new render as an unreleased development draft.
+It places the accessible PDF at `output/pdf/OPH-FEP-Synergetics_combined.pdf`
 and the HTML at `output/web/index.html` in the disposable project. Stage 04
 writes validation reports and rendered provenance under `output/reports/`.
 
@@ -365,7 +384,7 @@ git show "HEAD:$paper" | shasum -a 256
 shasum -a 256 "$paper"
 ```
 
-The version DOI identifies the v0.3.0 coauthor edition. Compare the released PDF and the Zenodo download against the digest of the tagged Git blob. [Edition DOI](https://doi.org/10.5281/zenodo.25090846) · [GitHub release](https://github.com/docxology/OPH-FEP-Synergetics/releases/tag/v0.3.0)
+The tracked PDF is a later rebuild. Follow the [version guide](guides/versioning-and-releases.md#identify-the-paper) to extract the original bytes from Git. The version DOI identifies the v0.3.0 coauthor edition. Compare the released PDF and the Zenodo download against the digest of the tagged Git blob. [Edition DOI](https://doi.org/10.5281/zenodo.25090846) · [GitHub release](https://github.com/docxology/OPH-FEP-Synergetics/releases/tag/v0.3.0)
 
 ## Tolerances and platforms
 

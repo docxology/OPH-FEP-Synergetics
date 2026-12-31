@@ -2,10 +2,13 @@
 
 from __future__ import annotations
 
+import hashlib
 import importlib.util
 import json
 import os
 import re
+import tomllib
+from fractions import Fraction
 from pathlib import Path
 
 import pytest
@@ -223,29 +226,67 @@ def test_the_guides_agree_on_the_test_count(request):
         assert stated_counts == {str(request.session.testscollected)}
 
 
-def test_release_metadata_agrees_with_the_package_and_manuscript():
-    """Zenodo, CITATION.cff, pyproject and the manuscript config name one release."""
-    zenodo = json.loads((ROOT / ".zenodo.json").read_text(encoding="utf-8"))
+def test_development_version_agrees_across_package_lock_and_metadata():
+    """A planned software version must have no borrowed publication identity."""
+    from datetime import date
+
+    from oph_fep_synergetics import __version__
+
+    version = tomllib.loads((ROOT / "pyproject.toml").read_text())["project"]["version"]
+    assert re.fullmatch(r"\d{4}\.\d{2}\.\d{2}(?:\.\d+)?", version)
+    date.fromisoformat(version[:10].replace(".", "-"))
+    entries = tomllib.loads((ROOT / "uv.lock").read_text())["package"]
+    local = [entry for entry in entries if entry["name"] == "oph-fep-synergetics"]
+    assert len(local) == 1 and local[0]["source"] == {"editable": "."}
+    assert version == __version__ == local[0]["version"]
+    cff, _ = (ROOT / "CITATION.cff").read_text().split("preferred-citation:\n")
+    assert re.search(r'^version: "([^"]+)"$', cff, re.M).group(1) == version
+    assert not re.search(r"^(doi|date-released):", cff, re.M)
+    assert "type: software" in cff
+    assert json.loads((ROOT / "codemeta.json").read_text())["version"] == version
+    zenodo = json.loads((ROOT / ".zenodo.json").read_text())
+    assert zenodo["version"] == version and zenodo["upload_type"] == "software"
+    assert {"doi", "publication_date", "publication_type"}.isdisjoint(zenodo)
+    config = (ROOT / "docs/manuscript/config.yaml").read_text()
+    assert f'  version: "{version}"' in config
+    assert f'  intended_version: "{version}"' in config
+    assert '  release_status: "unreleased"' in config
+    assert '  last_published_version: "0.3.0"' in config
+    assert not re.search(r"^  (doi|version_doi|version_record):", config, re.M)
+    headings = re.findall(r"^## \[([\d.]+)\]", (ROOT / "CHANGELOG.md").read_text(), re.M)
+    assert headings[:2] == [version, "0.3.0"]
+
+
+def test_published_paper_keeps_its_version_doi_and_both_authors():
+    """The preferred citation follows the archived preprint and manuscript."""
+    zenodo = json.loads((ROOT / ".zenodo.json").read_text())
+    preprint = json.loads((ROOT / "docs/releases/v0.3.0/zenodo-preprint.json").read_text())
     cff = (ROOT / "CITATION.cff").read_text(encoding="utf-8")
-    pyproject = (ROOT / "pyproject.toml").read_text(encoding="utf-8")
-    config = (ROOT / "docs" / "manuscript" / "config.yaml").read_text(encoding="utf-8")
+    software, citation = cff.split("preferred-citation:\n")
+    config = (ROOT / "docs/releases/v0.3.0/rebuilt-config.yaml").read_text(encoding="utf-8")
+    draft = (ROOT / "docs/manuscript/config.yaml").read_text(encoding="utf-8")
 
-    version = re.search(r'^version = "([^"]+)"', pyproject, re.M).group(1)
-    assert zenodo["version"] == version
-    assert re.search(r'^version: "([^"]+)"', cff, re.M).group(1) == version
-    assert re.search(r'^  version: "([^"]+)"', config, re.M).group(1) == version
+    assert preprint["version"] == "0.3.0" and preprint["publication_type"] == "preprint"
+    assert preprint["publication_date"] == "2026-12-11"
+    assert preprint["title"] in citation
+    assert '  version: "0.3.0"' in citation and '  version: "0.3.0"' in config
+    assert '  intended_version: "0.3.0"' in config
+    assert '  date-released: "2026-12-11"' in citation
+    assert '  doi: "10.5281/zenodo.25090846"' in citation
+    assert '  version_doi: "10.5281/zenodo.25090846"' in config
+    assert zenodo["license"] == preprint["license"] == "mit"
+    assert re.search(r"^license: (\S+)", software, re.M).group(1) == "MIT"
 
-    assert zenodo["license"] == "mit"
-    assert re.search(r"^license: (\S+)", cff, re.M).group(1) == "MIT"
-
-    zenodo_orcids = [creator["orcid"] for creator in zenodo["creators"]]
-    cff_orcids = re.findall(r'orcid: "https://orcid.org/([0-9X-]+)"', cff)
-    config_orcids = re.findall(r'orcid: "([0-9X-]+)"', config)
-    assert zenodo_orcids == cff_orcids == config_orcids
-    assert len(zenodo_orcids) == 2
+    assert zenodo["creators"] == preprint["creators"]
+    orcids = [creator["orcid"] for creator in zenodo["creators"]]
+    assert len(orcids) == 2
+    assert re.findall(r'orcid: "([0-9X-]+)"', config) == orcids
+    assert re.findall(r'orcid: "([0-9X-]+)"', draft) == orcids
+    for block in (software, citation):
+        assert re.findall(r'orcid: "https://orcid.org/([0-9X-]+)"', block) == orcids
 
     # A probe count in free-text metadata drifts silently; state none.
-    for text in (zenodo["description"], cff):
+    for text in (zenodo["description"], preprint["description"], cff):
         assert not re.search(r"\b\w+ executable probes", text, re.I), text
 
 
@@ -255,3 +296,62 @@ def test_manuscript_config_states_the_registry_size():
     config = (ROOT / "docs" / "manuscript" / "config.yaml").read_text(encoding="utf-8")
     stated = int(re.search(r"^    entry_count: (\d+)$", config, re.M).group(1))
     assert stated == len(CORRESPONDENCES)
+
+
+def _numerical_claims():
+    entries = json.loads((ROOT / "data/manuscript_claim_ledger.json").read_text())["claims"]
+    claims = {entry["claim_id"]: entry for entry in entries}
+    assert len(claims) == len(entries) > 0
+    return claims
+
+
+def test_numerical_evidence_has_current_sources_and_exact_occurrences():
+    """Stale prose, broken source links and duplicate budgets need review."""
+    reserved = set()
+    for key, claim in _numerical_claims().items():
+        assert claim["kind"] == "number"
+        source = ROOT / claim["artifact_path"]
+        assert source.resolve().is_relative_to(ROOT) and source.is_file()
+        assert claim["source"] and claim["manuscript_occurrences"]
+        locator = re.search(r"locator for @(\w+)", claim["source"])
+        if locator:
+            assert "{" + locator[1] + "," in source.read_text(), key
+        for occurrence in claim["manuscript_occurrences"]:
+            path = ROOT / occurrence["path"]
+            assert path.resolve().is_relative_to(ROOT / "docs/manuscript")
+            digest = occurrence["line_sha256"]
+            lines = [line.strip() for line in path.read_text().splitlines()
+                     if hashlib.sha256(line.strip().encode()).hexdigest() == digest]
+            assert lines, key
+            if locator:
+                assert "@" + locator[1] in lines[0], key
+            value = claim["value"]
+            assert 0 < occurrence["count"] <= sum(line.count(value) for line in lines), key
+            binding = (path, digest, value)
+            assert binding not in reserved, key
+            reserved.add(binding)
+
+
+def test_numerical_evidence_matches_the_executable_models():
+    from oph_fep_synergetics.core.carrier import icosahedral_carrier
+    from oph_fep_synergetics.core.controls import d_stability_exact_matrix
+    from oph_fep_synergetics.core.native_dynamics import repair_distance_lumping_census
+    from oph_fep_synergetics.geometry.jitterbug import jitterbug_rigid_edges
+
+    numbers = {key: Fraction(row["value"]) for key, row in _numerical_claims().items()}
+    size = icosahedral_carrier().port_count
+    assert numbers["carrier.order"] == size
+    assert numbers["carrier.last-index"] == numbers["shell.dividers"] == size - 1
+    assert numbers["shell.slots"] == size + 1
+    assert numbers["jitterbug.rods"] == len(jitterbug_rigid_edges())
+    gain = d_stability_exact_matrix(1)
+    assert all(gain[i][i] == numbers["gain.diagonal"] for i in range(3))
+    assert gain[2][1] == numbers["gain.off-diagonal"]
+
+    census = repair_distance_lumping_census()
+    assert census["all_rows_match"]
+    for i, row in enumerate(census["attempt_count_matrix"]):
+        assert numbers[f"lumping.diagonal-{i}"] == row[i]
+    denominator = numbers["lumping.denominator"]
+    assert 2 * numbers["lumping.centre"] / denominator == Fraction(census["binary_eigenvalue_sum"])
+    assert 12 / denominator**2 == Fraction(census["binary_eigenvalue_discriminant"])

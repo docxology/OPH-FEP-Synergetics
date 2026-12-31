@@ -2,6 +2,15 @@
 
 ## [Unreleased]
 
+## [2026.12.31] (planned)
+
+- Trace mathematical constants, citation locators and layout references to
+  their exact manuscript lines for Template validation. The paper and
+  calculated values are unchanged.
+- Use [calendar versions](docs/guides/versioning-and-releases.md) for software.
+  Preserve the coauthored v0.3.0 paper, its DOI, tagged files and the later
+  rebuild of the combined PDF. Mark fresh builds as unreleased drafts.
+
 - Honor the positive `probes` limit independently for each nontrivial Laplacian eigenspace.
 - Consolidate the verification checklist, publication gate and render procedure
   in [one guide](docs/verification.md) for case-insensitive filesystems.

@@ -3,7 +3,7 @@
   "@type": "SoftwareSourceCode",
   "name": "OPH-FEP-Synergetics",
   "description": "Observers, Blankets, and Screens \u00b7 Daniel Ari Friedman and Bernhard Mueller",
-  "version": "0.3.0",
+  "version": "2026.12.31",
   "license": "https://spdx.org/licenses/Apache-2.0",
   "codeRepository": "https://github.com/docxology/OPH-FEP-Synergetics",
   "author": [
