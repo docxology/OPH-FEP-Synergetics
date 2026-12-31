@@ -34,7 +34,7 @@ from copy import deepcopy
 from dataclasses import dataclass
 from fractions import Fraction
 from functools import lru_cache
-from typing import Sequence
+from typing import Sequence, TypedDict
 
 import numpy as np
 
@@ -93,7 +93,7 @@ def _refinement(
                 vertices += 1
             return midpoints[key]
 
-        children = []
+        children: list[tuple[int, int, int]] = []
         for a, b, c in faces:
             ab, bc, ca = midpoint(a, b), midpoint(b, c), midpoint(c, a)
             children.extend(((a, ab, ca), (ab, b, bc), (ca, bc, c), (ab, bc, ca)))
@@ -134,7 +134,7 @@ def triangulation_points(level: int) -> tuple[tuple[float, float, float], ...]:
     for a, b in parents:
         middle = points[a] + points[b]
         points.append(middle / np.linalg.norm(middle))
-    return tuple(tuple(float(x) for x in point) for point in points)
+    return tuple((float(x), float(y), float(z)) for x, y, z in points)
 
 
 @lru_cache(maxsize=None)
@@ -198,7 +198,7 @@ def _cell_neighbours(level: int) -> list[set[int]]:
 
 def _triangulation_neighbours(level: int) -> list[set[int]]:
     vertices, faces = triangulation(level)
-    neighbours = [set() for _ in range(vertices)]
+    neighbours: list[set[int]] = [set() for _ in range(vertices)]
     for face in faces:
         for a, b in _sides(face):
             neighbours[a].add(b)
@@ -218,7 +218,7 @@ class Federation:
     external: tuple[tuple[int, int], ...]
 
     def neighbours(self) -> list[set[int]]:
-        adjacency = [set() for _ in range(self.ports)]
+        adjacency: list[set[int]] = [set() for _ in range(self.ports)]
         for a, b in self.seams:
             adjacency[a].add(b)
             adjacency[b].add(a)
@@ -262,7 +262,23 @@ def federation(level: int, rule: str = "spread") -> Federation:
     )
 
 
-def federation_census(board: Federation) -> dict[str, object]:
+class _FederationCensus(TypedDict):
+    cells: int
+    ports: int
+    seams: int
+    external_seams: int
+    degrees: dict[int, int]
+    port_degrees_five_or_six: bool
+    every_cell_complete: bool
+    external_seams_form_a_matching: bool
+    external_ports_per_cell: list[int]
+    common_neighbours_of_internal_seam_ends: list[int]
+    common_neighbours_of_external_seam_ends: list[int]
+    most_common_neighbours_of_a_nonadjacent_pair: int
+    faces: int
+
+
+def federation_census(board: Federation) -> _FederationCensus:
     """Count the hypotheses OPH's ``federation_checks`` states, on a built federation.
 
     The fields reimplement the behaviour of OPH's check: cell and port counts,
@@ -417,7 +433,30 @@ def _float_log_tree_number(neighbours: Sequence[set[int]]) -> float:
     return float(logdet)
 
 
-def geodesic_dual_census() -> dict[str, object]:
+class _DualLevel(TypedDict):
+    frequency: int
+    cells: int
+    cell_links: int
+    cell_degrees: list[int]
+    goldberg_faces: int
+    goldberg_face_sizes: dict[int, int]
+    euler_characteristic: int
+    closed_forms_agree: bool
+    ivm_shell_count: int
+    ports: int
+    seams: int
+    external_seams: int
+    ports_closed_form: int
+    seams_closed_form: int
+    cell_graph_automorphisms: int
+    triangulation_automorphisms: int
+
+
+class _DualCensus(TypedDict):
+    levels: dict[int, _DualLevel]
+
+
+def geodesic_dual_census() -> _DualCensus:
     """Identify OPH's cell graphs with Goldberg duals of geodesic icosahedra.
 
     For each level the census enumerates the cell graph built from the
@@ -432,8 +471,8 @@ def geodesic_dual_census() -> dict[str, object]:
 
 
 @lru_cache(maxsize=None)
-def _geodesic_dual_census() -> dict[str, object]:
-    rows = {}
+def _geodesic_dual_census() -> _DualCensus:
+    rows: dict[int, _DualLevel] = {}
     for level in LEVELS:
         frequency = 2**level
         vertices, faces = triangulation(level)
@@ -469,7 +508,19 @@ def _geodesic_dual_census() -> dict[str, object]:
     return {"levels": rows}
 
 
-def federation_tree_census() -> dict[str, object]:
+class _TreeCounts(TypedDict):
+    cell_graph: int
+    triangulation: int
+    float_log_difference: float
+
+
+class _TreeCensus(TypedDict):
+    exact: dict[int, _TreeCounts]
+    carrier_tree_number: int
+    level_two_float_log_difference: float
+
+
+def federation_tree_census() -> _TreeCensus:
     """Compare spanning-tree numbers of the cell graphs and their geodesic duals.
 
     Planar duality gives a dual pair the same spanning-tree number.  At level
@@ -482,8 +533,8 @@ def federation_tree_census() -> dict[str, object]:
 
 
 @lru_cache(maxsize=None)
-def _federation_tree_census() -> dict[str, object]:
-    exact = {}
+def _federation_tree_census() -> _TreeCensus:
+    exact: dict[int, _TreeCounts] = {}
     for level in (0, 1):
         cells = _cell_neighbours(level)
         primal = _triangulation_neighbours(level)
@@ -512,7 +563,18 @@ def _laplacian_float(board: Federation) -> np.ndarray:
     return laplacian
 
 
-def cell_blanket_census(level: int = 0, rule: str = "spread") -> dict[str, object]:
+class _BlanketCensus(TypedDict):
+    level: int
+    rule: str
+    cells: int
+    cell_blanket_sizes: dict[int, int]
+    cells_whose_blanket_lies_in_their_three_neighbours: int
+    interior_blanket_sizes: dict[int, int]
+    cells_whose_interior_is_screened_by_own_gateways: int
+    conditional_cross_covariance_max: float
+
+
+def cell_blanket_census(level: int = 0, rule: str = "spread") -> _BlanketCensus:
     """Read each cell's Markov blanket in the proper Gaussian on the port graph.
 
     The precision is the federation Laplacian plus ``I / n``.  Its off-diagonal
@@ -527,13 +589,13 @@ def cell_blanket_census(level: int = 0, rule: str = "spread") -> dict[str, objec
 
 
 @lru_cache(maxsize=None)
-def _cell_blanket_census(level: int, rule: str) -> dict[str, object]:
+def _cell_blanket_census(level: int, rule: str) -> _BlanketCensus:
     board = federation(level, rule)
     neighbours = board.neighbours()
     graph = cell_graph(level)
-    blanket_sizes = Counter()
+    blanket_sizes: Counter[int] = Counter()
     blanket_in_distinct_neighbours = 0
-    interior_sizes = Counter()
+    interior_sizes: Counter[int] = Counter()
     interior_is_own_gateways = 0
     gateways = set(GATEWAY_RULES[rule])
     for cell in range(board.cells):
@@ -551,10 +613,12 @@ def _cell_blanket_census(level: int, rule: str) -> dict[str, object]:
     residual = 0.0
     for cell in range(board.cells):
         inside = list(range(PORTS_PER_CELL * cell, PORTS_PER_CELL * (cell + 1)))
-        blanket = sorted({other for port in inside for other in neighbours[port]} - set(inside))
-        rest = sorted(set(range(board.ports)) - set(inside) - set(blanket))
-        cross = covariance[np.ix_(inside, rest)] - covariance[np.ix_(inside, blanket)] @ np.linalg.solve(
-            covariance[np.ix_(blanket, blanket)], covariance[np.ix_(blanket, rest)]
+        outside = sorted({other for port in inside for other in neighbours[port]} - set(inside))
+        rest = sorted(set(range(board.ports)) - set(inside) - set(outside))
+        cross = covariance[np.ix_(inside, rest)] - (
+            covariance[np.ix_(inside, outside)] @ np.linalg.solve(
+                covariance[np.ix_(outside, outside)], covariance[np.ix_(outside, rest)]
+            )
         )
         residual = max(residual, float(np.max(np.abs(cross))))
     return {
@@ -661,7 +725,24 @@ def _schur_tree_number(board: Federation) -> int:
     return int(value)
 
 
-def gateway_labelling_census(level: int = 0) -> dict[str, object]:
+class _GatewayCounts(TypedDict):
+    tree_number: int
+    tree_number_digits: int
+    float_log_relative_error: float
+    interior_minor: int
+    kron_conductance: str
+
+
+class _GatewayCensus(TypedDict):
+    spread: _GatewayCounts
+    face: _GatewayCounts
+    censuses_identical: bool
+    contracted_cell_graphs_identical: bool
+    tree_numbers_differ: bool
+    tree_ratio: str
+
+
+def gateway_labelling_census(level: int = 0) -> _GatewayCensus:
     """Compare two gateway rules on the same cell graph.
 
     Both rules satisfy every hypothesis OPH's ``federation_checks`` counts, and
@@ -673,8 +754,8 @@ def gateway_labelling_census(level: int = 0) -> dict[str, object]:
 
 
 @lru_cache(maxsize=None)
-def _gateway_labelling_census(level: int) -> dict[str, object]:
-    result: dict[str, object] = {}
+def _gateway_labelling_census(level: int) -> _GatewayCensus:
+    result: dict[str, _GatewayCounts] = {}
     censuses = {}
     contracted = {}
     for rule in GATEWAY_RULES:
@@ -694,16 +775,27 @@ def _gateway_labelling_census(level: int) -> dict[str, object]:
             "interior_minor": int(interior_minor),
             "kron_conductance": str(-reduced[0][1]),
         }
-    result["censuses_identical"] = censuses["spread"] == censuses["face"]
-    result["contracted_cell_graphs_identical"] = len(set(contracted.values())) == 1
-    trees = [result[rule]["tree_number"] for rule in GATEWAY_RULES]
-    result["tree_numbers_differ"] = len(set(trees)) == len(trees)
-    a, b = trees
-    result["tree_ratio"] = str(Fraction(max(a, b), min(a, b)))
-    return result
+    tree_numbers = [result[rule]["tree_number"] for rule in GATEWAY_RULES]
+    a, b = tree_numbers
+    return {
+        "spread": result["spread"],
+        "face": result["face"],
+        "censuses_identical": censuses["spread"] == censuses["face"],
+        "contracted_cell_graphs_identical": len(set(contracted.values())) == 1,
+        "tree_numbers_differ": len(set(tree_numbers)) == len(tree_numbers),
+        "tree_ratio": str(Fraction(max(a, b), min(a, b))),
+    }
 
 
-def seam_orbit_census() -> dict[str, object]:
+class _SeamOrbitCensus(TypedDict):
+    seam_classes: dict[str, dict[str, int]]
+    seam_triangle_counts: dict[str, dict[str, int]]
+    external_never_meets_internal_class: bool
+    triangles_separate_external_seams: bool
+    cell_link_orbits: dict[int, tuple[int, ...]]
+
+
+def seam_orbit_census() -> _SeamOrbitCensus:
     """Show that no federation's seams form one orbit of its symmetries.
 
     OPH's equal-seam selection theorem needs a move alphabet on which the
@@ -720,19 +812,19 @@ def seam_orbit_census() -> dict[str, object]:
 
 
 @lru_cache(maxsize=None)
-def _seam_orbit_census() -> dict[str, object]:
+def _seam_orbit_census() -> _SeamOrbitCensus:
     classes = {}
     triangle_counts = {}
     for rule in GATEWAY_RULES:
         board = federation(0, rule)
         neighbours = board.neighbours()
-        census = Counter()
+        census: Counter[tuple[str, tuple[int, ...], int]] = Counter()
         for a, b in board.seams:
             kind = "external" if a // PORTS_PER_CELL != b // PORTS_PER_CELL else "internal"
             census[(kind, tuple(sorted((len(neighbours[a]), len(neighbours[b])))), len(neighbours[a] & neighbours[b]))] += 1
         classes[rule] = {f"{kind} {ends[0]}-{ends[1]} common {common}": count
                          for (kind, ends, common), count in sorted(census.items())}
-        on_triangles = Counter()
+        on_triangles: Counter[tuple[int, int]] = Counter()
         for a in range(board.ports):
             for b in neighbours[a]:
                 if b <= a:
@@ -778,6 +870,6 @@ def _seam_orbit_census() -> dict[str, object]:
     }
 
 
-def federation_levels_census() -> dict[int, dict[str, object]]:
+def federation_levels_census() -> dict[int, _FederationCensus]:
     """OPH's federation hypotheses on all three levels, under the spread rule."""
     return {level: federation_census(federation(level)) for level in LEVELS}

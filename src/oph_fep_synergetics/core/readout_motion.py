@@ -3,6 +3,7 @@
 from fractions import Fraction
 from functools import cache
 from itertools import combinations
+from typing import TypedDict
 
 import numpy as np
 
@@ -24,7 +25,10 @@ def _vertex_step(weights: tuple[int, ...]) -> np.ndarray:
 
 
 def _native_step(edge_counts: tuple[np.ndarray, ...], weights: tuple[int, ...]) -> np.ndarray:
-    counts = sum(weight * block for weight, block in zip(weights, edge_counts, strict=True))
+    counts = sum(
+        (weight * block for weight, block in zip(weights, edge_counts, strict=True)),
+        np.zeros_like(edge_counts[0]),
+    )
     return counts / Fraction(2 * sum(weights))
 
 
@@ -80,8 +84,25 @@ def _minimum_common_dimension(steps: tuple[np.ndarray, ...], frames: tuple[np.nd
     return rank
 
 
+class _MovingReadout(TypedDict):
+    state_count: int
+    covariance_scale: Fraction
+    endpoint_covariance: Fraction
+    defects: tuple[Fraction, ...]
+    adjacent_covariances: tuple[Fraction, ...]
+    hidden_component_norms: tuple[tuple[Fraction, Fraction], ...]
+    adjacent_defects: tuple[Fraction, Fraction]
+    endpoint_defects: tuple[Fraction, Fraction]
+    minimum_common_dimensions: tuple[int, int]
+    changing_basis_closes: bool
+    transported_moving_closes: bool
+    native_matches_transport: bool
+    split_factorisation_matches: bool
+    uniform_stationary: bool
+
+
 @cache
-def _moving_readout_census() -> dict[str, object]:
+def _moving_readout_census() -> _MovingReadout:
     # Independent routes use joint incidence and concrete native repair attempts.
     states = tuple(tuple(int(vertex in loads) for vertex in range(4)) for loads in combinations(range(4), 2))
     state_matrix = np.asarray(states, dtype=object)
@@ -157,6 +178,6 @@ def _moving_readout_census() -> dict[str, object]:
     }
 
 
-def moving_readout_census() -> dict[str, object]:
+def moving_readout_census() -> _MovingReadout:
     """Compare both covariance routes for moving readouts on a weighted square."""
     return _moving_readout_census().copy()

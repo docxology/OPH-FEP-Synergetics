@@ -5,6 +5,7 @@ from __future__ import annotations
 from fractions import Fraction
 from functools import cache
 from itertools import combinations, product
+from typing import NamedTuple, TypedDict
 
 import numpy as np
 
@@ -24,7 +25,12 @@ def _root_graph(dimension: int) -> tuple[np.ndarray, tuple[tuple[int, int], ...]
     return coordinates, tuple(zip(first.tolist(), second.tolist(), strict=True))
 
 
-def _quadratic_shell(dimension: int) -> tuple[object, ...]:
+_QuadraticShell = tuple[
+    int, int, int, tuple[Fraction, ...], tuple[Fraction, ...], tuple[Fraction, ...], bool
+]
+
+
+def _quadratic_shell(dimension: int) -> _QuadraticShell:
     points, edges = _root_graph(dimension)
     squares = points**2
     # Each column is twice the evaluation on the corresponding unit directions.
@@ -45,7 +51,7 @@ def _quadratic_shell(dimension: int) -> tuple[object, ...]:
     frame_factors = tuple(Fraction(int(gram[i, i]), 4 * norms_sq[i]) for i in (0, dimension - 1))
     precision_factors = tuple(Fraction(int(precision[i, i]), 4 * norms_sq[i]) for i in (0, dimension - 1))
 
-    def repeated(factors: tuple[int, int]) -> np.ndarray:
+    def repeated(factors: tuple[int, ...]) -> np.ndarray:
         return np.repeat(factors, [len(diagonal), len(mixed)])
 
     matches = (
@@ -62,13 +68,50 @@ def _quadratic_shell(dimension: int) -> tuple[object, ...]:
 
 
 @cache
-def root_shell_quadratics() -> tuple[tuple[object, ...], ...]:
+def root_shell_quadratics() -> tuple[_QuadraticShell, ...]:
     """Check the frame and precision formula in dimensions three through seven."""
     return tuple(_quadratic_shell(dimension) for dimension in range(3, 8))
 
 
+class _LagValues(TypedDict):
+    routes_match: bool
+    lag_one: Fraction
+    lag_two: Fraction
+    defect_trace: Fraction
+    rank_one_chord: bool
+
+
+class _LagShell(TypedDict):
+    vertices: int
+    seams: int
+    binary_states: int
+    changed_weight: int
+    unit_coordinate_modes: bool
+    unit: _LagValues
+    weighted: _LagValues
+
+
+class _Lags(NamedTuple):
+    """Cache only immutable fields, then construct fresh public dictionaries."""
+
+    routes_match: bool
+    lag_one: Fraction
+    lag_two: Fraction
+    defect_trace: Fraction
+    rank_one_chord: bool
+
+    def readings(self) -> _LagValues:
+        return {
+            "routes_match": self.routes_match,
+            "lag_one": self.lag_one,
+            "lag_two": self.lag_two,
+            "defect_trace": self.defect_trace,
+            "rank_one_chord": self.rank_one_chord,
+        }
+
+
 @cache
-def _lag_shell() -> tuple[tuple[str, object], ...]:
+def _lag_shell() -> tuple[int, int, int, int, bool, _Lags, _Lags]:
     points, edges = _root_graph(4)
     n, dimension = points.shape
     pairs = tuple(combinations(range(n), 2))
@@ -89,7 +132,7 @@ def _lag_shell() -> tuple[tuple[str, object], ...]:
     edge = np.eye(n, dtype=np.int64)[tail] - np.eye(n, dtype=np.int64)[head]
     weighted_laplacian = laplacian + extra * np.outer(edge, edge)
 
-    def verify_lags(kernel, node_laplacian, attempts):
+    def verify_lags(kernel: np.ndarray, node_laplacian: np.ndarray, attempts: int) -> _Lags:
         moved = kernel @ values
         native_lag_one = values.T @ moved
         native_lag_two = moved.T @ moved
@@ -109,31 +152,34 @@ def _lag_shell() -> tuple[tuple[str, object], ...]:
             and np.array_equal(values.T @ values, scale * np.eye(dimension, dtype=np.int64))
             and not np.any(values.sum(axis=0))
         )
-        return {
-            "routes_match": bool(native_mean_matches and defects_match and stationary),
-            "lag_one": Fraction(int(chord @ native_lag_one @ chord), scale * attempts * chord_norm),
-            "lag_two": Fraction(int(chord @ native_lag_two @ chord), scale * attempts**2 * chord_norm),
-            "defect_trace": Fraction(int(np.trace(native_defect)), denominator),
-            "rank_one_chord": (
+        return _Lags(
+            routes_match=bool(native_mean_matches and defects_match and stationary),
+            lag_one=Fraction(int(chord @ native_lag_one @ chord), scale * attempts * chord_norm),
+            lag_two=Fraction(int(chord @ native_lag_two @ chord), scale * attempts**2 * chord_norm),
+            defect_trace=Fraction(int(np.trace(native_defect)), denominator),
+            rank_one_chord=(
                 bool(np.any(native_defect))
                 and np.array_equal(native_defect * chord_norm, np.trace(native_defect) * np.outer(chord, chord))
             ),
-        }
+        )
 
     unit = verify_lags(counts, laplacian, 2 * len(edges))
     weighted = verify_lags(weighted_counts, weighted_laplacian, 2 * (len(edges) + extra))
-    return tuple({
-        "vertices": n,
-        "seams": len(edges),
-        "binary_states": len(states),
-        "changed_weight": extra + 1,
-        "unit_coordinate_modes": np.array_equal(laplacian @ points, 4 * points),
-        "unit": tuple(unit.items()),
-        "weighted": tuple(weighted.items()),
-    }.items())
+    return (
+        n, len(edges), len(states), extra + 1,
+        np.array_equal(laplacian @ points, 4 * points), unit, weighted,
+    )
 
 
-def root_shell_lag_census() -> dict[str, object]:
+def root_shell_lag_census() -> _LagShell:
     """Verify the linear covariance closure criterion on the 24-cell."""
-    values = dict(_lag_shell())
-    return {**values, "unit": dict(values["unit"]), "weighted": dict(values["weighted"])}
+    vertices, seams, states, weight, modes, unit, weighted = _lag_shell()
+    return {
+        "vertices": vertices,
+        "seams": seams,
+        "binary_states": states,
+        "changed_weight": weight,
+        "unit_coordinate_modes": modes,
+        "unit": unit.readings(),
+        "weighted": weighted.readings(),
+    }

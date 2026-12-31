@@ -27,7 +27,7 @@ from collections import Counter
 from fractions import Fraction
 from numbers import Integral
 from threading import Lock
-from typing import Iterator
+from typing import Iterator, TypedDict
 
 from .quadray import (
     Quadray,
@@ -486,7 +486,27 @@ def _fan_triangulation(face: tuple[int, ...]) -> list[tuple[int, int, int]]:
     return [(face[0], face[k], face[k + 1]) for k in range(1, len(face) - 1)]
 
 
-def voronoi_cell() -> dict[str, object]:
+class _VoronoiCell(TypedDict):
+    vertex_count: int
+    face_count: int
+    edge_count: int
+    euler_characteristic: int
+    orientation_flips: int
+    constraint_half: float
+    inradius: float
+    max_constraint_value: float
+    max_side_spread: float
+    volume: float
+    pyramid_volume: float
+    volume_residual: float
+    all_faces_quadrilateral: bool
+    all_faces_rhombic: bool
+    feasible: bool
+    vertices: tuple[tuple[float, ...], ...]
+    faces: tuple[tuple[int, ...], ...]
+
+
+def voronoi_cell() -> _VoronoiCell:
     """Return the Voronoi cell of the IVM, built as the dual of the twelve neighbours.
 
     The cell is the intersection of the half-spaces ``x . n_i <= |n_i|^2 / 2``
@@ -618,7 +638,29 @@ def voronoi_cell_tetravolume() -> float:
     )
 
 
-def packing_density() -> dict[str, object]:
+class _PackingDensity(TypedDict):
+    edges: int
+    euler_characteristic: int
+    faces: int
+    neighbour_squared_distance: int
+    neighbours: int
+    vertices: int
+    all_faces_rhombic: bool
+    cell_tetravolume_matches_table: bool
+    inradius_is_half_the_prime_vector: bool
+    ball_tetravolume: float
+    ball_volume: float
+    cell_tetravolume: float
+    cell_volume: float
+    closed_form: float
+    density: float
+    density_residual: float
+    inradius: float
+    prime_vector: float
+    volume_residual: float
+
+
+def packing_density() -> _PackingDensity:
     """Return the IVM's packing density, measured from the cell and the ball.
 
     The cell's inradius is half the prime vector, so the largest ball it can

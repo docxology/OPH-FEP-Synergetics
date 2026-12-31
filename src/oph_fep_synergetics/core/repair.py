@@ -19,7 +19,7 @@ import random
 from dataclasses import dataclass
 from fractions import Fraction
 from operator import index
-from typing import Iterable, Sequence
+from typing import Iterable, Iterator, Sequence, TypedDict
 
 from .carrier import IcosahedralCarrier, icosahedral_carrier
 
@@ -139,11 +139,16 @@ def predict_energy_decrease(loads: Sequence[int], a: int, b: int) -> int:
     return (difference * difference - (abs(difference) % 2)) // 4
 
 
+class _RepairOutcome(TypedDict):
+    kind: str
+    step: RepairStep
+
+
 def classify_native_outcome(
     loads: Sequence[int],
     seam: tuple[int, int],
     coin: int,
-) -> dict[str, object]:
+) -> _RepairOutcome:
     """Classify a fair-coin repair outcome as strict, zero, or noop.
 
     The shared primitive behind the census controls: the outcome is
@@ -191,6 +196,7 @@ def simulate_repairs(
         raise ValueError("min_mismatch must be at least one")
     state = _validated_loads(loads)
     history: list[RepairStep] = []
+    coin_stream: Iterator[int]
     if coins is None:
         generator = rng if rng is not None else random.Random(0)
         coin_stream = (generator.randrange(2) for _ in range(steps * max(1, len(seams))))

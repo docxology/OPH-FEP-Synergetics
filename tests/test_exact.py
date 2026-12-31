@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import math
+from decimal import Decimal
 from fractions import Fraction
 
 import pytest
@@ -61,7 +62,11 @@ def test_surd5_prints_its_exact_spelling():
 
 
 def test_the_unit_tetrahedron_has_volume_eight_thirds():
-    assert convex_volume(ivm_solid_vertices()["tetrahedron"]) == IVM_TETRA_UNIT
+    vertices = ivm_solid_vertices()["tetrahedron"]
+    assert convex_volume(vertices) == IVM_TETRA_UNIT
+    for convert in (str, Decimal, float):
+        converted = [tuple(convert(int(coord)) for coord in point) for point in vertices]
+        assert convex_volume(converted) == IVM_TETRA_UNIT
 
 
 def test_every_table_entry_is_derived_from_its_vertex_set():
@@ -110,6 +115,8 @@ def test_degenerate_inputs_raise():
         ([(0.5, 0, 0), *tetrahedron[1:]], "needs integer, rational or"),
     )
     for hull_operation in (convex_facets, convex_volume):
+        with pytest.raises(TypeError):
+            hull_operation([(object(), 0, 0), *tetrahedron[1:]])
         for points, message in invalid:
             with pytest.raises(ValueError, match=message):
                 hull_operation(points)

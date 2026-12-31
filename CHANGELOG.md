@@ -4,6 +4,9 @@
 
 ## [2026.12.31] (planned)
 
+- Describe the geometry, inference and federation results with typed records.
+  Check manuscript counts and measurements where they enter the registry.
+  Refresh the generated probe links. The published paper is unchanged.
 - Trace mathematical constants, citation locators and layout references to
   their exact manuscript lines for Template validation. The paper and
   calculated values are unchanged.

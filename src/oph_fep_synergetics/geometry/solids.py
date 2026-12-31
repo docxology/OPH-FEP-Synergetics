@@ -32,7 +32,7 @@ from __future__ import annotations
 
 import math
 from fractions import Fraction
-from typing import Iterable, Sequence
+from typing import Iterable, Sequence, TypedDict
 
 from .subdivision import icosahedron_edges, icosahedron_faces, icosahedron_vertices
 
@@ -162,10 +162,30 @@ def tetravolume_ratio_squared_exact() -> tuple[Fraction, Fraction]:
     from .exact import icosahedron_tetravolume_exact
 
     square = icosahedron_tetravolume_exact()["square"]
-    return square.parts()  # type: ignore[union-attr]
+    return square.parts()
 
 
-def icosahedron_tetravolume() -> dict[str, object]:
+class _Tetravolume(TypedDict):
+    vertices: int
+    edges: int
+    faces: int
+    faces_reoriented: int
+    edge: float
+    edge_spread: float
+    volume: float
+    closed_form_volume: float
+    tetraunit: float
+    tetravolume: float
+    closed_form_tetravolume: float
+    tetravolume_residual: float
+    tetravolume_squared: float
+    exact_squared: float
+    exact_squared_residual: float
+    exact_squared_parts: tuple[int, int]
+    integral: bool
+
+
+def icosahedron_tetravolume() -> _Tetravolume:
     """Measure the icosahedron's tetravolume and compare it with the exact value.
 
     The measurement orients the twenty faces outward (ten of them need it),
@@ -215,12 +235,20 @@ def _exact_tetravolume_is_integral() -> bool:
     coefficient = icosahedron_tetravolume_exact()["sqrt2_coefficient"]
     # sqrt 2 * (a + b sqrt 5) is rational only if a = b = 0; it is an integer
     # only then.  A nonzero coefficient therefore means "not integral".
-    return coefficient.a == 0 and coefficient.b == 0  # type: ignore[union-attr]
+    return coefficient.a == 0 and coefficient.b == 0
+
+
+class _AngleDefects(TypedDict):
+    faces: int
+    faces_per_vertex: tuple[int, ...]
+    per_vertex: tuple[Fraction, ...]
+    total: Fraction
+    euler_characteristic_times_two: int
 
 
 def angle_defects(
     faces: Iterable[Sequence[int]], vertex_count: int
-) -> dict[str, object]:
+) -> _AngleDefects:
     """Return the combinatorial angle defect of a triangulated closed surface.
 
     At a vertex where ``k`` equilateral triangles meet, the surface angle sum is
@@ -274,7 +302,7 @@ def tetravolume_galois_norm() -> Fraction:
     from .exact import icosahedron_tetravolume_exact
 
     report = icosahedron_tetravolume_exact()
-    norm = Fraction(report["norm"])  # type: ignore[arg-type]
+    norm = Fraction(report["norm"])
     if norm * norm != report["square_norm"]:
         raise AssertionError("the norm of the squared tetravolume must be the square of the norm")
     return norm

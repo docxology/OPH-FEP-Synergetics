@@ -21,10 +21,13 @@ from __future__ import annotations
 
 from collections.abc import Iterable
 
+from fractions import Fraction
 from itertools import product
+from typing import TypedDict
 
 import numpy as np
 
+from ..geometry.exact import Surd5
 from .carrier import IcosahedralCarrier, OPH_ORIENTED_FACES, carrier_isomorphism, icosahedral_carrier
 from .repair import classify_native_outcome
 
@@ -54,7 +57,8 @@ def _orientation(faces: Iterable[tuple[int, int, int]]) -> frozenset[tuple[int, 
     canonical: list[tuple[int, int, int]] = []
     for face in faces:
         start = face.index(min(face))
-        canonical.append(face[start:] + face[:start])
+        a, b, c = face[start:] + face[:start]
+        canonical.append((a, b, c))
     return frozenset(canonical)
 
 
@@ -78,7 +82,7 @@ def carrier_automorphisms(
             return
         index = next((i for i, value in enumerate(images) if value is None), None)
         if index is None:
-            found.append(tuple(int(value) for value in images))
+            found.append(tuple(value for value in images if value is not None))
             return
         used = {value for value in images if value is not None}
         for candidate in range(carrier.port_count):
@@ -249,7 +253,24 @@ def eigenspace_irreducibility(
     return report
 
 
-def eigenspace_characters(carrier: IcosahedralCarrier | None = None) -> dict[str, object]:
+class _Character(TypedDict):
+    dim: int
+    character_norm: Fraction
+    irreducible: bool
+
+
+class _EigenspaceCharacters(TypedDict):
+    spectrum: tuple[tuple[Surd5, int], ...]
+    eigenspaces: dict[str, _Character]
+    dimensions: tuple[int, ...]
+    projector_traces_sum_to_ports: bool
+    characters_sum_to_permutation_character: bool
+    permutation_character_norm: Fraction
+    irreducible_constituents: int
+    group_order: int
+
+
+def eigenspace_characters(carrier: IcosahedralCarrier | None = None) -> _EigenspaceCharacters:
     """Decide irreducibility of each Laplacian eigenspace exactly, by characters.
 
     The integer Laplacian is checked to satisfy ``L (L - 6) (L^2 - 10 L + 20) = 0``,
@@ -268,10 +289,6 @@ def eigenspace_characters(carrier: IcosahedralCarrier | None = None) -> dict[str
     point or singular-value threshold enters, unlike
     :func:`eigenspace_irreducibility`.
     """
-    from fractions import Fraction
-
-    from ..geometry.exact import Surd5
-
     carrier = carrier or icosahedral_carrier()
     size = carrier.port_count
     adjacency = carrier.adjacency_matrix().astype(int).tolist()
@@ -298,28 +315,28 @@ def eigenspace_characters(carrier: IcosahedralCarrier | None = None) -> dict[str
     annihilator = multiply(multiply(laplacian, shifted(6)), quadratic)
     if any(value != 0 for row in annihilator for value in row):
         raise AssertionError("the carrier Laplacian must satisfy its spectral polynomial")
-    eigenvalues = (Surd5(0), Surd5(5, -1), Surd5(6), Surd5(5, 1))
+    eigenvalues = (Surd5.of(0), Surd5(Fraction(5), Fraction(-1)), Surd5.of(6), Surd5(Fraction(5), Fraction(1)))
     if any(value * value - 10 * value + 20 != 0 for value in eigenvalues[1::2]):
         raise AssertionError("5 +/- sqrt 5 must be the roots of the quadratic factor")  # pragma: no cover
     group = carrier_automorphisms(carrier)
-    identity_trace = Surd5(0)
+    identity_trace = Surd5.of(0)
     characters: dict[str, tuple[Surd5, ...]] = {}
-    report: dict[str, dict[str, object]] = {}
+    report: dict[str, _Character] = {}
     for value in eigenvalues:
         others = [mu for mu in eigenvalues if mu != value]
-        projector = [[Surd5(int(i == j)) for j in range(size)] for i in range(size)]
-        scale = Surd5(1)
+        projector = [[Surd5.of(int(i == j)) for j in range(size)] for i in range(size)]
+        scale = Surd5.of(1)
         for mu in others:
             projector = multiply(projector, [[Surd5.of(entry) for entry in row] for row in shifted(mu)])
             scale = scale * (value - mu)
         projector = [[entry / scale for entry in row] for row in projector]
-        dimension = sum((projector[i][i] for i in range(size)), Surd5(0))
+        dimension = sum((projector[i][i] for i in range(size)), Surd5.of(0))
         identity_trace = identity_trace + dimension
         character = tuple(
-            sum((projector[i][permutation[i]] for i in range(size)), Surd5(0)) for permutation in group
+            sum((projector[i][permutation[i]] for i in range(size)), Surd5.of(0)) for permutation in group
         )
         characters[str(value)] = character
-        norm = sum((entry * entry for entry in character), Surd5(0)) / len(group)
+        norm = sum((entry * entry for entry in character), Surd5.of(0)) / len(group)
         if not (dimension.is_rational() and dimension.a.denominator == 1 and norm.is_rational()):
             raise AssertionError("a projector trace and a character norm must be rational")  # pragma: no cover
         report[str(value)] = {
@@ -336,7 +353,7 @@ def eigenspace_characters(carrier: IcosahedralCarrier | None = None) -> dict[str
         "dimensions": tuple(entry["dim"] for entry in report.values()),
         "projector_traces_sum_to_ports": identity_trace == size,
         "characters_sum_to_permutation_character": all(
-            sum((characters[key][index] for key in characters), Surd5(0)) == fixed[index]
+            sum((characters[key][index] for key in characters), Surd5.of(0)) == fixed[index]
             for index in range(len(group))
         ),
         "permutation_character_norm": Fraction(sum(count * count for count in fixed), len(group)),

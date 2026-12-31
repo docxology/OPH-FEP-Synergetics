@@ -5,7 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from fractions import Fraction
 from functools import cache
-from typing import Sequence
+from typing import Sequence, TypedDict
 
 from ..geometry.lattice import generate_shell
 from ..geometry.quadray import _to_xyz_int
@@ -77,7 +77,7 @@ def separated_sum_constraint(
         # Covariance of each site with its own side sum before conditioning.
         response.append(tuple(sum(row, Fraction(0)) for row in covariance))
     first, second = response
-    a, b = sum(first), sum(second)
+    a, b = sum(first, Fraction(0)), sum(second, Fraction(0))
     total = a + b
     cross_numerator = tuple(tuple(-u * v for v in second) for u in first)
     centered_cross = tuple(tuple(value / total for value in row) for row in cross_numerator)
@@ -92,9 +92,21 @@ def separated_sum_constraint(
     )
 
 
+class _PlaneRow(TypedDict):
+    site_count: int
+    seam_count: int
+    crossing_seams: int
+    partition_sizes: tuple[int, int, int]
+    side_sum_variances: tuple[Fraction, Fraction]
+    soft_information_ratio: Fraction
+    soft_canonical_correlation_squared: Fraction
+    centered_antipodal_cross_covariance: Fraction
+    witness_site: tuple[int, ...]
+
+
 @cache
-def _fcc_sum_constraint_rows() -> dict[str, dict[str, object]]:
-    result = {}
+def _fcc_sum_constraint_rows() -> dict[str, _PlaneRow]:
+    result: dict[str, _PlaneRow] = {}
     for frequency in (1, 2):
         sites = tuple(sorted(tuple(value // 2 for value in _to_xyz_int(site))
                              for site in generate_shell(frequency)))
@@ -124,6 +136,6 @@ def _fcc_sum_constraint_rows() -> dict[str, dict[str, object]]:
     return result
 
 
-def fcc_sum_constraint_census() -> dict[str, dict[str, object]]:
+def fcc_sum_constraint_census() -> dict[str, _PlaneRow]:
     """Compare two separating plane classes on the first two FCC boundaries."""
     return {name: row.copy() for name, row in _fcc_sum_constraint_rows().items()}

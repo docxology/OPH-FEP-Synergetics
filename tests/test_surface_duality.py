@@ -31,6 +31,8 @@ def test_toroidal_reciprocal_covariance_leaves_two_harmonic_periods():
         assert result["is_projector"] is True
         assert result["cross_pairing_rank"] == 0
         assert result["remainder_trace"] == result["remainder_rank"] == 2
+    unit["remainder_rank"] = 0
+    assert toroidal_duality_census()["unit"]["remainder_rank"] == 2
 
 
 def test_toroidal_nonreciprocal_defect_has_fixed_trace_and_extra_rank():

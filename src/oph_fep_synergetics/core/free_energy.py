@@ -31,7 +31,7 @@ from fractions import Fraction
 from functools import lru_cache
 from itertools import combinations
 from operator import index
-from typing import Sequence
+from typing import Sequence, TypedDict
 
 import numpy as np
 
@@ -41,7 +41,11 @@ from .network import graph_distances, laplacian_matrix, resistance_ladder
 from .sheaf import CellularSheaf, linear_chain_sheaf
 
 
-def _as_vector(value: Sequence[float], length: int, name: str) -> np.ndarray:
+# Both Python sequences and NumPy vectors enter the same shape and finiteness checks.
+_Vector = Sequence[float] | np.ndarray[tuple[int, ...], np.dtype[np.float64]]
+
+
+def _as_vector(value: _Vector, length: int, name: str) -> np.ndarray:
     vector = np.asarray(value, dtype=float)
     if vector.shape != (length,):
         raise ValueError(f"{name} must have shape ({length},)")
@@ -75,9 +79,9 @@ def _covariance_and_logdet(
 
 
 def gaussian_kl(
-    mu_0: Sequence[float],
+    mu_0: _Vector,
     sigma_0: np.ndarray,
-    mu_1: Sequence[float],
+    mu_1: _Vector,
     sigma_1: np.ndarray,
 ) -> float:
     """The KL divergence ``KL[N(mu_0, sigma_0) || N(mu_1, sigma_1)]``."""
@@ -183,7 +187,7 @@ class GaussianSheafModel:
             "L_oo": self._l_oo.copy(),
         }
 
-    def _records(self, records: Sequence[float]) -> np.ndarray:
+    def _records(self, records: _Vector) -> np.ndarray:
         return _as_vector(records, self.record_dim, "records")
 
     def _residual(self, state: np.ndarray, records: np.ndarray) -> np.ndarray:
@@ -191,7 +195,7 @@ class GaussianSheafModel:
         return self._l_xx @ state + self._l_xo @ records
 
     # -- inference ----------------------------------------------------------
-    def harmonic_extension(self, records: Sequence[float]) -> np.ndarray:
+    def harmonic_extension(self, records: _Vector) -> np.ndarray:
         """Return the unique interior minimiser for the given records."""
         observed = self._records(records)
         if self.interior_dim == 0:
@@ -207,7 +211,7 @@ class GaussianSheafModel:
             self._schur = _symmetrise(self._l_oo - self._l_ox @ solved)
         return self._schur.copy()
 
-    def posterior(self, records: Sequence[float]) -> tuple[np.ndarray, np.ndarray]:
+    def posterior(self, records: _Vector) -> tuple[np.ndarray, np.ndarray]:
         """Return the Gaussian posterior ``(mean, covariance)`` over interiors."""
         mean = self.harmonic_extension(records)
         if self.interior_dim == 0:
@@ -216,12 +220,12 @@ class GaussianSheafModel:
             self._l_xx_inv = np.linalg.inv(self._l_xx)
         return mean, _symmetrise(self._l_xx_inv)
 
-    def minimum_interface_energy(self, records: Sequence[float]) -> float:
+    def minimum_interface_energy(self, records: _Vector) -> float:
         """Return the minimum sheaf energy ``o^T S o / 2`` at fixed records."""
         observed = self._records(records)
         return 0.5 * float(observed @ self.schur_complement() @ observed)
 
-    def unnormalised_record_potential(self, records: Sequence[float]) -> float:
+    def unnormalised_record_potential(self, records: _Vector) -> float:
         """Return ``-ln integral exp(-E(x, o)) dx``, before the record prior."""
         value = self.minimum_interface_energy(records)
         if self.interior_dim:
@@ -229,7 +233,7 @@ class GaussianSheafModel:
             value += 0.5 * logdet - 0.5 * self.interior_dim * math.log(2.0 * math.pi)
         return value
 
-    def record_surprisal(self, records: Sequence[float]) -> float:
+    def record_surprisal(self, records: _Vector) -> float:
         """Return the negative log density of the proper Gaussian records."""
         if self._record_prior_precision is None:
             raise ValueError("record surprisal requires a record prior")
@@ -241,7 +245,7 @@ class GaussianSheafModel:
         normaliser = 0.5 * (self.record_dim * math.log(2.0 * math.pi) - logdet)
         return 0.5 * float(observed @ precision @ observed) + normaliser
 
-    def surprisal(self, records: Sequence[float], *, prior_quadratic: float = 0.0) -> float:
+    def surprisal(self, records: _Vector, *, prior_quadratic: float = 0.0) -> float:
         """Return record surprisal with a prior, or the legacy potential otherwise.
 
         The legacy ``prior_quadratic`` term shifts an unnormalised potential.
@@ -255,9 +259,9 @@ class GaussianSheafModel:
 
     def excess_free_energy(
         self,
-        mean: Sequence[float],
+        mean: _Vector,
         covariance: np.ndarray,
-        records: Sequence[float],
+        records: _Vector,
     ) -> float:
         """Return ``KL[q || posterior]``, the part of free energy that repair removes."""
         posterior_mean, posterior_covariance = self.posterior(records)
@@ -265,9 +269,9 @@ class GaussianSheafModel:
 
     def variational_free_energy(
         self,
-        mean: Sequence[float],
+        mean: _Vector,
         covariance: np.ndarray,
-        records: Sequence[float],
+        records: _Vector,
         *,
         prior_quadratic: float = 0.0,
     ) -> float:
@@ -282,9 +286,9 @@ class GaussianSheafModel:
 
     def energy_minus_entropy(
         self,
-        mean: Sequence[float],
+        mean: _Vector,
         covariance: np.ndarray,
-        records: Sequence[float],
+        records: _Vector,
     ) -> float:
         """Compute free energy directly for ``q = N(mean, covariance)``.
 
@@ -319,7 +323,7 @@ class GaussianSheafModel:
         entropy = 0.5 * (self.interior_dim * (1.0 + math.log(2.0 * math.pi)) + logdet)
         return expected_energy - entropy
 
-    def constrained_minimiser(self, records: Sequence[float]) -> np.ndarray:
+    def constrained_minimiser(self, records: _Vector) -> np.ndarray:
         """Minimise ``(1/2) z^T L z`` subject to ``z_o = records`` through its KKT system.
 
         For Gaussians of a fixed precision ``L`` the relative entropy of a mean
@@ -348,9 +352,9 @@ class GaussianSheafModel:
 
     def perceive(
         self,
-        records: Sequence[float],
+        records: _Vector,
         *,
-        initial: Sequence[float] | None = None,
+        initial: _Vector | None = None,
         tolerance: float = 1e-10,
         max_steps: int = 10_000,
     ) -> tuple[np.ndarray, float, int]:
@@ -378,13 +382,13 @@ class GaussianSheafModel:
         return state, float(np.linalg.norm(residual)), iterations
 
     # -- surprises ----------------------------------------------------------
-    def numerical_surprise(self, old_records: Sequence[float], new_records: Sequence[float]) -> float:
+    def numerical_surprise(self, old_records: _Vector, new_records: _Vector) -> float:
         """The norm of the update residual at the old rest under new records."""
         old_rest = self.harmonic_extension(old_records)
         gradient = self._residual(old_rest, self._records(new_records))
         return float(np.linalg.norm(gradient))
 
-    def bayesian_surprise(self, old_records: Sequence[float], new_records: Sequence[float]) -> float:
+    def bayesian_surprise(self, old_records: _Vector, new_records: _Vector) -> float:
         """The KL between successive posteriors, ``0.5 g^T L_xx^{-1} g``."""
         if self.interior_dim == 0:
             return 0.0
@@ -399,8 +403,8 @@ class GaussianSheafModel:
 
 def three_surprises(
     model: GaussianSheafModel,
-    old_records: Sequence[float],
-    new_records: Sequence[float],
+    old_records: _Vector,
+    new_records: _Vector,
 ) -> SurpriseTriple:
     """Return numerical surprise, Bayesian surprise and surprisal.
 
@@ -431,8 +435,28 @@ def asymmetric_seam_energy(disagreement: np.ndarray) -> np.ndarray:
     return np.where(disagreement <= 0.0, 0.5, 1.0) * disagreement**2
 
 
+_Layout = tuple[tuple[int, ...], int, int, tuple[int, ...]]
+
+
+class _GroundedForest(TypedDict):
+    pair_layouts: tuple[_Layout, ...]
+    triple_layouts: tuple[_Layout, ...]
+    pairs_checked: int
+    triples_checked: int
+    best_pair_determinant: int
+    best_triple_determinant: int
+    worst_triple_determinant: int
+    matches_contrast_covariance: bool
+    best_pair_example: tuple[int, ...]
+    best_triple_example: tuple[int, ...]
+    worst_triple_example: tuple[int, ...]
+    greedy_triple_example: tuple[int, ...]
+    greedy_triple_determinants: tuple[tuple[int, int], ...]
+    optimum_to_greedy_ratio: str
+
+
 @lru_cache(maxsize=1)
-def _carrier_grounded_forest_census() -> dict[str, object]:
+def _carrier_grounded_forest_census() -> _GroundedForest:
     carrier = icosahedral_carrier()
     adjacency = carrier.adjacency_matrix().astype(int).tolist()
     laplacian = laplacian_matrix(adjacency)
@@ -506,7 +530,7 @@ def _carrier_grounded_forest_census() -> dict[str, object]:
     }
 
 
-def carrier_grounded_forest_census() -> dict[str, object]:
+def carrier_grounded_forest_census() -> _GroundedForest:
     """Compare two- and three-record precision minors on the unit carrier.
 
     A layout row gives the sorted pairwise graph distances, the number of

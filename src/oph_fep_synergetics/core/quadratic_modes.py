@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from fractions import Fraction
+from typing import TypedDict
 
 import numpy as np
 
@@ -19,7 +20,20 @@ def _rational(value: Surd5 | Fraction) -> Fraction:
     return exact.a
 
 
-def quadratic_mode_census() -> dict[str, dict[str, object]]:
+class _Mode(TypedDict):
+    linear_frame_isotropic: bool
+    quadratic_modes_centered: bool
+    frame_orthogonal: bool
+    precision_orthogonal: bool
+    edge_and_laplacian_precision_agree: bool
+    laplacian_preserves_modes: bool
+    frame: tuple[Fraction, ...]
+    laplacian_eigenvalues: tuple[Fraction, ...]
+    precision: tuple[Fraction, ...]
+    variance: tuple[Fraction, ...]
+
+
+def quadratic_mode_census() -> dict[str, _Mode]:
     """Compare quadratic evaluation frames and pullback Gaussian precisions.
 
     Evaluate each trace-free quadratic at the unit directions of the vertices.
@@ -40,7 +54,7 @@ def quadratic_mode_census() -> dict[str, dict[str, object]]:
         raise AssertionError("the exact icosahedron must realize the OPH graph")
     fcc = ivm_solid_vertices()["cuboctahedron"]
     norms = (2, 6, 2, 2, 2)
-    result = {}
+    result: dict[str, _Mode] = {}
     for name, points, adjacency in (
         ("carrier", carrier, carrier_adj),
         ("fcc", fcc, cuboctahedron_adjacency()),

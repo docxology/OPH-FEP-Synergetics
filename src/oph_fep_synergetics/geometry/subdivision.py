@@ -73,7 +73,7 @@ def icosahedron_edges() -> tuple[tuple[int, int], ...]:
 def icosahedron_faces() -> tuple[tuple[int, int, int], ...]:
     """Return the 20 triangular faces of the regular icosahedron."""
     edges = set(icosahedron_edges())
-    adjacency = {vertex: set() for vertex in range(len(icosahedron_vertices()))}
+    adjacency: dict[int, set[int]] = {vertex: set() for vertex in range(len(icosahedron_vertices()))}
     for a, b in edges:
         adjacency[a].add(b)
         adjacency[b].add(a)

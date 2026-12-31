@@ -32,7 +32,7 @@ import math
 from dataclasses import dataclass, field
 from fractions import Fraction
 from itertools import combinations, product
-from typing import Callable
+from typing import Callable, Literal, NotRequired, TypedDict
 
 import numpy as np
 
@@ -64,6 +64,7 @@ from ..core import sheaf as sheaf_module
 from ..core import symmetry as symmetry_module
 from ..core import weighted_duality
 from ..geometry import jitterbug
+from ..geometry.exact import _ivm_fraction
 from ..geometry.lattice import ivm_quadray_cosets
 
 # Historical public value used in schema 1.2 and the Python registry.
@@ -151,10 +152,19 @@ def _carrier_adjacency(carrier: carrier_module.IcosahedralCarrier) -> list[list[
 # ---------------------------------------------------------------------------
 
 
+class _PortChart(TypedDict):
+    ports: int
+    seams: int
+    faces: int
+    degrees: list[int]
+    faces_equal_graph_triangles: bool
+    derived_seams_equal_cell_seams: bool
+
+
 def _probe_port_chart() -> tuple[bool, dict]:
     carrier = _carrier()
     faces = {tuple(sorted(face)) for face in carrier_module.OPH_ORIENTED_FACES}
-    values = {
+    values: _PortChart = {
         "ports": carrier.port_count,
         "seams": carrier.seam_count,
         "faces": carrier.face_count,
@@ -172,13 +182,25 @@ def _probe_port_chart() -> tuple[bool, dict]:
         and values["faces_equal_graph_triangles"]
         and values["derived_seams_equal_cell_seams"]
     )
-    return passed, values
+    return passed, dict(values)
+
+
+class _SpectralGap(TypedDict):
+    lambda_1: float
+    expected_lambda_1: float
+    shell_gap: float
+    expected_shell_gap: float
+    laplacian_is_5I_minus_A: bool
+    spectrum: tuple[float, ...]
+    exact_spectrum: NotRequired[tuple[tuple[str, int], ...]]
+    exact_lambda_1: NotRequired[str]
+    exact_shell_gap: NotRequired[str]
 
 
 def _probe_spectral_gap() -> tuple[bool, dict]:
     carrier = _carrier()
     expected = 5.0 - math.sqrt(5.0)
-    values = {
+    values: _SpectralGap = {
         "lambda_1": carrier.spectral_gap(),
         "expected_lambda_1": expected,
         "shell_gap": repair_module.shell_gap(),
@@ -206,12 +228,12 @@ def _probe_spectral_gap() -> tuple[bool, dict]:
         abs(values["lambda_1"] - expected) < 1e-12
         and abs(values["shell_gap"] - expected / 60.0) < 1e-15
         and values["laplacian_is_5I_minus_A"]
-        and least == geometry.Surd5(5, -1)
+        and least == geometry.Surd5(Fraction(5), Fraction(-1))
         and abs(float(least) - values["lambda_1"]) < 1e-12
         and abs(float(least / 60) - values["shell_gap"]) < 1e-15
         and sum(dim for _, dim in spectrum) == carrier.port_count
     )
-    return passed, values
+    return passed, dict(values)
 
 
 def _probe_shell_counts() -> tuple[bool, dict]:
@@ -318,6 +340,24 @@ def _probe_variational_equivalence() -> tuple[bool, dict]:
     return passed and chain_passed and diverges, values
 
 
+class _VariationalReadings(TypedDict):
+    record_ports: tuple[int, ...]
+    interior_dimension: int
+    iterations: int
+    residual: float
+    start_independent: bool
+    perceive_matches_harmonic_extension: bool
+    posterior_mean_is_harmonic_extension: bool
+    energy_at_minimiser: float
+    min_perturbed_energy: float
+    stationary_gradient_norm: float
+    excess_free_energy_at_posterior_residual: float
+    kkt_minimiser_matches_harmonic_extension: NotRequired[bool]
+    kkt_harmonic_extension_residual: NotRequired[float]
+    energy_minus_entropy_at_posterior: NotRequired[float]
+    direct_free_energy_equals_surprisal: NotRequired[bool | np.bool_]
+
+
 def _check_variational_equivalence(
     model: free_energy_module.GaussianSheafModel,
 ) -> tuple[bool, dict]:
@@ -354,7 +394,7 @@ def _check_variational_equivalence(
         )
     warm_starts = (np.full(model.interior_dim, -2.0), np.full(model.interior_dim, 3.0))
     warm_results = [model.perceive(records, initial=start) for start in warm_starts]
-    values = {
+    values: _VariationalReadings = {
         "record_ports": model.record_nodes,
         "interior_dimension": model.interior_dim,
         "iterations": iterations,
@@ -382,14 +422,14 @@ def _check_variational_equivalence(
     passed = (
         values["start_independent"]
         and values["kkt_minimiser_matches_harmonic_extension"]
-        and values["direct_free_energy_equals_surprisal"]
+        and bool(values["direct_free_energy_equals_surprisal"])
         and values["perceive_matches_harmonic_extension"]
         and values["posterior_mean_is_harmonic_extension"]
         and values["min_perturbed_energy"] > energy
         and values["stationary_gradient_norm"] < 1e-9
         and abs(values["excess_free_energy_at_posterior_residual"]) < 1e-12
     )
-    return passed, values
+    return passed, dict(values)
 
 
 def _probe_free_energy_dictionary() -> tuple[bool, dict]:
@@ -405,6 +445,27 @@ def _probe_free_energy_dictionary() -> tuple[bool, dict]:
     gap = float(energies[1] - energies[0])
     values["nonquadratic_record_surprisal_difference"] = gap
     return passed and chain_passed and gap == 0.5, values
+
+
+class _EnergyReadings(TypedDict):
+    record_ports: tuple[int, ...]
+    interior_dimension: int
+    energy_drop_residual: float
+    record_injectivity: bool
+    bayesian_surprise: float
+    closed_form_half_g_linv_g: float
+    kl_between_posteriors: float
+    sandwich_lower: float
+    sandwich_upper: float
+    sandwich_inside: bool
+    surprisal: float
+    variational_free_energy: float
+    numerical_surprise: float
+    surprisal_drop_residual: float
+    surprisal_drop_residual_nonzero_old: NotRequired[float]
+    energy_drop_residual_nonzero_old: NotRequired[float]
+    bound_gap_off_posterior: NotRequired[float]
+    bound_gap_equals_divergence: NotRequired[bool | np.bool_]
 
 
 def _check_free_energy_dictionary(
@@ -438,7 +499,7 @@ def _check_free_energy_dictionary(
     precision = model.schur_complement() + _RECORD_PRIOR_PRECISION * np.eye(model.record_dim)
     predicted_drop = 0.5 * float(delta @ precision @ delta) + float(old_vector @ precision @ delta)
     measured_drop = float(model.record_surprisal(new_records) - model.record_surprisal(old_records))
-    values = {
+    values: _EnergyReadings = {
         "record_ports": model.record_nodes,
         "interior_dimension": model.interior_dim,
         "energy_drop_residual": energy_drop_residual,
@@ -481,7 +542,7 @@ def _check_free_energy_dictionary(
     passed = (
         values["surprisal_drop_residual_nonzero_old"] < 1e-12
         and values["energy_drop_residual_nonzero_old"] < 1e-12
-        and values["bound_gap_equals_divergence"]
+        and bool(values["bound_gap_equals_divergence"])
         and values["record_injectivity"]
         and abs(bayesian - closed_form) < 1e-12
         and abs(bayesian - posterior_kl) < 1e-12
@@ -490,7 +551,18 @@ def _check_free_energy_dictionary(
         and values["surprisal_drop_residual"] < 1e-12
         and values["energy_drop_residual"] < 1e-12
     )
-    return passed, values
+    return passed, dict(values)
+
+
+class _SheafAgreement(TypedDict):
+    nodes: int
+    edges: int
+    laplacian_equals_carrier_laplacian: bool
+    global_section_dimension: int
+    injectivity_all_ports: bool
+    chain_injectivity_one_record: bool
+    chain_injectivity_no_record: bool
+    chain_global_section_dimension: int
 
 
 def _probe_sheaf_agreement() -> tuple[bool, dict]:
@@ -498,7 +570,7 @@ def _probe_sheaf_agreement() -> tuple[bool, dict]:
     carrier = _carrier()
     sheaf = sheaf_module.carrier_sheaf(carrier)
     chain = sheaf_module.linear_chain_sheaf(4)
-    values = {
+    values: _SheafAgreement = {
         "nodes": sheaf.node_count,
         "edges": len(sheaf.edges),
         "laplacian_equals_carrier_laplacian": bool(
@@ -522,7 +594,18 @@ def _probe_sheaf_agreement() -> tuple[bool, dict]:
         and not values["chain_injectivity_no_record"]
         and values["chain_global_section_dimension"] == 1
     )
-    return passed, values
+    return passed, dict(values)
+
+
+class _CertificateReadings(TypedDict):
+    row_sums: list[float]
+    is_symmetric: bool
+    is_nonnegative: bool
+    second_eigenvalue: float
+    expected_second_eigenvalue: float
+    induced_infinity_norm: float
+    mean_native_step_configurations: NotRequired[int]
+    mean_native_step_is_generator_step: NotRequired[bool]
 
 
 def _probe_certificate_species() -> tuple[bool, dict]:
@@ -531,7 +614,7 @@ def _probe_certificate_species() -> tuple[bool, dict]:
     mean = np.eye(12) - carrier.laplacian() / 60.0
     spectrum = np.sort(np.linalg.eigvalsh(mean))[::-1]
     expected = 1.0 - (5.0 - math.sqrt(5.0)) / 60.0
-    values = {
+    values: _CertificateReadings = {
         "row_sums": sorted({round(float(row), 12) for row in mean.sum(axis=1)}),
         "is_symmetric": bool(np.allclose(mean, mean.T, atol=1e-12)),
         "is_nonnegative": bool(np.all(mean >= 0.0)),
@@ -563,7 +646,18 @@ def _probe_certificate_species() -> tuple[bool, dict]:
         and abs(values["second_eigenvalue"] - expected) < 1e-12
         and abs(values["induced_infinity_norm"] - 1.0) < 1e-12
     )
-    return passed, values
+    return passed, dict(values)
+
+
+class _TreeNumber(TypedDict):
+    spanning_trees_exact: int
+    closed_form_spectral_product_matches_count: bool
+    spanning_trees_from_spectrum: float
+    relative_residual: float
+    grounded_gaussian_log_integrals_agree: bool
+    laplacian_is_integral: bool
+    nonzero_eigenvalue_count: int
+    seams: int
 
 
 def _probe_tree_number() -> tuple[bool, dict]:
@@ -578,7 +672,7 @@ def _probe_tree_number() -> tuple[bool, dict]:
     log_prefactor = grounded.shape[0] * math.log(2 * math.pi) / 2
     log_integral = log_prefactor - float(np.log(np.diag(cholesky)).sum())
     log_integral_from_count = log_prefactor - math.log(exact) / 2
-    values = {
+    values: _TreeNumber = {
         "spanning_trees_exact": exact,
         "closed_form_spectral_product_matches_count": from_closed_spectrum == exact,
         "spanning_trees_from_spectrum": from_spectrum,
@@ -600,7 +694,23 @@ def _probe_tree_number() -> tuple[bool, dict]:
         and values["nonzero_eigenvalue_count"] == 11
         and values["laplacian_is_integral"] is True
     )
-    return passed, values
+    return passed, dict(values)
+
+
+class _Independence(TypedDict):
+    laplacian_is_precision: bool
+    proper_precision_shift: float
+    proper_precision_shift_is_diagonal: bool
+    proper_precision_is_positive_definite: bool
+    independence_matches_graph: bool
+    conditional_covariance_matches_seams: bool
+    pairwise_precision_values: list[int]
+    pairwise_precision_entries: int
+    blanket_sizes: list[int]
+    reciprocal_spectrum_sum: str
+    marginal_variance: tuple[int, int]
+    pseudoinverse_diagonal: float
+    offsets_cancel: bool
 
 
 def _probe_gmrf_independence() -> tuple[bool, dict]:
@@ -623,7 +733,7 @@ def _probe_gmrf_independence() -> tuple[bool, dict]:
         )
         if abs(conditioned[0, 1]) > 1e-12:
             conditioned_edges.add(pair)
-    values = {
+    values: _Independence = {
         "laplacian_is_precision": bool(
             np.allclose(invariant_module.gmrf_precision(carrier), laplacian)
         ),
@@ -655,7 +765,7 @@ def _probe_gmrf_independence() -> tuple[bool, dict]:
         and abs(inverse_diagonal - 7.0 / 36.0) < 1e-9
         and values["offsets_cancel"]
     )
-    return passed, values
+    return passed, dict(values)
 
 
 def _probe_sheaf_cohomology() -> tuple[bool, dict]:
@@ -700,8 +810,8 @@ def _probe_sheaf_cohomology() -> tuple[bool, dict]:
         and values["h1"] == 19
         and values["euler_characteristic"] == -18
         and values["h0_minus_h1"] == -18
-        and values["laplacian_equals_coboundary_square"]
-        and values["laplacian_equals_carrier_laplacian"]
+        and values["laplacian_equals_coboundary_square"] is True
+        and values["laplacian_equals_carrier_laplacian"] is True
         and values["global_section_basis_columns"] == 1
         and values["surface_betti"] == (1, 0, 1)
         and values["surface_euler_characteristic"] == 2
@@ -761,9 +871,10 @@ def _probe_eigenspace_irreducibility() -> tuple[bool, dict]:
     # The exact route: spectral projectors in Q(sqrt 5) and character norms,
     # against the floating commutant and orbit ranks above.
     characters = symmetry_module.eigenspace_characters(carrier)
-    values["exact_eigenspace_dimensions"] = {
+    exact_dimensions = {
         key: entry["dim"] for key, entry in characters["eigenspaces"].items()
     }
+    values["exact_eigenspace_dimensions"] = exact_dimensions
     values["character_norms"] = tuple(
         str(entry["character_norm"]) for entry in characters["eigenspaces"].values()
     )
@@ -777,7 +888,7 @@ def _probe_eigenspace_irreducibility() -> tuple[bool, dict]:
         and values["commutant_dims"] == [1, 1, 1]
         and values["irreducible"] is True
         and values["eigenvalue_count"] == 4
-        and sorted(values["exact_eigenspace_dimensions"].values()) == values["dimensions"]
+        and sorted(exact_dimensions.values()) == values["dimensions"]
         and values["character_norms"] == ("1",) * 4
         and characters["permutation_character_norm"] == characters["irreducible_constituents"] == 4
         and characters["projector_traces_sum_to_ports"] is True
@@ -820,6 +931,15 @@ def _probe_law_equivariance() -> tuple[bool, dict]:
     return passed, values
 
 
+class _LatticeMetric(TypedDict):
+    one_step_kl: float
+    one_step_squared_distance: float
+    one_step_expected: float
+    norm_sphere_kl: dict[int, float]
+    norm_sphere_expected: dict[int, float]
+    kl_is_half_the_squared_distance: bool
+
+
 def _probe_kl_lattice_metric() -> tuple[bool, dict]:
     """One IVM step costs exactly four nats, and the k-th norm sphere four k squared."""
     identity = np.eye(3)
@@ -845,7 +965,7 @@ def _probe_kl_lattice_metric() -> tuple[bool, dict]:
         for k in range(1, 4)
         for site in geometry.generate_shell(k)
     )
-    values = {
+    values: _LatticeMetric = {
         "one_step_kl": free_energy_module.gaussian_kl(origin, identity, geometry.to_xyz(move), identity),
         "one_step_squared_distance": float(geometry.squared_norm(move)),
         "one_step_expected": 4.0,
@@ -859,7 +979,7 @@ def _probe_kl_lattice_metric() -> tuple[bool, dict]:
         and all(abs(steps[k]["kl"] - steps[k]["expected"]) < 1e-9 for k in steps)
         and every_site is True
     )
-    return passed, values
+    return passed, dict(values)
 
 
 # ---------------------------------------------------------------------------
@@ -874,7 +994,7 @@ def _probe_pr01() -> tuple[bool, dict]:
     loads = [0] * 12
     loads[0] = 1
     waits, swaps = control_module.mismatch_one_moves(tuple(loads), 0, 1)
-    values = dict(census)
+    values: dict[str, int | float | str | bool] = dict(census)
     values["total_transitions"] = census["strict"] + census["zero"] + census["noop"]
     values["excursion_states"] = len(walk)
     values["excursion_distinct_states"] = len(set(walk))
@@ -908,10 +1028,8 @@ def _probe_pr01() -> tuple[bool, dict]:
     )
     rewrite = native_dynamics.native_rewrite_census()
     ensemble = native_dynamics.binary_ensemble_census()
-    values.update(rewrite)
-    values.update(ensemble)
     passed = (
-        values["pair_ports_share_a_seam"]
+        values["pair_ports_share_a_seam"] is True
         and kernel[pair_state] == Fraction(13, 15) == 1 - Fraction(one_unit_seams, draws)
         and set(hops.values()) == {Fraction(1, 60)}
         and len(hops) == one_unit_seams == 8
@@ -942,7 +1060,30 @@ def _probe_pr01() -> tuple[bool, dict]:
         and ensemble["binary_chain_stationary_dimension"] == 1
         and all(value for value in ensemble.values() if isinstance(value, bool))
     )
-    return passed, values
+    return passed, {**values, **rewrite, **ensemble}
+
+
+class _EnergyOffsets(TypedDict):
+    record_ports: tuple[int, ...]
+    interior_dimension: int
+    interface_energy_minimised_over_interior: float
+    unnormalised_record_potential: float
+    normalised_record_surprisal: float
+    variational_free_energy_at_posterior: float
+    difference: float
+    expected_model_constant: float
+    record_prior_precision: float
+    record_prior_energy: float
+    normalised_record_offset: float
+    is_positive_definite_interior: bool
+    energy_minus_entropy_at_posterior: float
+    chain_control_schur_agrees: bool
+    chain_control_raw_potential_difference: float
+    chain_control_normalised_surprisal_residual: float
+    chain_control_contrast_records: tuple[int, ...]
+    chain_control_record_change_divergences: tuple[float, ...]
+    chain_control_posterior_divergences: tuple[float, ...]
+    chain_control_exact_record_change_divergences: tuple[str, ...]
 
 
 def _probe_energy_name_collision() -> tuple[bool, dict]:
@@ -1004,7 +1145,7 @@ def _probe_energy_name_collision() -> tuple[bool, dict]:
     # are in the ratio 1:4:1. The midpoint of the weighted path stays fixed.
     first_interior_shift = Fraction(contrast_records[0], len(chain.interior_nodes) + 1)
     exact_record_change_divergences = (3 * first_interior_shift**2, Fraction(0))
-    values = {
+    values: _EnergyOffsets = {
         "record_ports": model.record_nodes,
         "interior_dimension": model.interior_dim,
         "interface_energy_minimised_over_interior": marginal_energy,
@@ -1049,7 +1190,7 @@ def _probe_energy_name_collision() -> tuple[bool, dict]:
             rtol=0.0,
         )
     )
-    return passed, values
+    return passed, dict(values)
 
 
 def _probe_two_record_resistance() -> tuple[bool, dict]:
@@ -1080,11 +1221,31 @@ def _probe_two_record_resistance() -> tuple[bool, dict]:
     return matches_ladder and pair_counts == (30, 30, 6) and max_error < 1e-12, values
 
 
+class _MediatorReadings(TypedDict):
+    below_threshold_epsilon: float
+    schur_matches_expected_below: bool
+    schur_matches_expected_above: bool
+    margin_below_threshold: float
+    margin_at_threshold: float
+    decomposition_below_is_none: bool
+    decomposition_at_threshold_exists: bool
+    exact_schur_matches_closed_form: NotRequired[bool]
+    certificate_blocks_psd: NotRequired[bool]
+    certificate_pairing_below: NotRequired[str]
+    certificate_pairing_matches_margin: NotRequired[bool]
+    threshold_from_certificate: NotRequired[str]
+    exact_decomposition_at_threshold: NotRequired[bool]
+    exact_decomposition_below_exists: NotRequired[bool]
+    pairwise_representation_exists_iff_epsilon_ge_one_third: NotRequired[bool]
+    decomposition_is_positive_semidefinite: NotRequired[bool]
+    decomposition_matches_target: NotRequired[bool]
+
+
 def _probe_mediator() -> tuple[bool, dict]:
     """Proposition 8: eliminating a mediator can require a higher-order interface."""
     threshold = 1.0 / 3.0
     below = 0.2
-    values = {
+    values: _MediatorReadings = {
         "below_threshold_epsilon": below,
         "schur_matches_expected_below": bool(
             np.allclose(control_module.mediator_schur(0.0), control_module.mediator_expected(0.0), atol=1e-12)
@@ -1122,19 +1283,19 @@ def _probe_mediator() -> tuple[bool, dict]:
         control_module.mediator_schur_exact(epsilon) == matrix for epsilon, matrix in closed_form.items()
     )
     below_certificate = control_module.mediator_pairwise_certificate(exact_below)
-    threshold = control_module.mediator_threshold_from_certificate()
-    exact_decomposition = control_module.mediator_pairwise_decomposition_exact(threshold)
+    certified_threshold = control_module.mediator_threshold_from_certificate()
+    exact_decomposition = control_module.mediator_pairwise_decomposition_exact(certified_threshold)
     values["certificate_blocks_psd"] = below_certificate["certificate_blocks_psd"]
     values["certificate_pairing_below"] = str(below_certificate["pairing"])
     values["certificate_pairing_matches_margin"] = all(
         abs(
-            float(control_module.mediator_pairwise_certificate(epsilon)["pairing"])  # type: ignore[arg-type]
+            float(control_module.mediator_pairwise_certificate(epsilon)["pairing"])
             - control_module.mediator_pairwise_margin(float(epsilon))
         )
         < 1e-15
         for epsilon in closed_form
     )
-    values["threshold_from_certificate"] = str(threshold)
+    values["threshold_from_certificate"] = str(certified_threshold)
     values["exact_decomposition_at_threshold"] = bool(
         exact_decomposition is not None
         and exact_decomposition["blocks_psd"]
@@ -1148,7 +1309,7 @@ def _probe_mediator() -> tuple[bool, dict]:
         values["decomposition_below_is_none"]
         and values["decomposition_at_threshold_exists"]
         and abs(values["margin_at_threshold"]) < 1e-15
-        and threshold == exact_threshold
+        and certified_threshold == exact_threshold
         and below_certificate["certificate_blocks_psd"] is True
         and below_certificate["pairing"] < 0
         and values["exact_decomposition_at_threshold"]
@@ -1163,15 +1324,15 @@ def _probe_mediator() -> tuple[bool, dict]:
         and values.get("decomposition_is_positive_semidefinite") is True
         and values.get("decomposition_matches_target") is True
     )
-    return passed, values
+    return passed, dict(values)
 
 
 def _probe_stationary_blanket() -> tuple[bool, dict]:
     """Proposition 11: a blanket of the stationary statistics need not bound the dynamics."""
     q = 0.75
-    values = dict(control_module.blanket_dynamics_check(q))
+    values = control_module.blanket_dynamics_check(q)
     values["q"] = q
-    values["expected_mu_drift"] = (2.0 * q, q - 1.0, -2.0)
+    expected_mu_drift = (2.0 * q, q - 1.0, -2.0)
     passed = (
         values["conditional_independence"] is True
         and values["stationary_precision_is_h"] is True
@@ -1180,7 +1341,7 @@ def _probe_stationary_blanket() -> tuple[bool, dict]:
         and abs(values["mu_drift_internal"] + 2.0) < 1e-12
         and abs(values["cross_drift_difference"] - 1.5) < 1e-12
     )
-    return passed, values
+    return passed, {**values, "expected_mu_drift": expected_mu_drift}
 
 
 def _probe_solenoidal() -> tuple[bool, dict]:
@@ -1205,6 +1366,34 @@ def _probe_solenoidal() -> tuple[bool, dict]:
     return passed, values
 
 
+class _StabilityReadings(TypedDict):
+    P_matches_source: bool
+    Q_matches_source: bool
+    lyapunov_residual: float
+    leading_minors: tuple[float, ...]
+    determinant: float
+    Q_is_antisymmetric: bool
+    scaled_is_unstable: bool
+    routh_first_column_at_k4: tuple[float, ...]
+    routh_column_closed_form: bool
+    routh_onset: float
+    unstable_below_onset: bool
+    unstable_above_onset: bool
+    eigenvalue_real_parts: list[float]
+    eigenvalue_imag_parts: list[float]
+    right_half_plane_count: int
+    charpoly_matches_closed_form: bool
+    logistic_embedding: dict[str, float]
+    exact_P_matches_source: NotRequired[bool]
+    exact_Q_matches_source: NotRequired[bool]
+    exact_Q_is_antisymmetric: NotRequired[bool]
+    exact_leading_minors: NotRequired[tuple[str, ...]]
+    exact_determinant: NotRequired[str]
+    exact_charpoly_matches_closed_form: NotRequired[bool]
+    exact_routh_first_column_at_k4: NotRequired[tuple[str, ...]]
+    exact_routh_matches_closed_form: NotRequired[bool]
+
+
 def _probe_d_stability() -> tuple[bool, dict]:
     """Proposition 10: a free-energy form exists exactly at stable rests."""
     form = control_module.d_stability_free_energy_form()
@@ -1226,7 +1415,7 @@ def _probe_d_stability() -> tuple[bool, dict]:
         (complex(x) for x in control_module.d_stability_eigenvalues(4.0)),
         key=lambda z: (z.real, z.imag),
     )
-    values = {
+    values: _StabilityReadings = {
         "P_matches_source": form["P_matches_source"],
         "Q_matches_source": form["Q_matches_source"],
         "lyapunov_residual": form["residual"],
@@ -1300,25 +1489,32 @@ def _probe_d_stability() -> tuple[bool, dict]:
         and control_module.logistic_embedding_checks()["jacobian_error"] < 1e-12
         and control_module.logistic_embedding_checks()["f_zero_norm"] < 1e-12
     )
-    return passed, values
+    return passed, dict(values)
+
+
+class _ScheduleContrast(TypedDict):
+    contrast_difference_exact: str
+    contrast_difference_float: float
+    matches_source_rational: bool
+    full_iteration_steps: int
 
 
 def _probe_schedule_path() -> tuple[bool, dict]:
     """Proposition 6: agreement is a state function, finite phases are path functions."""
     exact = control_module.affine_path_contrast_exact(steps=12)
-    values = {
+    values: _ScheduleContrast = {
         "contrast_difference_exact": str(exact),
         "contrast_difference_float": float(exact),
         "matches_source_rational": exact == Fraction(921633999, 40000000000),
         "full_iteration_steps": 12,
     }
     passed = values["matches_source_rational"] and abs(values["contrast_difference_float"] - 0.023040849975) < 1e-15
-    return passed, values
+    return passed, dict(values)
 
 
 def _probe_reduction() -> tuple[bool, dict]:
     """Proposition 4: a summary of the present can omit what an intervention reveals."""
-    values = dict(control_module.reduction_control())
+    values: dict[str, float | str | bool] = dict(control_module.reduction_control())
     # Computed, not asserted: grouping the histories by the full retained state
     # leaves no response ambiguity, while grouping by the observation alone
     # reproduces the half-distance floor by a minimax route.
@@ -1342,9 +1538,36 @@ def _probe_reduction() -> tuple[bool, dict]:
         and values["response_distance"] == 2.0
         and values["worst_case_error_lower_bound"] == 1.0
         and values["dropped_record_minimax_error"] == values["worst_case_error_lower_bound"]
-        and values["retaining_the_record_is_exact"]
+        and values["retaining_the_record_is_exact"] is True
     )
     return passed, values
+
+
+class _RelaxationReadings(TypedDict):
+    relaxation_jacobian_eigenvalues: tuple[tuple[float, float], ...]
+    relaxation_min_radius: float
+    relaxation_max_radius: float
+    relaxation_period: float
+    relaxation_period_spread: float
+    relaxation_section_crossings: int
+    relaxation_step: float
+    relaxation_transient_time: float
+    cycle_min_radius: float
+    cycle_max_radius: float
+    cycle_period: float
+    cycle_section_radius: float
+    cycle_closure_residual: float
+    cycle_quarter_time_spread: float
+    cycle_return_map_slope: float
+    routes_period_difference: float
+    routes_min_radius_difference: float
+    routes_max_radius_difference: float
+    sync_map_min_radius: float
+    sync_boundary_cycle_verified: bool
+    source_relaxation_min_radius: float
+    source_relaxation_period: float
+    fixed_points: NotRequired[tuple[tuple[int, int] | tuple[Fraction, Fraction], ...]]
+    sync_transient_steps_skipped: NotRequired[int]
 
 
 def _probe_existence_without_reachability() -> tuple[bool, dict]:
@@ -1364,7 +1587,7 @@ def _probe_existence_without_reachability() -> tuple[bool, dict]:
         {tuple(state) for state in boundary_orbit[:-1]} == boundary_states
         and np.array_equal(boundary_orbit[0], boundary_orbit[-1])
     )
-    values = {
+    values: _RelaxationReadings = {
         "relaxation_jacobian_eigenvalues": tuple(
             sorted((round(float(real), 12), round(float(imag), 12)) for real, imag in zip(eigenvalues.real, eigenvalues.imag))
         ),
@@ -1408,7 +1631,7 @@ def _probe_existence_without_reachability() -> tuple[bool, dict]:
         and all(real > 0.0 for real, _ in values["relaxation_jacobian_eigenvalues"])
         and values["fixed_points"] == ((0, 0),)
     )
-    return passed, values
+    return passed, dict(values)
 
 
 def _probe_directed_gradient() -> tuple[bool, dict]:
@@ -1442,7 +1665,7 @@ def _probe_cuboctahedron_vs_icosahedron() -> tuple[bool, dict]:
     cuboctahedron = geometry.cuboctahedron_adjacency()
     icosahedron = geometry.icosahedron_adjacency()
     faces = geometry.cuboctahedron_faces()
-    measured = dict(geometry.icosahedron_tetravolume())
+    measured = geometry.icosahedron_tetravolume()
     values = {
         "cuboctahedron_vertices": len(cuboctahedron),
         "cuboctahedron_degrees": sorted({sum(row) for row in cuboctahedron}),
@@ -1477,6 +1700,21 @@ def _probe_cuboctahedron_vs_icosahedron() -> tuple[bool, dict]:
     return passed, values
 
 
+class _ShellEnergy(TypedDict):
+    shell_sizes: dict[int, int]
+    counted_shell_sizes: dict[int, int]
+    free_energy_levels: dict[int, list[float]]
+    levels_per_shell: dict[int, int]
+    levels_shared_across_shells: dict[float, list[int]]
+    shell_one_is_one_sphere: bool
+    shell_two_spans_three_spheres: bool
+    gauge_equals_shell_index: NotRequired[bool]
+    gauge_checked_through_shell: NotRequired[int]
+    free_energy_range_per_shell: NotRequired[dict[int, tuple[int, int]]]
+    maximum_is_4k2_at_twelve_vertices: NotRequired[bool]
+    minimum_is_2k2_or_2k2_plus_2: NotRequired[bool]
+
+
 def _probe_shell_vs_free_energy() -> tuple[bool, dict]:
     """The shell index is not a function of the free energy."""
     levels: dict[int, dict[float, int]] = {}
@@ -1493,7 +1731,7 @@ def _probe_shell_vs_free_energy() -> tuple[bool, dict]:
         for level, shells in carriers.items()
         if len(set(shells)) > 1
     }
-    values = {
+    values: _ShellEnergy = {
         "shell_sizes": {k: int(geometry.shell_count(k)) for k in range(1, 6)},
         "counted_shell_sizes": {k: len(geometry.generate_shell(k)) for k in range(1, 6)},
         "free_energy_levels": {k: sorted(levels[k]) for k in levels},
@@ -1532,7 +1770,7 @@ def _probe_shell_vs_free_energy() -> tuple[bool, dict]:
         and values["maximum_is_4k2_at_twelve_vertices"] is True
         and values["minimum_is_2k2_or_2k2_plus_2"] is True
     )
-    return passed, values
+    return passed, dict(values)
 
 
 # ---------------------------------------------------------------------------
@@ -1553,11 +1791,12 @@ def _probe_quadray_ivm() -> tuple[bool, dict]:
     cumulative = tuple(int(geometry.cumulative_count(k)) for k in range(5))
     ratios = sorted(float(value) for value in geometry.VOLUME_RATIOS.values())
     derived_volumes = geometry.derived_volume_ratios()
+    minimum_distance_squared = float(pairwise)
     values = {
         "neighbor_moves": len(moves),
         "distinct_moves": len(set(moves)),
         "squared_norms": sorted({float(geometry.squared_norm(move)) for move in moves}),
-        "min_pairwise_squared_distance": float(pairwise),
+        "min_pairwise_squared_distance": minimum_distance_squared,
         "shell_counts": shells,
         "enumerated_shell_counts": enumerated,
         "cumulative_counts": cumulative,
@@ -1574,7 +1813,7 @@ def _probe_quadray_ivm() -> tuple[bool, dict]:
         values["neighbor_moves"] == 12
         and values["distinct_moves"] == 12
         and values["squared_norms"] == [8.0]
-        and abs(values["min_pairwise_squared_distance"] - 8.0) < 1e-9
+        and abs(minimum_distance_squared - 8.0) < 1e-9
         and shells == enumerated == (1, 12, 42, 92, 162)
         and cumulative == (1, 13, 55, 147, 309)
         and {1.0, 3.0, 4.0, 6.0, 20.0, 96.0} <= set(ratios)
@@ -1606,7 +1845,8 @@ def _probe_equilibrium_propagation() -> tuple[bool, dict]:
 
 def _probe_replicator() -> tuple[bool, dict]:
     """Selection as a potential flow, a comparison class rather than a shared mechanism."""
-    values = dict(control_module.replicator_potential_check())
+    potential = control_module.replicator_potential_check()
+    values = dict(potential)
     control = control_module.replicator_asymmetric_control()
     values["symmetric_payoff_points_checked"] = control["symmetric_points"]
     values["symmetric_payoffs_are_gradients"] = control["symmetric_all_gradient"]
@@ -1621,16 +1861,31 @@ def _probe_replicator() -> tuple[bool, dict]:
         and values["asymmetric_payoff_is_not_a_gradient"] is True
         and values["field_equals_mobility_gradient"] is True
         and values["rates_agree"] is True
-        and values["potential_rate_direct"] > 0.0
+        and potential["potential_rate_direct"] > 0.0
     )
     return passed, values
+
+
+class _KissingTwelve(TypedDict):
+    carrier_ports: int
+    carrier_degrees: list[int]
+    ivm_shell_one: int
+    ivm_moves: int
+    move_squared_norm: float
+    geometric_adjacency_isomorphic: bool
+    cuboctahedron_edge_over_radius_squared: NotRequired[str]
+    icosahedron_edge_over_radius_squared: NotRequired[str]
+    icosahedron_edge_over_radius_squared_float: NotRequired[float]
+    cuboctahedral_neighbours_touch: NotRequired[bool]
+    cuboctahedral_outer_contact_degrees: NotRequired[list[int]]
+    icosahedral_neighbours_have_slack: NotRequired[bool]
 
 
 def _probe_kissing_twelve() -> tuple[bool, dict]:
     """The twelve-port carrier sits on the kissing-number-twelve configuration."""
     carrier = _carrier()
     moves = geometry.neighbor_moves()
-    values = {
+    values: _KissingTwelve = {
         "carrier_ports": carrier.port_count,
         "carrier_degrees": sorted({carrier.degree(port) for port in range(carrier.port_count)}),
         "ivm_shell_one": int(geometry.shell_count(1)),
@@ -1667,14 +1922,38 @@ def _probe_kissing_twelve() -> tuple[bool, dict]:
         and values["cuboctahedral_outer_contact_degrees"] == [4]
         and values["icosahedral_neighbours_have_slack"] is True
     )
-    return passed, values
+    return passed, dict(values)
+
+
+class _MeasuredTetravolume(TypedDict):
+    vertices: int
+    edges: int
+    faces: int
+    faces_reoriented: int
+    edge: float
+    edge_spread: float
+    volume: float
+    tetraunit: float
+    tetravolume: float
+    closed_form_tetravolume: float
+    tetravolume_residual: float
+    tetravolume_squared: float
+    exact_squared: float
+    exact_squared_parts: tuple[int, int]
+    exact_squared_residual: float
+    integral: bool
+    exact_volume_edge_two: NotRequired[str]
+    exact_tetravolume_over_sqrt2: NotRequired[str]
+    exact_square: NotRequired[str]
+    exact_facets: NotRequired[int]
+    exact_matches_measured: NotRequired[bool]
 
 
 def _probe_icosahedron_tetravolume() -> tuple[bool, dict]:
     """Synergetics' volume accounting, applied to the carrier's own solid."""
-    measured = dict(geometry.icosahedron_tetravolume())
+    measured = geometry.icosahedron_tetravolume()
     exact_parts = measured["exact_squared_parts"]
-    values = {
+    values: _MeasuredTetravolume = {
         "vertices": measured["vertices"],
         "edges": measured["edges"],
         "faces": measured["faces"],
@@ -1714,14 +1993,40 @@ def _probe_icosahedron_tetravolume() -> tuple[bool, dict]:
         and values["exact_facets"] == 20
         and values["exact_matches_measured"] is True
     )
-    return passed, values
+    return passed, dict(values)
+
+
+class _PackingReadings(TypedDict):
+    cell_vertex_count: int
+    cell_face_count: int
+    cell_edge_count: int
+    cell_euler_characteristic: int
+    cell_all_faces_quadrilateral: bool
+    cell_all_faces_rhombic: bool
+    cell_feasible: bool
+    cell_orientation_flips: int
+    cell_volume: float
+    cell_pyramid_volume: float
+    cell_volume_residual: float
+    cell_tetravolume: float
+    cell_tetravolume_matches_table: bool
+    ball_tetravolume: float
+    density: float
+    closed_form: float
+    density_residual: float
+    inradius_is_half_the_prime_vector: bool
+    cell_vertices_match_exact_construction: NotRequired[bool]
+    cell_volume_exact: NotRequired[str]
+    cell_tetravolume_exact: NotRequired[str]
+    ball_tetravolume_exact: NotRequired[str]
+    density_exact: NotRequired[str]
 
 
 def _probe_packing_density() -> tuple[bool, dict]:
     """The IVM's Voronoi cell, its tetravolume, and the packing density they imply."""
     cell = geometry.voronoi_cell()
-    density = dict(geometry.packing_density())
-    values = {
+    density = geometry.packing_density()
+    values: _PackingReadings = {
         "cell_vertex_count": cell["vertex_count"],
         "cell_face_count": cell["face_count"],
         "cell_edge_count": cell["edge_count"],
@@ -1745,7 +2050,7 @@ def _probe_packing_density() -> tuple[bool, dict]:
     cell_exact = geometry.convex_volume(exact_vertices)
     values["cell_vertices_match_exact_construction"] = set(cell["vertices"]) == set(exact_vertices)
     values["cell_volume_exact"] = str(cell_exact)
-    values["cell_tetravolume_exact"] = str(Fraction(cell_exact) / geometry.IVM_TETRA_UNIT)
+    values["cell_tetravolume_exact"] = str(_ivm_fraction(cell_exact) / geometry.IVM_TETRA_UNIT)
     # The inscribed ball has radius sqrt 2 (half the prime vector 2 sqrt 2), so its
     # volume is (4/3) pi 2 sqrt 2 and its tetravolume (3/8) of that, exactly pi sqrt 2.
     values["ball_tetravolume_exact"] = "pi sqrt 2"
@@ -1770,7 +2075,28 @@ def _probe_packing_density() -> tuple[bool, dict]:
         and values["cell_tetravolume_exact"] == "6"
         and abs(math.pi * math.sqrt(2.0) / 6.0 - float(values["density"])) < 1e-15
     )
-    return passed, values
+    return passed, dict(values)
+
+
+class _TetravolumeArithmetic(TypedDict):
+    fep_currency: str
+    fep_one_step_kl: float
+    fep_one_step_is_integral: bool
+    oph_currency: str
+    oph_shell_gap: float
+    oph_shell_gap_exact: str
+    oph_shell_gap_matches_exact: bool
+    oph_shell_gap_is_smaller_than_one: bool
+    synergetics_currency: str
+    synergetics_table: dict[str, str]
+    synergetics_table_is_integral: bool
+    synergetics_table_derived_exactly: bool
+    synergetics_icosahedron_exact: str
+    synergetics_icosahedron_tetravolume: float
+    synergetics_icosahedron_is_integral: bool
+    synergetics_icosahedron_squared_parts: tuple[int, int]
+    ivm_cell_tetravolume: float
+    ivm_density_is_below_one: bool
 
 
 def _probe_tetravolume_arithmetic() -> tuple[bool, dict]:
@@ -1779,12 +2105,12 @@ def _probe_tetravolume_arithmetic() -> tuple[bool, dict]:
     origin = (0.0, 0.0, 0.0)
     move = geometry.neighbor_moves()[0]
     kl = free_energy_module.gaussian_kl(origin, identity, geometry.to_xyz(move), identity)
-    measured = dict(geometry.icosahedron_tetravolume())
-    density = dict(geometry.packing_density())
+    measured = geometry.icosahedron_tetravolume()
+    density = geometry.packing_density()
     derived_volumes = geometry.derived_volume_ratios()
     table = {name: str(value) for name, value in sorted(derived_volumes.items())}
     exact_ico = geometry.icosahedron_tetravolume_exact()
-    values = {
+    values: _TetravolumeArithmetic = {
         "fep_currency": "nats",
         "fep_one_step_kl": kl,
         "fep_one_step_is_integral": bool(abs(kl - round(kl)) < 1e-12),
@@ -1819,7 +2145,7 @@ def _probe_tetravolume_arithmetic() -> tuple[bool, dict]:
         and abs(float(values["ivm_cell_tetravolume"]) - 6.0) < 1e-9
         and values["ivm_density_is_below_one"] is True
     )
-    return passed, values
+    return passed, dict(values)
 
 
 # ---------------------------------------------------------------------------
@@ -1961,13 +2287,14 @@ def _probe_dual_cells() -> tuple[bool, dict]:
     cuboctahedron_faces = len(faces["triangles"]) + len(faces["squares"])
     cuboctahedron_edges = len(geometry.cuboctahedron_edges())
     ratio = Fraction(geometry.cuboctahedron_volume()) / Fraction(6)
+    tetravolume = geometry.voronoi_cell_tetravolume()
     values = {
         "cell_vertices": cell["vertex_count"],
         "cell_faces": cell["face_count"],
         "cell_edges": cell["edge_count"],
-        "cell_tetravolume": geometry.voronoi_cell_tetravolume(),
+        "cell_tetravolume": tetravolume,
         "cell_tetravolume_exact": str(
-            Fraction(geometry.convex_volume(geometry.ivm_solid_vertices()["rhombic_dodecahedron"]))
+            _ivm_fraction(geometry.convex_volume(geometry.ivm_solid_vertices()["rhombic_dodecahedron"]))
             / geometry.IVM_TETRA_UNIT
         ),
         "cell_euler_characteristic": cell["euler_characteristic"],
@@ -1989,7 +2316,7 @@ def _probe_dual_cells() -> tuple[bool, dict]:
         and values["cuboctahedron_vertices"] == 12
         and values["cuboctahedron_faces"] == 14
         and cuboctahedron_edges == 24
-        and abs(values["cell_tetravolume"] - 6.0) < 1e-12
+        and abs(tetravolume - 6.0) < 1e-12
         and values["cell_tetravolume_exact"] == "6"
         and values["cuboctahedron_tetravolume"] == "20"
         and values["volume_ratio"] == "10/3"
@@ -2006,9 +2333,10 @@ def _probe_conjugation_norm() -> tuple[bool, dict]:
     parts = geometry.tetravolume_ratio_squared_exact()
     squared_norm = geometry.quadratic_norm(parts)
     exact = geometry.icosahedron_tetravolume_exact()
-    conjugated_squared = float(exact["square"].conjugate())  # type: ignore[union-attr]
+    conjugated_squared = float(exact["square"].conjugate())
     tetravolume = float(geometry.icosahedron_tetravolume()["tetravolume"])
     conjugate_volume = float(exact["conjugate_tetravolume"])
+    product = tetravolume * conjugate_volume
     values = {
         "spanning_trees": trees,
         "tree_number_is_an_integer": trees == int(trees),
@@ -2017,17 +2345,17 @@ def _probe_conjugation_norm() -> tuple[bool, dict]:
         "galois_norm_of_tetravolume": str(geometry.tetravolume_galois_norm()),
         "conjugated_squared": conjugated_squared,
         "conjugate_volume": conjugate_volume,
-        "volume_times_conjugate": tetravolume * conjugate_volume,
+        "volume_times_conjugate": product,
         "volume_times_conjugate_exact": str(exact["norm"]),
         "conjugate_over_sqrt2": str(exact["conjugate_sqrt2_coefficient"]),
-        "volume_is_irrational": exact["sqrt2_coefficient"].b != 0,  # type: ignore[union-attr]
+        "volume_is_irrational": exact["sqrt2_coefficient"].b != 0,
     }
     passed = (
         trees == 5184000
         and values["squared_parts"] == (175, 75)
         and values["squared_norm"] == 2500
         and values["galois_norm_of_tetravolume"] == "50"
-        and abs(values["volume_times_conjugate"] - 50.0) < 1e-9
+        and abs(product - 50.0) < 1e-9
         and values["volume_times_conjugate_exact"] == "50"
         and values["conjugate_over_sqrt2"] == "15/2 - 5/2 sqrt 5"
         and values["volume_is_irrational"] is True
@@ -2074,7 +2402,8 @@ def _probe_repair_is_conditioning() -> tuple[bool, dict]:
     )
     values["biased_coin_excess_is_divergence"] = biased_ok
     values["deterministic_excess"] = f"log {one_unit_fibre}"
-    values["singleton_deterministic_excess"] = at_settled - surprisal_settled
+    singleton_excess = at_settled - surprisal_settled
+    values["singleton_deterministic_excess"] = singleton_excess
     values["deterministic_rule_pays_log_two"] = (
         abs(deterministic - surprisal_one_unit - math.log(one_unit_fibre)) < 1e-12
     )
@@ -2084,17 +2413,17 @@ def _probe_repair_is_conditioning() -> tuple[bool, dict]:
     passed = (
         census["binary_states"] == 66
         and census["cases"] == 3960
-        and values["kernel_equals_conditional"]
+        and values["kernel_equals_conditional"] is True
         and census["fibre_sizes"] == {1: 2760, 2: 1200}
-        and values["repair_is_idempotent"]
-        and values["repair_is_reversible"]
-        and values["free_energy_at_repair_is_surprisal"]
-        and values["biased_coin_excess_is_divergence"]
-        and values["deterministic_rule_pays_log_two"]
-        and abs(values["singleton_deterministic_excess"]) < 1e-12
+        and values["repair_is_idempotent"] is True
+        and values["repair_is_reversible"] is True
+        and values["free_energy_at_repair_is_surprisal"] is True
+        and values["biased_coin_excess_is_divergence"] is True
+        and values["deterministic_rule_pays_log_two"] is True
+        and abs(singleton_excess) < 1e-12
         and values["entropy_identity_seams"] == 30
-        and values["entropy_identity_holds"]
-        and values["relative_entropy_never_rises"]
+        and values["entropy_identity_holds"] is True
+        and values["relative_entropy_never_rises"] is True
         and census["off_shell_cases"] == 360
         and census["off_shell_failures"] == 60
         and census["off_shell_binary_reference_holds"] == 60
@@ -2154,13 +2483,13 @@ def _probe_carrier_spectral_chords() -> tuple[bool, dict]:
     passed = (
         result["shells"] == (
             (1, Fraction(11, 30), 4, 30),
-            (2, Fraction(7, 15), geometry.Surd5(6, 2), 30),
-            (3, Fraction(1, 2), geometry.Surd5(10, 2), 6),
+            (2, Fraction(7, 15), geometry.Surd5(Fraction(6), Fraction(2)), 30),
+            (3, Fraction(1, 2), geometry.Surd5(Fraction(10), Fraction(2)), 6),
         )
         and values["ranks"] == (11, 3)
-        and result["lowest_eigenvalue"] == geometry.Surd5(5, -1)
+        and result["lowest_eigenvalue"] == geometry.Surd5(Fraction(5), Fraction(-1))
         and values["lowest_multiplicity"] == 3
-        and result["coordinate_norm_squared"] == geometry.Surd5(10, 2)
+        and result["coordinate_norm_squared"] == geometry.Surd5(Fraction(10), Fraction(2))
         and result["chord_to_lowest_variance_factor"] == 40
         and result["lowest_mode_variances"] == (
             Fraction(1, 10),
@@ -2213,17 +2542,21 @@ def _probe_repair_distance_lumping() -> tuple[bool, dict]:
 
 def _probe_grounded_forest_precision() -> tuple[bool, dict]:
     result = free_energy_module.carrier_grounded_forest_census()
-    values = {key: result[key] for key in (
-        "pairs_checked", "triples_checked", "pair_layouts", "triple_layouts", "matches_contrast_covariance",
-    )}
+    values = {
+        "pairs_checked": result["pairs_checked"],
+        "triples_checked": result["triples_checked"],
+        "pair_layouts": result["pair_layouts"],
+        "triple_layouts": result["triple_layouts"],
+        "matches_contrast_covariance": result["matches_contrast_covariance"],
+    }
     passed = (
         values["matches_contrast_covariance"] is True
         and values["pairs_checked"] == 66
         and values["triples_checked"] == 220
-        and tuple(row[:3] for row in values["pair_layouts"]) == (
+        and tuple(row[:3] for row in result["pair_layouts"]) == (
             ((1,), 30, 1900800), ((2,), 30, 2419200), ((3,), 6, 2592000),
         )
-        and tuple(row[:3] for row in values["triple_layouts"]) == (
+        and tuple(row[:3] for row in result["triple_layouts"]) == (
             ((1, 1, 1), 20, 522720), ((1, 1, 2), 60, 604800),
             ((1, 2, 2), 60, 712800), ((1, 2, 3), 60, 743040),
             ((2, 2, 2), 20, 846720),
@@ -2234,11 +2567,17 @@ def _probe_grounded_forest_precision() -> tuple[bool, dict]:
 
 def _probe_greedy_record_placement() -> tuple[bool, dict]:
     result = free_energy_module.carrier_grounded_forest_census()
-    values = {key: result[key] for key in (
-        "best_pair_example", "best_pair_determinant", "best_triple_example",
-        "best_triple_determinant", "worst_triple_example", "worst_triple_determinant",
-        "greedy_triple_example", "greedy_triple_determinants", "optimum_to_greedy_ratio",
-    )}
+    values = {
+        "best_pair_example": result["best_pair_example"],
+        "best_pair_determinant": result["best_pair_determinant"],
+        "best_triple_example": result["best_triple_example"],
+        "best_triple_determinant": result["best_triple_determinant"],
+        "worst_triple_example": result["worst_triple_example"],
+        "worst_triple_determinant": result["worst_triple_determinant"],
+        "greedy_triple_example": result["greedy_triple_example"],
+        "greedy_triple_determinants": result["greedy_triple_determinants"],
+        "optimum_to_greedy_ratio": result["optimum_to_greedy_ratio"],
+    }
     values["greedy_triple_determinant"] = result["greedy_triple_determinants"][0][0]
     return result["matches_contrast_covariance"] is True and values == {
         "best_pair_example": (0, 3),
@@ -2268,8 +2607,8 @@ def _probe_planar_dual_covariance() -> tuple[bool, dict]:
         "matrix_entries": sum(row["matrix_entries_checked"] for row in result.values()),
     }
     for name in ("carrier", "ivm"):
-        row = values["families"][name]
-        values[f"{name}_resistances"] = row["primal_resistances"] + row["dual_resistances"]
+        row = result[name]
+        values[f"{name}_resistances"] = tuple(map(str, row["primal_resistances"] + row["dual_resistances"]))
     return values["families"] == {
         "carrier": {
             "edge_count": 30, "cut_ranks": (11, 19), "tree_counts": (5184000, 5184000),
@@ -2329,11 +2668,13 @@ def _probe_repair_contrast_quotient() -> tuple[bool, dict]:
             ("4/11", "2/11", "4/11", "1/11"),
         ),
     }
-    checks = ("contrast_lumpable", "chord_partition_matches", "all_rows_match_token_moves",
-              "class_uniform_lift", "stationarity_verified")
     passed = all(
         (row["attempts_per_state"], row["attempt_count_matrix"], row["stationary_class_masses"])
-        == expected[name] and all(row[key] for key in checks)
+        == expected[name] and row["contrast_lumpable"]
+        and row["chord_partition_matches"]
+        and row["all_rows_match_token_moves"]
+        and row["class_uniform_lift"]
+        and row["stationarity_verified"]
         for name, row in cases.items()
     )
     return passed, {
@@ -2413,12 +2754,14 @@ def _probe_quadratic_even_field() -> tuple[bool, dict]:
         "carrier": ((Fraction(8, 5),) * 5, (6,) * 5, (Fraction(48, 5),) * 5),
         "fcc": ((1, 1, 2, 2, 2), (6, 6, 4, 4, 4), (6, 6, 8, 8, 8)),
     }
-    checks = ("linear_frame_isotropic", "quadratic_modes_centered", "frame_orthogonal",
-              "precision_orthogonal", "edge_and_laplacian_precision_agree",
-              "laplacian_preserves_modes")
     passed = all(
         (row["frame"], row["laplacian_eigenvalues"], row["precision"]) == expected[name]
-        and all(row[key] for key in checks)
+        and row["linear_frame_isotropic"]
+        and row["quadratic_modes_centered"]
+        and row["frame_orthogonal"]
+        and row["precision_orthogonal"]
+        and row["edge_and_laplacian_precision_agree"]
+        and row["laplacian_preserves_modes"]
         for name, row in cases.items()
     )
     return passed, {
@@ -2431,9 +2774,15 @@ def _probe_quadratic_even_field() -> tuple[bool, dict]:
     }
 
 
+class _IsotropyComparison(TypedDict):
+    isotropic_linear_frame: bool
+    diagonal_and_mixed_variances: tuple[Fraction, Fraction]
+    rotated_variance_ratio: Fraction
+
+
 def _probe_quadratic_isotropy_obstruction() -> tuple[bool, dict]:
     cases = quadratic_modes.quadratic_mode_census()
-    values = {
+    values: dict[str, _IsotropyComparison] = {
         name: {
             "isotropic_linear_frame": row["linear_frame_isotropic"],
             "diagonal_and_mixed_variances": (row["variance"][0], row["variance"][2]),
@@ -2634,18 +2983,17 @@ def _probe_jitterbug_rigid_motion() -> tuple[bool, dict]:
     rows = jitterbug.jitterbug_census()
     cube, golden, octa = (rows[name] for name in ("cuboctahedron", "icosahedron", "octahedron"))
 
-    def adjacency(row: dict) -> list[list[int]]:
-        count = row["vertex_count"]
+    def adjacency(count: int, edges: tuple[tuple[int, int], ...]) -> list[list[int]]:
         result = [[0] * count for _ in range(count)]
-        for i, j in row["hull_edges"]:
+        for i, j in edges:
             result[i][j] = result[j][i] = 1
         return result
 
     cube_match = network_module.graphs_are_isomorphic(
-        adjacency(cube), geometry.cuboctahedron_adjacency(),
+        adjacency(cube["vertex_count"], cube["hull_edges"]), geometry.cuboctahedron_adjacency(),
     )
     carrier_match = network_module.graphs_are_isomorphic(
-        adjacency(golden), carrier_module.icosahedral_carrier().adjacency_matrix().tolist(),
+        adjacency(golden["vertex_count"], golden["hull_edges"]), carrier_module.icosahedral_carrier().adjacency_matrix().tolist(),
     )
     values = {
         "rigid_triangles": len(jitterbug.jitterbug_rigid_triangles()),
@@ -2674,7 +3022,10 @@ def _probe_jitterbug_graph_obstruction() -> tuple[bool, dict]:
         rows[name] for name in ("cuboctahedron", "intermediate", "icosahedron", "contracted")
     )
     fields = ("bar_edge_count", "hull_edge_count", "shortest_pair_count", "contact_pair_count")
-    incidence_counts = tuple(tuple(row[field] for field in fields) for row in (cube, middle, golden, beyond))
+    incidence_counts = tuple(
+        (row["bar_edge_count"], row["hull_edge_count"], row["shortest_pair_count"], row["contact_pair_count"])
+        for row in (cube, middle, golden, beyond)
+    )
     values = {
         "incidence_count_order": fields,
         "incidence_counts": incidence_counts,
@@ -2688,7 +3039,8 @@ def _probe_jitterbug_graph_obstruction() -> tuple[bool, dict]:
     }
     return (
         incidence_counts == ((24, 24, 24, 24), (24, 30, 24, 0), (24, 30, 30, 0), (24, 30, 6, 0))
-        and values["hull_edges_match_independent_support_test"] and values["golden_lengths_agree"]
+        and values["hull_edges_match_independent_support_test"] is True
+        and values["golden_lengths_agree"] is True
         and values["matching_edges"] == 6
     ), values
 
@@ -2696,8 +3048,6 @@ def _probe_jitterbug_graph_obstruction() -> tuple[bool, dict]:
 def _probe_jitterbug_weighted_precision() -> tuple[bool, dict]:
     rows = jitterbug_inference.jitterbug_inference_census()["weighted_samples"]
     unit_rods, _, unit_hull, _ = rows
-    checks = ("matrix_spectrum_matches", "matrix_tree_weight_matches", "matrix_rod_variances_match",
-              "matrix_closing_variances_match")
     values = {
         "weighted_samples": rows,
         "even_diagonal_eigenvalue": unit_rods["nonzero_precision_eigenvalues"][0][0],
@@ -2705,7 +3055,11 @@ def _probe_jitterbug_weighted_precision() -> tuple[bool, dict]:
         "precision_ratio": unit_hull["entropy_precision_ratio"],
     }
     return (
-        all(all(row[key] for key in checks) for row in rows)
+        all(
+            row["matrix_spectrum_matches"] and row["matrix_tree_weight_matches"]
+            and row["matrix_rod_variances_match"] and row["matrix_closing_variances_match"]
+            for row in rows
+        )
         and values["matching_variances"] == (Fraction(7, 12), Fraction(11, 30))
         and values["precision_ratio"] == Fraction(125, 8)
         and (unit_rods["tree_weight"], unit_hull["tree_weight"]) == (331776, 5184000)
@@ -2717,9 +3071,13 @@ def _probe_jitterbug_coordinate_closure() -> tuple[bool, dict]:
     cube, rods, tuned, hull, golden_rods, golden = rows
     closed = (cube, tuned, golden)
     obstructed = (rods, hull, golden_rods)
+    cube_factor = cube["unit_rod_chord_factor"]
+    golden_factor = golden["unit_rod_chord_factor"]
+    if cube_factor is None or golden_factor is None:
+        raise ValueError("both closed reference poses require a chord factor")
     values = {
         "coordinate_samples": rows,
-        "chord_factors": tuple(4 * row["unit_rod_chord_factor"] for row in (cube, golden)),
+        "chord_factors": (4 * cube_factor, 4 * golden_factor),
     }
     return (
         all(row["matrix_lag_defect_matches"] for row in rows)
@@ -2800,7 +3158,8 @@ def _probe_jitterbug_octahedral_gaussian() -> tuple[bool, dict]:
     }
     return (
         values["site_count"] == 6 and values["bar_multiplicities"] == (2,) * 12
-        and all(quotient[key] for key in ("matrix_spectrum_matches", "matrix_hard_quotient_matches", "matrix_chord_factor_matches"))
+        and quotient["matrix_spectrum_matches"] and quotient["matrix_hard_quotient_matches"]
+        and quotient["matrix_chord_factor_matches"]
         and all(row["matrix_pair_mean_variances_match"] for row in evidence["continuation_samples"])
         and values["pair_mean_spectrum"] == ((0, 1), (8, 3), (12, 2))
         and values["octahedral_full_contrasts"] == (Fraction(5, 24), Fraction(1, 4))
@@ -3010,7 +3369,7 @@ def _probe_switching_pair_obstruction() -> tuple[bool, dict]:
         "adjacent_covariances": row["adjacent_covariances"],
     }
     return (
-        row["all_fixed_partitions_lumpable"] and row["all_fixed_partitions_balanced"]
+        row["all_fixed_partitions_lumpable"] is True and row["all_fixed_partitions_balanced"] is True
         and row["endpoint_covariance"] == Fraction(4, 9)
         and values == {"switch_lag_defect": Fraction(4, 9), "switch_history": (Fraction(11, 20), Fraction(5, 24)),
                        "adjacent_covariances": (0, 0)}
@@ -3056,14 +3415,24 @@ def _probe_comparison_native_kernel() -> tuple[bool, dict]:
         },
         "one_load_multiplicity_sequence": (1, 3, 5, 3),
     }
+    error = values["one_load_eigenvalue_float_error"]
     passed = (
         all(values[key] == value for key, value in expected.items())
-        and values["one_load_eigenvalue_float_error"] < 1e-12
+        and isinstance(error, float) and error < 1e-12
     )
     return passed, values
 
 
-_OPH_FEDERATION_HYPOTHESES = {
+_FederationHypothesis = Literal[
+    "port_degrees_five_or_six",
+    "every_cell_complete",
+    "external_seams_form_a_matching",
+    "external_ports_per_cell",
+    "common_neighbours_of_internal_seam_ends",
+    "common_neighbours_of_external_seam_ends",
+    "most_common_neighbours_of_a_nonadjacent_pair",
+]
+_OPH_FEDERATION_HYPOTHESES: dict[_FederationHypothesis, bool | int | list[int]] = {
     "port_degrees_five_or_six": True,
     "every_cell_complete": True,
     "external_seams_form_a_matching": True,
@@ -3125,13 +3494,23 @@ def _probe_federation_geodesic_dual() -> tuple[bool, dict]:
     }, values
 
 
+class _BlanketReadings(TypedDict):
+    runs: tuple[str, ...]
+    cells: tuple[int, ...]
+    cell_blanket_sizes: tuple[dict[int, int], ...]
+    blankets_in_goldberg_neighbours: tuple[int, ...]
+    interiors_screened_by_own_gateways: tuple[int, ...]
+    conditional_cross_covariance_max: float
+    blanket_sizes_seen: tuple[int, ...]
+
+
 def _probe_federation_cell_blanket() -> tuple[bool, dict]:
     runs = (
         federation_module.cell_blanket_census(0, "spread"),
         federation_module.cell_blanket_census(0, "face"),
         federation_module.cell_blanket_census(1, "spread"),
     )
-    values = {
+    values: _BlanketReadings = {
         "runs": tuple(f"level {run['level']} {run['rule']}" for run in runs),
         "cells": tuple(run["cells"] for run in runs),
         "cell_blanket_sizes": tuple(run["cell_blanket_sizes"] for run in runs),
@@ -3152,13 +3531,20 @@ def _probe_federation_cell_blanket() -> tuple[bool, dict]:
         and values["conditional_cross_covariance_max"] < 1e-10
         and values["blanket_sizes_seen"] == (3,)
     )
-    return passed, values
+    return passed, dict(values)
+
+
+class _TreeReadings(TypedDict):
+    cell_graph_tree_numbers: tuple[int, int]
+    triangulation_tree_numbers: tuple[int, int]
+    carrier_tree_number: int
+    float_log_differences: tuple[float, float, float]
 
 
 def _probe_federation_dual_tree_number() -> tuple[bool, dict]:
     census = federation_module.federation_tree_census()
     exact = census["exact"]
-    values = {
+    values: _TreeReadings = {
         "cell_graph_tree_numbers": (exact[0]["cell_graph"], exact[1]["cell_graph"]),
         "triangulation_tree_numbers": (exact[0]["triangulation"], exact[1]["triangulation"]),
         "carrier_tree_number": census["carrier_tree_number"],
@@ -3173,12 +3559,23 @@ def _probe_federation_dual_tree_number() -> tuple[bool, dict]:
         and values["carrier_tree_number"] == 5184000
         and max(values["float_log_differences"]) < 1e-9
     )
-    return passed, values
+    return passed, dict(values)
+
+
+class _GatewayReadings(TypedDict):
+    censuses_identical: bool
+    contracted_cell_graphs_identical: bool
+    tree_numbers_differ: bool
+    tree_ratio: str
+    tree_number_digits: tuple[int, int]
+    interior_minors: tuple[int, int]
+    kron_conductances: tuple[str, str]
+    float_log_relative_error: float
 
 
 def _probe_gateway_labelling() -> tuple[bool, dict]:
     census = federation_module.gateway_labelling_census(0)
-    values = {
+    values: _GatewayReadings = {
         "censuses_identical": census["censuses_identical"],
         "contracted_cell_graphs_identical": census["contracted_cell_graphs_identical"],
         "tree_numbers_differ": census["tree_numbers_differ"],
@@ -3200,7 +3597,7 @@ def _probe_gateway_labelling() -> tuple[bool, dict]:
         and values["kron_conductances"] == ("10/7", "20/11")
         and values["float_log_relative_error"] < 1e-12
     )
-    return passed, values
+    return passed, dict(values)
 
 
 def _probe_federation_seam_orbits() -> tuple[bool, dict]:
@@ -4545,7 +4942,17 @@ def verify(
     return tuple(entry.run() for entry in selected)
 
 
-def summary(results: tuple[CorrespondenceResult, ...]) -> dict[str, object]:
+class _Summary(TypedDict):
+    total: int
+    passed: int
+    failed: int
+    failures: tuple[str, ...]
+    pairs: tuple[str, ...]
+    by_kind: dict[str, dict[str, int]]
+    by_pair: dict[str, dict[str, int]]
+
+
+def summary(results: tuple[CorrespondenceResult, ...]) -> _Summary:
     """Aggregate results by kind, by pairwise scope, and by pass/fail."""
     by_kind: dict[str, dict[str, int]] = {}
     by_pair_count: dict[str, dict[str, int]] = {}

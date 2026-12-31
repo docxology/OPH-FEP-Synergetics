@@ -32,3 +32,9 @@ def test_one_weighted_24_cell_seam_breaks_single_step_gaussian_covariance_closur
     one_edge_formula = F(1, 6) * F(11, 6) * F(1, 4)**2
     assert values["weighted"]["defect_trace"] == one_edge_formula == F(11, 576)
     assert values["weighted"]["lag_two"] - values["weighted"]["lag_one"]**2 == one_edge_formula
+    # Mutating a public result must not change the next reader's measurements.
+    values["weighted"]["lag_one"] = F(0)
+    values["unit"]["routes_match"] = False
+    again = root_shell_lag_census()
+    assert again["weighted"]["lag_one"] == F(91, 96)
+    assert again["unit"]["routes_match"]

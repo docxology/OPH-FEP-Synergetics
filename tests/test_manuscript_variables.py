@@ -768,3 +768,24 @@ def test_candidate_law_values_match_the_executed_probes():
     assert _value("federation.cells").value == (20, 80, 320)
     assert _value("federation.faces").value == tuple(shell_count(2**k) for k in range(3))
     assert _value("federation.tree_numbers").value[0] == invariant_module.spanning_tree_number()
+    for key, count in (
+        ("federation.pentagons", 12),
+        ("federation.automorphisms", 120),
+        ("federation.blanket_size", 3),
+        ("federation.tree_digits", 143),
+    ):
+        value = _value(key).value
+        assert type(value) is int and value == count
+    for malformed in (None, (), [3], (True,), (3.0,)):
+        with pytest.raises(ValueError, match="integer federation count"):
+            manuscript_values._first_federation_count(malformed)
+    for reader, invalid in (
+        (manuscript_values._measurement, True),
+        (manuscript_values._measurement, "5.25"),
+        (manuscript_values._count, True),
+        (manuscript_values._count, 3.5),
+        (manuscript_values._series, "102"),
+        (manuscript_values._table, [1, 2]),
+    ):
+        with pytest.raises(TypeError, match="expected"):
+            reader(invalid)

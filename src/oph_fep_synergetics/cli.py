@@ -43,7 +43,7 @@ def _finite(value: object) -> object:
     if isinstance(value, (set, frozenset)):
         return [_finite(item) for item in sorted(value)]
     if hasattr(value, "tolist") and not isinstance(value, (bool, int)):
-        return _finite(value.tolist())  # type: ignore[attr-defined]
+        return _finite(value.tolist())
     return value
 
 
