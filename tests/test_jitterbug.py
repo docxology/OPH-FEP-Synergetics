@@ -59,8 +59,11 @@ def test_jitterbug_hull_triangulates_before_all_thirty_seams_become_equal():
         assert interior["hull_edge_count"] == 30
     assert middle["shortest_pairs"] == middle["bar_edges"]
     assert middle["pair_squared_length_counts"] == (
-        (Fraction(13, 8), 24), (Fraction(9, 4), 6), (Fraction(4), 6),
-        (Fraction(37, 8), 24), (Fraction(25, 4), 6),
+        (Fraction(13, 8), 24),
+        (Fraction(9, 4), 6),
+        (Fraction(4), 6),
+        (Fraction(37, 8), 24),
+        (Fraction(25, 4), 6),
     )
     assert regular["shortest_pairs"] == regular["hull_edges"]
     assert regular["matching_squared_length"] == regular["bar_squared_length"]
@@ -106,17 +109,32 @@ def test_jitterbug_octahedral_limit_retains_labels_and_doubles_each_bar():
 def test_nearest_jitterbug_graph_breaks_into_six_pairs_after_icosahedral_pose():
     census = jitterbug_contraction_census()
     assert census["squared_chord_class_counts"] == (
-        ((0, 0, 4), 6), ((2, -2, 2), 24), ((2, 2, 2), 24), ((4, 0, 0), 6), ((4, 0, 4), 6),
+        ((0, 0, 4), 6),
+        ((2, -2, 2), 24),
+        ((2, 2, 2), 24),
+        ((4, 0, 0), 6),
+        ((4, 0, 4), 6),
     )
     assert census["bar_polynomial_matches"]
     assert census["matching_polynomial_matches"]
     checkpoints = census["checkpoints"]
     assert all(row["class_formula_matches"] for row in checkpoints.values())
-    assert tuple((row["shortest_edge_count"], row["shortest_component_sizes"])
-                 for row in checkpoints.values()) == (
-        (24, (12,)), (24, (12,)), (30, (12,)), (6, (2,) * 6), (6, (2,) * 6), (12, (6,)),
+    assert tuple(
+        (row["shortest_edge_count"], row["shortest_component_sizes"])
+        for row in checkpoints.values()
+    ) == (
+        (24, (12,)),
+        (24, (12,)),
+        (30, (12,)),
+        (6, (2,) * 6),
+        (6, (2,) * 6),
+        (12, (6,)),
     )
-    assert checkpoints["contracted"]["hull_edge_count"] == checkpoints["overlap_control"]["hull_edge_count"] == 30
+    assert (
+        checkpoints["contracted"]["hull_edge_count"]
+        == checkpoints["overlap_control"]["hull_edge_count"]
+        == 30
+    )
 
 
 def test_sphere_contact_threshold_has_six_exact_contacts_without_overlap():
@@ -124,9 +142,15 @@ def test_sphere_contact_threshold_has_six_exact_contacts_without_overlap():
     assert census["sphere_contact_threshold_squared"] == "1/3"
     assert census["threshold_contact_edges"] == jitterbug_matching_edges()
     assert census["threshold_overlap_edges"] == ()
-    assert tuple((row["outer_contacts"], row["outer_overlaps"])
-                 for row in census["checkpoints"].values()) == (
-        (24, 0), (0, 0), (0, 0), (0, 0), (0, 6), (0, 0),
+    assert tuple(
+        (row["outer_contacts"], row["outer_overlaps"]) for row in census["checkpoints"].values()
+    ) == (
+        (24, 0),
+        (0, 0),
+        (0, 0),
+        (0, 0),
+        (0, 6),
+        (0, 0),
     )
 
 

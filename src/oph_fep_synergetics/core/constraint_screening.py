@@ -45,18 +45,22 @@ def separated_sum_constraint(
     if any(len(row) != size for row in laplacian):
         raise ValueError("the Laplacian must be square")
     free = set(positive) | set(negative)
-    if (min(len(positive), len(negative)) == 0 or len(free) != len(positive) + len(negative)
-            or not free < set(range(size))):
+    if (
+        min(len(positive), len(negative)) == 0
+        or len(free) != len(positive) + len(negative)
+        or not free < set(range(size))
+    ):
         raise ValueError("the two sides and the grounded records must form a nonempty partition")
     noise = Fraction(noise_variance)
     if noise <= 0:
         raise ValueError("the soft constraint requires positive noise variance")
 
     precision = tuple(tuple(Fraction(value) for value in row) for row in laplacian)
-    if any(sum(row) != 0 or any(
-        value != precision[j][i] or (i != j and value > 0)
-        for j, value in enumerate(row)
-    ) for i, row in enumerate(precision)):
+    if any(
+        sum(row) != 0
+        or any(value != precision[j][i] or (i != j and value > 0) for j, value in enumerate(row))
+        for i, row in enumerate(precision)
+    ):
         raise ValueError("expected a symmetric seam Laplacian")
     if any(precision[i][j] for i in positive for j in negative):
         raise ValueError("grounded records do not separate the two sides")
@@ -108,15 +112,24 @@ class _PlaneRow(TypedDict):
 def _fcc_sum_constraint_rows() -> dict[str, _PlaneRow]:
     result: dict[str, _PlaneRow] = {}
     for frequency in (1, 2):
-        sites = tuple(sorted(tuple(value // 2 for value in _to_xyz_int(site))
-                             for site in generate_shell(frequency)))
-        adjacency = tuple(tuple(
-            int(sum((a - b)**2 for a, b in zip(point, other, strict=True)) == 2)
-            for other in sites
-        ) for point in sites)
+        sites = tuple(
+            sorted(
+                tuple(value // 2 for value in _to_xyz_int(site))
+                for site in generate_shell(frequency)
+            )
+        )
+        adjacency = tuple(
+            tuple(
+                int(sum((a - b) ** 2 for a, b in zip(point, other, strict=True)) == 2)
+                for other in sites
+            )
+            for point in sites
+        )
         laplacian = laplacian_matrix(adjacency)
-        for name, values in (("axis", tuple(site[0] for site in sites)),
-                             ("diagonal", tuple(map(sum, sites)))):
+        for name, values in (
+            ("axis", tuple(site[0] for site in sites)),
+            ("diagonal", tuple(map(sum, sites))),
+        ):
             positive = tuple(i for i, value in enumerate(values) if value > 0)
             negative = tuple(i for i, value in enumerate(values) if value < 0)
             analysis = separated_sum_constraint(laplacian, positive, negative)
@@ -130,7 +143,9 @@ def _fcc_sum_constraint_rows() -> dict[str, _PlaneRow]:
                 "side_sum_variances": analysis.side_sum_variances,
                 "soft_information_ratio": analysis.soft_information_ratio,
                 "soft_canonical_correlation_squared": analysis.soft_canonical_correlation_squared,
-                "centered_antipodal_cross_covariance": analysis.centered_cross_covariance[0][antipode],
+                "centered_antipodal_cross_covariance": analysis.centered_cross_covariance[0][
+                    antipode
+                ],
                 "witness_site": witness,
             }
     return result

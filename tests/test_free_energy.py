@@ -157,7 +157,9 @@ def test_grounded_carrier_determinants_count_rooted_forests():
             branch = first | subset
             attachments = (neighbour_masks[root] & branch).bit_count()
             if attachments:
-                count += attachments * tree_count(branch) * branch_partitions(root, vertices ^ branch)
+                count += (
+                    attachments * tree_count(branch) * branch_partitions(root, vertices ^ branch)
+                )
             if subset == 0:
                 return count
             subset = (subset - 1) & optional
@@ -190,11 +192,14 @@ def test_surprisal_differences_are_exact(chain_model):
 
 def test_prior_quadratic_shifts_the_surprisal_exactly(chain_model):
     records = [0.25, 0.75]
-    assert abs(
-        chain_model.surprisal(records, prior_quadratic=2.5)
-        - chain_model.surprisal(records)
-        - 2.5
-    ) < 1e-12
+    assert (
+        abs(
+            chain_model.surprisal(records, prior_quadratic=2.5)
+            - chain_model.surprisal(records)
+            - 2.5
+        )
+        < 1e-12
+    )
 
 
 def test_proper_record_prior_normalises_the_record_density():
@@ -288,9 +293,7 @@ def test_surprises_vanish_for_unchanged_records(chain_model):
 
 def test_bayesian_surprise_is_the_residual_quadratic_form(chain_model):
     gradient = chain_model.blocks["L_xo"] @ np.array([1.0, 2.0])
-    expected = 0.5 * float(
-        gradient @ np.linalg.solve(chain_model.blocks["L_xx"], gradient)
-    )
+    expected = 0.5 * float(gradient @ np.linalg.solve(chain_model.blocks["L_xx"], gradient))
     assert abs(chain_model.bayesian_surprise([0.0, 0.0], [1.0, 2.0]) - expected) < 1e-12
 
 

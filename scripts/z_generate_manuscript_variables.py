@@ -53,7 +53,10 @@ def main() -> int:
     parser.parse_args()
 
     try:
-        from infrastructure.core.files.secure_write import atomic_write_text_confined, unlink_confined
+        from infrastructure.core.files.secure_write import (
+            atomic_write_text_confined,
+            unlink_confined,
+        )
         from infrastructure.rendering.manuscript_injection import write_resolved_manuscript_tree
     except ImportError as exc:  # pragma: no cover - depends on the caller's environment
         print(
@@ -64,6 +67,7 @@ def main() -> int:
         return 1
 
     from manuscript_refs import formal_claim_ledger
+
     from oph_fep_synergetics.core.carrier import icosahedral_carrier
     from oph_fep_synergetics.geometry.solids import tetravolume_ratio_squared_exact
     from oph_fep_synergetics.manuscript_variables import as_tokens

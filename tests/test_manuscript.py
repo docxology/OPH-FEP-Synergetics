@@ -87,7 +87,12 @@ def test_the_section_files_are_the_ones_the_renderer_discovers():
     names = [path.name for path in SECTIONS]
     supplement = names.index("91_supplement_jitterbug.md")
     assert all(name < "90" for name in names[: names.index("90_ontology_concordance.md")])
-    assert names.index("90_ontology_concordance.md") < supplement < names.index("92_supplement_records.md") < names.index("99_references.md")
+    assert (
+        names.index("90_ontology_concordance.md")
+        < supplement
+        < names.index("92_supplement_records.md")
+        < names.index("99_references.md")
+    )
     assert names[-1] == "99_references.md"
 
 
@@ -109,29 +114,30 @@ def test_the_published_value_set_is_used_except_where_documented():
 LITERAL_ALLOWLIST = tuple(
     re.compile(pattern)
     for pattern in (
-        r"\[@[^\]\n]*\]",                    # bracketed citations including source locators
-        r"@[\w:-]+",                          # inline citations and cross-references
-        r"(?:width|height)=\d+%",              # figure layout
-        r"\\setcounter\{page\}\{\d+\}",       # page plumbing
-        r"\bPR-01\b",                         # OPH's own premise label
-        r"\bA3\b",                            # the root lattice's name
-        r"Panel \d",                          # panel headings
-        r"^\s*\d+\.\s",                       # ordered-list markers
-        r"Items \d+ to \d+",                  # the contributions cross-reference
-        r"\|\s*\d+\s*\|",                     # the adjacency table's port-index columns
+        r"\[@[^\]\n]*\]",  # bracketed citations including source locators
+        r"@[\w:-]+",  # inline citations and cross-references
+        r"(?:width|height)=\d+%",  # figure layout
+        r"\\setcounter\{page\}\{\d+\}",  # page plumbing
+        r"\bPR-01\b",  # OPH's own premise label
+        r"\bA3\b",  # the root lattice's name
+        r"Panel \d",  # panel headings
+        r"^\s*\d+\.\s",  # ordered-list markers
+        r"Items \d+ to \d+",  # the contributions cross-reference
+        r"\|\s*\d+\s*\|",  # the adjacency table's port-index columns
         r"port\s+0\s+meets\s+ports\s+1,2,3,4,6",  # the common-labelling example's port labels
-        r"2, ?1, ?1, ?0",                     # the neighbour-move generator tuple (2,1,1,0)
-        r"\{#sec:[a-z0-9_-]+\}",              # section labels in headings
-        r"\\binom\{13\}\{11\}",               # the shell-size formula's arguments
+        r"2, ?1, ?1, ?0",  # the neighbour-move generator tuple (2,1,1,0)
+        r"\{#sec:[a-z0-9_-]+\}",  # section labels in headings
+        r"\\binom\{13\}\{11\}",  # the shell-size formula's arguments
         r"\bCC BY-NC-SA 4\.0\b",
         r"\bCC BY 4\.0\b",
         r"\bApache-2\.0\b",
         r"\bMIT\b",
-        r"10\.5281/zenodo\.\d+",              # DOIs
-        r"\]\(https://[^\s)]+\)",            # link destinations are identifiers
-        r"schema-\d",                         # FEP_Formal's roster schema version
+        r"10\.5281/zenodo\.\d+",  # DOIs
+        r"\]\(https://[^\s)]+\)",  # link destinations are identifiers
+        r"schema-\d",  # FEP_Formal's roster schema version
     )
 )
+
 
 #: A math span that carries a letter or a command is a formula, not a value; a
 #: digits-only span is a claim and must be a token instead.
@@ -178,9 +184,7 @@ def _numeric_fragments() -> list[str]:
             for pattern in LITERAL_ALLOWLIST:
                 text = pattern.sub(" ", text)
             for match in re.finditer(r"\d+(?:\.\d+)?", text):
-                fragments.append(
-                    f"{path.name}:{number}: {match.group(0)} :: {stripped[:70]}"
-                )
+                fragments.append(f"{path.name}:{number}: {match.group(0)} :: {stripped[:70]}")
     return fragments
 
 
@@ -239,7 +243,9 @@ def test_the_registry_table_matches_the_registry_in_order():
         if not line.startswith("|"):
             break
         rows.append(tuple(cell.strip().strip("`") for cell in line.split("|")[1:5]))
-    assert rows == [(entry.key, display_kind(entry.kind), entry.status, entry.pair) for entry in CORRESPONDENCES]
+    assert rows == [
+        (entry.key, display_kind(entry.kind), entry.status, entry.pair) for entry in CORRESPONDENCES
+    ]
 
 
 def test_concordance_reports_provenance_for_each_caption_token():
@@ -251,7 +257,9 @@ def test_concordance_reports_provenance_for_each_caption_token():
         ("RECIPROCAL_PHASE_RISK", "phase_risk"),
     ):
         assert f"`{{{{{token}}}}}`: probe:fresh-pair-reader-risk:{measurement}" in figure
-    table_caption_token = next(line for line in report if line.startswith("| `{{CARRIER_DEGREE}}` |"))
+    table_caption_token = next(
+        line for line in report if line.startswith("| `{{CARRIER_DEGREE}}` |")
+    )
     assert "`02_framework.md`" in table_caption_token
     assert "book/44-appendix-a.md:45" in table_caption_token
     computed = next(line for line in report if line.startswith("| `{{SHELL_STRICT_DESCENT}}` |"))
@@ -307,27 +315,38 @@ The proposition.
     references = index_references(sections)
     assert references.problems() == []
     assert references.figures[0].caption == "Caption [@fig:picture; @prop:real]."
-    assert references.cited_by == {"prop:real": ("01_intro.md",), "sec:intro": ("02_results.md",),
-                                   "fig:picture": ("02_results.md",)}
+    assert references.cited_by == {
+        "prop:real": ("01_intro.md",),
+        "sec:intro": ("02_results.md",),
+        "fig:picture": ("02_results.md",),
+    }
     manuscript = tmp_path / "docs" / "manuscript"
     manuscript.mkdir(parents=True)
     for filename, text in sections.items():
         (manuscript / filename).write_text(text, encoding="utf-8")
-    assert formal_claim_ledger(tmp_path) == {"claims": [{
-        "claim_id": "prop:real",
-        "kind": "citation",
-        "value": "prop:real",
-        "source": "docs/manuscript/01_intro.md#prop:real",
-        "artifact_path": "docs/manuscript/01_intro.md",
-        "source_tier": "authored_formal_label",
-    }]}
+    assert formal_claim_ledger(tmp_path) == {
+        "claims": [
+            {
+                "claim_id": "prop:real",
+                "kind": "citation",
+                "value": "prop:real",
+                "source": "docs/manuscript/01_intro.md#prop:real",
+                "artifact_path": "docs/manuscript/01_intro.md",
+                "source_tier": "authored_formal_label",
+            }
+        ]
+    }
 
     invalid = "Another anchor {#prop:real}. See [@fig:missing; @prop:missing]."
     broken = index_references({**sections, "02_results.md": invalid})
     assert len(broken.problems()) == 4
     assert any(problem.startswith("duplicate label prop:real") for problem in broken.problems())
     assert any(problem.startswith("no target for fig:missing") for problem in broken.problems())
-    assert any(problem.startswith("no in-text reference to fig:picture") for problem in broken.problems())
+    assert any(
+        problem.startswith("no in-text reference to fig:picture") for problem in broken.problems()
+    )
     (manuscript / "02_results.md").write_text(invalid, encoding="utf-8")
-    with pytest.raises(ValueError, match=r"(?s)duplicate label prop:real.*no target for prop:missing"):
+    with pytest.raises(
+        ValueError, match=r"(?s)duplicate label prop:real.*no target for prop:missing"
+    ):
         formal_claim_ledger(tmp_path)

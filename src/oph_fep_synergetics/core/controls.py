@@ -54,7 +54,6 @@ from .repair import (
     predict_energy_decrease,
 )
 
-
 # ---------------------------------------------------------------------------
 # 1. Descent on the gated domain, drift at mismatch one
 # ---------------------------------------------------------------------------
@@ -155,9 +154,7 @@ def mismatch_one_excursion(steps: int = 6) -> tuple[tuple[int, ...], ...]:
         neighbour = (
             fresh[0]
             if fresh
-            else next(
-                candidate for candidate in carrier.neighbours(port) if candidate != previous
-            )
+            else next(candidate for candidate in carrier.neighbours(port) if candidate != previous)
         )
         step = native_repair(
             tuple(state), (port, neighbour), mismatch_one_coin(state, port, neighbour)
@@ -396,8 +393,10 @@ def blanket_dynamics_check(q: float) -> dict[str, float | bool]:
 def _exact_inverse(matrix: Sequence[Sequence[Fraction]]) -> list[list[Fraction]]:
     """Gauss-Jordan inverse over the rationals."""
     size = len(matrix)
-    work = [[Fraction(value) for value in row] + [Fraction(int(i == j)) for j in range(size)]
-            for i, row in enumerate(matrix)]
+    work = [
+        [Fraction(value) for value in row] + [Fraction(int(i == j)) for j in range(size)]
+        for i, row in enumerate(matrix)
+    ]
     for column in range(size):
         pivot = next((r for r in range(column, size) if work[r][column] != 0), None)
         if pivot is None:
@@ -425,6 +424,7 @@ def reduction_control() -> dict[str, float]:
     ``(0, 1)`` and ``(0, -1)`` are fixed with the same observed state; the
     intervention ``u=1`` sends their observed values to ``1`` and ``-1``.
     """
+
     def transition(state: tuple[float, float], u: int) -> tuple[float, float]:
         x, h = state
         return ((1.0 - u) * x + u * h, h)
@@ -636,7 +636,12 @@ def mediator_pairwise_decomposition_exact(epsilon: Fraction | int) -> _MediatorD
         coupling = reduced[i][j]
         block = ((abs(coupling), coupling), (coupling, abs(coupling)))
         blocks_psd &= block[0][0] >= 0 and block[0][0] * block[1][1] - block[0][1] ** 2 >= 0
-        for (a, b), value in (((i, i), block[0][0]), ((i, j), coupling), ((j, i), coupling), ((j, j), block[1][1])):
+        for (a, b), value in (
+            ((i, i), block[0][0]),
+            ((i, j), coupling),
+            ((j, i), coupling),
+            ((j, j), block[1][1]),
+        ):
             total[a][b] += value
     unary = tuple(reduced[i][i] - total[i][i] for i in range(3))
     if min(unary) < 0:
@@ -673,7 +678,9 @@ def _clip(value: np.ndarray) -> np.ndarray:
     return np.clip(value, -1.0, 1.0)
 
 
-def two_node_map(state: Sequence[float] | np.ndarray[tuple[int, ...], np.dtype[np.float64]]) -> np.ndarray:
+def two_node_map(
+    state: Sequence[float] | np.ndarray[tuple[int, ...], np.dtype[np.float64]],
+) -> np.ndarray:
     """The clipped two-node repair map from the review's Proposition 15."""
     x, y = (float(v) for v in state)
     return _clip(np.array([2.0 * x - 2.0 * y, 2.0 * x + 2.0 * y]))
@@ -728,10 +735,11 @@ def two_node_fixed_points() -> tuple[tuple[int, int] | tuple[Fraction, Fraction]
                 consistent &= sign * linear[i] >= 1 and candidate[i] == sign
         if consistent:
             found.add(candidate)
-    return tuple(sorted(
-        (int(x), int(y)) if x.denominator == y.denominator == 1 else (x, y)
-        for x, y in found
-    ))
+    return tuple(
+        sorted(
+            (int(x), int(y)) if x.denominator == y.denominator == 1 else (x, y) for x, y in found
+        )
+    )
 
 
 def two_node_sync_orbit(
@@ -819,9 +827,7 @@ def two_node_relaxation_trajectory(
     return np.asarray(samples, dtype=float), stride * dt
 
 
-def _hermite_root(
-    t0: float, t1: float, v0: float, v1: float, d0: float, d1: float
-) -> float:
+def _hermite_root(t0: float, t1: float, v0: float, v1: float, d0: float, d1: float) -> float:
     """The zero of the cubic Hermite interpolant of ``v`` on ``[t0, t1]``.
 
     ``v0 < 0 <= v1`` brackets the zero, and ``d0``, ``d1`` are the derivatives
@@ -899,8 +905,12 @@ def two_node_relaxation_orbit(
         if previous is not None and previous[1] < 0.0 <= state[1] and previous[0] > 0.0 < state[0]:
             crossings.append(
                 _hermite_root(
-                    (index - 1) * dt, index * dt, previous[1], state[1],
-                    _relaxation_field(*previous)[1], _relaxation_field(*state)[1],
+                    (index - 1) * dt,
+                    index * dt,
+                    previous[1],
+                    state[1],
+                    _relaxation_field(*previous)[1],
+                    _relaxation_field(*state)[1],
                 )
             )
         previous = state
@@ -1037,7 +1047,9 @@ def _relaxation_quarter(
         # bracket from a dense grid locates its least and greatest values.
         for sign in (1.0, -1.0):
             grid = [high * k / 64 for k in range(65)]
-            best = min(range(65), key=lambda k: sign * math.hypot(*_regime_flow(regime, point, grid[k])))
+            best = min(
+                range(65), key=lambda k: sign * math.hypot(*_regime_flow(regime, point, grid[k]))
+            )
             a, b = grid[max(0, best - 1)], grid[min(64, best + 1)]
             ratio = (math.sqrt(5.0) - 1.0) / 2.0
             for _ in range(120):
@@ -1049,7 +1061,9 @@ def _relaxation_quarter(
                 else:
                     a = inner_a
             radius = math.hypot(*_regime_flow(regime, point, 0.5 * (a + b)))
-            least, greatest = (min(least, radius), greatest) if sign > 0 else (least, max(greatest, radius))
+            least, greatest = (
+                (min(least, radius), greatest) if sign > 0 else (least, max(greatest, radius))
+            )
         point = _regime_flow(regime, point, high)
         elapsed += high
         if arrived(point):
@@ -1107,7 +1121,10 @@ def two_node_relaxation_cycle(*, scan: float = 1e-3) -> dict[str, float]:
     for _ in range(60):
         if f_current == f_previous:
             break
-        previous, current = current, current - f_current * (current - previous) / (f_current - f_previous)
+        previous, current = (
+            current,
+            current - f_current * (current - previous) / (f_current - f_previous),
+        )
         f_previous, f_current = f_current, residual(current)
         if abs(f_current) < 1e-14:
             break
@@ -1271,7 +1288,9 @@ def record_feedback_occupation() -> _FeedbackOccupation:
     for state in after_first:
         for seam, seam_weight in ((second, second_seam_mass), (first, 1 - second_seam_mass)):
             for second_coin in (0, 1):
-                independent += weight * seam_weight * native_repair(state, seam, second_coin).after[0]
+                independent += (
+                    weight * seam_weight * native_repair(state, seam, second_coin).after[0]
+                )
     binary = len(sources)
     one_unit_on_seam = 2 * (carrier.port_count - 2)
     positive_current = Fraction(one_unit_on_seam // 2, binary) / 2
@@ -1403,7 +1422,10 @@ def lyapunov_form_exact(
                 factor = rows[r][pivot_column]
                 rows[r] = [x - factor * y for x, y in zip(rows[r], rows[pivot_column])]
     p = [[rows[slot(i, j)][-1] for j in range(size)] for i in range(size)]
-    ap = [[sum((a[i][m] * p[m][j] for m in range(size)), Fraction(0)) for j in range(size)] for i in range(size)]
+    ap = [
+        [sum((a[i][m] * p[m][j] for m in range(size)), Fraction(0)) for j in range(size)]
+        for i in range(size)
+    ]
     q = tuple(tuple((ap[i][j] - ap[j][i]) / 2 for j in range(size)) for i in range(size))
     return {"P": tuple(tuple(row) for row in p), "Q": q}
 
@@ -1551,7 +1573,8 @@ def equilibrium_propagation_identity(
 
     rational_nudge = Fraction(nudge)
     exact_contrast = (
-        -(newton_settle(rational_nudge) - Fraction(theta)) + (newton_settle(Fraction(0)) - Fraction(theta))
+        -(newton_settle(rational_nudge) - Fraction(theta))
+        + (newton_settle(Fraction(0)) - Fraction(theta))
     ) / rational_nudge
     return {
         "closed_form_contrast": closed_form,
@@ -1645,10 +1668,12 @@ def replicator_asymmetric_control(points: int = 25, seed: int = 7) -> dict[str, 
         mean = sum((state[i] * image[i] for i in range(3)), Fraction(0))
         field = [state[i] * (image[i] - mean) for i in range(3)]
         gradient = [
-            sum(((a[i][j] + a[j][i]) / 2 * state[j] for j in range(3)), Fraction(0)) for i in range(3)
+            sum(((a[i][j] + a[j][i]) / 2 * state[j] for j in range(3)), Fraction(0))
+            for i in range(3)
         ]
         flow = [
-            state[i] * gradient[i] - state[i] * sum((state[j] * gradient[j] for j in range(3)), Fraction(0))
+            state[i] * gradient[i]
+            - state[i] * sum((state[j] * gradient[j] for j in range(3)), Fraction(0))
             for i in range(3)
         ]
         return field == flow
@@ -1666,7 +1691,9 @@ def replicator_asymmetric_control(points: int = 25, seed: int = 7) -> dict[str, 
         "symmetric_all_gradient": all(is_gradient(symmetric, state) for state in states),
         "asymmetric_not_gradient": not any(is_gradient(asymmetric, state) for state in states),
         "exact_points": len(rational),
-        "exact_symmetric_all_gradient": all(is_gradient_exact(symmetric, state) for state in rational),
+        "exact_symmetric_all_gradient": all(
+            is_gradient_exact(symmetric, state) for state in rational
+        ),
         "exact_asymmetric_not_gradient": not any(
             is_gradient_exact(asymmetric, state) for state in rational
         ),
@@ -1711,9 +1738,7 @@ def replicator_potential_check(
         "field_equals_mobility_gradient": bool(np.allclose(field, mobility @ gradient)),
         "potential_rate_direct": direct_rate,
         "potential_rate_via_mobility": float(gradient @ mobility @ gradient),
-        "rates_agree": bool(
-            abs(direct_rate - float(gradient @ mobility @ gradient)) < 1e-15
-        ),
+        "rates_agree": bool(abs(direct_rate - float(gradient @ mobility @ gradient)) < 1e-15),
         "field_norm": float(np.linalg.norm(field)),
     }
 
@@ -1776,7 +1801,9 @@ def fibre_free_energy(weights: Sequence[float], reference_size: int) -> float:
     entropy of ``q`` plus ``ln(reference_size)``. The reference must be nonempty.
     """
     total = float(sum(weights))
-    if not math.isclose(total, 1.0, rel_tol=0.0, abs_tol=1e-12) or any(weight < 0 for weight in weights):
+    if not math.isclose(total, 1.0, rel_tol=0.0, abs_tol=1e-12) or any(
+        weight < 0 for weight in weights
+    ):
         raise ValueError("weights must be a probability vector")
     if not isinstance(reference_size, Integral) or reference_size < 1:
         raise ValueError("reference size must be a positive integer")

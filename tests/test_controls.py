@@ -14,7 +14,6 @@ from fractions import Fraction
 import numpy as np
 import pytest
 
-from oph_fep_synergetics.core import controls as control_module
 from oph_fep_synergetics.core import (
     D_STABILITY_A,
     affine_path_contrast_exact,
@@ -65,6 +64,7 @@ from oph_fep_synergetics.core import (
     two_node_relaxation_trajectory,
     two_node_sync_orbit,
 )
+from oph_fep_synergetics.core import controls as control_module
 
 ONE_AT_ZERO = (1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 
@@ -240,7 +240,9 @@ def test_mediator_schur_complement_is_exact_by_elimination():
             tuple(Fraction(signs[i] * signs[j], 3) + epsilon * (i == j) for j in range(3))
             for i in range(3)
         )
-        assert np.allclose(np.array(reduced, dtype=float), mediator_schur(float(epsilon)), atol=1e-15)
+        assert np.allclose(
+            np.array(reduced, dtype=float), mediator_schur(float(epsilon)), atol=1e-15
+        )
     with pytest.raises(ValueError, match="nonnegative"):
         control_module.mediator_schur_exact(Fraction(-1, 10))
 
@@ -330,8 +332,11 @@ def test_relaxation_orbit_matches_the_closed_form_cycle():
     assert abs(values["max_radius"] - CYCLE_MAX_RADIUS) < 1e-8
     assert values["period_spread"] < 1e-6
     # The printed seven significant digits are those of the closed form.
-    for key, exact in (("period", CYCLE_PERIOD), ("min_radius", CYCLE_MIN_RADIUS),
-                       ("max_radius", CYCLE_MAX_RADIUS)):
+    for key, exact in (
+        ("period", CYCLE_PERIOD),
+        ("min_radius", CYCLE_MIN_RADIUS),
+        ("max_radius", CYCLE_MAX_RADIUS),
+    ):
         assert f"{values[key]:.7g}" == f"{exact:.7g}"
 
 
@@ -340,9 +345,7 @@ def test_relaxation_orbit_matches_the_closed_form_cycle():
     ((2e-3, 2e-6, 2e-8), (1e-3, 2e-7, 3e-8), (5e-4, 1e-8, 1e-8)),
 )
 def test_relaxation_measurement_converges_under_step_halving(dt, period_bound, radius_bound):
-    values = two_node_relaxation_orbit(
-        dt=dt, steps=round(100.0 / dt), skip=round(40.0 / dt)
-    )
+    values = two_node_relaxation_orbit(dt=dt, steps=round(100.0 / dt), skip=round(40.0 / dt))
     assert abs(values["period"] - CYCLE_PERIOD) < period_bound
     assert abs(values["min_radius"] - CYCLE_MIN_RADIUS) < radius_bound
     assert abs(values["max_radius"] - CYCLE_MAX_RADIUS) < radius_bound
@@ -684,7 +687,6 @@ def test_relative_entropy_to_the_reference_falls_by_the_divergence_from_the_imag
     assert values["seams"] == 30
     assert values["max_residual"] < 1e-12
     assert 0.0 <= values["smallest_drop"] <= values["largest_drop"]
-
 
 
 # ---------------------------------------------------------------------------

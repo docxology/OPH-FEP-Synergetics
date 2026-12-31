@@ -56,7 +56,8 @@ def _motion_sample(
     scale: Fraction,
 ) -> dict[str, object]:
     observations = [
-        states @ np.concatenate(
+        states
+        @ np.concatenate(
             (np.asarray(jitterbug_vertices(t), dtype=object), small - t * large), axis=1
         )
         for t in poses
@@ -71,7 +72,9 @@ def _motion_sample(
             len(jitterbug_rigid_edges()) * weight.denominator
             + len(jitterbug_matching_edges()) * weight.numerator
         )
-        stationary &= np.array_equal(counts, counts.T) and bool(np.all(counts.sum(axis=1) == attempts))
+        stationary &= np.array_equal(counts, counts.T) and bool(
+            np.all(counts.sum(axis=1) == attempts)
+        )
         advance.append(counts / Fraction(attempts))
 
     first_step, second_step = advance
@@ -133,15 +136,17 @@ def _motion_census() -> dict:
         "readout_covariance_scale": scale,
         "centred_fixed_odd_covariance": (
             bool(np.all(fixed_basis.sum(axis=0) == 0))
-            and np.array_equal(_covariance(fixed_basis, fixed_basis),
-                               scale * np.eye(fixed_dimension, dtype=object))
+            and np.array_equal(
+                _covariance(fixed_basis, fixed_basis), scale * np.eye(fixed_dimension, dtype=object)
+            )
         ),
         "bar_and_matching_preserve_odd_basis": tuple(
-            _in_span(fixed_basis, counts @ fixed_basis)
-            for counts in (bar_counts, matching_counts)
+            _in_span(fixed_basis, counts @ fixed_basis) for counts in (bar_counts, matching_counts)
         ),
         "samples": {
-            name: _motion_sample(poses, state_matrix, large, small, bar_counts, matching_counts, scale)
+            name: _motion_sample(
+                poses, state_matrix, large, small, bar_counts, matching_counts, scale
+            )
             for name, poses in (
                 ("contracting", (high, middle, low)),
                 ("frozen", (middle, middle, middle)),

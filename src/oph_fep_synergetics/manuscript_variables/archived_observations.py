@@ -20,8 +20,7 @@ _JOURNAL = (
     "reciprocal_seam/experiments/causal_order/versioned_repair_results.json"
 )
 _PULSES = (
-    f"{_ARCHIVE.url}/blob/{_ARCHIVE.commit}/docs/data/evidence/checks/"
-    "signed_pulses_checks.json"
+    f"{_ARCHIVE.url}/blob/{_ARCHIVE.commit}/docs/data/evidence/checks/signed_pulses_checks.json"
 )
 _RECEIVER = (
     f"{_OPH.url}/blob/{_OPH.revisions['post-r2081']}/model/candidate_laws/"
@@ -62,19 +61,35 @@ ARCHIVED_OBSERVATIONS = {
     "archive.journal_schedules": (8, _JOURNAL + " distinct_dispatches"),
     "archive.journal_home": (0, _JOURNAL + " origins_in_owner_zero_first_comparison"),
     "archive.journal_ascending": (4, _JOURNAL + " size of ascending first-comparison origin list"),
-    "archive.journal_descending": (317, _JOURNAL + " size of descending first-comparison origin list"),
+    "archive.journal_descending": (
+        317,
+        _JOURNAL + " size of descending first-comparison origin list",
+    ),
     "archive.pulse_level": (_LEVELS[-1], _REGISTERED_FIELD),
     "archive.pulse_source": ((0, 1024), _REGISTERED_FIELD + ".sourceOwners"),
     "archive.pulse_receivers": ((1, 3), _REGISTERED_FIELD + ".receiverOwners"),
-    "archive.forward_change": (str(_FORWARD_CHANGE), _REGISTERED_FIELD + ".loadedKicked[0] minus loaded[0]"),
-    "archive.reverse_change": (str(-_FORWARD_CHANGE), _REGISTERED_FIELD + ".loadedKicked[1] minus loaded[1]"),
+    "archive.forward_change": (
+        str(_FORWARD_CHANGE),
+        _REGISTERED_FIELD + ".loadedKicked[0] minus loaded[0]",
+    ),
+    "archive.reverse_change": (
+        str(-_FORWARD_CHANGE),
+        _REGISTERED_FIELD + ".loadedKicked[1] minus loaded[1]",
+    ),
     "archive.pulse_comparisons": (
-        len(_LEVELS) * (_LAST_SEED - _FIRST_SEED + 1), _PULSES + " seed_series × levels",
+        len(_LEVELS) * (_LAST_SEED - _FIRST_SEED + 1),
+        _PULSES + " seed_series × levels",
     ),
     "archive.receiver_level": (202, _RECEIVER + " level"),
     "archive.receiver_home": (0, _RECEIVER + " journal.observer_0_version_0_origin"),
-    "archive.journal_versions": (12 - 0 + 1, _RECEIVER + " journal.origin_reports_versions_0_through_12"),
-    "archive.origin_reports": (sum(map(sum, _STOCK_COUNTS)), _RECEIVER + " journal.reported_by_settled_load_0_1_2"),
+    "archive.journal_versions": (
+        12 - 0 + 1,
+        _RECEIVER + " journal.origin_reports_versions_0_through_12",
+    ),
+    "archive.origin_reports": (
+        sum(map(sum, _STOCK_COUNTS)),
+        _RECEIVER + " journal.reported_by_settled_load_0_1_2",
+    ),
     "archive.changed_origins": (
         sum(count for i, row in enumerate(_STOCK_COUNTS) for j, count in enumerate(row) if i != j),
         _RECEIVER + " journal.reported_by_settled_load_0_1_2 (off-diagonal total)",

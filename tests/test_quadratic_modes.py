@@ -21,18 +21,22 @@ def test_quadratic_precision_distinguishes_rotated_variance_on_one_shell():
 
     for name, scale in (("carrier", (1 + np.sqrt(5)) / 2), ("fcc", 1)):
         # Build the geometry independently of the production vertex order.
-        vertices = np.array([
-            np.roll((0, a, scale * b), axis) for axis in range(3)
-            for a, b in product((-1, 1), repeat=2)
-        ])
+        vertices = np.array(
+            [
+                np.roll((0, a, scale * b), axis)
+                for axis in range(3)
+                for a, b in product((-1, 1), repeat=2)
+            ]
+        )
         pairs = list(combinations(vertices, 2))
         edge_squared = min(np.sum((a - b) ** 2) for a, b in pairs)
         seams = [(a, b) for a, b in pairs if np.isclose(np.sum((a - b) ** 2), edge_squared)]
         radius_squared = 1 + scale**2
+
         # Rotating diag(1,-1,0) by 45 degrees about z produces the xy form.
         def fields(point):
             x, y, _ = point
-            return np.array([x**2 - y**2, 2*x*y]) / (radius_squared * np.sqrt(2))
+            return np.array([x**2 - y**2, 2 * x * y]) / (radius_squared * np.sqrt(2))
 
         gradient = np.asarray([fields(a) - fields(b) for a, b in seams])
         covariance = np.linalg.inv(gradient.T @ gradient)

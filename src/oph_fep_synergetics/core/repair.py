@@ -166,7 +166,9 @@ def classify_native_outcome(
     return {"kind": kind, "step": step}
 
 
-def broken_seams(loads: Sequence[int], seams: Iterable[tuple[int, int]]) -> tuple[tuple[int, int], ...]:
+def broken_seams(
+    loads: Sequence[int], seams: Iterable[tuple[int, int]]
+) -> tuple[tuple[int, int], ...]:
     """Return the broken seams in deterministic order."""
     return tuple((a, b) for a, b in seams if is_broken(loads, a, b))
 
@@ -203,9 +205,7 @@ def simulate_repairs(
     else:
         coin_stream = iter(coins)
     for _ in range(steps):
-        if stop_at_rest and not any(
-            abs(mismatch(state, a, b)) >= min_mismatch for a, b in seams
-        ):
+        if stop_at_rest and not any(abs(mismatch(state, a, b)) >= min_mismatch for a, b in seams):
             break
         for a, b in seams:
             if abs(mismatch(state, a, b)) < min_mismatch:

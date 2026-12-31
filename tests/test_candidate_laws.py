@@ -26,16 +26,21 @@ def test_the_native_fair_kernel_is_the_averaged_swap_comparison():
     assert values["full_shell_rows_differing"] == values["full_shell_doubled_rows"] == 12
     assert values["one_load_restriction_is_I_minus_L_over_60"] is True
     assert values["one_load_multiplicities"] == {
-        "1": 1, "11/12 + 1/60 sqrt 5": 3, "9/10": 5, "11/12 - 1/60 sqrt 5": 3,
+        "1": 1,
+        "11/12 + 1/60 sqrt 5": 3,
+        "9/10": 5,
+        "11/12 - 1/60 sqrt 5": 3,
     }
     assert sum(values["one_load_multiplicities"].values()) == 12
     assert values["one_load_eigenvalue_float_error"] < 1e-12
 
 
 def test_the_one_load_eigenvalues_are_the_carrier_spectrum_over_sixty():
-    for value, shifted in ((Surd5(5, -1), Surd5(Fraction(11, 12), Fraction(1, 60))),
-                           (Surd5(6), Surd5(Fraction(9, 10))),
-                           (Surd5(5, 1), Surd5(Fraction(11, 12), Fraction(-1, 60)))):
+    for value, shifted in (
+        (Surd5(5, -1), Surd5(Fraction(11, 12), Fraction(1, 60))),
+        (Surd5(6), Surd5(Fraction(9, 10))),
+        (Surd5(5, 1), Surd5(Fraction(11, 12), Fraction(-1, 60))),
+    ):
         assert 1 - value * Fraction(1, 60) == shifted
 
 
@@ -64,7 +69,10 @@ def test_one_laplacian_serves_as_hamiltonian_repair_generator_and_precision():
     values = cl.exchange_role_census()
     assert values["one_load_exchange_is_laplacian"] is True
     assert values["hamiltonian_multiplicities"] == {
-        "0": 1, "5/2 - 1/2 sqrt 5": 3, "3": 5, "5/2 + 1/2 sqrt 5": 3,
+        "0": 1,
+        "5/2 - 1/2 sqrt 5": 3,
+        "3": 5,
+        "5/2 + 1/2 sqrt 5": 3,
     }
     assert values["hamiltonian_float_error"] < 1e-12
     assert values["mean_repair_is_I_minus_L_over_60"] is True
@@ -77,28 +85,38 @@ def test_the_three_one_load_roles_share_the_laplacian_eigenspaces(monkeypatch):
     spectra = cl.one_load_role_spectra()
     laplacian = (Surd5(0), Surd5(5, -1), Surd5(6), Surd5(5, 1))
     assert [value for value, _ in spectra["precision"]] == list(laplacian)
-    assert [value for value, _ in spectra["hamiltonian"]] == [value * Fraction(1, 2) for value in laplacian]
-    assert [value for value, _ in spectra["repair"]] == [1 - value * Fraction(1, 60) for value in laplacian]
+    assert [value for value, _ in spectra["hamiltonian"]] == [
+        value * Fraction(1, 2) for value in laplacian
+    ]
+    assert [value for value, _ in spectra["repair"]] == [
+        1 - value * Fraction(1, 60) for value in laplacian
+    ]
     for role, rows in spectra.items():
         assert tuple(count for _, count in rows) == (1, 3, 5, 3), role
     # The figure's multiplicities are the probes' own, read from separate matrices.
-    assert tuple(count for _, count in spectra["hamiltonian"]) == (
-        cl.exchange_role_census()["hamiltonian_multiplicity_sequence"]
+    assert (
+        tuple(count for _, count in spectra["hamiltonian"])
+        == (cl.exchange_role_census()["hamiltonian_multiplicity_sequence"])
     )
-    assert tuple(count for _, count in spectra["repair"]) == (
-        cl.comparison_native_kernel_census()["one_load_multiplicity_sequence"]
+    assert (
+        tuple(count for _, count in spectra["repair"])
+        == (cl.comparison_native_kernel_census()["one_load_multiplicity_sequence"])
     )
 
 
 def test_native_moves_violate_the_commuting_moves_hypothesis():
     values = cl.commuting_moves_census()
     observed = {key: values[key] for key in values["closed_forms"]}
-    assert observed == values["closed_forms"] == {
-        "gated_enabled_pairs": 540,
-        "gated_noncommuting_pairs": 480,
-        "ungated_enabled_pairs": 3000,
-        "ungated_noncommuting_pairs": 1560,
-    }
+    assert (
+        observed
+        == values["closed_forms"]
+        == {
+            "gated_enabled_pairs": 540,
+            "gated_noncommuting_pairs": 480,
+            "ungated_enabled_pairs": 3000,
+            "ungated_noncommuting_pairs": 1560,
+        }
+    )
     assert values["gated_enabled_pairs"] == 12 * math.comb(10, 2)
     assert values["gated_noncommuting_pairs"] == 12 * math.comb(5, 2) * 4
 
@@ -172,7 +190,9 @@ def test_the_certified_enclosure_shrinks_with_more_terms():
     coarse = cl._certified_first_read(0, 30)
     fine = cl._certified_first_read(0, 70)
     assert fine["error_bound"] < coarse["error_bound"]
-    assert abs(fine["separated"] - coarse["separated"]) <= coarse["error_bound"] + fine["error_bound"]
+    assert (
+        abs(fine["separated"] - coarse["separated"]) <= coarse["error_bound"] + fine["error_bound"]
+    )
     assert fine["norm_bound"] == 10
 
 
@@ -183,7 +203,13 @@ def test_the_cage_flat_band_gives_the_clock_frequency():
     assert values["rings"] == values["rings_that_are_face_diamonds"] == 30
     assert values["ring_profiles_without_port_load"] == values["ring_profiles_at_ten"] == 30
     assert values["ring_profile_rank"] == values["unsigned_incidence_nullity"] == 18
-    assert values["seam_gram_multiplicities"] == {"0": 1, "5 - 1 sqrt 5": 3, "6": 5, "5 + 1 sqrt 5": 3, "10": 18}
+    assert values["seam_gram_multiplicities"] == {
+        "0": 1,
+        "5 - 1 sqrt 5": 3,
+        "6": 5,
+        "5 + 1 sqrt 5": 3,
+        "10": 18,
+    }
     assert (values["flat_level_squared"], values["clock_frequency_squared"]) == ("6", "24")
     assert values["clock_frequency"] == pytest.approx(2 * math.sqrt(6), abs=1e-15)
     assert values["float_clock_frequency"] == pytest.approx(values["clock_frequency"], abs=1e-12)
@@ -228,20 +254,36 @@ def test_the_exact_rank_helpers_agree_on_a_singular_matrix():
 
 def test_fair_coin_kernel_stays_registered_as_a_control():
     control = by_key()["comparison-native-kernel"]
-    assert (control.kind, control.pair, control.status) == ("isomorphism", "oph-fep", "exact-on-domain")
+    assert (control.kind, control.pair, control.status) == (
+        "isomorphism",
+        "oph-fep",
+        "exact-on-domain",
+    )
     result = control.run()
     assert result.passed
     assert result.values["entries_equal"] == 4356
     other_candidate_keys = {
-        "contrast-write-classical-reduction", "free-exchange-load-energy", "exchange-laplacian-roles",
-        "commuting-moves-obstruction", "sector-service-freeze", "bare-hopping-first-read",
-        "cage-flat-band-clock", "comparison-green-coulomb",
+        "contrast-write-classical-reduction",
+        "free-exchange-load-energy",
+        "exchange-laplacian-roles",
+        "commuting-moves-obstruction",
+        "sector-service-freeze",
+        "bare-hopping-first-read",
+        "cage-flat-band-clock",
+        "comparison-green-coulomb",
     }
     assert other_candidate_keys.isdisjoint(by_key())
 
 
 def test_run_all_lists_every_census():
     assert set(cl.run_all()) == {
-        "comparison_native_kernel", "contrast_write", "free_exchange", "exchange_roles",
-        "commuting_moves", "sector_service", "null_hopping", "cage_flat_band", "comparison_green",
+        "comparison_native_kernel",
+        "contrast_write",
+        "free_exchange",
+        "exchange_roles",
+        "commuting_moves",
+        "sector_service",
+        "null_hopping",
+        "cage_flat_band",
+        "comparison_green",
     }

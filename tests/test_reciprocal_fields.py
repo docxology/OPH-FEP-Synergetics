@@ -18,8 +18,10 @@ from oph_fep_synergetics.geometry.exact import convex_facets, ivm_solid_vertices
 
 def _loops(faces):
     """Build oriented cycles without using the operator implementation."""
-    return [[((min(a, b), max(a, b)), 1 if a < b else -1)
-             for a, b in zip(face, face[1:] + face[:1])] for face in faces]
+    return [
+        [((min(a, b), max(a, b)), 1 if a < b else -1) for a, b in zip(face, face[1:] + face[:1])]
+        for face in faces
+    ]
 
 
 def _advance(loops, electric, magnetic, areas, h):
@@ -35,10 +37,11 @@ def _advance(loops, electric, magnetic, areas, h):
 
 
 def _energy(loops, electric, magnetic, areas, h):
-    diagonal = sum(e**2 for e in electric.values()) + sum(
-        a * b**2 for a, b in zip(areas, magnetic))
-    cross = sum(b * sum(sign * electric[edge] for edge, sign in boundary)
-                for b, boundary in zip(magnetic, loops))
+    diagonal = sum(e**2 for e in electric.values()) + sum(a * b**2 for a, b in zip(areas, magnetic))
+    cross = sum(
+        b * sum(sign * electric[edge] for edge, sign in boundary)
+        for b, boundary in zip(magnetic, loops)
+    )
     return diagonal - h * cross
 
 
@@ -58,10 +61,16 @@ def test_mixed_area_quadratic_invariant_has_nonzero_cross_term():
     assert result["step"] == h
     assert result["face_counts"] == (12, 42)
     assert result["displaced_kl"] == Fraction(1, 2)
-    assert all(result[name] for name in (
-        "geometry_identity", "divergence_preserved", "precision_preserved",
-        "gaussian_covariance_preserved", "gaussian_kl_preserved",
-    ))
+    assert all(
+        result[name]
+        for name in (
+            "geometry_identity",
+            "divergence_preserved",
+            "precision_preserved",
+            "gaussian_covariance_preserved",
+            "gaussian_kl_preserved",
+        )
+    )
 
 
 def test_actual_cuboctahedron_step_recovers_modal_trace_and_determinant():
@@ -77,12 +86,19 @@ def test_actual_cuboctahedron_step_recovers_modal_trace_and_determinant():
     assert (result["triangle_faces"], result["square_faces"]) == (8, 6)
     assert result["alternating_eigenvalue"] == 12
     assert result["growing_mode"]
-    for h, expected_trace in ((Fraction(3, 5), Fraction(-58, 25)),
-                              (Fraction(1, 3), Fraction(2, 3))):
+    for h, expected_trace in (
+        (Fraction(3, 5), Fraction(-58, 25)),
+        (Fraction(1, 3), Fraction(2, 3)),
+    ):
         columns = []
         for e_start, b_start in ((1, 0), (0, 1)):
-            new_e, new_b = _advance(loops, {s: e_start * e for s, e in electric_mode.items()},
-                                    [b_start * b for b in magnetic_mode], areas, h)
+            new_e, new_b = _advance(
+                loops,
+                {s: e_start * e for s, e in electric_mode.items()},
+                [b_start * b for b in magnetic_mode],
+                areas,
+                h,
+            )
             e_values = {new_e[s] / e for s, e in electric_mode.items()}
             b_values = {v / b for v, b in zip(new_b, magnetic_mode)}
             assert len(e_values) == len(b_values) == 1
@@ -105,12 +121,13 @@ def test_fcc_boundary_and_regular_control():
     # Count neighbours directly from the cube's edge-midpoint coordinates.
     hull = np.array([p for p in np.ndindex((3, 3, 3)) if sum(abs(v - 1) for v in p) == 2]) - 1
     assert len(hull) == 12
-    ring_degree = sum(np.sum((p - hull[0])**2) == 2 for p in hull)
+    ring_degree = sum(np.sum((p - hull[0]) ** 2) == 2 for p in hull)
     assert ring_degree == 4
     outflow = len(hull) * float(result["alpha"]) / sqrt(len(hull) * (1 + ring_degree))
     assert outflow == pytest.approx(1 / sqrt(15))
     assert result["symmetric_mass"] == pytest.approx(float(result["centre_retention"]) + outflow)
     assert not result["symmetric_matches_native"]
+
 
 def test_merged_face_counts_each_corner_and_cancels_reversed_seams():
     # A closed walk can revisit one owner and traverse the joining seam both ways.

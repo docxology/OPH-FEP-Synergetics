@@ -185,10 +185,12 @@ def cell_graph(level: int) -> tuple[tuple[tuple[int, int], ...], ...]:
         raise AssertionError("a side of the refined sphere is not shared by two cells")
     result = []
     for cell, face in enumerate(faces):
-        result.append(tuple(
-            (k, next(other for other in owners[side] if other != cell))
-            for k, side in enumerate(_sides(face))
-        ))
+        result.append(
+            tuple(
+                (k, next(other for other in owners[side] if other != cell))
+                for k, side in enumerate(_sides(face))
+            )
+        )
     return tuple(result)
 
 
@@ -294,11 +296,15 @@ def federation_census(board: Federation) -> _FederationCensus:
     by_cell: dict[int, list[tuple[int, int]]] = {}
     for a, b in board.seams:
         if a // PORTS_PER_CELL == b // PORTS_PER_CELL:
-            by_cell.setdefault(a // PORTS_PER_CELL, []).append((a % PORTS_PER_CELL, b % PORTS_PER_CELL))
+            by_cell.setdefault(a // PORTS_PER_CELL, []).append(
+                (a % PORTS_PER_CELL, b % PORTS_PER_CELL)
+            )
     worst = 0
     for port in range(board.ports):
         two_step = Counter(
-            far for near in neighbours[port] for far in neighbours[near]
+            far
+            for near in neighbours[port]
+            for far in neighbours[near]
             if far != port and far not in neighbours[port]
         )
         worst = max(worst, max(two_step.values(), default=0))
@@ -307,9 +313,7 @@ def federation_census(board: Federation) -> _FederationCensus:
         for a, b in board.seams
     )
     per_cell = Counter(port // PORTS_PER_CELL for port in external_ports)
-    faces = sum(
-        1 for a, b in board.seams for c in neighbours[a] & neighbours[b] if c > b
-    )
+    faces = sum(1 for a, b in board.seams for c in neighbours[a] & neighbours[b] if c > b)
     return {
         "cells": board.cells,
         "ports": board.ports,
@@ -366,7 +370,9 @@ def automorphisms(neighbours: Sequence[set[int]]) -> list[tuple[int, ...]]:
             found.append(tuple(image))
             return
         vertex = order[position]
-        candidates = range(size) if parent[vertex] < 0 else sorted(neighbours[image[parent[vertex]]])
+        candidates = (
+            range(size) if parent[vertex] < 0 else sorted(neighbours[image[parent[vertex]]])
+        )
         for target in candidates:
             if preimage[target] >= 0 or degree[target] != degree[vertex]:
                 continue
@@ -541,9 +547,14 @@ def _federation_tree_census() -> _TreeCensus:
         exact[level] = {
             "cell_graph": spanning_tree_number(cells),
             "triangulation": spanning_tree_number(primal),
-            "float_log_difference": abs(_float_log_tree_number(cells) - _float_log_tree_number(primal)),
+            "float_log_difference": abs(
+                _float_log_tree_number(cells) - _float_log_tree_number(primal)
+            ),
         }
-    level_two = abs(_float_log_tree_number(_cell_neighbours(2)) - _float_log_tree_number(_triangulation_neighbours(2)))
+    level_two = abs(
+        _float_log_tree_number(_cell_neighbours(2))
+        - _float_log_tree_number(_triangulation_neighbours(2))
+    )
     carrier = icosahedral_carrier()
     carrier_neighbours = [set(carrier.neighbours(port)) for port in range(12)]
     return {
@@ -616,7 +627,8 @@ def _cell_blanket_census(level: int, rule: str) -> _BlanketCensus:
         outside = sorted({other for port in inside for other in neighbours[port]} - set(inside))
         rest = sorted(set(range(board.ports)) - set(inside) - set(outside))
         cross = covariance[np.ix_(inside, rest)] - (
-            covariance[np.ix_(inside, outside)] @ np.linalg.solve(
+            covariance[np.ix_(inside, outside)]
+            @ np.linalg.solve(
                 covariance[np.ix_(outside, outside)], covariance[np.ix_(outside, rest)]
             )
         )
@@ -635,7 +647,9 @@ def _cell_blanket_census(level: int, rule: str) -> _BlanketCensus:
 
 def _exact_inverse(matrix: Sequence[Sequence[Fraction]]) -> list[list[Fraction]]:
     size = len(matrix)
-    augmented = [list(row) + [Fraction(int(i == j)) for j in range(size)] for i, row in enumerate(matrix)]
+    augmented = [
+        list(row) + [Fraction(int(i == j)) for j in range(size)] for i, row in enumerate(matrix)
+    ]
     for column in range(size):
         pivot = next(r for r in range(column, size) if augmented[r][column] != 0)
         augmented[column], augmented[pivot] = augmented[pivot], augmented[column]
@@ -712,14 +726,16 @@ def _schur_tree_number(board: Federation) -> int:
     for cell in range(board.cells):
         for i, g in enumerate(gateways):
             for j, h in enumerate(gateways):
-                schur[index[PORTS_PER_CELL * cell + g]][index[PORTS_PER_CELL * cell + h]] += reduced[i][j]
+                schur[index[PORTS_PER_CELL * cell + g]][index[PORTS_PER_CELL * cell + h]] += (
+                    reduced[i][j]
+                )
     for a, b in board.external:
         schur[index[a]][index[a]] += 1
         schur[index[b]][index[b]] += 1
         schur[index[a]][index[b]] -= 1
         schur[index[b]][index[a]] -= 1
     grounded = [row[1:] for row in schur[1:]]
-    value = interior_minor ** board.cells * _exact_determinant(grounded)
+    value = interior_minor**board.cells * _exact_determinant(grounded)
     if value.denominator != 1:  # pragma: no cover - a tree count is an integer
         raise AssertionError("the Schur route did not return an integer")
     return int(value)
@@ -821,9 +837,17 @@ def _seam_orbit_census() -> _SeamOrbitCensus:
         census: Counter[tuple[str, tuple[int, ...], int]] = Counter()
         for a, b in board.seams:
             kind = "external" if a // PORTS_PER_CELL != b // PORTS_PER_CELL else "internal"
-            census[(kind, tuple(sorted((len(neighbours[a]), len(neighbours[b])))), len(neighbours[a] & neighbours[b]))] += 1
-        classes[rule] = {f"{kind} {ends[0]}-{ends[1]} common {common}": count
-                         for (kind, ends, common), count in sorted(census.items())}
+            census[
+                (
+                    kind,
+                    tuple(sorted((len(neighbours[a]), len(neighbours[b])))),
+                    len(neighbours[a] & neighbours[b]),
+                )
+            ] += 1
+        classes[rule] = {
+            f"{kind} {ends[0]}-{ends[1]} common {common}": count
+            for (kind, ends, common), count in sorted(census.items())
+        }
         on_triangles: Counter[tuple[int, int]] = Counter()
         for a in range(board.ports):
             for b in neighbours[a]:
@@ -834,11 +858,16 @@ def _seam_orbit_census() -> _SeamOrbitCensus:
                         for seam in ((a, b), (a, c), (b, c)):
                             on_triangles[seam] += 1
         per_kind = Counter(
-            ("external" if a // PORTS_PER_CELL != b // PORTS_PER_CELL else "internal", on_triangles[(a, b)])
+            (
+                "external" if a // PORTS_PER_CELL != b // PORTS_PER_CELL else "internal",
+                on_triangles[(a, b)],
+            )
             for a, b in board.seams
         )
-        triangle_counts[rule] = {f"{kind} on {count} triangles": number
-                                 for (kind, count), number in sorted(per_kind.items())}
+        triangle_counts[rule] = {
+            f"{kind} on {count} triangles": number
+            for (kind, count), number in sorted(per_kind.items())
+        }
     orbits = {}
     for level in LEVELS:
         cells = _cell_neighbours(level)
@@ -859,7 +888,8 @@ def _seam_orbit_census() -> _SeamOrbitCensus:
         for table in classes.values()
     )
     triangles_separate = all(
-        set(table) == {"external on 0 triangles", "internal on 2 triangles"} for table in triangle_counts.values()
+        set(table) == {"external on 0 triangles", "internal on 2 triangles"}
+        for table in triangle_counts.values()
     )
     return {
         "seam_classes": classes,

@@ -68,8 +68,10 @@ def neighbours_from_faces(
     """Derive sorted port adjacency from an oriented face list."""
     adjacency: list[set[int]] = [set() for _ in range(port_count)]
     for face in faces:
-        if len(face) != 3 or len(set(face)) != 3 or any(
-            not 0 <= port < port_count for port in face
+        if (
+            len(face) != 3
+            or len(set(face)) != 3
+            or any(not 0 <= port < port_count for port in face)
         ):
             raise ValueError("a face must be three distinct in-range ports")
         for u, v in zip(face, face[1:] + face[:1]):
@@ -88,9 +90,36 @@ OPH_NEIGHBOURS: tuple[tuple[int, ...], ...] = neighbours_from_faces(OPH_ORIENTED
 #: OPH table, kept only to check the derivation above: the seams of
 #: :data:`OPH_NEIGHBOURS` must equal it.
 OPH_CELL_SEAMS: tuple[tuple[int, int], ...] = (
-    (0, 1), (0, 5), (0, 7), (0, 10), (0, 11), (1, 5), (1, 7), (1, 8), (1, 9), (2, 3),
-    (2, 4), (2, 6), (2, 10), (2, 11), (3, 4), (3, 6), (3, 8), (3, 9), (4, 5), (4, 9),
-    (4, 11), (5, 9), (5, 11), (6, 7), (6, 8), (6, 10), (7, 8), (7, 10), (8, 9), (10, 11),
+    (0, 1),
+    (0, 5),
+    (0, 7),
+    (0, 10),
+    (0, 11),
+    (1, 5),
+    (1, 7),
+    (1, 8),
+    (1, 9),
+    (2, 3),
+    (2, 4),
+    (2, 6),
+    (2, 10),
+    (2, 11),
+    (3, 4),
+    (3, 6),
+    (3, 8),
+    (3, 9),
+    (4, 5),
+    (4, 9),
+    (4, 11),
+    (5, 9),
+    (5, 11),
+    (6, 7),
+    (6, 8),
+    (6, 10),
+    (7, 8),
+    (7, 10),
+    (8, 9),
+    (10, 11),
 )
 
 
@@ -110,9 +139,7 @@ def _icosahedron_vertices() -> tuple[tuple[float, float, float], ...]:
     return tuple((x / norm, y / norm, z / norm) for x, y, z in raw)
 
 
-def _squared_distance(
-    a: tuple[float, float, float], b: tuple[float, float, float]
-) -> float:
+def _squared_distance(a: tuple[float, float, float], b: tuple[float, float, float]) -> float:
     return sum((x - y) ** 2 for x, y in zip(a, b))
 
 
@@ -148,11 +175,7 @@ class IcosahedralCarrier:
 
     def neighbours(self, port: int) -> tuple[int, ...]:
         """Return the ports joined to ``port`` by a seam."""
-        return tuple(
-            b if a == port else a
-            for a, b in self.edges
-            if a == port or b == port
-        )
+        return tuple(b if a == port else a for a, b in self.edges if a == port or b == port)
 
     def degree(self, port: int) -> int:
         return len(self.neighbours(port))
@@ -230,12 +253,7 @@ def icosahedral_carrier() -> IcosahedralCarrier:
     """
     vertices = _icosahedron_vertices()
     edges = tuple(
-        sorted(
-            (a, b)
-            for a, neighbours in enumerate(OPH_NEIGHBOURS)
-            for b in neighbours
-            if a < b
-        )
+        sorted((a, b) for a, neighbours in enumerate(OPH_NEIGHBOURS) for b in neighbours if a < b)
     )
     faces = _triangles(OPH_NEIGHBOURS)
     return IcosahedralCarrier(vertices=vertices, edges=edges, faces=faces)
@@ -261,11 +279,7 @@ def geometric_carrier() -> IcosahedralCarrier:
     ]
     edge_length = min(distance for _, _, distance in pairwise if distance > 1e-12)
     edges = tuple(
-        sorted(
-            (a, b)
-            for a, b, distance in pairwise
-            if abs(distance - edge_length) <= 1e-9
-        )
+        sorted((a, b) for a, b, distance in pairwise if abs(distance - edge_length) <= 1e-9)
     )
     adjacency: dict[int, set[int]] = {vertex: set() for vertex in range(len(vertices))}
     for a, b in edges:
@@ -292,9 +306,7 @@ def _ring_signature(adjacency: list[set[int]], vertex: int) -> tuple:
     """A two-ring degree signature used to order the isomorphism search."""
     first = sorted(len(adjacency[neighbour]) for neighbour in adjacency[vertex])
     second = sorted(
-        len(adjacency[far])
-        for neighbour in adjacency[vertex]
-        for far in adjacency[neighbour]
+        len(adjacency[far]) for neighbour in adjacency[vertex] for far in adjacency[neighbour]
     )
     return (len(adjacency[vertex]), tuple(first), tuple(second))
 
@@ -322,7 +334,9 @@ def carrier_isomorphism(
     right_signature = {port: _ring_signature(right_adjacency, port) for port in range(count)}
     if sorted(left_signature.values()) != sorted(right_signature.values()):
         return None
-    order = sorted(range(count), key=lambda port: (-len(left_adjacency[port]), left_signature[port]))
+    order = sorted(
+        range(count), key=lambda port: (-len(left_adjacency[port]), left_signature[port])
+    )
 
     def signature_ok(source: int, target: int) -> bool:
         return left_signature[source] == right_signature[target]

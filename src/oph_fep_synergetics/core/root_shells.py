@@ -47,9 +47,13 @@ def _quadratic_shell(dimension: int) -> _QuadraticShell:
     precision = gradients.T @ gradients
     expected_frame = (dimension - 2, 2)
     expected_eigenvalues = (2 * dimension, 4 * (dimension - 2))
-    expected_precisions = tuple(f * e for f, e in zip(expected_frame, expected_eigenvalues, strict=True))
+    expected_precisions = tuple(
+        f * e for f, e in zip(expected_frame, expected_eigenvalues, strict=True)
+    )
     frame_factors = tuple(Fraction(int(gram[i, i]), 4 * norms_sq[i]) for i in (0, dimension - 1))
-    precision_factors = tuple(Fraction(int(precision[i, i]), 4 * norms_sq[i]) for i in (0, dimension - 1))
+    precision_factors = tuple(
+        Fraction(int(precision[i, i]), 4 * norms_sq[i]) for i in (0, dimension - 1)
+    )
 
     def repeated(factors: tuple[int, ...]) -> np.ndarray:
         return np.repeat(factors, [len(diagonal), len(mixed)])
@@ -58,12 +62,19 @@ def _quadratic_shell(dimension: int) -> _QuadraticShell:
         not np.any(fields.sum(axis=0))
         and np.array_equal(points.T @ points, np.eye(dimension, dtype=int) * (4 * (dimension - 1)))
         and np.array_equal(gram, np.diag(4 * np.array(norms_sq) * repeated(expected_frame)))
-        and np.array_equal(precision, np.diag(4 * np.array(norms_sq) * repeated(expected_precisions)))
+        and np.array_equal(
+            precision, np.diag(4 * np.array(norms_sq) * repeated(expected_precisions))
+        )
         and np.array_equal(laplacian_fields, fields * repeated(expected_eigenvalues))
     )
     return (
-        dimension, len(points), len(edges), frame_factors, precision_factors,
-        tuple(1 / value for value in precision_factors), matches,
+        dimension,
+        len(points),
+        len(edges),
+        frame_factors,
+        precision_factors,
+        tuple(1 / value for value in precision_factors),
+        matches,
     )
 
 
@@ -138,9 +149,13 @@ def _lag_shell() -> tuple[int, int, int, int, bool, _Lags, _Lags]:
         native_lag_two = moved.T @ moved
         native_defect = scale * native_lag_two - native_lag_one @ native_lag_one
         transformed = node_laplacian @ points
-        first_moment = column_norm * attempts * np.eye(dimension, dtype=np.int64) - points.T @ transformed
-        node_defect = column_norm * transformed.T @ transformed - (points.T @ transformed) @ (points.T @ transformed)
-        denominator = (scale * attempts)**2
+        first_moment = (
+            column_norm * attempts * np.eye(dimension, dtype=np.int64) - points.T @ transformed
+        )
+        node_defect = column_norm * transformed.T @ transformed - (points.T @ transformed) @ (
+            points.T @ transformed
+        )
+        denominator = (scale * attempts) ** 2
         # The two derivations have different denominators. Cancel their exact ratio
         # before comparing, to keep these finite integer products in range.
         factor = scale // column_norm
@@ -148,7 +163,8 @@ def _lag_shell() -> tuple[int, int, int, int, bool, _Lags, _Lags]:
         native_mean_matches = np.array_equal(native_lag_one, factor * first_moment)
         defects_match = np.array_equal(native_defect, factor**2 * node_defect)
         stationary = (
-            np.array_equal(kernel, kernel.T) and np.all(kernel.sum(axis=1) == attempts)
+            np.array_equal(kernel, kernel.T)
+            and np.all(kernel.sum(axis=1) == attempts)
             and np.array_equal(values.T @ values, scale * np.eye(dimension, dtype=np.int64))
             and not np.any(values.sum(axis=0))
         )
@@ -159,15 +175,22 @@ def _lag_shell() -> tuple[int, int, int, int, bool, _Lags, _Lags]:
             defect_trace=Fraction(int(np.trace(native_defect)), denominator),
             rank_one_chord=(
                 bool(np.any(native_defect))
-                and np.array_equal(native_defect * chord_norm, np.trace(native_defect) * np.outer(chord, chord))
+                and np.array_equal(
+                    native_defect * chord_norm, np.trace(native_defect) * np.outer(chord, chord)
+                )
             ),
         )
 
     unit = verify_lags(counts, laplacian, 2 * len(edges))
     weighted = verify_lags(weighted_counts, weighted_laplacian, 2 * (len(edges) + extra))
     return (
-        n, len(edges), len(states), extra + 1,
-        np.array_equal(laplacian @ points, 4 * points), unit, weighted,
+        n,
+        len(edges),
+        len(states),
+        extra + 1,
+        np.array_equal(laplacian @ points, 4 * points),
+        unit,
+        weighted,
     )
 
 

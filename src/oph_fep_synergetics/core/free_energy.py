@@ -40,7 +40,6 @@ from .invariants import laplacian_determinant
 from .network import graph_distances, laplacian_matrix, resistance_ladder
 from .sheaf import CellularSheaf, linear_chain_sheaf
 
-
 # Both Python sequences and NumPy vectors enter the same shape and finiteness checks.
 _Vector = Sequence[float] | np.ndarray[tuple[int, ...], np.dtype[np.float64]]
 
@@ -135,9 +134,7 @@ class GaussianSheafModel:
         )
         offsets = sheaf.offsets()
         record_indices = [
-            index
-            for node in self.record_nodes
-            for index in range(offsets[node], offsets[node + 1])
+            index for node in self.record_nodes for index in range(offsets[node], offsets[node + 1])
         ]
         interior_indices = [
             index
@@ -158,9 +155,8 @@ class GaussianSheafModel:
                 factor = np.linalg.cholesky(joint_precision)
             except np.linalg.LinAlgError as exc:
                 raise ValueError("the record prior does not ground the joint precision") from exc
-            self._joint_log_normaliser = (
-                0.5 * laplacian.shape[0] * math.log(2.0 * math.pi)
-                - float(np.log(np.diag(factor)).sum())
+            self._joint_log_normaliser = 0.5 * laplacian.shape[0] * math.log(2.0 * math.pi) - float(
+                np.log(np.diag(factor)).sum()
             )
         # RHS-independent quantities derived from the fixed ``_l_xx`` are
         # computed once and cached.  ``np.linalg`` exposes no reusable LU
@@ -461,7 +457,9 @@ def _carrier_grounded_forest_census() -> _GroundedForest:
     adjacency = carrier.adjacency_matrix().astype(int).tolist()
     laplacian = laplacian_matrix(adjacency)
     distances = graph_distances(adjacency)
-    resistance_by_distance = {distance: value for distance, value, _ in resistance_ladder(adjacency)}
+    resistance_by_distance = {
+        distance: value for distance, value, _ in resistance_ladder(adjacency)
+    }
     # Compute the tree factor from the closed carrier spectrum, independently
     # of the principal-determinant routine. The conjugate eigenvalues pair to
     # 5² - 5, with three copies of each eigenvalue and five copies of 6.
@@ -515,15 +513,21 @@ def _carrier_grounded_forest_census() -> _GroundedForest:
         "best_pair_example": min(best_pairs),
         "best_pair_determinant": best_pair,
         "best_triple_example": next(
-            records for records, determinant in triple_determinants.items() if determinant == best_triple
+            records
+            for records, determinant in triple_determinants.items()
+            if determinant == best_triple
         ),
         "best_triple_determinant": best_triple,
         "worst_triple_example": next(
-            records for records, determinant in triple_determinants.items() if determinant == worst_triple
+            records
+            for records, determinant in triple_determinants.items()
+            if determinant == worst_triple
         ),
         "worst_triple_determinant": worst_triple,
         "greedy_triple_example": next(
-            records for records, determinant in greedy_extensions.items() if determinant == best_greedy
+            records
+            for records, determinant in greedy_extensions.items()
+            if determinant == best_greedy
         ),
         "greedy_triple_determinants": tuple(sorted(Counter(greedy_extensions.values()).items())),
         "optimum_to_greedy_ratio": str(Fraction(best_triple, best_greedy)),

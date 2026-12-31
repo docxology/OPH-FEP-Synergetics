@@ -57,8 +57,8 @@ from oph_fep_synergetics.analysis.registry import (  # noqa: E402
 from oph_fep_synergetics.core import (  # noqa: E402
     candidate_laws,
     centroid_dynamics,
-    contrast_quotients,
     constraint_screening,
+    contrast_quotients,
     controls,
     free_energy,
     geometric_screening,
@@ -172,8 +172,14 @@ def _style() -> None:
     )
 
 
-def _write_graphic(figure: plt.Figure, target: Path, *, crop: bool = False,
-                   title: str | None = None, **options: object) -> None:
+def _write_graphic(
+    figure: plt.Figure,
+    target: Path,
+    *,
+    crop: bool = False,
+    title: str | None = None,
+    **options: object,
+) -> None:
     """Write matching web and print views. Measure the crop once on the raster canvas.
 
     The shared physical bounds keep the two formats at the same scale in the page.
@@ -185,8 +191,11 @@ def _write_graphic(figure: plt.Figure, target: Path, *, crop: bool = False,
         bounds = figure.get_tightbbox(figure.canvas.get_renderer())
         options["bbox_inches"] = bounds.padded(plt.rcParams["savefig.pad_inches"])
     figure.savefig(target, **options)
-    metadata = {"CreationDate": None, "Author": "Daniel Ari Friedman, Bernhard Mueller",
-                "Title": title or target.stem}
+    metadata = {
+        "CreationDate": None,
+        "Author": "Daniel Ari Friedman, Bernhard Mueller",
+        "Title": title or target.stem,
+    }
     with matplotlib.rc_context({"pdf.fonttype": 42}):
         figure.savefig(target.with_suffix(".pdf"), metadata=metadata, **options)
 
@@ -220,8 +229,9 @@ def _panel_title(axis: plt.Axes, letter: str | None, title: str, **kwargs: objec
     A figure with a single panel passes ``letter=None`` and keeps the same type.
     """
     text = f"{letter}  {title}" if letter else title
-    axis.set_title(text, loc="left", fontsize=PANEL_TITLE_SIZE, fontweight="bold", color=INK,
-                   **kwargs)
+    axis.set_title(
+        text, loc="left", fontsize=PANEL_TITLE_SIZE, fontweight="bold", color=INK, **kwargs
+    )
 
 
 def _count_text(number: int) -> str:
@@ -247,28 +257,49 @@ def carrier_figure() -> Path:
         if normal[2] <= 0:
             continue
         depth = normal[2] / np.linalg.norm(normal)
-        left.fill(polygon[:, 0], polygon[:, 1], color=SKY, alpha=0.15 + 0.3 * depth,
-                  linewidth=0)
+        left.fill(polygon[:, 0], polygon[:, 1], color=SKY, alpha=0.15 + 0.3 * depth, linewidth=0)
         front_edges.update(tuple(sorted((vertex, face[i - 1]))) for i, vertex in enumerate(face))
     for edge in carrier.edges:
         front = edge in front_edges
         x, y = flat[list(edge)].T
-        left.plot(x, y, color=INK if front else GREY, lw=1.35 if front else 0.95,
-                  ls="-" if front else "--", zorder=3 if front else 2)
+        left.plot(
+            x,
+            y,
+            color=INK if front else GREY,
+            lw=1.35 if front else 0.95,
+            ls="-" if front else "--",
+            zorder=3 if front else 2,
+        )
     # Two-digit port numbers need the larger disc to stay inside it.
-    left.scatter(flat[:, 0], flat[:, 1], s=300, color="white", edgecolor=INK,
-                 linewidth=1.25, zorder=4)
+    left.scatter(
+        flat[:, 0], flat[:, 1], s=300, color="white", edgecolor=INK, linewidth=1.25, zorder=4
+    )
     for port, (x, y) in enumerate(flat):
-        left.text(x, y, str(port), ha="center", va="center", fontsize=9.6, weight="bold",
-                  color=INK, zorder=5)
+        left.text(
+            x,
+            y,
+            str(port),
+            ha="center",
+            va="center",
+            fontsize=9.6,
+            weight="bold",
+            color=INK,
+            zorder=5,
+        )
     left.set_aspect("equal", adjustable="datalim")
     left.margins(0.10)
     left.set_axis_off()
     _panel_title(left, "A", "Icosahedral carrier")
     left.set_xlabel("")
-    left.text(0.5, -0.035, f"{carrier.port_count} ports  ·  {carrier.seam_count} seams  ·  "
-              f"{carrier.face_count} faces", transform=left.transAxes, va="top", ha="center",
-              color=INK)
+    left.text(
+        0.5,
+        -0.035,
+        f"{carrier.port_count} ports  ·  {carrier.seam_count} seams  ·  {carrier.face_count} faces",
+        transform=left.transAxes,
+        va="top",
+        ha="center",
+        color=INK,
+    )
 
     marks, counts = np.unique(np.round(carrier.laplacian_spectrum(), 10), return_counts=True)
     lam1_value = carrier.spectral_gap()
@@ -277,16 +308,41 @@ def carrier_figure() -> Path:
         first_mode = math.isclose(mark, lam1_value)
         color = VERMILLION if first_mode else BLUE
         right.vlines(mark, 0, count, color=color, linewidth=2.4)
-        right.scatter(mark, count, marker="D" if first_mode else "o", color=color,
-                      edgecolor="white", linewidth=0.8, zorder=3, s=62)
-        right.annotate(f"{count} mode{'s' if count != 1 else ''}", (mark, count),
-                       textcoords="offset points", xytext=(0, 7), ha="center",
-                       fontsize=9.5, color=INK)
-    right.annotate("", (0.0, 0.45), (lam1_value, 0.45),
-                   arrowprops={"arrowstyle": "<->", "color": VERMILLION, "lw": 1.25})
+        right.scatter(
+            mark,
+            count,
+            marker="D" if first_mode else "o",
+            color=color,
+            edgecolor="white",
+            linewidth=0.8,
+            zorder=3,
+            s=62,
+        )
+        right.annotate(
+            f"{count} mode{'s' if count != 1 else ''}",
+            (mark, count),
+            textcoords="offset points",
+            xytext=(0, 7),
+            ha="center",
+            fontsize=9.5,
+            color=INK,
+        )
+    right.annotate(
+        "",
+        (0.0, 0.45),
+        (lam1_value, 0.45),
+        arrowprops={"arrowstyle": "<->", "color": VERMILLION, "lw": 1.25},
+    )
     right.text(lam1_value / 2, 0.62, "first gap", color=VERMILLION, ha="center", fontsize=9.5)
-    right.text(0.03, 0.97, f"Normalised gap  {normalised:.6f}", transform=right.transAxes,
-               va="top", fontsize=10.5, color=INK)
+    right.text(
+        0.03,
+        0.97,
+        f"Normalised gap  {normalised:.6f}",
+        transform=right.transAxes,
+        va="top",
+        fontsize=10.5,
+        color=INK,
+    )
     right.set_xticks(marks, ("0", r"$5-\sqrt{5}$", "6", r"$5+\sqrt{5}$"))
     right.set_yticks(range(int(counts.max()) + 1))
     right.set_xlabel("Laplacian eigenvalue")
@@ -391,7 +447,10 @@ _KIND_ROW, _STATUS_ROW, _BLOCK_PAD, _KIND_GAP = 1.2, 1.08, 0.2, 0.5
 
 
 def _flow_registry(
-    order: tuple[tuple[str, str, list[str]], ...], capacity: float, *, smallest: int = 4,
+    order: tuple[tuple[str, str, list[str]], ...],
+    capacity: float,
+    *,
+    smallest: int = 4,
 ) -> list[list[RegistryPiece]] | None:
     """Flow status blocks down columns of ``capacity`` rows, splitting a block if it must.
 
@@ -436,7 +495,9 @@ def _registry_column_height(column: list[RegistryPiece]) -> float:
 
 
 def _registry_columns(
-    blocks: list[tuple[str, str, list[str]]], count: int = 3, footer: float = 1.9,
+    blocks: list[tuple[str, str, list[str]]],
+    count: int = 3,
+    footer: float = 1.9,
 ) -> list[list[RegistryPiece]]:
     """Pack the kind-and-status blocks into ``count`` balanced columns.
 
@@ -517,30 +578,77 @@ def registry_figure() -> Path:
                 heading_rows[(index, kind)] = (y, continued)
                 y += _KIND_ROW * pitch
             status_row = _STATUS_ROW * pitch
-            axis.add_patch(matplotlib.patches.Rectangle(
-                (left, y), widths[index], status_row + (len(keys) + _BLOCK_PAD) * pitch,
-                facecolor=colour, alpha=0.07, linewidth=0,
-            ))
+            axis.add_patch(
+                matplotlib.patches.Rectangle(
+                    (left, y),
+                    widths[index],
+                    status_row + (len(keys) + _BLOCK_PAD) * pitch,
+                    facecolor=colour,
+                    alpha=0.07,
+                    linewidth=0,
+                )
+            )
             centre = y + 0.5 * status_row
-            axis.scatter(left + 0.10, centre, marker=marker, s=34, facecolor="white",
-                         edgecolor=INK, linewidth=1.0, zorder=3)
-            label = (f"{status}, continued" if continued
-                     else f"{status}  ·  {status_counts[(kind, status)]}")
-            axis.text(left + marker_room, centre, label, va="center", fontsize=size,
-                      style="italic", color=INK)
+            axis.scatter(
+                left + 0.10,
+                centre,
+                marker=marker,
+                s=34,
+                facecolor="white",
+                edgecolor=INK,
+                linewidth=1.0,
+                zorder=3,
+            )
+            label = (
+                f"{status}, continued"
+                if continued
+                else f"{status}  ·  {status_counts[(kind, status)]}"
+            )
+            axis.text(
+                left + marker_room,
+                centre,
+                label,
+                va="center",
+                fontsize=size,
+                style="italic",
+                color=INK,
+            )
             y += status_row
             axis.hlines(y, left, right, color=colour, linewidth=0.9, alpha=0.7)
             # Short bands help the eye track long blocks of fixed-width identifiers.
             for first in range(5, len(keys), 10):
                 count = min(5, len(keys) - first)
-                axis.add_patch(plt.Rectangle((left, y + first * pitch), right - left,
-                                             count * pitch, facecolor=INK, alpha=0.045, lw=0))
+                axis.add_patch(
+                    plt.Rectangle(
+                        (left, y + first * pitch),
+                        right - left,
+                        count * pitch,
+                        facecolor=INK,
+                        alpha=0.045,
+                        lw=0,
+                    )
+                )
             for row, key in enumerate(keys):
                 centre = y + (row + 0.62) * pitch
-                axis.scatter(left + 0.10, centre, marker=marker, s=30, color=colour,
-                             edgecolor=INK, linewidth=0.45, zorder=3)
-                axis.text(left + marker_room, centre, key, va="center", fontsize=size,
-                          family="monospace", color=INK)
+                axis.scatter(
+                    left + 0.10,
+                    centre,
+                    marker=marker,
+                    s=30,
+                    color=colour,
+                    edgecolor=INK,
+                    linewidth=0.45,
+                    zorder=3,
+                )
+                axis.text(
+                    left + marker_room,
+                    centre,
+                    key,
+                    va="center",
+                    fontsize=size,
+                    family="monospace",
+                    color=INK,
+                )
             y += (len(keys) + _BLOCK_PAD) * pitch
     for (index, kind), (y, continued) in sorted(heading_rows.items()):
         if index and heading_rows.get((index - 1, kind), (None,))[0] == y == 0.0:
@@ -549,24 +657,54 @@ def registry_figure() -> Path:
         while heading_rows.get((span + 1, kind), (None,))[0] == y == 0.0:
             span += 1
         right = lefts[span] + widths[span]
-        axis.add_patch(matplotlib.patches.Rectangle(
-            (lefts[index], y), right - lefts[index], (_KIND_ROW - 0.12) * pitch,
-            facecolor=KIND_COLOURS[kind], alpha=0.22, linewidth=0,
-        ))
+        axis.add_patch(
+            matplotlib.patches.Rectangle(
+                (lefts[index], y),
+                right - lefts[index],
+                (_KIND_ROW - 0.12) * pitch,
+                facecolor=KIND_COLOURS[kind],
+                alpha=0.22,
+                linewidth=0,
+            )
+        )
         middle = y + 0.5 * (_KIND_ROW - 0.12) * pitch
-        axis.text(lefts[index] + 0.06, middle,
-                  f"{display_kind(kind).capitalize()}, continued" if continued else display_kind(kind).capitalize(),
-                  weight="bold", va="center", color=INK, fontsize=size + 1)
+        axis.text(
+            lefts[index] + 0.06,
+            middle,
+            f"{display_kind(kind).capitalize()}, continued"
+            if continued
+            else display_kind(kind).capitalize(),
+            weight="bold",
+            va="center",
+            color=INK,
+            fontsize=size + 1,
+        )
         if not continued:
-            axis.text(right - 0.06, middle, str(kind_counts[kind]), weight="bold",
-                      va="center", ha="right", color=INK, fontsize=size + 1)
+            axis.text(
+                right - 0.06,
+                middle,
+                str(kind_counts[kind]),
+                weight="bold",
+                va="center",
+                ha="right",
+                color=INK,
+                fontsize=size + 1,
+            )
     total_text = f"{len(CORRESPONDENCES)} executable comparisons"
     if inset:
-        axis.text(lefts[spare], heights[spare] + 0.95 * pitch, total_text, va="center",
-                  weight="bold", color=INK, fontsize=size + 1)
+        axis.text(
+            lefts[spare],
+            heights[spare] + 0.95 * pitch,
+            total_text,
+            va="center",
+            weight="bold",
+            color=INK,
+            fontsize=size + 1,
+        )
     else:
-        axis.text(0.0, height - 0.11, total_text, va="center", weight="bold", color=INK,
-                  fontsize=size + 1)
+        axis.text(
+            0.0, height - 0.11, total_text, va="center", weight="bold", color=INK, fontsize=size + 1
+        )
     layout = "; ".join(
         ", then ".join(
             f"{display_kind(kind)} {status}{' continued' if continued else ''} ({len(keys)})"
@@ -598,8 +736,9 @@ def descent_figure() -> Path:
     labels = ("Strict descent", "Zero descent", "No-op")
     values = [census["strict"], census["zero"], census["noop"]]
     total = sum(values)
-    bars = left.barh(labels, values, color=[GREEN, ORANGE, "white"], height=0.54,
-                     edgecolor=INK, linewidth=0.8)
+    bars = left.barh(
+        labels, values, color=[GREEN, ORANGE, "white"], height=0.54, edgecolor=INK, linewidth=0.8
+    )
     for bar, hatch in zip(bars, ("", "//", ".."), strict=True):
         bar.set_hatch(hatch)
     for bar, value in zip(bars, values):
@@ -656,14 +795,21 @@ def dstability_figure() -> Path:
     x_limit = max(0.5, 2 * float(reals.max()))
     left.axvspan(0, x_limit, color=VERMILLION, alpha=0.08, linewidth=0)
     left.text(
-        0.96, 0.96, "Unstable side", transform=left.transAxes, ha="right", va="top",
+        0.96,
+        0.96,
+        "Unstable side",
+        transform=left.transAxes,
+        ha="right",
+        va="top",
         fontsize=10,
         color=VERMILLION,
     )
     cmap = plt.get_cmap("viridis")
     handles = []
     markers = ("o", "s", "^", "D", "v")
-    for k, position, marker in zip(samples, np.linspace(0.14, 0.84, len(samples)), markers, strict=True):
+    for k, position, marker in zip(
+        samples, np.linspace(0.14, 0.84, len(samples)), markers, strict=True
+    ):
         colour = cmap(position)
         eigenvalues = spectra[k]
         stable = eigenvalues.real <= 1e-9
@@ -688,12 +834,28 @@ def dstability_figure() -> Path:
             zorder=3,
         )
         handles.append(
-            plt.Line2D([], [], marker=marker, linestyle="", color=colour, markeredgecolor=INK,
-                       markersize=7, label=f"{k:g}")
+            plt.Line2D(
+                [],
+                [],
+                marker=marker,
+                linestyle="",
+                color=colour,
+                markeredgecolor=INK,
+                markersize=7,
+                label=f"{k:g}",
+            )
         )
     handles.append(
-        plt.Line2D([], [], marker="X", linestyle="", color="white", markeredgecolor=INK,
-                   markersize=8, label="unstable")
+        plt.Line2D(
+            [],
+            [],
+            marker="X",
+            linestyle="",
+            color="white",
+            markeredgecolor=INK,
+            markersize=8,
+            label="unstable",
+        )
     )
     left.axvline(0.0, color=BLACK, linewidth=1.0, linestyle="--")
     left.set_xscale("symlog", linthresh=0.25)
@@ -769,15 +931,36 @@ def mediator_figure() -> Path:
     margins = [controls.mediator_pairwise_margin(value) for value in grid]
     left.axvspan(0.0, threshold, color=VERMILLION, alpha=0.10, lw=0)
     left.axvspan(threshold, float(grid[-1]), color=GREEN, alpha=0.085, lw=0)
-    left.text(0.025, 0.95, "Pairwise form\nfails", transform=left.transAxes, va="top",
-              fontsize=10, color=VERMILLION)
-    left.text(0.975, 0.08, "Pairwise form\nexists", transform=left.transAxes, ha="right",
-              fontsize=10, color=INK)
+    left.text(
+        0.025,
+        0.95,
+        "Pairwise form\nfails",
+        transform=left.transAxes,
+        va="top",
+        fontsize=10,
+        color=VERMILLION,
+    )
+    left.text(
+        0.975,
+        0.08,
+        "Pairwise form\nexists",
+        transform=left.transAxes,
+        ha="right",
+        fontsize=10,
+        color=INK,
+    )
     left.plot(grid, margins, color=BLUE, linewidth=2.0)
     left.axhline(0.0, color=BLACK, linewidth=0.9)
     left.axvline(threshold, color=VERMILLION, linestyle="--", linewidth=1.0)
-    left.scatter([below, threshold], [margin_below, 0.0], color=VERMILLION, edgecolor="white",
-                 linewidth=0.9, s=65, zorder=3)
+    left.scatter(
+        [below, threshold],
+        [margin_below, 0.0],
+        color=VERMILLION,
+        edgecolor="white",
+        linewidth=0.9,
+        s=65,
+        zorder=3,
+    )
     fraction = Fraction(threshold).limit_denominator(100)
     left.annotate(
         f"$\\varepsilon={fraction}$",
@@ -806,20 +989,35 @@ def mediator_figure() -> Path:
     floor = reduction["worst_case_error_lower_bound"]
     midpoint = (first + second) / 2
     right.axhline(0, color=GREY, linewidth=1)
-    for value, history, color in ((first, "First history", BLUE),
-                                  (second, "Second history", VERMILLION)):
-        right.scatter(value, 0, s=110, marker="o", color=color, edgecolor="white",
-                      linewidth=1.0, zorder=3)
+    for value, history, color in (
+        (first, "First history", BLUE),
+        (second, "Second history", VERMILLION),
+    ):
+        right.scatter(
+            value, 0, s=110, marker="o", color=color, edgecolor="white", linewidth=1.0, zorder=3
+        )
         right.text(value, -0.18, history, color=color, ha="center", fontsize=10, weight="bold")
-        right.annotate("", (value, 0.35), (midpoint, 0.35),
-                       arrowprops={"arrowstyle": "|-|", "color": color, "lw": 1.2})
-        right.text((midpoint + value) / 2, 0.43, f"Error {floor:g}", ha="center",
-                   fontsize=10, color=color)
-    right.scatter(midpoint, 0, s=110, marker="D", facecolor="white", edgecolor=INK,
-                  linewidth=1.3, zorder=3)
+        right.annotate(
+            "",
+            (value, 0.35),
+            (midpoint, 0.35),
+            arrowprops={"arrowstyle": "|-|", "color": color, "lw": 1.2},
+        )
+        right.text(
+            (midpoint + value) / 2, 0.43, f"Error {floor:g}", ha="center", fontsize=10, color=color
+        )
+    right.scatter(
+        midpoint, 0, s=110, marker="D", facecolor="white", edgecolor=INK, linewidth=1.3, zorder=3
+    )
     right.text(midpoint, -0.18, "Shared prediction", ha="center", color=INK, fontsize=10)
-    right.text(midpoint, 0.75, f"True responses are {reduction['response_distance']:g} apart",
-               ha="center", color=INK, fontsize=10.5)
+    right.text(
+        midpoint,
+        0.75,
+        f"True responses are {reduction['response_distance']:g} apart",
+        ha="center",
+        color=INK,
+        fontsize=10.5,
+    )
     margin = 0.22 * reduction["response_distance"]
     right.set_xlim(min(first, second) - margin, max(first, second) + margin)
     right.set_ylim(-0.4, 1)
@@ -857,8 +1055,16 @@ def blanket_figure() -> Path:
         exterior = index == 0
         color = VERMILLION if exterior else BLUE
         left.hlines(index, 0, value, color=color, linewidth=2.4)
-        left.scatter(value, index, s=76, color=color, marker="D" if exterior else "o",
-                     edgecolor="white", linewidth=0.8, zorder=3)
+        left.scatter(
+            value,
+            index,
+            s=76,
+            color=color,
+            marker="D" if exterior else "o",
+            edgecolor="white",
+            linewidth=0.8,
+            zorder=3,
+        )
         left.annotate(
             f"{value:+g}".replace("-", "−"),
             (value, index),
@@ -884,8 +1090,16 @@ def blanket_figure() -> Path:
     right.fill_between(grid, 0, production, color=BLUE, alpha=0.12, linewidth=0)
     right.plot(grid, production, color=BLUE, linewidth=2.0)
     marked = [controls.solenoidal_check(value)["entropy_production"] for value in marks]
-    right.scatter(marks, marked, marker="D", color=VERMILLION, edgecolor="white",
-                  linewidth=0.8, zorder=3, s=60)
+    right.scatter(
+        marks,
+        marked,
+        marker="D",
+        color=VERMILLION,
+        edgecolor="white",
+        linewidth=0.8,
+        zorder=3,
+        s=60,
+    )
     for value, height in zip(marks, marked, strict=True):
         right.annotate(
             f"{height:.3g}",
@@ -939,8 +1153,7 @@ def orbit_figure() -> Path:
         (r_max, matplotlib.colors.to_rgba(SKY, 0.18), "--"),
         (r_min, left.get_facecolor(), "-"),
     ):
-        left.fill(bound * np.cos(theta), bound * np.sin(theta), color=fill, lw=0,
-                  zorder=1)
+        left.fill(bound * np.cos(theta), bound * np.sin(theta), color=fill, lw=0, zorder=1)
         left.plot(
             bound * np.cos(theta),
             bound * np.sin(theta),
@@ -951,14 +1164,22 @@ def orbit_figure() -> Path:
         )
     left.plot(samples[:, 0], samples[:, 1], color=BLUE, linewidth=1.8, zorder=3)
     arrow_step = round(0.025 * period / sample_dt)
-    left.annotate("", xy=samples[2 * arrow_step], xytext=samples[arrow_step],
-                  arrowprops={"arrowstyle": "-|>", "color": BLUE, "lw": 1.6},
-                  zorder=4)
+    left.annotate(
+        "",
+        xy=samples[2 * arrow_step],
+        xytext=samples[arrow_step],
+        arrowprops={"arrowstyle": "-|>", "color": BLUE, "lw": 1.6},
+        zorder=4,
+    )
     left.scatter([0.0], [0.0], color=VERMILLION, s=67, marker="X", zorder=4)
     left.annotate(
         "Unstable\nfixed point",
-        xy=(0.0, 0.0), xytext=(0.0, -0.33), ha="center", va="top",
-        fontsize=10.5, color=VERMILLION,
+        xy=(0.0, 0.0),
+        xytext=(0.0, -0.33),
+        ha="center",
+        va="top",
+        fontsize=10.5,
+        color=VERMILLION,
         arrowprops={"arrowstyle": "-", "color": VERMILLION, "lw": 1.1, "shrinkB": 5},
     )
     left.set_aspect("equal")
@@ -981,8 +1202,14 @@ def orbit_figure() -> Path:
         xytext=(0.0, arrow_y),
         arrowprops={"arrowstyle": "|-|", "color": INK, "lw": 1.1, "shrinkA": 0, "shrinkB": 0},
     )
-    top.text(period * 1.12, arrow_y, f"Full phase-plane return ≈ {period:.3f}", va="center",
-             fontsize=10, color=INK)
+    top.text(
+        period * 1.12,
+        arrow_y,
+        f"Full phase-plane return ≈ {period:.3f}",
+        va="center",
+        fontsize=10,
+        color=INK,
+    )
     top.set_xlim(0.0, window)
     top.set_ylim(r_min - 0.16, r_max + 0.08)
     top.set_yticks([r_min, r_max], [f"{r_min:.3f}", f"{r_max:.3f}"])
@@ -992,15 +1219,31 @@ def orbit_figure() -> Path:
 
     steps = np.arange(sync_radius.size)
     show = steps <= window
-    bottom.plot(steps[show], sync_radius[show], color=VERMILLION, marker="s", markersize=4.4,
-                linestyle=":", linewidth=1.0, markeredgecolor=INK, markeredgewidth=0.4)
+    bottom.plot(
+        steps[show],
+        sync_radius[show],
+        color=VERMILLION,
+        marker="s",
+        markersize=4.4,
+        linestyle=":",
+        linewidth=1.0,
+        markeredgecolor=INK,
+        markeredgewidth=0.4,
+    )
     bottom.axhline(sync_floor, color=GREY, linestyle="--", linewidth=1.0)
     bottom.set_xlim(-0.5, window + 0.5)
     bottom.set_xlabel("Discrete iteration $n$")
     bottom.set_ylabel("Radius")
     _panel_title(bottom, "C", "Synchronous map radius")
-    bottom.text(0.98, 0.21, f"Post-transient floor {sync_floor:g}", transform=bottom.transAxes,
-                ha="right", color=INK, fontsize=10)
+    bottom.text(
+        0.98,
+        0.21,
+        f"Post-transient floor {sync_floor:g}",
+        transform=bottom.transAxes,
+        ha="right",
+        color=INK,
+        fontsize=10,
+    )
     return _save(
         figure,
         "fig_orbit.png",
@@ -1026,15 +1269,30 @@ def _plot_tetravolumes(
         for name, volume in volumes.items()
     ]
     if icosahedron is not None:
-        entries.append(("carrier icosahedron", icosahedron, f"≈ {icosahedron:.4f}", "D", VERMILLION))
+        entries.append(
+            ("carrier icosahedron", icosahedron, f"≈ {icosahedron:.4f}", "D", VERMILLION)
+        )
     entries.sort(key=lambda entry: entry[1])
     for row, (_, value, label, marker, colour) in enumerate(entries):
         axis.axhline(row, color=GREY, linewidth=0.55, alpha=0.22, zorder=0)
-        axis.scatter(value, row, s=60, marker=marker, color=colour, edgecolor="white",
-                     linewidth=0.65, zorder=3)
+        axis.scatter(
+            value,
+            row,
+            s=60,
+            marker=marker,
+            color=colour,
+            edgecolor="white",
+            linewidth=0.65,
+            zorder=3,
+        )
         axis.annotate(
-            label, (value, row), textcoords="offset points", xytext=(8, 0),
-            va="center", color=INK, fontsize=10,
+            label,
+            (value, row),
+            textcoords="offset points",
+            xytext=(8, 0),
+            va="center",
+            color=INK,
+            fontsize=10,
         )
     axis.set_xscale("log")
     axis.set_xlim(0.75, max(entry[1] for entry in entries) * 1.8)
@@ -1077,10 +1335,13 @@ def ivm_figure() -> Path:
     left.set_ylim(0, max(counts) * 1.16)
     left.grid(False, axis="x")
     left.annotate(
-        f"{counts[1]} nearest neighbours", xy=(1, counts[1]), xytext=(0.03, 0.44),
-        textcoords="axes fraction", color=INK, fontsize=10,
-        arrowprops={"arrowstyle": "-", "color": VERMILLION, "linewidth": 0.9,
-                    "shrinkB": 14},
+        f"{counts[1]} nearest neighbours",
+        xy=(1, counts[1]),
+        xytext=(0.03, 0.44),
+        textcoords="axes fraction",
+        color=INK,
+        fontsize=10,
+        arrowprops={"arrowstyle": "-", "color": VERMILLION, "linewidth": 0.9, "shrinkB": 14},
     )
 
     _plot_tetravolumes(right, geometry.derived_volume_ratios())
@@ -1104,23 +1365,49 @@ def subdivision_figure() -> Path:
     frequencies = tuple(range(1, 7))
     vertices = [lattice.geodesic_vertex_count(value) for value in frequencies]
     faces = [lattice.geodesic_face_count(value) for value in frequencies]
-    if vertices != [lattice.goldberg_face_count(value) for value in frequencies] or vertices != [
-        lattice.shell_count(value) for value in frequencies
-    ] or faces != [lattice.goldberg_vertex_count(value) for value in frequencies]:
+    if (
+        vertices != [lattice.goldberg_face_count(value) for value in frequencies]
+        or vertices != [lattice.shell_count(value) for value in frequencies]
+        or faces != [lattice.goldberg_vertex_count(value) for value in frequencies]
+    ):
         raise ValueError("the plotted subdivision counts must coincide within each family")
 
     figure, axis = plt.subplots(figsize=(9.0, 4.15))
     for counts, marker, colour, style, offset, label in (
         (faces, "s", VERMILLION, "--", 9, r"$20f^2$   Geodesic faces = Goldberg vertices"),
-        (vertices, "o", BLUE, "-", -13, r"$10f^2+2$   Geodesic vertices = Goldberg faces = IVM shell sites"),
+        (
+            vertices,
+            "o",
+            BLUE,
+            "-",
+            -13,
+            r"$10f^2+2$   Geodesic vertices = Goldberg faces = IVM shell sites",
+        ),
     ):
         # The labels identify both first endpoints where the markers would overlap.
-        axis.plot(frequencies, counts, style, marker=marker, markersize=7, color=colour,
-                  markevery=slice(1, None), linewidth=1.9, markeredgecolor="white",
-                  label=label, zorder=3)
+        axis.plot(
+            frequencies,
+            counts,
+            style,
+            marker=marker,
+            markersize=7,
+            color=colour,
+            markevery=slice(1, None),
+            linewidth=1.9,
+            markeredgecolor="white",
+            label=label,
+            zorder=3,
+        )
         for value, count in zip(frequencies, counts):
-            axis.annotate(str(count), (value, count), textcoords="offset points", xytext=(0, offset),
-                          ha="center", fontsize=10, color=INK)
+            axis.annotate(
+                str(count),
+                (value, count),
+                textcoords="offset points",
+                xytext=(0, offset),
+                ha="center",
+                fontsize=10,
+                color=INK,
+            )
     axis.set_xticks(frequencies)
     axis.set_xlim(0.63, 6.37)
     axis.set_ylim(-62, max(faces) * 1.12)
@@ -1164,14 +1451,26 @@ KIND_SHADES = {
 }
 #: The federation uses the same face and neighbour cues on the cover and in panel 4.
 GOLDBERG_LIGHT = {
-    "disc": "#F3F6F9", "rim": "#A2AFBD", "pentagon": "#5FBF9F", "hexagon": "#BFE6D8",
-    "link": INK, "edge": INK, "OPH": VERMILLION, "FEP": BLUE,
+    "disc": "#F3F6F9",
+    "rim": "#A2AFBD",
+    "pentagon": "#5FBF9F",
+    "hexagon": "#BFE6D8",
+    "link": INK,
+    "edge": INK,
+    "OPH": VERMILLION,
+    "FEP": BLUE,
 }
 
 
-
-def _rich_text(axis: plt.Axes, x: float, y: float, pieces: Iterable[tuple[str, dict]],
-               *, align: str = "left", **common: object) -> float:
+def _rich_text(
+    axis: plt.Axes,
+    x: float,
+    y: float,
+    pieces: Iterable[tuple[str, dict]],
+    *,
+    align: str = "left",
+    **common: object,
+) -> float:
     """Set styled pieces side by side on one baseline and return the right end.
 
     Each piece pairs a string with its own text properties, so a heading can
@@ -1191,13 +1490,19 @@ def _rich_text(axis: plt.Axes, x: float, y: float, pieces: Iterable[tuple[str, d
     return cursor - shift
 
 
-def _programme_pieces(programme: str, *, name: str | None = None, size: float,
-                      text: dict[str, str] = PROGRAMME_TEXT,
-                      marks: dict[str, str] = PROGRAMME_COLOURS) -> list[tuple[str, dict]]:
+def _programme_pieces(
+    programme: str,
+    *,
+    name: str | None = None,
+    size: float,
+    text: dict[str, str] = PROGRAMME_TEXT,
+    marks: dict[str, str] = PROGRAMME_COLOURS,
+) -> list[tuple[str, dict]]:
     """A programme's glyph in its colour, then its name in the matching text shade."""
-    return [(PROGRAMME_GLYPHS[programme] + " ", {"color": marks[programme], "fontsize": size}),
-            (name or programme, {"color": text[programme], "fontsize": size,
-                                 "fontweight": "bold"})]
+    return [
+        (PROGRAMME_GLYPHS[programme] + " ", {"color": marks[programme], "fontsize": size}),
+        (name or programme, {"color": text[programme], "fontsize": size, "fontweight": "bold"}),
+    ]
 
 
 def _ga_canvas(height: float) -> tuple[plt.Figure, plt.Axes]:
@@ -1209,23 +1514,32 @@ def _ga_canvas(height: float) -> tuple[plt.Figure, plt.Axes]:
     return figure, overlay
 
 
-def _ga_axes(figure: plt.Figure, left: float, bottom: float, width: float,
-             height: float) -> plt.Axes:
+def _ga_axes(
+    figure: plt.Figure, left: float, bottom: float, width: float, height: float
+) -> plt.Axes:
     """An axis placed in inches on a panel canvas."""
     across, up = figure.get_size_inches()
     return figure.add_axes((left / across, bottom / up, width / across, height / up))
 
 
-def _ga_heading(overlay: plt.Axes, x: float, y: float, text: str,
-                programmes: Iterable[str] = ()) -> None:
+def _ga_heading(
+    overlay: plt.Axes, x: float, y: float, text: str, programmes: Iterable[str] = ()
+) -> None:
     """A panel heading led by the glyphs of the programmes it concerns."""
     size = GA_TYPE["panel"]
-    pieces = [(PROGRAMME_GLYPHS[name] + " ", {"color": PROGRAMME_COLOURS[name]})
-              for name in programmes]
+    pieces = [
+        (PROGRAMME_GLYPHS[name] + " ", {"color": PROGRAMME_COLOURS[name]}) for name in programmes
+    ]
     if pieces:
         pieces.append((" ", {}))
-    _rich_text(overlay, x, y, [*pieces, (text, {"color": INK, "fontweight": "bold"})],
-               fontsize=size, va="baseline")
+    _rich_text(
+        overlay,
+        x,
+        y,
+        [*pieces, (text, {"color": INK, "fontweight": "bold"})],
+        fontsize=size,
+        va="baseline",
+    )
 
 
 def _ga_rule(overlay: plt.Axes, x: float, bottom: float, top: float) -> None:
@@ -1242,8 +1556,15 @@ def _save_panel(figure: plt.Figure, name: str, alt: str) -> Path:
     return target
 
 
-def _goldberg_front(axis: plt.Axes, level: int, highlight: int, rotation: np.ndarray,
-                    colours: dict[str, str], *, scale: float = 1.0) -> tuple[Counter, list[int]]:
+def _goldberg_front(
+    axis: plt.Axes,
+    level: int,
+    highlight: int,
+    rotation: np.ndarray,
+    colours: dict[str, str],
+    *,
+    scale: float = 1.0,
+) -> tuple[Counter, list[int]]:
     """Draw the front half of a federation's cell graph as a Goldberg polyhedron.
 
     A face is drawn when its centre, a triangulation vertex, faces the viewer,
@@ -1255,35 +1576,79 @@ def _goldberg_front(axis: plt.Axes, level: int, highlight: int, rotation: np.nda
     points, cells = _cell_centres(level, rotation)
     boundaries = federation_model.goldberg_faces(level)
     graph = federation_model.cell_graph(level)
-    axis.add_patch(plt.Circle((0.0, 0.0), 1.0, facecolor=colours["disc"], edgecolor=colours["rim"],
-                              linewidth=GA_LINE["hair"] * scale, zorder=0))
+    axis.add_patch(
+        plt.Circle(
+            (0.0, 0.0),
+            1.0,
+            facecolor=colours["disc"],
+            edgecolor=colours["rim"],
+            linewidth=GA_LINE["hair"] * scale,
+            zorder=0,
+        )
+    )
     links: set[tuple[int, int]] = set()
     shown: set[int] = set()
     for vertex, boundary in enumerate(boundaries):
         if points[vertex, 2] <= 0.0:
             continue
         outline = cells[list(boundary)]
-        axis.fill(outline[:, 0], outline[:, 1], edgecolor="none", zorder=1,
-                  facecolor=colours["pentagon" if len(boundary) == 5 else "hexagon"],
-                  alpha=0.40 + 0.60 * float(points[vertex, 2]))
+        axis.fill(
+            outline[:, 0],
+            outline[:, 1],
+            edgecolor="none",
+            zorder=1,
+            facecolor=colours["pentagon" if len(boundary) == 5 else "hexagon"],
+            alpha=0.40 + 0.60 * float(points[vertex, 2]),
+        )
         shown.update(boundary)
         links.update((min(a, b), max(a, b)) for a, b in zip(boundary, boundary[1:] + boundary[:1]))
     for a, b in sorted(links):
-        axis.plot(cells[[a, b], 0], cells[[a, b], 1], color=colours["link"],
-                  linewidth=(1.0 if level == 0 else 0.7) * scale, zorder=2)
+        axis.plot(
+            cells[[a, b], 0],
+            cells[[a, b], 1],
+            color=colours["link"],
+            linewidth=(1.0 if level == 0 else 0.7) * scale,
+            zorder=2,
+        )
     front = sorted(shown)
-    axis.scatter(cells[front, 0], cells[front, 1], s=(16 if level == 0 else 7) * scale,
-                 color=colours["link"], linewidth=0, zorder=3)
+    axis.scatter(
+        cells[front, 0],
+        cells[front, 1],
+        s=(16 if level == 0 else 7) * scale,
+        color=colours["link"],
+        linewidth=0,
+        zorder=3,
+    )
     neighbours = [other for _, other in graph[highlight]]
     for other in neighbours:
-        axis.plot(cells[[highlight, other], 0], cells[[highlight, other], 1], color=colours["FEP"],
-                  linewidth=GA_LINE["strong"] * scale, solid_capstyle="round", zorder=4)
-    axis.scatter(cells[neighbours, 0], cells[neighbours, 1], marker=PROGRAMME_MARKERS["FEP"],
-                 s=70 * scale, facecolor=colours["FEP"], edgecolor=colours["edge"],
-                 linewidth=0.9, zorder=5)
-    axis.scatter(cells[highlight, 0], cells[highlight, 1], marker=PROGRAMME_MARKERS["OPH"],
-                 s=95 * scale, facecolor=colours["OPH"], edgecolor=colours["edge"],
-                 linewidth=0.9, zorder=6)
+        axis.plot(
+            cells[[highlight, other], 0],
+            cells[[highlight, other], 1],
+            color=colours["FEP"],
+            linewidth=GA_LINE["strong"] * scale,
+            solid_capstyle="round",
+            zorder=4,
+        )
+    axis.scatter(
+        cells[neighbours, 0],
+        cells[neighbours, 1],
+        marker=PROGRAMME_MARKERS["FEP"],
+        s=70 * scale,
+        facecolor=colours["FEP"],
+        edgecolor=colours["edge"],
+        linewidth=0.9,
+        zorder=5,
+    )
+    axis.scatter(
+        cells[highlight, 0],
+        cells[highlight, 1],
+        marker=PROGRAMME_MARKERS["OPH"],
+        s=95 * scale,
+        facecolor=colours["OPH"],
+        edgecolor=colours["edge"],
+        linewidth=0.9,
+        zorder=6,
+    )
     axis.set(xlim=(-1.04, 1.04), ylim=(-1.04, 1.04), aspect="equal")
     axis.set_axis_off()
     return Counter(len(boundary) for boundary in boundaries), neighbours
@@ -1331,8 +1696,9 @@ def _cover_solid(
         if normal[2] <= 0:
             continue
         tint = 0.18 + 0.28 * max(0.0, float(normal @ light))
-        axis.fill(polygon[:, 0], polygon[:, 1], color=(1 - tint) + tint * rgb,
-                  linewidth=0, zorder=2)
+        axis.fill(
+            polygon[:, 0], polygon[:, 1], color=(1 - tint) + tint * rgb, linewidth=0, zorder=2
+        )
         foreground_edges.update(
             tuple(sorted((port, face[index - 1]))) for index, port in enumerate(face)
         )
@@ -1342,38 +1708,61 @@ def _cover_solid(
         if edge in foreground_edges:
             continue
         start, end = flat[list(edge)].T
-        axis.plot(start, end, color=line_color, alpha=0.45, linewidth=1.1,
-                  linestyle=(0, (2, 3)), zorder=3)
+        axis.plot(
+            start, end, color=line_color, alpha=0.45, linewidth=1.1, linestyle=(0, (2, 3)), zorder=3
+        )
     for edge in sorted(foreground_edges):
         start, end = flat[list(edge)].T
         axis.plot(start, end, color=line_color, linewidth=1.6, solid_capstyle="round", zorder=5)
     for port, (x, y) in enumerate(flat):
         foreground = port in foreground_ports
         axis.scatter(
-            x, y, s=470 if label_size else 46, color="white",
-            edgecolor=line_color if foreground else GREY, linewidth=1.3, zorder=6,
+            x,
+            y,
+            s=470 if label_size else 46,
+            color="white",
+            edgecolor=line_color if foreground else GREY,
+            linewidth=1.3,
+            zorder=6,
         )
         if label_size:
-            axis.text(x, y, str(port), ha="center", va="center", fontsize=label_size,
-                      color=INK, fontweight="bold", zorder=7)
+            axis.text(
+                x,
+                y,
+                str(port),
+                ha="center",
+                va="center",
+                fontsize=label_size,
+                color=INK,
+                fontweight="bold",
+                zorder=7,
+            )
 
 
 KIND_PLURALS = {
-    "isomorphism": "identifications", "disagreement": "disagreements",
+    "isomorphism": "identifications",
+    "disagreement": "disagreements",
     "complementarity": "complementarities",
 }
 
 
 def _kind_phrases(counts: Counter) -> list[str]:
     """The non-zero kind counts of a ledger, one phrase each."""
-    return [_counted(counts[kind], display_kind(kind), KIND_PLURALS[kind])
-            for kind in KINDS if counts[kind]]
+    return [
+        _counted(counts[kind], display_kind(kind), KIND_PLURALS[kind])
+        for kind in KINDS
+        if counts[kind]
+    ]
 
 
 def _pair_label(pair: str) -> str:
     """A registry pair as the programme names it joins, for prose and alt text."""
-    return {OPH_FEP: "OPH–FEP", SYNERGETICS_OPH: "Synergetics–OPH",
-            FEP_SYNERGETICS: "FEP–Synergetics", THREE_WAY: "three-way"}[pair]
+    return {
+        OPH_FEP: "OPH–FEP",
+        SYNERGETICS_OPH: "Synergetics–OPH",
+        FEP_SYNERGETICS: "FEP–Synergetics",
+        THREE_WAY: "three-way",
+    }[pair]
 
 
 def cover_figure() -> Path:
@@ -1398,11 +1787,24 @@ def cover_figure() -> Path:
     axis.set_axis_off()
     axis.set(xlim=(0, width), ylim=(0, height), aspect="equal")
 
-    axis.text(0.50, 8.25, "One cell, three readings", va="center", color=INK, fontsize=30,
-              fontweight="bold")
-    axis.text(0.53, 7.77, f"Reciprocal Seam on OPH's {carrier.port_count}-port cell, Gaussian inference "
-              "and geodesic federations", va="center", color=secondary,
-              fontsize=15)
+    axis.text(
+        0.50,
+        8.25,
+        "One cell, three readings",
+        va="center",
+        color=INK,
+        fontsize=30,
+        fontweight="bold",
+    )
+    axis.text(
+        0.53,
+        7.77,
+        f"Reciprocal Seam on OPH's {carrier.port_count}-port cell, Gaussian inference "
+        "and geodesic federations",
+        va="center",
+        color=secondary,
+        fontsize=15,
+    )
     axis.hlines((7.46, 2.84, 1.50), 0.52, 12.98, color=rule, linewidth=0.85, alpha=0.5)
     axis.vlines(dividers, 1.66, 7.30, color=rule, linewidth=0.7, alpha=0.38)
 
@@ -1411,16 +1813,38 @@ def cover_figure() -> Path:
         ("FEP", "FREE ENERGY PRINCIPLE", "A graph and a Gaussian"),
         ("Synergetics", "FULLER'S SYNERGETICS", "Geodesic federations"),
     ):
-        _rich_text(axis, centres[programme], 7.12,
-                   _programme_pieces(programme, name=name, size=14, text=PROGRAMME_TEXT,
-                                     marks=PROGRAMME_COLOURS),
-                   align="center", va="center")
-        axis.text(centres[programme], 6.70, title, ha="center", va="center", color=INK,
-                  fontsize=19, fontweight="bold")
+        _rich_text(
+            axis,
+            centres[programme],
+            7.12,
+            _programme_pieces(
+                programme, name=name, size=14, text=PROGRAMME_TEXT, marks=PROGRAMME_COLOURS
+            ),
+            align="center",
+            va="center",
+        )
+        axis.text(
+            centres[programme],
+            6.70,
+            title,
+            ha="center",
+            va="center",
+            color=INK,
+            fontsize=19,
+            fontweight="bold",
+        )
 
     # OPH: the numbered carrier.
-    _cover_solid(axis, view * (1.32 / np.linalg.norm(view[0])), carrier.faces, carrier.edges,
-                 (centres["OPH"], visual_y), VERMILLION, PROGRAMME_TEXT["OPH"], label_size=13.5)
+    _cover_solid(
+        axis,
+        view * (1.32 / np.linalg.norm(view[0])),
+        carrier.faces,
+        carrier.edges,
+        (centres["OPH"], visual_y),
+        VERMILLION,
+        PROGRAMME_TEXT["OPH"],
+        label_size=13.5,
+    )
 
     # FEP: the carrier Laplacian's spectrum, which every role shares.
     chart = figure.add_axes((4.86 / width, 4.00 / height, 3.78 / width, 2.28 / height))
@@ -1430,22 +1854,52 @@ def cover_figure() -> Path:
     eigenvalues = [float(value) for value, _ in spectrum]
     for (value, count), position in zip(spectrum, eigenvalues, strict=True):
         chart.vlines(position, 0, count, color=tint, linewidth=3.4, zorder=2)
-        chart.scatter(position, count, s=110, marker=PROGRAMME_MARKERS["FEP"], color=tint,
-                      edgecolor="white", linewidth=1.2, zorder=3)
-        chart.text(position, count + 0.55, str(count), ha="center", va="bottom", color=tint,
-                   fontsize=14, fontweight="bold")
-        chart.text(position, -0.55, _surd_text(value), ha="center", va="top", color=INK,
-                   fontsize=13.5)
+        chart.scatter(
+            position,
+            count,
+            s=110,
+            marker=PROGRAMME_MARKERS["FEP"],
+            color=tint,
+            edgecolor="white",
+            linewidth=1.2,
+            zorder=3,
+        )
+        chart.text(
+            position,
+            count + 0.55,
+            str(count),
+            ha="center",
+            va="bottom",
+            color=tint,
+            fontsize=14,
+            fontweight="bold",
+        )
+        chart.text(
+            position, -0.55, _surd_text(value), ha="center", va="top", color=INK, fontsize=13.5
+        )
     chart.hlines(0, -0.9, 8.1, color="#8AA0B4", linewidth=1.1)
     chart.set(xlim=(-0.9, 8.1), ylim=(-2.6, 6.5))
-    axis.text(centres["FEP"], 3.83, "Eigenvalues of L, with multiplicities", ha="center",
-              va="center", color=secondary, fontsize=13.5)
+    axis.text(
+        centres["FEP"],
+        3.83,
+        "Eigenvalues of L, with multiplicities",
+        ha="center",
+        va="center",
+        color=secondary,
+        fontsize=13.5,
+    )
 
     # Synergetics: the 80-cell federation as a Goldberg polyhedron.
     level = 1
     highlight, rotation = _federation_rotation(level)
-    sphere = figure.add_axes(((centres["Synergetics"] - 1.36) / width, (visual_y - 1.36) / height,
-                              2.72 / width, 2.72 / height))
+    sphere = figure.add_axes(
+        (
+            (centres["Synergetics"] - 1.36) / width,
+            (visual_y - 1.36) / height,
+            2.72 / width,
+            2.72 / height,
+        )
+    )
     faces, _ = _goldberg_front(sphere, level, highlight, rotation, GOLDBERG_LIGHT, scale=1.35)
     if dict(sorted(faces.items())) != dual[level]["goldberg_face_sizes"]:
         raise ValueError("the drawn Goldberg faces must be the census faces")
@@ -1453,21 +1907,35 @@ def cover_figure() -> Path:
     cells = [row["cells"] for _, row in sorted(dual.items())]
     frequencies = [row["frequency"] for _, row in sorted(dual.items())]
     stats = {
-        "OPH": (f"{carrier.port_count} ports · {carrier.seam_count} internal seams",
-                f"{len(federation_model.GATEWAY_RULES['spread'])} gateways to other observers"),
-        "FEP": (f"Proper Gaussian: Q = L + I/{carrier.port_count}",
-                "One likelihood per reader and preparation"),
-        "Synergetics": (" · ".join(map(str, cells)) + " cells at f = " + ", ".join(map(str, frequencies)),
-                        f"{faces[5]} pentagons + {faces[6]} hexagons at f = {dual[level]['frequency']}"),
+        "OPH": (
+            f"{carrier.port_count} ports · {carrier.seam_count} internal seams",
+            f"{len(federation_model.GATEWAY_RULES['spread'])} gateways to other observers",
+        ),
+        "FEP": (
+            f"Proper Gaussian: Q = L + I/{carrier.port_count}",
+            "One likelihood per reader and preparation",
+        ),
+        "Synergetics": (
+            " · ".join(map(str, cells)) + " cells at f = " + ", ".join(map(str, frequencies)),
+            f"{faces[5]} pentagons + {faces[6]} hexagons at f = {dual[level]['frequency']}",
+        ),
     }
     findings = {
-        "OPH": ("Reciprocal Seam",
-                ("Double and vacancy: strict repair.", "Single and vacancy: quiet contact.")),
-        "FEP": ("Link and phase readers",
-                (f"Link error {link} · joint phase error {phase}",
-                 "Equal prior odds, fresh prepared copies.")),
-        "Synergetics": ("Duals of geodesic spheres",
-                        ("In the proper Gaussian, the three", "external partners screen the cell.")),
+        "OPH": (
+            "Reciprocal Seam",
+            ("Double and vacancy: strict repair.", "Single and vacancy: quiet contact."),
+        ),
+        "FEP": (
+            "Link and phase readers",
+            (
+                f"Link error {link} · joint phase error {phase}",
+                "Equal prior odds, fresh prepared copies.",
+            ),
+        ),
+        "Synergetics": (
+            "Duals of geodesic spheres",
+            ("In the proper Gaussian, the three", "external partners screen the cell."),
+        ),
     }
     for programme in PROGRAMMES:
         cx = centres[programme]
@@ -1475,29 +1943,66 @@ def cover_figure() -> Path:
         axis.text(cx, 3.42, first, ha="center", va="center", color=INK, fontsize=14)
         axis.text(cx, 3.10, second, ha="center", va="center", color=secondary, fontsize=13.5)
         finding, lines = findings[programme]
-        axis.text(cx, 2.47, finding, ha="center", va="center", color=PROGRAMME_TEXT[programme],
-                  fontsize=15.5, fontweight="bold")
+        axis.text(
+            cx,
+            2.47,
+            finding,
+            ha="center",
+            va="center",
+            color=PROGRAMME_TEXT[programme],
+            fontsize=15.5,
+            fontweight="bold",
+        )
         for y_value, line in zip((2.09, 1.79), lines, strict=True):
             axis.text(cx, y_value, line, ha="center", va="center", color=INK, fontsize=13.5)
 
     total = sum(kinds.values())
-    axis.text(0.52, 1.14, f"{total} executable claims", va="center", color=INK,
-              fontsize=17, fontweight="bold")
+    axis.text(
+        0.52,
+        1.14,
+        f"{total} executable claims",
+        va="center",
+        color=INK,
+        fontsize=17,
+        fontweight="bold",
+    )
     pairs = (OPH_FEP, SYNERGETICS_OPH, FEP_SYNERGETICS, THREE_WAY)
-    axis.text(12.98, 1.14, "  ·  ".join(f"{_pair_label(pair)} {len(grouped[pair])}" for pair in pairs),
-              ha="right", va="center", color=secondary, fontsize=13.5)
+    axis.text(
+        12.98,
+        1.14,
+        "  ·  ".join(f"{_pair_label(pair)} {len(grouped[pair])}" for pair in pairs),
+        ha="right",
+        va="center",
+        color=secondary,
+        fontsize=13.5,
+    )
     start = 0.52
     shades = {"isomorphism": INK, "disagreement": "#9AAAB7", "complementarity": "white"}
     for kind in KINDS:
         count = kinds[kind]
         span = 12.46 * count / total
         face = shades[kind]
-        axis.add_patch(matplotlib.patches.Rectangle(
-            (start, 0.40), span - 0.05, 0.16, facecolor=face,
-            edgecolor=INK, linewidth=1.2, zorder=2))
+        axis.add_patch(
+            matplotlib.patches.Rectangle(
+                (start, 0.40),
+                span - 0.05,
+                0.16,
+                facecolor=face,
+                edgecolor=INK,
+                linewidth=1.2,
+                zorder=2,
+            )
+        )
         x_value, align = (12.93, "right") if kind == "complementarity" else (start, "left")
-        axis.text(x_value, 0.77, _counted(count, display_kind(kind), KIND_PLURALS[kind]),
-                  ha=align, va="center", color=INK, fontsize=13.5)
+        axis.text(
+            x_value,
+            0.77,
+            _counted(count, display_kind(kind), KIND_PLURALS[kind]),
+            ha=align,
+            va="center",
+            color=INK,
+            fontsize=13.5,
+        )
         start += span
 
     filename = "fig_cover.png"
@@ -1526,7 +2031,8 @@ def cover_figure() -> Path:
         f"ports. A bar divides the {total} executable claims into {kinds['isomorphism']} "
         f"identifications, {kinds['disagreement']} disagreements and {kinds['complementarity']} "
         "complementarities; by pair there are "
-        + ", ".join(f"{len(grouped[pair])} {_pair_label(pair)}" for pair in pairs) + " claims."
+        + ", ".join(f"{len(grouped[pair])} {_pair_label(pair)}" for pair in pairs)
+        + " claims."
     )
     return target
 
@@ -1540,52 +2046,139 @@ def ga_triangle_figure() -> Path:
     dual = federation_model.geodesic_dual_census()["levels"]
     cells = _enumerated(row["cells"] for _, row in sorted(dual.items()))
     examples = (
-        (OPH_FEP, ("OPH", "FEP"), "fresh-pair-reader-risk",
-         "Link and phase readings give different error rates."),
-        (SYNERGETICS_OPH, ("Synergetics", "OPH"), "federation-geodesic-dual",
-         f"Federations of {cells} cells are Goldberg duals."),
-        (FEP_SYNERGETICS, ("FEP", "Synergetics"), "shell-vs-free-energy",
-         "One coordination shell spans several Gaussian costs."),
-        (THREE_WAY, PROGRAMMES, "reciprocal-field-gaussian",
-         "An area-weighted field step preserves a Gaussian."),
+        (
+            OPH_FEP,
+            ("OPH", "FEP"),
+            "fresh-pair-reader-risk",
+            "Link and phase readings give different error rates.",
+        ),
+        (
+            SYNERGETICS_OPH,
+            ("Synergetics", "OPH"),
+            "federation-geodesic-dual",
+            f"Federations of {cells} cells are Goldberg duals.",
+        ),
+        (
+            FEP_SYNERGETICS,
+            ("FEP", "Synergetics"),
+            "shell-vs-free-energy",
+            "One coordination shell spans several Gaussian costs.",
+        ),
+        (
+            THREE_WAY,
+            PROGRAMMES,
+            "reciprocal-field-gaussian",
+            "An area-weighted field step preserves a Gaussian.",
+        ),
     )
     for pair, _, key, _ in examples:
         if entries[key].pair != pair:
             raise ValueError(f"{key} belongs to {entries[key].pair}, expected {pair}")
 
     # The triangle: each edge is half one programme's colour and half the other's.
-    vertices = {"OPH": np.array([2.20, 4.00]), "FEP": np.array([0.74, 1.47]),
-                "Synergetics": np.array([3.66, 1.47])}
+    vertices = {
+        "OPH": np.array([2.20, 4.00]),
+        "FEP": np.array([0.74, 1.47]),
+        "Synergetics": np.array([3.66, 1.47]),
+    }
     _ga_heading(overlay, 0.15, 4.66, "Where the claims sit")
     for pair, (first, second), _, _ in examples[:3]:
         start, end = vertices[first], vertices[second]
         middle = (start + end) / 2
         for a, b, programme in ((start, middle, first), (middle, end, second)):
-            overlay.plot((a[0], b[0]), (a[1], b[1]), color=PROGRAMME_COLOURS[programme],
-                         linewidth=3.4, solid_capstyle="butt", zorder=1)
-        overlay.text(*middle, str(len(grouped[pair])), ha="center", va="center", color=INK,
-                     fontsize=GA_TYPE["heading"], fontweight="bold", zorder=3,
-                     bbox={"facecolor": "white", "edgecolor": INK, "linewidth": 1.0,
-                           "boxstyle": "round,pad=0.28"})
+            overlay.plot(
+                (a[0], b[0]),
+                (a[1], b[1]),
+                color=PROGRAMME_COLOURS[programme],
+                linewidth=3.4,
+                solid_capstyle="butt",
+                zorder=1,
+            )
+        overlay.text(
+            *middle,
+            str(len(grouped[pair])),
+            ha="center",
+            va="center",
+            color=INK,
+            fontsize=GA_TYPE["heading"],
+            fontweight="bold",
+            zorder=3,
+            bbox={
+                "facecolor": "white",
+                "edgecolor": INK,
+                "linewidth": 1.0,
+                "boxstyle": "round,pad=0.28",
+            },
+        )
     for name, (x, y) in vertices.items():
-        overlay.scatter(x, y, s=300, marker=PROGRAMME_MARKERS[name], color=PROGRAMME_COLOURS[name],
-                        edgecolor="white", linewidth=1.6, zorder=4)
+        overlay.scatter(
+            x,
+            y,
+            s=300,
+            marker=PROGRAMME_MARKERS[name],
+            color=PROGRAMME_COLOURS[name],
+            edgecolor="white",
+            linewidth=1.6,
+            zorder=4,
+        )
         top = name == "OPH"
-        overlay.text(x, y + (0.25 if top else -0.25), name, ha="center",
-                     va="bottom" if top else "top", color=PROGRAMME_TEXT[name],
-                     fontsize=GA_TYPE["heading"], fontweight="bold")
+        overlay.text(
+            x,
+            y + (0.25 if top else -0.25),
+            name,
+            ha="center",
+            va="bottom" if top else "top",
+            color=PROGRAMME_TEXT[name],
+            fontsize=GA_TYPE["heading"],
+            fontweight="bold",
+        )
     centre = sum(vertices.values()) / 3
     for offset, name in zip((-0.19, 0.0, 0.19), PROGRAMMES, strict=True):
-        overlay.text(centre[0] + offset, centre[1] + 0.40, PROGRAMME_GLYPHS[name], ha="center",
-                     va="center", color=PROGRAMME_COLOURS[name], fontsize=GA_TYPE["note"])
-    overlay.text(*centre + (0, 0.07), str(len(grouped[THREE_WAY])), ha="center", va="center",
-                 color=INK, fontsize=20, fontweight="bold")
-    overlay.text(*centre - (0, 0.24), "three-way", ha="center", va="center", color=INK,
-                 fontsize=GA_TYPE["label"])
-    overlay.text(2.20, 0.68, f"{len(CORRESPONDENCES)} executable claims", ha="center",
-                 va="center", color=INK, fontsize=GA_TYPE["heading"], fontweight="bold")
-    overlay.text(2.20, 0.36, "finite model  →  derivation  →  probe", ha="center", va="center",
-                 color=GA_MUTED, fontsize=GA_TYPE["note"])
+        overlay.text(
+            centre[0] + offset,
+            centre[1] + 0.40,
+            PROGRAMME_GLYPHS[name],
+            ha="center",
+            va="center",
+            color=PROGRAMME_COLOURS[name],
+            fontsize=GA_TYPE["note"],
+        )
+    overlay.text(
+        *centre + (0, 0.07),
+        str(len(grouped[THREE_WAY])),
+        ha="center",
+        va="center",
+        color=INK,
+        fontsize=20,
+        fontweight="bold",
+    )
+    overlay.text(
+        *centre - (0, 0.24),
+        "three-way",
+        ha="center",
+        va="center",
+        color=INK,
+        fontsize=GA_TYPE["label"],
+    )
+    overlay.text(
+        2.20,
+        0.68,
+        f"{len(CORRESPONDENCES)} executable claims",
+        ha="center",
+        va="center",
+        color=INK,
+        fontsize=GA_TYPE["heading"],
+        fontweight="bold",
+    )
+    overlay.text(
+        2.20,
+        0.36,
+        "finite model  →  derivation  →  probe",
+        ha="center",
+        va="center",
+        color=GA_MUTED,
+        fontsize=GA_TYPE["note"],
+    )
     _ga_rule(overlay, 4.50, 0.15, 4.80)
 
     # The ledger: each edge's kinds and one probe, with its kind and status.
@@ -1601,20 +2194,36 @@ def ga_triangle_figure() -> Path:
                 pieces.append(("  ·  " if len(names) > 2 else "  –  ", {"color": GA_MUTED}))
             pieces += _programme_pieces(name, size=GA_TYPE["heading"])
         _rich_text(overlay, left, top, pieces, va="baseline")
-        overlay.text(right, top, _counted(len(grouped[pair]), "claim", "claims"), ha="right",
-                     va="baseline", color=INK, fontsize=GA_TYPE["heading"], fontweight="bold")
+        overlay.text(
+            right,
+            top,
+            _counted(len(grouped[pair]), "claim", "claims"),
+            ha="right",
+            va="baseline",
+            color=INK,
+            fontsize=GA_TYPE["heading"],
+            fontweight="bold",
+        )
         kind_pieces = []
-        for kind, phrase in zip((kind for kind in KINDS if counts[kind]), _kind_phrases(counts),
-                                strict=True):
+        for kind, phrase in zip(
+            (kind for kind in KINDS if counts[kind]), _kind_phrases(counts), strict=True
+        ):
             _, edge, glyph = KIND_SHADES[kind]
             kind_pieces += [(glyph + " ", {"color": edge}), (phrase + "     ", {"color": INK})]
         _rich_text(overlay, left, top - 0.27, kind_pieces, va="baseline", fontsize=GA_TYPE["note"])
         overlay.text(left, top - 0.54, result, va="baseline", color=INK, fontsize=GA_TYPE["label"])
         entry = entries[key]
-        _rich_text(overlay, left, top - 0.79, [
-            (key, {"family": "DejaVu Sans Mono", "color": INK}),
-            (f"   {display_kind(entry.kind)} · {entry.status}", {"color": GA_MUTED}),
-        ], va="baseline", fontsize=GA_TYPE["note"])
+        _rich_text(
+            overlay,
+            left,
+            top - 0.79,
+            [
+                (key, {"family": "DejaVu Sans Mono", "color": INK}),
+                (f"   {display_kind(entry.kind)} · {entry.status}", {"color": GA_MUTED}),
+            ],
+            va="baseline",
+            fontsize=GA_TYPE["note"],
+        )
         if row < len(examples) - 1:
             overlay.hlines(top - 0.905, left, right, color=GA_RULE, linewidth=GA_LINE["hair"])
         descriptions.append(
@@ -1647,8 +2256,9 @@ def ga_carrier_figure() -> Path:
     figure, overlay = _ga_canvas(height)
 
     # --- left: the carrier and the blanket of one port -----------------------
-    _ga_heading(overlay, 0.15, 4.70, f"Port {target} and its Markov blanket",
-                programmes=("OPH", "FEP"))
+    _ga_heading(
+        overlay, 0.15, 4.70, f"Port {target} and its Markov blanket", programmes=("OPH", "FEP")
+    )
     drawing = _ga_axes(figure, 0.20, 1.52, 4.15, 2.90)
     front_edges = set()
     for face in carrier.faces:
@@ -1662,10 +2272,12 @@ def ga_carrier_figure() -> Path:
         foreground = edge in front_edges
         blanket_edge = target in edge
         drawing.plot(
-            *flat[list(edge)].T, color=BLUE if blanket_edge else (INK if foreground else GREY),
+            *flat[list(edge)].T,
+            color=BLUE if blanket_edge else (INK if foreground else GREY),
             linewidth=GA_LINE["strong"] if blanket_edge else (1.0 if foreground else 0.9),
             linestyle="-" if foreground else (0, (3, 2.5)),
-            alpha=1.0 if blanket_edge or foreground else 0.75, zorder=2.5 if blanket_edge else 2,
+            alpha=1.0 if blanket_edge or foreground else 0.75,
+            zorder=2.5 if blanket_edge else 2,
         )
     others = tuple(port for port in range(carrier.port_count) if port not in (target, *neighbours))
     groups = (
@@ -1675,19 +2287,45 @@ def ga_carrier_figure() -> Path:
     )
     handles = []
     for members, marker, face, edge, label in groups:
-        handles.append(drawing.scatter(
-            *flat[list(members)].T, s=330 if marker == "D" else 370, marker=marker, color=face,
-            edgecolor=edge, linewidth=1.5, label=label, zorder=3,
-        ))
+        handles.append(
+            drawing.scatter(
+                *flat[list(members)].T,
+                s=330 if marker == "D" else 370,
+                marker=marker,
+                color=face,
+                edgecolor=edge,
+                linewidth=1.5,
+                label=label,
+                zorder=3,
+            )
+        )
     for port, (x, y) in enumerate(flat):
-        drawing.text(x, y, str(port), ha="center", va="center", fontsize=GA_TYPE["note"],
-                     fontweight="bold", color="white" if port == target else INK, zorder=4)
+        drawing.text(
+            x,
+            y,
+            str(port),
+            ha="center",
+            va="center",
+            fontsize=GA_TYPE["note"],
+            fontweight="bold",
+            color="white" if port == target else INK,
+            zorder=4,
+        )
     drawing.set_aspect("equal")
     drawing.set_axis_off()
     drawing.margins(0.06)
-    overlay.legend(handles=handles, loc="center left", bbox_to_anchor=(0.15, 1.28),
-                   bbox_transform=overlay.transData, ncol=3, fontsize=GA_TYPE["note"],
-                   markerscale=0.6, handletextpad=0.25, columnspacing=0.8, borderaxespad=0.0)
+    overlay.legend(
+        handles=handles,
+        loc="center left",
+        bbox_to_anchor=(0.15, 1.28),
+        bbox_transform=overlay.transData,
+        ncol=3,
+        fontsize=GA_TYPE["note"],
+        markerscale=0.6,
+        handletextpad=0.25,
+        columnspacing=0.8,
+        borderaxespad=0.0,
+    )
 
     cohomology = sheaf.cohomology_dimensions(sheaf.carrier_sheaf(carrier))
     group = symmetry.carrier_automorphisms(carrier)
@@ -1700,20 +2338,32 @@ def ga_carrier_figure() -> Path:
     (blanket_size,) = set(blanket)
     (seam_precision,) = set(precision.values())
     ledger = (
-        (("Spanning trees", _count_text(tree_number), INK),
-         ("Sheaf (H⁰, H¹)", f"({cohomology['h0']}, {cohomology['h1']})", INK)),
-        (("Automorphisms", str(len(group)), INK),
-         ("Intrinsic variance", str(marginal), BLUE)),
-        (("Proper Gaussian blanket", str(blanket_size), BLUE),
-         ("Seam precision", str(seam_precision).replace("-", "−"), BLUE)),
+        (
+            ("Spanning trees", _count_text(tree_number), INK),
+            ("Sheaf (H⁰, H¹)", f"({cohomology['h0']}, {cohomology['h1']})", INK),
+        ),
+        (("Automorphisms", str(len(group)), INK), ("Intrinsic variance", str(marginal), BLUE)),
+        (
+            ("Proper Gaussian blanket", str(blanket_size), BLUE),
+            ("Seam precision", str(seam_precision).replace("-", "−"), BLUE),
+        ),
     )
     for row, cells in enumerate(ledger):
         y = 0.86 - 0.30 * row
-        for (label, value, colour), (start, end) in zip(cells, ((0.15, 2.32), (2.58, 4.40)),
-                                                        strict=True):
+        for (label, value, colour), (start, end) in zip(
+            cells, ((0.15, 2.32), (2.58, 4.40)), strict=True
+        ):
             overlay.text(start, y, label, va="baseline", color=INK, fontsize=GA_TYPE["note"])
-            overlay.text(end, y, value, ha="right", va="baseline", color=colour,
-                         fontsize=GA_TYPE["note"], fontweight="bold")
+            overlay.text(
+                end,
+                y,
+                value,
+                ha="right",
+                va="baseline",
+                color=colour,
+                fontsize=GA_TYPE["note"],
+                fontweight="bold",
+            )
     _ga_rule(overlay, 4.66, 0.15, 4.82)
 
     # Graph Laplacian, the diagonal shift in the proper model, and the fair-coin mean.
@@ -1734,29 +2384,66 @@ def ga_carrier_figure() -> Path:
     if any([count for _, count in rows] != dimensions for rows in spectra.values()):
         raise ValueError("the operators must share the graph Laplacian's eigenspaces")
     _ga_heading(overlay, left, 4.70, "One graph, three operators")
-    overlay.text(left, 4.29, "Eigenspace", va="baseline", color=INK, fontsize=GA_TYPE["note"],
-                 fontweight="bold")
+    overlay.text(
+        left,
+        4.29,
+        "Eigenspace",
+        va="baseline",
+        color=INK,
+        fontsize=GA_TYPE["note"],
+        fontweight="bold",
+    )
     overlay.text(left, 4.05, "dimension", va="baseline", color=GA_MUTED, fontsize=GA_TYPE["note"])
     for _, programme, formula, name, x in roles:
-        _rich_text(overlay, x, 4.29, [(PROGRAMME_GLYPHS[programme] + " ",
-                                       {"color": PROGRAMME_COLOURS[programme]}),
-                                      (formula, {"color": PROGRAMME_TEXT[programme],
-                                                 "fontweight": "bold"})],
-                   align="center", va="baseline", fontsize=GA_TYPE["label"])
-        overlay.text(x, 4.05, name, ha="center", va="baseline", color=GA_MUTED,
-                     fontsize=GA_TYPE["note"])
+        _rich_text(
+            overlay,
+            x,
+            4.29,
+            [
+                (PROGRAMME_GLYPHS[programme] + " ", {"color": PROGRAMME_COLOURS[programme]}),
+                (formula, {"color": PROGRAMME_TEXT[programme], "fontweight": "bold"}),
+            ],
+            align="center",
+            va="baseline",
+            fontsize=GA_TYPE["label"],
+        )
+        overlay.text(
+            x, 4.05, name, ha="center", va="baseline", color=GA_MUTED, fontsize=GA_TYPE["note"]
+        )
     overlay.hlines(3.94, left, right, color=GA_RULE, linewidth=GA_LINE["hair"])
     for row, dimension in enumerate(dimensions):
         y = 3.70 - 0.29 * row
-        overlay.add_patch(matplotlib.patches.Rectangle(
-            (left, y - 0.035), 0.11 * dimension, 0.13, facecolor=GREY, edgecolor="none"))
-        overlay.text(left + 0.11 * max(dimensions) + 0.12, y, str(dimension), va="baseline",
-                     color=INK, fontsize=GA_TYPE["label"])
+        overlay.add_patch(
+            matplotlib.patches.Rectangle(
+                (left, y - 0.035), 0.11 * dimension, 0.13, facecolor=GREY, edgecolor="none"
+            )
+        )
+        overlay.text(
+            left + 0.11 * max(dimensions) + 0.12,
+            y,
+            str(dimension),
+            va="baseline",
+            color=INK,
+            fontsize=GA_TYPE["label"],
+        )
         for role, _, _, _, x in roles:
-            overlay.text(x, y, _surd_text(spectra[role][row][0]), ha="center", va="baseline",
-                         color=INK, fontsize=GA_TYPE["label"])
-    overlay.text(left, 2.52, "The three operators share the same eigenvectors.", va="baseline",
-                 color=GA_MUTED, fontsize=GA_TYPE["note"])
+            overlay.text(
+                x,
+                y,
+                _surd_text(spectra[role][row][0]),
+                ha="center",
+                va="baseline",
+                color=INK,
+                fontsize=GA_TYPE["label"],
+            )
+    overlay.text(
+        left,
+        2.52,
+        "The three operators share the same eigenvectors.",
+        va="baseline",
+        color=GA_MUTED,
+        fontsize=GA_TYPE["note"],
+    )
 
     _ga_heading(overlay, left, 1.92, "Reciprocal Seam contact records")
     for y, contact, outcome in (
@@ -1764,10 +2451,24 @@ def ga_carrier_figure() -> Path:
         (0.95, "Single + vacancy", "Quiet · stock and flux retained"),
     ):
         overlay.text(left, y, contact, va="baseline", color=INK, fontsize=GA_TYPE["label"])
-        overlay.text(right, y, outcome, ha="right", va="baseline", color=PROGRAMME_TEXT["OPH"],
-                     fontsize=GA_TYPE["note"], fontweight="bold")
-    overlay.text(left, 0.35, "Both ends must enroll. A booked exchange has a separate receipt.",
-                 va="baseline", color=GA_MUTED, fontsize=GA_TYPE["note"])
+        overlay.text(
+            right,
+            y,
+            outcome,
+            ha="right",
+            va="baseline",
+            color=PROGRAMME_TEXT["OPH"],
+            fontsize=GA_TYPE["note"],
+            fontweight="bold",
+        )
+    overlay.text(
+        left,
+        0.35,
+        "Both ends must enroll. A booked exchange has a separate receipt.",
+        va="baseline",
+        color=GA_MUTED,
+        fontsize=GA_TYPE["note"],
+    )
 
     role_text = "; ".join(
         f"{formula} ({name}) has " + _enumerated(_surd_text(value) for value, _ in spectra[role])
@@ -1800,8 +2501,10 @@ def ga_descent_figure() -> Path:
         raise ValueError("the panel states that every kernel entry agrees")
     first, second = carrier.edges[0]
     one = tuple(1 if port == first else 0 for port in range(carrier.port_count))
-    outcomes = sorted({repair.native_repair(one, (first, second), coin=coin).after
-                       for coin in (0, 1)}, reverse=True)
+    outcomes = sorted(
+        {repair.native_repair(one, (first, second), coin=coin).after for coin in (0, 1)},
+        reverse=True,
+    )
     if [(state[first], state[second]) for state in outcomes] != [(1, 0), (0, 1)]:
         raise ValueError("the two coins must keep and exchange a single unit")
     loads = tuple(2 if port == first else 0 for port in range(carrier.port_count))
@@ -1818,65 +2521,147 @@ def ga_descent_figure() -> Path:
     def seam(x: float, y: float, state: tuple[int, int]) -> None:
         overlay.plot((x, x + 0.62), (y, y), color=INK, linewidth=GA_LINE["regular"], zorder=2)
         for offset, load in zip((0.0, 0.62), state, strict=True):
-            overlay.scatter(x + offset, y, s=250, marker="o", facecolor="white", edgecolor=INK,
-                            linewidth=1.2, zorder=3)
+            overlay.scatter(
+                x + offset,
+                y,
+                s=250,
+                marker="o",
+                facecolor="white",
+                edgecolor=INK,
+                linewidth=1.2,
+                zorder=3,
+            )
             if load:
                 overlay.scatter(x + offset, y, s=70, marker="o", color=VERMILLION, zorder=4)
 
     source = 3.80
     seam(0.55, source, (1, 0))
-    overlay.text(0.86, source - 0.36, "one occupied end", ha="center", va="baseline",
-                 color=GA_MUTED, fontsize=GA_TYPE["note"])
-    for y_value, state, word in ((source + 0.40, (1, 0), "keep (I)"),
-                                 (source - 0.40, (0, 1), "exchange (Sₑ)")):
-        overlay.annotate("", xy=(2.12, y_value), xytext=(1.40, source),
-                         arrowprops={"arrowstyle": "-|>", "color": INK, "linewidth": 1.0,
-                                     "shrinkA": 4, "shrinkB": 4})
-        overlay.text(1.70, (y_value + source) / 2 + (0.10 if y_value > source else -0.24), "½",
-                     ha="center", va="baseline", color=INK, fontsize=GA_TYPE["label"])
+    overlay.text(
+        0.86,
+        source - 0.36,
+        "one occupied end",
+        ha="center",
+        va="baseline",
+        color=GA_MUTED,
+        fontsize=GA_TYPE["note"],
+    )
+    for y_value, state, word in (
+        (source + 0.40, (1, 0), "keep (I)"),
+        (source - 0.40, (0, 1), "exchange (Sₑ)"),
+    ):
+        overlay.annotate(
+            "",
+            xy=(2.12, y_value),
+            xytext=(1.40, source),
+            arrowprops={
+                "arrowstyle": "-|>",
+                "color": INK,
+                "linewidth": 1.0,
+                "shrinkA": 4,
+                "shrinkB": 4,
+            },
+        )
+        overlay.text(
+            1.70,
+            (y_value + source) / 2 + (0.10 if y_value > source else -0.24),
+            "½",
+            ha="center",
+            va="baseline",
+            color=INK,
+            fontsize=GA_TYPE["label"],
+        )
         seam(2.32, y_value, state)
         overlay.text(3.15, y_value, word, va="center", color=INK, fontsize=GA_TYPE["label"])
     seams = carrier.seam_count
-    overlay.text(0.15, 2.95, f"Mean over the {seams} seams:  K = Σₑ (I + Sₑ) / {2 * seams}",
-                 va="baseline", color=INK, fontsize=GA_TYPE["label"])
-    stay_adjacent, = kernel["stay_adjacent"]
-    stay_separated, = kernel["stay_separated"]
-    move, = kernel["move_probabilities"]
-    overlay.text(0.15, 2.66, f"All {_count_text(kernel['entries_equal'])} entries of K agree on the "
-                 f"{kernel['binary_states']} binary states:", va="baseline", color=INK,
-                 fontsize=GA_TYPE["note"])
-    overlay.text(0.15, 2.42, f"same pair: adjacent {stay_adjacent} · separated {stay_separated} · "
-                 f"each move {move}", va="baseline", color=PROGRAMME_TEXT["OPH"],
-                 fontsize=GA_TYPE["note"])
+    overlay.text(
+        0.15,
+        2.95,
+        f"Mean over the {seams} seams:  K = Σₑ (I + Sₑ) / {2 * seams}",
+        va="baseline",
+        color=INK,
+        fontsize=GA_TYPE["label"],
+    )
+    (stay_adjacent,) = kernel["stay_adjacent"]
+    (stay_separated,) = kernel["stay_separated"]
+    (move,) = kernel["move_probabilities"]
+    overlay.text(
+        0.15,
+        2.66,
+        f"All {_count_text(kernel['entries_equal'])} entries of K agree on the "
+        f"{kernel['binary_states']} binary states:",
+        va="baseline",
+        color=INK,
+        fontsize=GA_TYPE["note"],
+    )
+    overlay.text(
+        0.15,
+        2.42,
+        f"same pair: adjacent {stay_adjacent} · separated {stay_separated} · each move {move}",
+        va="baseline",
+        color=PROGRAMME_TEXT["OPH"],
+        fontsize=GA_TYPE["note"],
+    )
 
     labels = ("lower the load energy", "move at equal energy", "change nothing")
     values = (census["strict"], census["zero"], census["noop"])
     total = sum(values)
     shades = (VERMILLION, "#F4B48B", "#D9DEE4")
-    overlay.text(0.15, 1.88, f"{_count_text(total)} attempts on the total-two shell", va="baseline", color=INK,
-                 fontsize=GA_TYPE["heading"], fontweight="bold")
+    overlay.text(
+        0.15,
+        1.88,
+        f"{_count_text(total)} attempts on the total-two shell",
+        va="baseline",
+        color=INK,
+        fontsize=GA_TYPE["heading"],
+        fontweight="bold",
+    )
     start, bar_width = 0.15, 4.55
     for value, shade in zip(values, shades, strict=True):
         span = bar_width * value / total
-        overlay.add_patch(matplotlib.patches.Rectangle((start, 1.46), span, 0.24, facecolor=shade,
-                                                       edgecolor="white", linewidth=0.8))
+        overlay.add_patch(
+            matplotlib.patches.Rectangle(
+                (start, 1.46), span, 0.24, facecolor=shade, edgecolor="white", linewidth=0.8
+            )
+        )
         start += span
     for row, (label, value, shade) in enumerate(zip(labels, values, shades, strict=True)):
         y = 1.16 - 0.25 * row
-        overlay.add_patch(matplotlib.patches.Rectangle((0.15, y - 0.02), 0.16, 0.13,
-                                                       facecolor=shade, edgecolor="none"))
-        overlay.text(0.40, y, _count_text(value), va="baseline", color=INK, fontsize=GA_TYPE["note"],
-                     fontweight="bold")
-        overlay.text(0.98, y, f"{label} ({value / total:.1%})", va="baseline", color=INK,
-                     fontsize=GA_TYPE["note"])
-    overlay.text(0.15, 0.18, f"Seam loads {before} → {after} lower the load energy by "
-                 f"{example.energy_decrease}.", va="baseline", color=GA_MUTED,
-                 fontsize=GA_TYPE["note"])
+        overlay.add_patch(
+            matplotlib.patches.Rectangle(
+                (0.15, y - 0.02), 0.16, 0.13, facecolor=shade, edgecolor="none"
+            )
+        )
+        overlay.text(
+            0.40,
+            y,
+            _count_text(value),
+            va="baseline",
+            color=INK,
+            fontsize=GA_TYPE["note"],
+            fontweight="bold",
+        )
+        overlay.text(
+            0.98,
+            y,
+            f"{label} ({value / total:.1%})",
+            va="baseline",
+            color=INK,
+            fontsize=GA_TYPE["note"],
+        )
+    overlay.text(
+        0.15,
+        0.18,
+        f"Seam loads {before} → {after} lower the load energy by {example.energy_decrease}.",
+        va="baseline",
+        color=GA_MUTED,
+        fontsize=GA_TYPE["note"],
+    )
     _ga_rule(overlay, 4.98, 0.15, 4.82)
 
     # --- right: Gaussian costs on the IVM coordination shells ----------------
-    _ga_heading(overlay, 5.25, 4.70, "Gaussian costs on lattice shells",
-                programmes=("FEP", "Synergetics"))
+    _ga_heading(
+        overlay, 5.25, 4.70, "Gaussian costs on lattice shells", programmes=("FEP", "Synergetics")
+    )
     chart = _ga_axes(figure, 6.02, 0.72, 4.28, 3.52)
     evidence = by_key()["shell-vs-free-energy"].run().values
     levels_by_shell = evidence["free_energy_levels"]
@@ -1886,22 +2671,62 @@ def ga_descent_figure() -> Path:
     maxima = [max(levels) for levels in levels_by_shell.values()]
     chart.vlines(k_values, minima, maxima, color="#DCE3EA", linewidth=6, zorder=1)
     for level, shells in shared_levels.items():
-        chart.hlines(level, min(shells), max(shells), color=INK, linestyle=":",
-                     linewidth=GA_LINE["regular"], zorder=2)
-        chart.annotate(f"{level:g}", (max(shells), level), xytext=(10, 0),
-                       textcoords="offset points", va="center", fontsize=GA_TYPE["note"],
-                       color=INK)
-    ordinary = [(k, level) for k, levels in levels_by_shell.items()
-                for level in levels if level not in shared_levels]
+        chart.hlines(
+            level,
+            min(shells),
+            max(shells),
+            color=INK,
+            linestyle=":",
+            linewidth=GA_LINE["regular"],
+            zorder=2,
+        )
+        chart.annotate(
+            f"{level:g}",
+            (max(shells), level),
+            xytext=(10, 0),
+            textcoords="offset points",
+            va="center",
+            fontsize=GA_TYPE["note"],
+            color=INK,
+        )
+    ordinary = [
+        (k, level)
+        for k, levels in levels_by_shell.items()
+        for level in levels
+        if level not in shared_levels
+    ]
     shared = [(k, level) for level, shells in shared_levels.items() for k in shells]
-    chart.scatter([k for k, _ in ordinary], [level for _, level in ordinary], color=BLUE, s=38,
-                  marker=PROGRAMME_MARKERS["FEP"], zorder=4, label="cost on one shown shell")
-    chart.scatter([k for k, _ in shared], [level for _, level in shared], facecolor="white",
-                  edgecolor=BLUE, marker=PROGRAMME_MARKERS["FEP"], s=80, linewidth=1.7,
-                  zorder=5, label="cost shared by shells")
-    chart.plot(k_values, maxima, color=GREEN, linestyle="--", linewidth=1.8,
-               marker=PROGRAMME_MARKERS["Synergetics"], markersize=7, zorder=3,
-               label="shell maximum 4k²")
+    chart.scatter(
+        [k for k, _ in ordinary],
+        [level for _, level in ordinary],
+        color=BLUE,
+        s=38,
+        marker=PROGRAMME_MARKERS["FEP"],
+        zorder=4,
+        label="cost on one shown shell",
+    )
+    chart.scatter(
+        [k for k, _ in shared],
+        [level for _, level in shared],
+        facecolor="white",
+        edgecolor=BLUE,
+        marker=PROGRAMME_MARKERS["FEP"],
+        s=80,
+        linewidth=1.7,
+        zorder=5,
+        label="cost shared by shells",
+    )
+    chart.plot(
+        k_values,
+        maxima,
+        color=GREEN,
+        linestyle="--",
+        linewidth=1.8,
+        marker=PROGRAMME_MARKERS["Synergetics"],
+        markersize=7,
+        zorder=3,
+        label="shell maximum 4k²",
+    )
     chart.set_xticks(k_values)
     chart.set_xlim(min(k_values) - 0.35, max(k_values) + 0.62)
     chart.set_ylim(0, max(maxima) * 1.08)
@@ -1909,10 +2734,11 @@ def ga_descent_figure() -> Path:
     chart.set_xlabel("IVM coordination shell k", fontsize=GA_TYPE["label"])
     chart.set_ylabel("Gaussian KL (nats)", fontsize=GA_TYPE["label"])
     chart.grid(False, axis="x")
-    chart.legend(loc="upper left", fontsize=GA_TYPE["note"], handletextpad=0.4,
-                 borderaxespad=0.2)
-    outcome_text = " ".join(f"{value} {label}, {value / total:.1%}."
-                            for label, value in zip(labels, values, strict=True))
+    chart.legend(loc="upper left", fontsize=GA_TYPE["note"], handletextpad=0.4, borderaxespad=0.2)
+    outcome_text = " ".join(
+        f"{value} {label}, {value / total:.1%}."
+        for label, value in zip(labels, values, strict=True)
+    )
     return _save_panel(
         figure,
         "fig_ga_descent.png",
@@ -1945,18 +2771,33 @@ def ga_synergetics_figure() -> Path:
     # --- left: tetravolumes on a logarithmic axis ----------------------------
     _ga_heading(overlay, 0.15, 4.70, "Tetravolumes", programmes=("Synergetics", "OPH"))
     chart = _ga_axes(figure, 1.92, 1.00, 1.66, 3.30)
-    rows = [(name.replace("_", " "), float(volume), str(volume), "Synergetics")
-            for name, volume in ivm_volumes.items()]
+    rows = [
+        (name.replace("_", " "), float(volume), str(volume), "Synergetics")
+        for name, volume in ivm_volumes.items()
+    ]
     rows.append(("carrier icosahedron", ico_volume, f"≈ {ico_volume:.2f}", "OPH"))
     rows.sort(key=lambda row: row[1])
     for index, (_, value, label, programme) in enumerate(rows):
         chart.axhline(index, color=GA_RULE, linewidth=GA_LINE["hair"], zorder=0)
-        chart.scatter(value, index, s=58, marker=PROGRAMME_MARKERS[programme],
-                      color=PROGRAMME_COLOURS[programme], edgecolor="white", linewidth=0.7,
-                      zorder=3)
-        chart.annotate(label, (value, index), textcoords="offset points", xytext=(7, 0),
-                       va="center", color=PROGRAMME_TEXT[programme] if programme == "OPH" else INK,
-                       fontsize=GA_TYPE["note"])
+        chart.scatter(
+            value,
+            index,
+            s=58,
+            marker=PROGRAMME_MARKERS[programme],
+            color=PROGRAMME_COLOURS[programme],
+            edgecolor="white",
+            linewidth=0.7,
+            zorder=3,
+        )
+        chart.annotate(
+            label,
+            (value, index),
+            textcoords="offset points",
+            xytext=(7, 0),
+            va="center",
+            color=PROGRAMME_TEXT[programme] if programme == "OPH" else INK,
+            fontsize=GA_TYPE["note"],
+        )
     chart.set_xscale("log")
     chart.set_xlim(0.7, 900)
     chart.set_xticks((1, 10, 100), ("1", "10", "100"))
@@ -1970,8 +2811,14 @@ def ga_synergetics_figure() -> Path:
     chart.grid(False)
     chart.spines["left"].set_visible(False)
     chart.set_xlabel("tetravolume (log scale)", fontsize=GA_TYPE["note"])
-    overlay.text(0.15, 0.22, f"carrier icosahedron = √2·{coefficient}", va="baseline",
-                 color=PROGRAMME_TEXT["OPH"], fontsize=GA_TYPE["note"])
+    overlay.text(
+        0.15,
+        0.22,
+        f"carrier icosahedron = √2·{coefficient}",
+        va="baseline",
+        color=PROGRAMME_TEXT["OPH"],
+        fontsize=GA_TYPE["note"],
+    )
     _ga_rule(overlay, 3.78, 0.15, 4.82)
 
     # --- middle: the IVM Voronoi cell and one tetrahedron of its volume -------
@@ -1983,8 +2830,13 @@ def ga_synergetics_figure() -> Path:
     cell_labels = ("vertices", "faces", "edges")
     cell_values = [int(density[label]) for label in cell_labels]
     faces = cell["faces"]
-    edges = sorted({tuple(sorted((vertex, face[index - 1])))
-                    for face in faces for index, vertex in enumerate(face)})
+    edges = sorted(
+        {
+            tuple(sorted((vertex, face[index - 1])))
+            for face in faces
+            for index, vertex in enumerate(face)
+        }
+    )
     vertices = np.asarray(cell["vertices"], dtype=float)
     view = _clearest_view(vertices - vertices.mean(axis=0), np.array(edges))
     view /= max(np.linalg.norm(view, axis=1))
@@ -1997,13 +2849,20 @@ def ga_synergetics_figure() -> Path:
         normal = np.cross(b - a, c - a)
         if normal[2] * (normal @ polygon.mean(axis=0)) > 0:
             solid.fill(*polygon[:, :2].T, color=GREEN, alpha=0.12, linewidth=0, zorder=1)
-            front_edges.update(tuple(sorted((vertex, face[i - 1]))) for i, vertex in enumerate(face))
+            front_edges.update(
+                tuple(sorted((vertex, face[i - 1]))) for i, vertex in enumerate(face)
+            )
             front_faces.append((abs(normal[2]), face))
     for edge in edges:
         foreground = edge in front_edges
-        solid.plot(*flat[list(edge)].T, color=GREEN if foreground else GREY,
-                   linewidth=1.6 if foreground else 0.9, linestyle="-" if foreground else (0, (3, 2.5)),
-                   alpha=1.0 if foreground else 0.7, zorder=2 if foreground else 1.5)
+        solid.plot(
+            *flat[list(edge)].T,
+            color=GREEN if foreground else GREY,
+            linewidth=1.6 if foreground else 0.9,
+            linestyle="-" if foreground else (0, (3, 2.5)),
+            alpha=1.0 if foreground else 0.7,
+            zorder=2 if foreground else 1.5,
+        )
     front_vertices = sorted({vertex for edge in front_edges for vertex in edge})
     rear_vertices = sorted(set(range(len(flat))) - set(front_vertices))
     solid.scatter(*flat[rear_vertices].T, s=20, facecolor="white", edgecolor=GREY, zorder=2)
@@ -2017,15 +2876,43 @@ def ga_synergetics_figure() -> Path:
     solid.scatter(0, 0, s=30, marker="o", facecolor=INK, edgecolor="white", zorder=4)
     solid.set(xlim=(-1.08, 1.08), ylim=(-1.08, 1.08), aspect="equal")
     solid.set_axis_off()
-    overlay.text(middle, 1.52, "rhombic dodecahedron", ha="center", va="baseline", color=INK,
-                 fontsize=GA_TYPE["note"])
-    overlay.text(middle, 1.27, ", ".join(f"{value} {name}" for name, value in
-                                         zip(cell_labels, cell_values, strict=True)),
-                 ha="center", va="baseline", color=GA_MUTED, fontsize=GA_TYPE["note"])
-    overlay.text(middle, 0.93, f"{cell_volume} tetravolumes, exact", ha="center", va="baseline",
-                 color=INK, fontsize=GA_TYPE["label"], fontweight="bold")
-    overlay.text(middle, 0.62, f"density π/(3√2) ≈ {float(density['density']):.6f}",
-                 ha="center", va="baseline", color=INK, fontsize=GA_TYPE["note"])
+    overlay.text(
+        middle,
+        1.52,
+        "rhombic dodecahedron",
+        ha="center",
+        va="baseline",
+        color=INK,
+        fontsize=GA_TYPE["note"],
+    )
+    overlay.text(
+        middle,
+        1.27,
+        ", ".join(f"{value} {name}" for name, value in zip(cell_labels, cell_values, strict=True)),
+        ha="center",
+        va="baseline",
+        color=GA_MUTED,
+        fontsize=GA_TYPE["note"],
+    )
+    overlay.text(
+        middle,
+        0.93,
+        f"{cell_volume} tetravolumes, exact",
+        ha="center",
+        va="baseline",
+        color=INK,
+        fontsize=GA_TYPE["label"],
+        fontweight="bold",
+    )
+    overlay.text(
+        middle,
+        0.62,
+        f"density π/(3√2) ≈ {float(density['density']):.6f}",
+        ha="center",
+        va="baseline",
+        color=INK,
+        fontsize=GA_TYPE["note"],
+    )
     _ga_rule(overlay, 6.58, 0.15, 4.82)
 
     # --- right: the first two federations as Goldberg polyhedra --------------
@@ -2037,18 +2924,32 @@ def ga_synergetics_figure() -> Path:
     for level, x in ((0, left + 0.02), (1, left + 1.92)):
         highlight, rotation = _federation_rotation(level)
         axis = _ga_axes(figure, x, 2.30, 1.72, 1.72)
-        drawn[level], _ = _goldberg_front(axis, level, highlight, rotation, GOLDBERG_LIGHT,
-                                          scale=0.85)
+        drawn[level], _ = _goldberg_front(
+            axis, level, highlight, rotation, GOLDBERG_LIGHT, scale=0.85
+        )
         row = dual[level]
         if dict(sorted(drawn[level].items())) != row["goldberg_face_sizes"]:
             raise ValueError("the drawn Goldberg faces must be the census faces")
-        overlay.text(x + 0.86, 4.16, f"f = {row['frequency']}: {row['cells']} cells", ha="center",
-                     va="baseline", color=INK, fontsize=GA_TYPE["note"], fontweight="bold")
-    columns = (("f", left + 0.05, "left"), ("cells", left + 1.00, "right"),
-               ("Goldberg faces", left + 2.48, "right"), ("IVM shell", right, "right"))
+        overlay.text(
+            x + 0.86,
+            4.16,
+            f"f = {row['frequency']}: {row['cells']} cells",
+            ha="center",
+            va="baseline",
+            color=INK,
+            fontsize=GA_TYPE["note"],
+            fontweight="bold",
+        )
+    columns = (
+        ("f", left + 0.05, "left"),
+        ("cells", left + 1.00, "right"),
+        ("Goldberg faces", left + 2.48, "right"),
+        ("IVM shell", right, "right"),
+    )
     for name, x, align in columns:
-        overlay.text(x, 1.96, name, ha=align, va="baseline", color=GA_MUTED,
-                     fontsize=GA_TYPE["note"])
+        overlay.text(
+            x, 1.96, name, ha=align, va="baseline", color=GA_MUTED, fontsize=GA_TYPE["note"]
+        )
     overlay.hlines(1.88, left, right, color=GA_RULE, linewidth=GA_LINE["hair"])
     shell_counts = []
     for row_index, (level, row) in enumerate(sorted(dual.items())):
@@ -2059,20 +2960,50 @@ def ga_synergetics_figure() -> Path:
         shell_counts.append(shell)
         sizes = row["goldberg_face_sizes"]
         y = 1.64 - 0.25 * row_index
-        for (_, x, align), text in zip(columns, (
-            str(frequency), str(row["cells"]),
-            f"{sizes.get(5, 0)} + {sizes.get(6, 0)} = {row['goldberg_faces']}", str(shell),
-        ), strict=True):
-            overlay.text(x, y, text, ha=align, va="baseline", color=INK, fontsize=GA_TYPE["note"],
-                         fontweight="bold" if text == str(shell) and x == right else "normal")
-    _rich_text(overlay, left, 0.58, [
-        (PROGRAMME_GLYPHS["OPH"] + " ", {"color": VERMILLION}), ("one cell     ", {"color": INK}),
-        (PROGRAMME_GLYPHS["FEP"] + " ", {"color": BLUE}),
-        (f"its {blanket_size} Goldberg neighbours", {"color": INK}),
-    ], va="baseline", fontsize=GA_TYPE["note"])
-    overlay.text(left, 0.33, f"Gaussian blanket: {blanket_size} partner ports, one in each.",
-                 va="baseline", color=INK, fontsize=GA_TYPE["note"])
-    volumes_text = ", ".join(f"{name.replace('_', ' ')} {value}" for name, value in ivm_volumes.items())
+        for (_, x, align), text in zip(
+            columns,
+            (
+                str(frequency),
+                str(row["cells"]),
+                f"{sizes.get(5, 0)} + {sizes.get(6, 0)} = {row['goldberg_faces']}",
+                str(shell),
+            ),
+            strict=True,
+        ):
+            overlay.text(
+                x,
+                y,
+                text,
+                ha=align,
+                va="baseline",
+                color=INK,
+                fontsize=GA_TYPE["note"],
+                fontweight="bold" if text == str(shell) and x == right else "normal",
+            )
+    _rich_text(
+        overlay,
+        left,
+        0.58,
+        [
+            (PROGRAMME_GLYPHS["OPH"] + " ", {"color": VERMILLION}),
+            ("one cell     ", {"color": INK}),
+            (PROGRAMME_GLYPHS["FEP"] + " ", {"color": BLUE}),
+            (f"its {blanket_size} Goldberg neighbours", {"color": INK}),
+        ],
+        va="baseline",
+        fontsize=GA_TYPE["note"],
+    )
+    overlay.text(
+        left,
+        0.33,
+        f"Gaussian blanket: {blanket_size} partner ports, one in each.",
+        va="baseline",
+        color=INK,
+        fontsize=GA_TYPE["note"],
+    )
+    volumes_text = ", ".join(
+        f"{name.replace('_', ' ')} {value}" for name, value in ivm_volumes.items()
+    )
     cells = [row["cells"] for _, row in sorted(dual.items())]
     frequencies = [row["frequency"] for _, row in sorted(dual.items())]
     return _save_panel(
@@ -2122,8 +3053,16 @@ def pair_triangles_figure() -> Path:
         axis.set(xlim=(0.0, 1.0), ylim=(0.0, 0.9))
         axis.set_axis_off()
         first, second = pair_edges[pair]
-        axis.text(0.5, 0.9, f"{first} and {second}", va="top", ha="center",
-                  fontsize=13, color=INK, fontweight="bold")
+        axis.text(
+            0.5,
+            0.9,
+            f"{first} and {second}",
+            va="top",
+            ha="center",
+            fontsize=13,
+            color=INK,
+            fontweight="bold",
+        )
         for left_name, right_name in pair_edges.values():
             highlighted = pair_edges[pair] == (left_name, right_name)
             axis.plot(
@@ -2139,7 +3078,13 @@ def pair_triangles_figure() -> Path:
             axis.scatter(x_value, y_value, s=52, color=INK if selected else "#B8C2CC", zorder=3)
             offset = 0.065 if name == "OPH" else -0.066
             axis.text(
-                x_value, y_value + offset, name, ha="center", va="center", fontsize=11, color=INK,
+                x_value,
+                y_value + offset,
+                name,
+                ha="center",
+                va="center",
+                fontsize=11,
+                color=INK,
                 fontweight="bold" if selected else "normal",
             )
         axis.text(
@@ -2156,13 +3101,29 @@ def pair_triangles_figure() -> Path:
         # Preserve stable positions across the cards so zero counts are visible.
         for index, kind in enumerate(KINDS):
             y = 0.335 - 0.06 * index
-            axis.text(0.40, y, str(counts[kind]), ha="right", va="center", fontsize=13,
-                      color=KIND_COLOURS[kind], fontweight="bold")
-            axis.text(0.43, y, display_kind(kind) if counts[kind] == 1 else KIND_PLURALS[kind], ha="left",
-                      va="center", color=INK, fontsize=10.5)
+            axis.text(
+                0.40,
+                y,
+                str(counts[kind]),
+                ha="right",
+                va="center",
+                fontsize=13,
+                color=KIND_COLOURS[kind],
+                fontweight="bold",
+            )
+            axis.text(
+                0.43,
+                y,
+                display_kind(kind) if counts[kind] == 1 else KIND_PLURALS[kind],
+                ha="left",
+                va="center",
+                color=INK,
+                fontsize=10.5,
+            )
         axis.hlines(0.177, 0.03, 0.97, color="#CBD5E1", linewidth=0.8)
-        status_phrases = [f"{statuses[key]} {label}" for key, label in status_names.items()
-                          if statuses[key]]
+        status_phrases = [
+            f"{statuses[key]} {label}" for key, label in status_names.items() if statuses[key]
+        ]
         axis.text(
             0.50,
             0.137,
@@ -2174,14 +3135,24 @@ def pair_triangles_figure() -> Path:
             color=INK,
         )
         kinds_text = ", ".join(f"{display_kind(kind)} {counts[kind]}" for kind in KINDS)
-        descriptions.append(f"{first} and {second}: {len(entries)} claims, {kinds_text}, "
-                            f"with status counts of {', '.join(status_phrases)}.")
+        descriptions.append(
+            f"{first} and {second}: {len(entries)} claims, {kinds_text}, "
+            f"with status counts of {', '.join(status_phrases)}."
+        )
     three = grouped[THREE_WAY]
     three_kinds = Counter(entry.kind for entry in three)
-    three_counts = [_counted(three_kinds[kind], display_kind(kind), KIND_PLURALS[kind])
-                    for kind in KINDS]
-    figure.text(0.50, 0.033, "  ·  ".join([f"{len(three)} three-way claims", *three_counts]),
-                ha="center", va="bottom", fontsize=11, color=INK)
+    three_counts = [
+        _counted(three_kinds[kind], display_kind(kind), KIND_PLURALS[kind]) for kind in KINDS
+    ]
+    figure.text(
+        0.50,
+        0.033,
+        "  ·  ".join([f"{len(three)} three-way claims", *three_counts]),
+        ha="center",
+        va="bottom",
+        fontsize=11,
+        color=INK,
+    )
     return _save(
         figure,
         "fig_pair_triangles.png",
@@ -2198,8 +3169,13 @@ def scope_matrix_figure() -> Path:
     scopes = ("OPH and FEP", "FEP and Synergetics", "Synergetics and OPH", "Three-way")
     statuses = (*STATUS_MARKERS, "not-reproduced")
     columns = (
-        "Identification", "Disagreement", "Complemen-\ntarity", "Exact", "Exact-on-\ndomain",
-        "Obstructed", "Not-\nreproduced",
+        "Identification",
+        "Disagreement",
+        "Complemen-\ntarity",
+        "Exact",
+        "Exact-on-\ndomain",
+        "Obstructed",
+        "Not-\nreproduced",
     )
     positions = (0.0, 1.27, 2.54, 4.0, 5.27, 6.54, 7.81)
     total_column = 9.05
@@ -2214,35 +3190,81 @@ def scope_matrix_figure() -> Path:
     figure, axis = plt.subplots(figsize=(11.1, 4.15))
     axis.set(xlim=(-3.0, 9.7), ylim=(-1.62, 5.05))
     axis.set_axis_off()
-    axis.text(-2.95, 4.03, "Scope", ha="left", va="center", fontsize=12, fontweight="bold", color=INK)
-    axis.text(positions[1], 4.74, "Claim kind", ha="center", va="center",
-              fontsize=14, fontweight="bold", color=INK)
-    axis.text(np.mean(positions[3:]), 4.74, "Evidence status", ha="center", va="center",
-              fontsize=14, fontweight="bold", color=INK)
-    axis.text(total_column, 4.03, "Total", ha="center", va="center",
-              fontsize=12, fontweight="bold", color=INK)
+    axis.text(
+        -2.95, 4.03, "Scope", ha="left", va="center", fontsize=12, fontweight="bold", color=INK
+    )
+    axis.text(
+        positions[1],
+        4.74,
+        "Claim kind",
+        ha="center",
+        va="center",
+        fontsize=14,
+        fontweight="bold",
+        color=INK,
+    )
+    axis.text(
+        np.mean(positions[3:]),
+        4.74,
+        "Evidence status",
+        ha="center",
+        va="center",
+        fontsize=14,
+        fontweight="bold",
+        color=INK,
+    )
+    axis.text(
+        total_column,
+        4.03,
+        "Total",
+        ha="center",
+        va="center",
+        fontsize=12,
+        fontweight="bold",
+        color=INK,
+    )
     for x, name in zip(positions, columns):
         axis.text(x, 4.03, name, ha="center", va="center", fontsize=10.5, color=INK)
     axis.hlines(3.59, -2.95, 9.55, color="#CBD5E1", linewidth=0.9)
     colourmap = matplotlib.colors.LinearSegmentedColormap.from_list(
         "registry_counts", ("#EEF4F8", "#8AC1E2")
     )
-    highest = max(1, *(count for kinds, evidence, _ in rows
-                       for count in (*kinds.values(), *evidence.values())))
+    highest = max(
+        1,
+        *(count for kinds, evidence, _ in rows for count in (*kinds.values(), *evidence.values())),
+    )
     descriptions = []
     for y, scope, (kinds, evidence, total) in zip(reversed(range(len(rows))), scopes, rows):
-        axis.text(-2.95, y, scope, ha="left", va="center", color=INK,
-                  fontsize=11.5, fontweight="bold")
+        axis.text(
+            -2.95, y, scope, ha="left", va="center", color=INK, fontsize=11.5, fontweight="bold"
+        )
         counts = [kinds[kind] for kind in KINDS] + [evidence[status] for status in statuses]
         for x, count in zip(positions, counts):
             axis.add_patch(
-                plt.Rectangle((x - 0.58, y - 0.38), 1.16, 0.76,
-                              color=colourmap(count / highest), linewidth=0)
+                plt.Rectangle(
+                    (x - 0.58, y - 0.38), 1.16, 0.76, color=colourmap(count / highest), linewidth=0
+                )
             )
-            axis.text(x, y, str(count), ha="center", va="center", fontsize=14, color=INK,
-                      fontweight="bold" if count else "normal")
-        axis.text(total_column, y, str(total), ha="center", va="center",
-                  fontsize=15, fontweight="bold", color=BLUE)
+            axis.text(
+                x,
+                y,
+                str(count),
+                ha="center",
+                va="center",
+                fontsize=14,
+                color=INK,
+                fontweight="bold" if count else "normal",
+            )
+        axis.text(
+            total_column,
+            y,
+            str(total),
+            ha="center",
+            va="center",
+            fontsize=15,
+            fontweight="bold",
+            color=BLUE,
+        )
         kinds_text = ", ".join(f"{display_kind(kind)} {kinds[kind]}" for kind in KINDS)
         evidence_text = ", ".join(f"{status} {evidence[status]}" for status in statuses)
         descriptions.append(
@@ -2256,16 +3278,42 @@ def scope_matrix_figure() -> Path:
         raise ValueError("every registered claim must belong to exactly one scope")
     axis.hlines(-0.58, -2.95, 9.55, color="#CBD5E1", linewidth=0.9)
     y = -1.08
-    axis.text(-2.95, y, "All scopes", ha="left", va="center", color=INK, fontsize=11.5,
-              fontweight="bold")
-    for x, count in zip(positions, [kinds[kind] for kind in KINDS]
-                        + [evidence[status] for status in statuses]):
-        axis.add_patch(plt.Rectangle((x - 0.58, y - 0.36), 1.16, 0.72, facecolor="white",
-                                     edgecolor="#A2AFBD", linewidth=0.9))
-        axis.text(x, y, str(count), ha="center", va="center", fontsize=14, color=INK,
-                  fontweight="bold" if count else "normal")
-    axis.text(total_column, y, str(len(CORRESPONDENCES)), ha="center", va="center",
-              fontsize=15, fontweight="bold", color=BLUE)
+    axis.text(
+        -2.95, y, "All scopes", ha="left", va="center", color=INK, fontsize=11.5, fontweight="bold"
+    )
+    for x, count in zip(
+        positions, [kinds[kind] for kind in KINDS] + [evidence[status] for status in statuses]
+    ):
+        axis.add_patch(
+            plt.Rectangle(
+                (x - 0.58, y - 0.36),
+                1.16,
+                0.72,
+                facecolor="white",
+                edgecolor="#A2AFBD",
+                linewidth=0.9,
+            )
+        )
+        axis.text(
+            x,
+            y,
+            str(count),
+            ha="center",
+            va="center",
+            fontsize=14,
+            color=INK,
+            fontweight="bold" if count else "normal",
+        )
+    axis.text(
+        total_column,
+        y,
+        str(len(CORRESPONDENCES)),
+        ha="center",
+        va="center",
+        fontsize=15,
+        fontweight="bold",
+        color=BLUE,
+    )
     return _save(
         figure,
         "fig_scope_matrix.png",
@@ -2273,8 +3321,10 @@ def scope_matrix_figure() -> Path:
         "with counts and totals aligned to one row per scope. Every cell shows its count. "
         + " ".join(descriptions)
         + f" A final row gives the registry totals: {len(CORRESPONDENCES)} claims, "
-        + ", ".join(f"{display_kind(kind)} {kinds[kind]}" for kind in KINDS) + " by kind and "
-        + ", ".join(f"{status} {evidence[status]}" for status in statuses) + " by status.",
+        + ", ".join(f"{display_kind(kind)} {kinds[kind]}" for kind in KINDS)
+        + " by kind and "
+        + ", ".join(f"{status} {evidence[status]}" for status in statuses)
+        + " by status.",
     )
 
 
@@ -2322,12 +3372,24 @@ def network_figure() -> Path:
     # --- panel 1: the resistance ladder -----------------------------------
     positions = np.arange(len(pair_shells))
     resistances = [float(entry[1]) for entry in pair_shells]
-    ladder_axis.bar(positions - 0.16, resistances, width=0.28, color=BLUE,
-                    label="Full variance (resistance)", zorder=2)
-    ladder_axis.bar(positions + 0.16, [float(value) for value in lowest], width=0.28,
-                    facecolor="white", edgecolor=VERMILLION, hatch="///",
-                    label=f"Lowest modes (chord² ÷ {comparison['chord_to_lowest_variance_factor']})",
-                    zorder=2)
+    ladder_axis.bar(
+        positions - 0.16,
+        resistances,
+        width=0.28,
+        color=BLUE,
+        label="Full variance (resistance)",
+        zorder=2,
+    )
+    ladder_axis.bar(
+        positions + 0.16,
+        [float(value) for value in lowest],
+        width=0.28,
+        facecolor="white",
+        edgecolor=VERMILLION,
+        hatch="///",
+        label=f"Lowest modes (chord² ÷ {comparison['chord_to_lowest_variance_factor']})",
+        zorder=2,
+    )
     for position, (_, resistance, _, _) in zip(positions, pair_shells):
         ladder_axis.text(
             position - 0.16,
@@ -2339,7 +3401,8 @@ def network_figure() -> Path:
             color=INK,
         )
     ladder_axis.set_xticks(
-        positions, [f"$d={step}$\n{pairs} pairs" for step, _, _, pairs in pair_shells],
+        positions,
+        [f"$d={step}$\n{pairs} pairs" for step, _, _, pairs in pair_shells],
         fontsize=11,
     )
     ladder_axis.set_ylabel("Gaussian contrast variance", fontsize=11)
@@ -2417,8 +3480,15 @@ def network_figure() -> Path:
     census_labels = [census_names.get(key, key.replace("_", " ")) for key in census]
     census_positions = list(range(len(census)))
     census_values = list(census.values())
-    census_axis.scatter(census_values, census_positions, s=65, color=BLUE, zorder=3,
-                        edgecolor="white", linewidth=0.7)
+    census_axis.scatter(
+        census_values,
+        census_positions,
+        s=65,
+        color=BLUE,
+        zorder=3,
+        edgecolor="white",
+        linewidth=0.7,
+    )
     for position, count in zip(census_positions, census_values):
         census_axis.annotate(
             _count_text(count),
@@ -2459,25 +3529,53 @@ def network_figure() -> Path:
             cell_edges.add((min(vertex, following), max(vertex, following)))
     cuboctahedron_vertices = [geometry.to_xyz(site) for site in geometry.cuboctahedron_neighbors()]
     columns = (
-        (-0.55, cell["vertices"], sorted(cell_edges), GREEN, "Voronoi cell",
-         (cell["vertex_count"], f"{cell['face_count']} rhombi", cell["edge_count"],
-          cell_tetravolume)),
-        (1.35, cuboctahedron_vertices, geometry.cuboctahedron_edges(), BLUE, "Cuboctahedron",
-         (cuboctahedron["vertices"],
-          f"{len(cuboctahedron_face_counts['triangles'])} triangles + "
-          f"{len(cuboctahedron_face_counts['squares'])} squares",
-          cuboctahedron_edge_count, cuboctahedron_tetravolume)),
+        (
+            -0.55,
+            cell["vertices"],
+            sorted(cell_edges),
+            GREEN,
+            "Voronoi cell",
+            (
+                cell["vertex_count"],
+                f"{cell['face_count']} rhombi",
+                cell["edge_count"],
+                cell_tetravolume,
+            ),
+        ),
+        (
+            1.35,
+            cuboctahedron_vertices,
+            geometry.cuboctahedron_edges(),
+            BLUE,
+            "Cuboctahedron",
+            (
+                cuboctahedron["vertices"],
+                f"{len(cuboctahedron_face_counts['triangles'])} triangles + "
+                f"{len(cuboctahedron_face_counts['squares'])} squares",
+                cuboctahedron_edge_count,
+                cuboctahedron_tetravolume,
+            ),
+        ),
     )
     rows = (0.02, -0.21, -0.43, -0.65, -0.87)
     for label, y in zip(("Vertices", "Faces", "Edges", "Tetravolumes"), rows[1:], strict=True):
         dual_axis.text(-2.35, y, label, ha="left", va="center", fontsize=10.5, color=INK)
     for centre, vertices, edges, colour, name, entries in columns:
         _draw_wireframe(dual_axis, vertices, edges, (centre, 0.68), 0.50, colour)
-        dual_axis.text(centre, rows[0], name, ha="center", va="center", fontsize=10.5,
-                       color=colour, fontweight="bold")
+        dual_axis.text(
+            centre,
+            rows[0],
+            name,
+            ha="center",
+            va="center",
+            fontsize=10.5,
+            color=colour,
+            fontweight="bold",
+        )
         for y, entry in zip(rows[1:], entries, strict=True):
-            dual_axis.text(centre, y, str(entry), ha="center", va="center", fontsize=10.5,
-                           color=INK)
+            dual_axis.text(
+                centre, y, str(entry), ha="center", va="center", fontsize=10.5, color=INK
+            )
     dual_axis.hlines(rows[0] - 0.11, -2.35, 2.35, color=GREY, linewidth=0.6, alpha=0.5)
     dual_axis.set_xlim(-2.4, 2.4)
     dual_axis.set_ylim(-1.24, 1.25)
@@ -2518,18 +3616,35 @@ def vertex_shells_figure() -> Path:
     lattice_counts = tuple(lattice.shell_count(k) for k in indices)
     outward, homing = network.intersection_array(adjacency)
     figure, axis = plt.subplots(figsize=(8.8, 3.7))
-    axis.hlines(indices, carrier_counts, lattice_counts, color=GREY, alpha=0.6,
-                linewidth=1.5, zorder=2)
+    axis.hlines(
+        indices, carrier_counts, lattice_counts, color=GREY, alpha=0.6, linewidth=1.5, zorder=2
+    )
     for counts, marker, colour, alignment, offset, label in (
         (carrier_counts, "o", BLUE, "right", -8, "Carrier ports at graph distance $k$"),
         (lattice_counts, "s", GREEN, "left", 8, "IVM sites on coordination shell $k$"),
     ):
-        axis.scatter(counts, indices, marker=marker, color=colour, s=85,
-                     edgecolor="white", linewidth=0.7, label=label, zorder=3)
+        axis.scatter(
+            counts,
+            indices,
+            marker=marker,
+            color=colour,
+            s=85,
+            edgecolor="white",
+            linewidth=0.7,
+            label=label,
+            zorder=3,
+        )
         for k, count in zip(indices, counts, strict=True):
-            axis.annotate(str(count), (count, k), textcoords="offset points",
-                          xytext=(offset, 0), ha=alignment, va="center",
-                          fontsize=12, color=INK)
+            axis.annotate(
+                str(count),
+                (count, k),
+                textcoords="offset points",
+                xytext=(offset, 0),
+                ha=alignment,
+                va="center",
+                fontsize=12,
+                color=INK,
+            )
     axis.set_xscale("log")
     axis.set_xticks([1, 2, 5, 10, 20, 50, 100], ["1", "2", "5", "10", "20", "50", "100"])
     axis.xaxis.set_minor_locator(matplotlib.ticker.NullLocator())
@@ -2538,10 +3653,8 @@ def vertex_shells_figure() -> Path:
     axis.set_ylim(max(indices) + 0.51, min(indices) - 0.51)
     axis.set_xlabel("Number of ports or sites (log scale)")
     axis.grid(False, axis="y")
-    _panel_title(axis, None, f"Carrier intersection array  ·  $b={outward}$, $c={homing}$",
-                 pad=33)
-    axis.legend(loc="lower left", bbox_to_anchor=(0, 1.0), ncol=2, fontsize=10,
-                borderaxespad=0.2)
+    _panel_title(axis, None, f"Carrier intersection array  ·  $b={outward}$, $c={homing}$", pad=33)
+    axis.legend(loc="lower left", bbox_to_anchor=(0, 1.0), ncol=2, fontsize=10, borderaxespad=0.2)
     return _save(
         figure,
         "fig_vertex_shells.png",
@@ -2575,8 +3688,7 @@ def conjugation_figure() -> Path:
     names = [name for name, _ in fixed]
     counts = [value for _, value in fixed]
     positions = np.arange(len(names))
-    left.scatter(counts, positions, color=BLUE, s=85, edgecolor="white",
-                 linewidth=0.7, zorder=3)
+    left.scatter(counts, positions, color=BLUE, s=85, edgecolor="white", linewidth=0.7, zorder=3)
     left.set_xscale("log")
     left.set_xlim(1.0, max(counts) * 8.0)
     left.set_yticks(positions, names, fontsize=11)
@@ -2667,8 +3779,11 @@ def families_figure() -> Path:
     cubo_vertices = [geometry.to_xyz(site) for site in lattice.cuboctahedron_neighbors()]
     columns = (2.95, 4.70)
     for x, vertices, edges, name, colour in zip(
-        columns, (carrier_view, cubo_vertices), (carrier.edges, lattice.cuboctahedron_edges()),
-        names, colours,
+        columns,
+        (carrier_view, cubo_vertices),
+        (carrier.edges, lattice.cuboctahedron_edges()),
+        names,
+        colours,
     ):
         _draw_wireframe(left, vertices, edges, (x, 3.48), 0.53, colour)
         left.text(x, 2.72, name, ha="center", color=INK, fontsize=11, fontweight="bold")
@@ -2698,15 +3813,38 @@ def families_figure() -> Path:
         (ico_trees, _count_text(ico_trees), 0, colours[0], "o"),
         (cubo_trees, f"{_count_text(cubo_trees)} = ${cubo_root}^2$", 1, colours[1], "s"),
     ):
-        right.scatter(value, row, color=colour, marker=marker, s=94,
-                      linewidth=0.75, edgecolor="white", zorder=3)
-        right.annotate(label, (value, row), textcoords="offset points",
-                       xytext=(0, 10), ha="right" if row == 0 else "left",
-                       va="bottom", fontsize=11, color=INK)
+        right.scatter(
+            value,
+            row,
+            color=colour,
+            marker=marker,
+            s=94,
+            linewidth=0.75,
+            edgecolor="white",
+            zorder=3,
+        )
+        right.annotate(
+            label,
+            (value, row),
+            textcoords="offset points",
+            xytext=(0, 10),
+            ha="right" if row == 0 else "left",
+            va="bottom",
+            fontsize=11,
+            color=INK,
+        )
     tree_ratio = Fraction(ico_trees, cubo_trees)
-    right.text(0.51, 0.52, f"Carrier / cuboctahedron = {tree_ratio}",
-               transform=right.transAxes, ha="center", va="center", fontsize=11,
-               color=INK, bbox={"facecolor": "white", "edgecolor": "none", "pad": 3})
+    right.text(
+        0.51,
+        0.52,
+        f"Carrier / cuboctahedron = {tree_ratio}",
+        transform=right.transAxes,
+        ha="center",
+        va="center",
+        fontsize=11,
+        color=INK,
+        bbox={"facecolor": "white", "edgecolor": "none", "pad": 3},
+    )
     _panel_title(right, "B", "Spanning trees of each graph")
     right.set_xlabel("Exact count (log scale)")
     return _save(
@@ -2743,8 +3881,16 @@ def sandwich_figure() -> Path:
     span = upper - lower
     left.hlines(0.50, lower, upper, color=SKY, linewidth=8, zorder=1)
     left.vlines([lower, upper], 0.42, 0.58, color=BLUE, linewidth=2)
-    left.scatter(bayesian, 0.50, color=VERMILLION, marker="D", s=90, edgecolor="white",
-                 linewidth=1.1, zorder=3)
+    left.scatter(
+        bayesian,
+        0.50,
+        color=VERMILLION,
+        marker="D",
+        s=90,
+        edgecolor="white",
+        linewidth=1.1,
+        zorder=3,
+    )
     left.text(
         bayesian,
         0.36,
@@ -2781,8 +3927,16 @@ def sandwich_figure() -> Path:
     right.axvline(0.0, color=BLACK, linewidth=0.8)
     for index, (_, value, color) in enumerate(entries):
         right.hlines(index, 0, value, color=color, linewidth=2)
-        right.scatter(value, index, color=color, marker=("s", "D", "o")[index], s=66,
-                      edgecolor="white", linewidth=0.8, zorder=3)
+        right.scatter(
+            value,
+            index,
+            color=color,
+            marker=("s", "D", "o")[index],
+            s=66,
+            edgecolor="white",
+            linewidth=0.8,
+            zorder=3,
+        )
         right.annotate(
             signed(value),
             (value, index),
@@ -2817,14 +3971,36 @@ def schedule_figure() -> Path:
     contrasts = [float(value) for value in exact_values]
     peak = int(np.argmax(contrasts))
     figure, axis = plt.subplots(figsize=(9.4, 3.8))
-    axis.plot(steps_list, contrasts, color=BLUE, marker="o", linewidth=1.65,
-              markeredgecolor="white", markeredgewidth=0.8, markersize=5.5,
-              linestyle=":", zorder=2)
-    axis.scatter([steps_list[peak], steps_list[-1]], [contrasts[peak], contrasts[-1]],
-                 marker="D", color=VERMILLION, s=73, edgecolor="white", linewidth=0.9, zorder=3)
-    axis.annotate(f"Peak  {contrasts[peak]:.3g}", (steps_list[peak], contrasts[peak]),
-                  textcoords="offset points", xytext=(12, 5), fontsize=10.5,
-                  color=VERMILLION)
+    axis.plot(
+        steps_list,
+        contrasts,
+        color=BLUE,
+        marker="o",
+        linewidth=1.65,
+        markeredgecolor="white",
+        markeredgewidth=0.8,
+        markersize=5.5,
+        linestyle=":",
+        zorder=2,
+    )
+    axis.scatter(
+        [steps_list[peak], steps_list[-1]],
+        [contrasts[peak], contrasts[-1]],
+        marker="D",
+        color=VERMILLION,
+        s=73,
+        edgecolor="white",
+        linewidth=0.9,
+        zorder=3,
+    )
+    axis.annotate(
+        f"Peak  {contrasts[peak]:.3g}",
+        (steps_list[peak], contrasts[peak]),
+        textcoords="offset points",
+        xytext=(12, 5),
+        fontsize=10.5,
+        color=VERMILLION,
+    )
     axis.annotate(
         f"Step {steps_list[-1]} ≈ {contrasts[-1]:.5f}",
         (steps_list[-1], contrasts[-1]),
@@ -2896,7 +4072,9 @@ def shell_gauge_figure() -> Path:
         if (u1 + u2) % 2 == 0
     )
     if len(slice_points) != expected:
-        raise RuntimeError(f"expected {expected} lattice points in the slice, got {len(slice_points)}")
+        raise RuntimeError(
+            f"expected {expected} lattice points in the slice, got {len(slice_points)}"
+        )
     xs = np.array([point[0] for point in slice_points])
     ys = np.array([point[1] for point in slice_points])
     gauges = np.array(list(slice_points.values()))
@@ -2906,8 +4084,16 @@ def shell_gauge_figure() -> Path:
     )
     cmap = plt.get_cmap("viridis", window + 1)
     scatter = left.scatter(
-        xs, ys, c=gauges, cmap=cmap, vmin=-0.5, vmax=window + 0.5, s=46, edgecolor="white",
-        linewidth=0.6, zorder=4,
+        xs,
+        ys,
+        c=gauges,
+        cmap=cmap,
+        vmin=-0.5,
+        vmax=window + 0.5,
+        s=46,
+        edgecolor="white",
+        linewidth=0.6,
+        zorder=4,
     )
     colourbar = figure.colorbar(scatter, ax=left, ticks=range(window + 1), fraction=0.046, pad=0.02)
     colourbar.set_label("Shell index $g(u)$")
@@ -2916,7 +4102,11 @@ def shell_gauge_figure() -> Path:
         hull = _convex_hull([(float(a), float(b)) for a, b in ring])
         hull.append(hull[0])
         left.plot(
-            [p[0] for p in hull], [p[1] for p in hull], color=GREY, linewidth=0.9, zorder=2,
+            [p[0] for p in hull],
+            [p[1] for p in hull],
+            color=GREY,
+            linewidth=0.9,
+            zorder=2,
             label="shell boundary $g=k$" if k == 1 else None,
         )
     demo_k = math.isqrt(min(shared_levels) // 4)
@@ -2928,8 +4118,15 @@ def shell_gauge_figure() -> Path:
     )
     for level, colour, style, label in circles:
         radius = math.sqrt(level / 2.0)  # F = 2 |u|^2 on the halved lattice
-        left.plot(radius * np.cos(theta), radius * np.sin(theta), color=colour, linestyle=style,
-                  linewidth=2.1, zorder=3, label=label)
+        left.plot(
+            radius * np.cos(theta),
+            radius * np.sin(theta),
+            color=colour,
+            linestyle=style,
+            linewidth=2.1,
+            zorder=3,
+            label=label,
+        )
     left.set_aspect("equal")
     left.set_xlim(-window - 0.8, window + 0.8)
     left.set_ylim(-window - 0.8, window + 0.8)
@@ -2939,8 +4136,14 @@ def shell_gauge_figure() -> Path:
     left.set_ylabel("$u_2$")
     _panel_title(left, "A", "Shells and KL contours in the $u_3=0$ slice")
     left.grid(False)
-    left.legend(loc="upper center", bbox_to_anchor=(0.5, -0.14), ncol=2, fontsize=10,
-                handlelength=1.65, columnspacing=1.0)
+    left.legend(
+        loc="upper center",
+        bbox_to_anchor=(0.5, -0.14),
+        ncol=2,
+        fontsize=10,
+        handlelength=1.65,
+        columnspacing=1.0,
+    )
 
     # --- right: the range of F on each shell --------------------------------
     shared: dict[Fraction, set[int]] = {}
@@ -2956,8 +4159,16 @@ def shell_gauge_figure() -> Path:
     ks = np.array(list(shell_range))
     lows = np.array([float(per_shell[k][0]) for k in shell_range])
     highs = np.array([float(per_shell[k][-1]) for k in shell_range])
-    right.bar(ks, highs - lows, bottom=lows, width=0.46, color=SKY, alpha=0.30, zorder=1,
-              label="Min–max span")
+    right.bar(
+        ks,
+        highs - lows,
+        bottom=lows,
+        width=0.46,
+        color=SKY,
+        alpha=0.30,
+        zorder=1,
+        label="Min–max span",
+    )
     single_x, single_y, shared_x, shared_y = [], [], [], []
     for k in shell_range:
         for level in per_shell[k]:
@@ -2968,28 +4179,68 @@ def shell_gauge_figure() -> Path:
                 single_x.append(k)
                 single_y.append(float(level))
     right.scatter(single_x, single_y, s=6, color=BLUE, zorder=3, label="Unique to one shown shell")
-    right.plot(shared_x, shared_y, linestyle="none", marker="_", markersize=8,
-               markeredgewidth=1.15, color=VERMILLION, zorder=4, label="Shared by shown shells")
+    right.plot(
+        shared_x,
+        shared_y,
+        linestyle="none",
+        marker="_",
+        markersize=8,
+        markeredgewidth=1.15,
+        color=VERMILLION,
+        zorder=4,
+        label="Shared by shown shells",
+    )
     curve = np.linspace(ks.min() - 0.3, ks.max() + 0.3, 100)
     right.plot(
-        curve, 2.0 * curve**2, color=VERMILLION, linewidth=1.6, zorder=2,
+        curve,
+        2.0 * curve**2,
+        color=VERMILLION,
+        linewidth=1.6,
+        zorder=2,
         label="Lower bound $2k^2$",
     )
-    right.plot(curve, 4.0 * curve**2, color=BLACK, linewidth=1.6, linestyle="--", zorder=2,
-               label="Maximum $4k^2$")
+    right.plot(
+        curve,
+        4.0 * curve**2,
+        color=BLACK,
+        linewidth=1.6,
+        linestyle="--",
+        zorder=2,
+        label="Maximum $4k^2$",
+    )
     witness = max(shared_levels)
     witness_shells = sorted(shared[Fraction(witness)])
-    right.hlines(witness, witness_shells[0], witness_shells[-1], color=BLUE,
-                 linestyle="--", linewidth=1.65, zorder=3)
-    right.annotate(f"$F={witness}$", (witness_shells[-1], witness), xytext=(9, -13),
-                   textcoords="offset points", color=BLUE, fontsize=10)
+    right.hlines(
+        witness,
+        witness_shells[0],
+        witness_shells[-1],
+        color=BLUE,
+        linestyle="--",
+        linewidth=1.65,
+        zorder=3,
+    )
+    right.annotate(
+        f"$F={witness}$",
+        (witness_shells[-1], witness),
+        xytext=(9, -13),
+        textcoords="offset points",
+        color=BLUE,
+        fontsize=10,
+    )
     right.set_xticks(list(shell_range))
     right.set_xlim(0.45, shell_range[-1] + 0.60)
     right.set_xlabel("Coordination shell $k$")
     right.set_ylabel("Gaussian KL (nats)")
     _panel_title(right, "B", "Divergence at each coordination shell")
-    right.legend(loc="upper left", fontsize=10, ncol=2, handlelength=1.5, columnspacing=0.8,
-                 handletextpad=0.5, borderaxespad=0.3)
+    right.legend(
+        loc="upper left",
+        fontsize=10,
+        ncol=2,
+        handlelength=1.5,
+        columnspacing=0.8,
+        handletextpad=0.5,
+        borderaxespad=0.3,
+    )
     right.grid(False, axis="x")
     if len(set(vertex_counts)) != 1:
         raise RuntimeError(f"the maximum 4k^2 is not attained at a constant count: {vertex_counts}")
@@ -3038,7 +4289,9 @@ def extended_claims_figure() -> Path:
 
     colours = ("#CBD5E1", BLUE, SKY, GREEN)
     repair_axis.stackplot(
-        steps, *np.asarray(trajectory, dtype=float).T, colors=colours,
+        steps,
+        *np.asarray(trajectory, dtype=float).T,
+        colors=colours,
         labels=("Doubled", "Distance 1", "Distance 2", "Distance 3"),
     )
     stationary_at = steps[-1] + 1.6 * mean_wait
@@ -3052,14 +4305,22 @@ def extended_claims_figure() -> Path:
         [*repair_ticks, stationary_at], labels=[*(str(step) for step in repair_ticks), "Stationary"]
     )
     repair_axis.set(
-        xlim=(0, stationary_at + 0.75 * mean_wait), ylim=(0, 1),
-        xlabel="Fair-coin repair attempts", ylabel="Probability",
+        xlim=(0, stationary_at + 0.75 * mean_wait),
+        ylim=(0, 1),
+        xlabel="Fair-coin repair attempts",
+        ylabel="Probability",
     )
     _panel_title(repair_axis, "A", "Repair from a doubled load")
     repair_axis.set_yticks((0, 0.25, 0.5, 0.75, 1))
     repair_axis.grid(False, axis="x")
-    repair_axis.legend(loc="upper center", bbox_to_anchor=(0.5, -0.24), ncol=4, fontsize=10,
-                       handlelength=1.4, columnspacing=1.0)
+    repair_axis.legend(
+        loc="upper center",
+        bbox_to_anchor=(0.5, -0.24),
+        ncol=4,
+        fontsize=10,
+        handlelength=1.4,
+        columnspacing=1.0,
+    )
 
     record_census = free_energy.carrier_grounded_forest_census()
     layouts = record_census["triple_layouts"]
@@ -3070,7 +4331,9 @@ def extended_claims_figure() -> Path:
     records_axis.set_xlim((low - 0.11 * span) / 1e6, (optimum + 0.55 * span) / 1e6)
     records_axis.set_yticks(
         range(len(layouts)),
-        labels=[f"{'–'.join(map(str, distances))}  ·  {count}" for distances, count, _, _ in layouts],
+        labels=[
+            f"{'–'.join(map(str, distances))}  ·  {count}" for distances, count, _, _ in layouts
+        ],
     )
     for y, (_, _, value, _) in enumerate(layouts):
         colour, marker, suffix = GREY, "o", ""
@@ -3080,8 +4343,13 @@ def extended_claims_figure() -> Path:
             colour, marker, suffix = VERMILLION, "D", "  best greedy"
         records_axis.scatter(value / 1e6, y, s=65, marker=marker, color=colour, zorder=3)
         records_axis.annotate(
-            f"{_count_text(value)}{suffix}", (value / 1e6, y), xytext=(8, 0),
-            textcoords="offset points", va="center", fontsize=10, color=INK,
+            f"{_count_text(value)}{suffix}",
+            (value / 1e6, y),
+            xytext=(8, 0),
+            textcoords="offset points",
+            va="center",
+            fontsize=10,
+            color=INK,
         )
     records_axis.invert_yaxis()
     records_axis.set(xlabel="Grounded determinant (millions)", ylabel="Distances · record sets")
@@ -3096,18 +4364,32 @@ def extended_claims_figure() -> Path:
         for start, width, colour, ink in ((0, primal, BLUE, "white"), (primal, dual, ORANGE, INK)):
             dual_axis.barh(y, float(width), left=float(start), height=0.49, color=colour, zorder=2)
             dual_axis.text(
-                float(start + width / 2), y, str(width), va="center", ha="center",
-                color=ink, fontsize=13, fontweight="bold", zorder=3,
+                float(start + width / 2),
+                y,
+                str(width),
+                va="center",
+                ha="center",
+                color=ink,
+                fontsize=13,
+                fontweight="bold",
+                zorder=3,
             )
-    dual_axis.set_yticks((0, 1), labels=("Icosahedron and\ndodecahedron", "FCC shell and\nVoronoi cell"))
+    dual_axis.set_yticks(
+        (0, 1), labels=("Icosahedron and\ndodecahedron", "FCC shell and\nVoronoi cell")
+    )
     dual_axis.set(xlim=(0, 1.02), ylim=(1.6, -0.6), xlabel="Variance across an edge")
     dual_axis.set_xticks((0, 0.25, 0.5, 0.75, 1))
     _panel_title(dual_axis, "C", "Primal and dual edge variances")
     dual_axis.grid(False, axis="y")
     dual_axis.legend(
-        handles=[plt.Rectangle((0, 0), 1, 1, color=colour, label=label)
-                 for colour, label in ((BLUE, "Primal"), (ORANGE, "Dual"))],
-        loc="upper center", bbox_to_anchor=(0.5, -0.24), ncol=2, fontsize=10,
+        handles=[
+            plt.Rectangle((0, 0), 1, 1, color=colour, label=label)
+            for colour, label in ((BLUE, "Primal"), (ORANGE, "Dual"))
+        ],
+        loc="upper center",
+        bbox_to_anchor=(0.5, -0.24),
+        ncol=2,
+        fontsize=10,
     )
 
     shell = network.cuboctahedral_resistance_geometry()
@@ -3118,21 +4400,37 @@ def extended_claims_figure() -> Path:
     shell_axis.hlines(list(rows), lowest, full, color="#A2AFBD", linewidth=1.4)
     shell_axis.scatter(full, list(rows), color=BLUE, s=62, label="Full variance", zorder=3)
     shell_axis.scatter(
-        lowest, list(rows), color="white", edgecolor=VERMILLION, marker="D", s=64,
-        linewidth=1.6, label="Lowest modes", zorder=3,
+        lowest,
+        list(rows),
+        color="white",
+        edgecolor=VERMILLION,
+        marker="D",
+        s=64,
+        linewidth=1.6,
+        label="Lowest modes",
+        zorder=3,
     )
     for y, (_, _, variance, projected, _) in enumerate(classes):
         for value, offset, align in ((projected, -7, "right"), (variance, 7, "left")):
             shell_axis.annotate(
-                str(value), (float(value), y), xytext=(offset, 0), textcoords="offset points",
-                ha=align, va="center", fontsize=10,
+                str(value),
+                (float(value), y),
+                xytext=(offset, 0),
+                textcoords="offset points",
+                ha=align,
+                va="center",
+                fontsize=10,
             )
     shell_axis.set_yticks(
         list(rows),
         labels=[f"{distance}  ·  {chord}  ({count})" for distance, chord, _, _, count in classes],
     )
-    shell_axis.set(xlim=(0, max(full) + 0.13), ylim=(len(classes) - 0.52, -0.48),
-                   xlabel="Unit-precision contrast variance", ylabel="Steps · chord² (pairs)")
+    shell_axis.set(
+        xlim=(0, max(full) + 0.13),
+        ylim=(len(classes) - 0.52, -0.48),
+        xlabel="Unit-precision contrast variance",
+        ylabel="Steps · chord² (pairs)",
+    )
     shell_axis.grid(False, axis="y")
     _panel_title(shell_axis, "D", "Cuboctahedral pair contrasts")
     shell_axis.legend(loc="upper center", bbox_to_anchor=(0.5, -0.24), ncol=2, fontsize=10)
@@ -3147,7 +4445,8 @@ def extended_claims_figure() -> Path:
         for name, row in dual_census.items()
     )
     return _save(
-        figure, "fig_extensions.png",
+        figure,
+        "fig_extensions.png",
         f"Panel A shows distance probabilities over {steps[-1]} fair-coin repair attempts from a "
         "doubled "
         "load, with the stationary distribution shown as a separate bar. First binary entry "
@@ -3181,14 +4480,21 @@ def three_way_figure() -> Path:
         repair_axis.hlines(y, 0, value, color=colour, linewidth=1.7)
         repair_axis.scatter(value, y, marker=marker, color=colour, s=64, zorder=3)
         repair_axis.annotate(
-            probability, (value, y), xytext=(8, 0), textcoords="offset points",
-            va="center", fontsize=11, fontweight="bold",
+            probability,
+            (value, y),
+            xytext=(8, 0),
+            textcoords="offset points",
+            va="center",
+            fontsize=11,
+            fontweight="bold",
         )
     repair_axis.set_yticks(range(len(repair_rows)), labels=[row[0] for row in repair_rows])
-    repair_axis.set_xticks((0, 0.025, 0.05, 0.075, 0.10),
-                           labels=("0", "2.5%", "5%", "7.5%", "10%"))
-    repair_axis.set(xlim=(0, 0.107), ylim=(len(repair_rows) - 0.5, -0.5),
-                    xlabel="Chance of adjacency in one attempt")
+    repair_axis.set_xticks((0, 0.025, 0.05, 0.075, 0.10), labels=("0", "2.5%", "5%", "7.5%", "10%"))
+    repair_axis.set(
+        xlim=(0, 0.107),
+        ylim=(len(repair_rows) - 0.5, -0.5),
+        xlabel="Chance of adjacency in one attempt",
+    )
     _panel_title(repair_axis, "A", "Repair from distance two")
     repair_axis.grid(False, axis="y")
 
@@ -3196,50 +4502,93 @@ def three_way_figure() -> Path:
     dual_rows = []
     for name, key in zip(shells, ("carrier", "ivm"), strict=True):
         row = duality[key]
-        for policy, field in (("reciprocal", "reciprocal_dual_variance"),
-                              ("copied", "copied_dual_variance")):
+        for policy, field in (
+            ("reciprocal", "reciprocal_dual_variance"),
+            ("copied", "copied_dual_variance"),
+        ):
             dual_rows.append((f"{name} · {policy}", row["primal_variance"], row[field]))
     dual_positions = (0, 1, 2.35, 3.35)
     for y, (_, primal, dual) in zip(dual_positions, dual_rows, strict=True):
         segments = ((0, primal, BLUE, "white"), (primal, dual, ORANGE, INK))
         for left, fraction, colour, ink in segments:
-            dual_axis.barh(y, float(fraction), left=float(left), height=0.58,
-                           color=colour, edgecolor="white", linewidth=0.5, zorder=2)
+            dual_axis.barh(
+                y,
+                float(fraction),
+                left=float(left),
+                height=0.58,
+                color=colour,
+                edgecolor="white",
+                linewidth=0.5,
+                zorder=2,
+            )
             if fraction < Fraction(1, 4):  # too narrow for its label: write it after the bar
-                dual_axis.annotate(str(fraction), (float(left + fraction), y), xytext=(6, 0),
-                                   textcoords="offset points", ha="left", va="center",
-                                   color=INK, fontsize=11, fontweight="bold", zorder=4)
+                dual_axis.annotate(
+                    str(fraction),
+                    (float(left + fraction), y),
+                    xytext=(6, 0),
+                    textcoords="offset points",
+                    ha="left",
+                    va="center",
+                    color=INK,
+                    fontsize=11,
+                    fontweight="bold",
+                    zorder=4,
+                )
             else:
-                dual_axis.text(float(left + fraction / 2), y, str(fraction), ha="center",
-                               va="center", color=ink, fontsize=11, fontweight="bold", zorder=4)
+                dual_axis.text(
+                    float(left + fraction / 2),
+                    y,
+                    str(fraction),
+                    ha="center",
+                    va="center",
+                    color=ink,
+                    fontsize=11,
+                    fontweight="bold",
+                    zorder=4,
+                )
     dual_axis.axvline(1, color=INK, linewidth=1.15, linestyle="--", zorder=1)
     dual_axis.set_yticks(dual_positions, labels=[row[0] for row in dual_rows])
     dual_axis.set_xticks((0, 0.5, 1, 1.5))
-    dual_axis.set(xlim=(0, 1.65), ylim=(3.85, -0.5), xlabel="Normalised variance at the changed seam")
+    dual_axis.set(
+        xlim=(0, 1.65), ylim=(3.85, -0.5), xlabel="Normalised variance at the changed seam"
+    )
     _panel_title(dual_axis, "B", "Weighted primal–dual balance")
     dual_axis.grid(False, axis="y")
     dual_axis.legend(
-        handles=[plt.Rectangle((0, 0), 1, 1, color=colour, label=label)
-                 for colour, label in ((BLUE, "Primal"), (ORANGE, "Dual"))],
-        loc="upper center", bbox_to_anchor=(0.5, -0.23), ncol=2,
+        handles=[
+            plt.Rectangle((0, 0), 1, 1, color=colour, label=label)
+            for colour, label in ((BLUE, "Primal"), (ORANGE, "Dual"))
+        ],
+        loc="upper center",
+        bbox_to_anchor=(0.5, -0.23),
+        ncol=2,
     )
 
     modes = quadratic_modes.quadratic_mode_census()
-    mode_values = [(modes[key]["variance"][0], modes[key]["variance"][2])
-                   for key in ("carrier", "fcc")]
+    mode_values = [
+        (modes[key]["variance"][0], modes[key]["variance"][2]) for key in ("carrier", "fcc")
+    ]
     for index, (label, colour, shift, hatch) in enumerate(
         (("Diagonal", GREEN, -0.20, ""), ("Off-diagonal", PURPLE, 0.20, "/")),
     ):
         values = [row[index] for row in mode_values]
         positions = [group + shift for group in range(len(shells))]
-        bars = mode_axis.bar(positions, [float(value) for value in values], width=0.34,
-                             color=colour, edgecolor=INK, linewidth=0.5, label=label, hatch=hatch)
-        mode_axis.bar_label(bars, labels=[str(value) for value in values], padding=3,
-                            fontsize=11, fontweight="bold")
+        bars = mode_axis.bar(
+            positions,
+            [float(value) for value in values],
+            width=0.34,
+            color=colour,
+            edgecolor=INK,
+            linewidth=0.5,
+            label=label,
+            hatch=hatch,
+        )
+        mode_axis.bar_label(
+            bars, labels=[str(value) for value in values], padding=3, fontsize=11, fontweight="bold"
+        )
     mode_axis.set_xticks(range(len(shells)), labels=shells)
     mode_axis.set_yticks((0, 0.05, 0.10, 0.15))
-    mode_axis.set(xlim=(-0.55, 1.55), ylim=(0, 0.194),
-                  ylabel="Variance of a unit coefficient")
+    mode_axis.set(xlim=(-0.55, 1.55), ylim=(0, 0.194), ylabel="Variance of a unit coefficient")
     _panel_title(mode_axis, "C", "Gaussian quadratic modes")
     mode_axis.grid(False, axis="x")
     mode_axis.legend(loc="upper center", bbox_to_anchor=(0.5, -0.13), ncol=2)
@@ -3258,8 +4607,13 @@ def three_way_figure() -> Path:
             if count:
                 plane_axis.barh(y, count, left=left, color=colour, height=0.48)
                 plane_axis.annotate(
-                    f"{count} {label}", (left + count, y), xytext=(7, 0),
-                    textcoords="offset points", va="center", fontsize=11, fontweight="bold",
+                    f"{count} {label}",
+                    (left + count, y),
+                    xytext=(7, 0),
+                    textcoords="offset points",
+                    va="center",
+                    fontsize=11,
+                    fontweight="bold",
                 )
     plane_axis.set_yticks(range(len(shells)), labels=shells)
     plane_axis.set_xticks((0, 5, 10, 15))
@@ -3286,7 +4640,8 @@ def three_way_figure() -> Path:
         for name, (screened, crossed) in zip(shells, plane_values, strict=True)
     )
     return _save(
-        figure, "fig_three_way.png",
+        figure,
+        "fig_three_way.png",
         "Panel A compares pairs at graph distance two. In one repair attempt the carrier "
         f"pair reaches adjacency with probability {carrier_pair[4]} and has contrast variance "
         f"{carrier_pair[2]}. On the FCC shell, {repair_details}, with edge length two. "
@@ -3316,16 +4671,29 @@ def repair_transfer_figure() -> Path:
             offset, align, vertical = (0, 9), "center", "bottom"
         else:
             offset, align, vertical = (-5, 7), "right", "bottom"
-        cube_axis.annotate(str(value), (distance, float(value)), xytext=offset,
-                           textcoords="offset points", ha=align, va=vertical, color=BLUE,
-                           fontsize=12)
+        cube_axis.annotate(
+            str(value),
+            (distance, float(value)),
+            xytext=offset,
+            textcoords="offset points",
+            ha=align,
+            va=vertical,
+            color=BLUE,
+            fontsize=12,
+        )
     cube_axis.set_xticks(
-        distances, [f"{distance}\n{size} pairs" for distance, size in
-                    zip(distances, cube["class_sizes"], strict=True)],
+        distances,
+        [
+            f"{distance}\n{size} pairs"
+            for distance, size in zip(distances, cube["class_sizes"], strict=True)
+        ],
     )
-    cube_axis.set(xlim=(0.7, len(distances) + 0.3),
-                  ylim=(float(min(variance)) - 0.04, float(max(variance)) + 0.06),
-                  xlabel="Graph distance", ylabel="Gaussian contrast variance")
+    cube_axis.set(
+        xlim=(0.7, len(distances) + 0.3),
+        ylim=(float(min(variance)) - 0.04, float(max(variance)) + 0.06),
+        xlabel="Graph distance",
+        ylabel="Gaussian contrast variance",
+    )
     _panel_title(cube_axis, "A", "Distance fixes contrast on the 4-cube")
 
     fcc = contrast_quotients.periodic_fcc_contrast_census()
@@ -3333,52 +4701,92 @@ def repair_transfer_figure() -> Path:
     for row_index, rate in enumerate(witness_rates):
         fcc_axis.barh(row_index, float(rate), height=0.42, color=VERMILLION)
         fcc_axis.scatter([float(rate)], [row_index], s=35, color=VERMILLION, zorder=3)
-        fcc_axis.annotate(str(rate), (float(rate), row_index), xytext=(7, 0),
-                          textcoords="offset points", va="center", color=VERMILLION, fontsize=12)
+        fcc_axis.annotate(
+            str(rate),
+            (float(rate), row_index),
+            xytext=(7, 0),
+            textcoords="offset points",
+            va="center",
+            color=VERMILLION,
+            fontsize=12,
+        )
     fcc_axis.set_yticks(
-        range(len(witness_rates)), [str(row[0]) for row in fcc["witnesses"]],
+        range(len(witness_rates)),
+        [str(row[0]) for row in fcc["witnesses"]],
     )
     fcc_axis.set(
-        xlim=(0, 1.37 * float(max(witness_rates))), ylim=(1.5, -0.5),
+        xlim=(0, 1.37 * float(max(witness_rates))),
+        ylim=(1.5, -0.5),
         xlabel=f"One-attempt probability of variance {fcc['target_variance']}",
         ylabel="Pair displacement mod 4",
     )
     fcc_axis.set_title(
         f"B  Equal variance {fcc['witnesses'][0][3]}, unequal FCC rates",
-        loc="left", fontweight="bold",
+        loc="left",
+        fontweight="bold",
     )
 
     family = tuple(contrast_quotients.bipartite_contrast_census(size) for size in (2, 3, 4))
     positions = np.arange(len(family))
     for field, label, colour, marker, offset in (
         ("stationary_next_target_given_collision", "Present only", BLUE, "o", -15),
-        ("stationary_next_target_given_previous_target_and_collision",
-         "Target at previous step", VERMILLION, "D", 9),
+        (
+            "stationary_next_target_given_previous_target_and_collision",
+            "Target at previous step",
+            VERMILLION,
+            "D",
+            9,
+        ),
     ):
         rates = tuple(Fraction(row[field]) for row in family)
-        family_axis.plot(positions, list(map(float, rates)), color=colour, marker=marker,
-                         linewidth=2, label=label)
+        family_axis.plot(
+            positions,
+            list(map(float, rates)),
+            color=colour,
+            marker=marker,
+            linewidth=2,
+            label=label,
+        )
         for position, rate in zip(positions, rates, strict=True):
-            family_axis.annotate(str(rate), (position, float(rate)), xytext=(0, offset),
-                                 textcoords="offset points", ha="center", color=colour, fontsize=11)
+            family_axis.annotate(
+                str(rate),
+                (position, float(rate)),
+                xytext=(0, offset),
+                textcoords="offset points",
+                ha="center",
+                color=colour,
+                fontsize=11,
+            )
     family_axis.set_xticks(
-        positions, [f"$K_{{{left},{right}}}$" for left, right in (row["side_sizes"] for row in family)],
+        positions,
+        [f"$K_{{{left},{right}}}$" for left, right in (row["side_sizes"] for row in family)],
     )
-    family_axis.set(xlim=(-0.3, len(family) - 0.7), ylim=(0.06, 0.20),
-                    ylabel="Probability of larger-side pair")
+    family_axis.set(
+        xlim=(-0.3, len(family) - 0.7), ylim=(0.06, 0.20), ylabel="Probability of larger-side pair"
+    )
     _panel_title(family_axis, "C", "Previous contrast changes the next step")
     family_axis.legend(loc="upper right", frameon=False, fontsize=10.5)
 
     lag = root_shells.root_shell_lag_census()
-    defects = tuple(lag[key]["lag_two"] - lag[key]["lag_one"]**2 for key in ("unit", "weighted"))
+    defects = tuple(lag[key]["lag_two"] - lag[key]["lag_one"] ** 2 for key in ("unit", "weighted"))
     for row_index, (defect, colour) in enumerate(zip(defects, (BLUE, VERMILLION), strict=True)):
         lag_axis.barh(row_index, float(defect), height=0.42, color=colour)
         lag_axis.scatter([float(defect)], [row_index], s=35, color=colour, zorder=3)
-        lag_axis.annotate(str(defect), (float(defect), row_index), xytext=(7, 0),
-                          textcoords="offset points", va="center", color=colour, fontsize=12)
+        lag_axis.annotate(
+            str(defect),
+            (float(defect), row_index),
+            xytext=(7, 0),
+            textcoords="offset points",
+            va="center",
+            color=colour,
+            fontsize=12,
+        )
     lag_axis.set_yticks((0, 1), ("Uniform seams", "One weighted seam"))
-    lag_axis.set(xlim=(0, 1.37 * float(max(defects))), ylim=(1.5, -0.5),
-                 xlabel=r"Lag-two covariance excess along the chord, $M_2-M_1^2$")
+    lag_axis.set(
+        xlim=(0, 1.37 * float(max(defects))),
+        ylim=(1.5, -0.5),
+        xlabel=r"Lag-two covariance excess along the chord, $M_2-M_1^2$",
+    )
     _panel_title(lag_axis, "D", "A weighted seam breaks closure")
 
     for axis in axes.ravel():
@@ -3403,14 +4811,15 @@ def repair_transfer_figure() -> Path:
         for row in family
     )
     return _save(
-        figure, "fig_repair_transfer.png",
+        figure,
+        "fig_repair_transfer.png",
         f"Panel A is the 4-cube contrast ladder. {cube_details}. "
         f"Panel B shows two pairs on the period-{fcc['period']} FCC graph and the chance of reaching "
         f"variance {fcc['target_variance']} in one attempt. {fcc_details}. "
         f"Panel C shows stationary next-step probabilities on complete bipartite graphs. {family_details}. "
         f"Panel D subtracts squared lag one from measured lag two in the seam direction of the 24-cell. "
         f"Uniform seams give {defects[0]}. Weighting one seam gives measured lag two "
-        f"{lag['weighted']['lag_two']} and squared lag one {lag['weighted']['lag_one']**2}, "
+        f"{lag['weighted']['lag_two']} and squared lag one {lag['weighted']['lag_one'] ** 2}, "
         f"an excess of {defects[1]}.",
     )
 
@@ -3423,14 +4832,23 @@ def centroid_memory_figure() -> Path:
     rows = (census["carrier"], census["cuboctahedron"])
     lags = np.arange(61)
     for row, name, colour, linestyle in zip(
-        rows, shells, (BLUE, VERMILLION), ("-", "--"), strict=True,
+        rows,
+        shells,
+        (BLUE, VERMILLION),
+        ("-", "--"),
+        strict=True,
     ):
         constant, radical = (float(Fraction(part)) for part in row["retention_parts"])
         retention = constant + radical * math.sqrt(5)
-        lag_axis.plot(lags, retention**lags, color=colour, linestyle=linestyle,
-                      linewidth=2.2, label=name)
-    lag_axis.set(xlim=(0, 60), ylim=(0, 1.02), xlabel="Lag (repair attempts)",
-                 ylabel="Lag covariance / variance")
+        lag_axis.plot(
+            lags, retention**lags, color=colour, linestyle=linestyle, linewidth=2.2, label=name
+        )
+    lag_axis.set(
+        xlim=(0, 60),
+        ylim=(0, 1.02),
+        xlabel="Lag (repair attempts)",
+        ylabel="Lag covariance / variance",
+    )
     lag_axis.set_xticks((0, 15, 30, 45, 60))
     lag_axis.set_yticks((0, 0.25, 0.5, 0.75, 1))
     _panel_title(lag_axis, "A", "Shared repair and Gaussian covariance")
@@ -3444,8 +4862,12 @@ def centroid_memory_figure() -> Path:
         values = [row[field] for row in rows]
         bars = return_axis.bar(
             [index + shift for index in range(len(shells))],
-            [float(Fraction(value)) for value in values], width=0.32,
-            color=colour, edgecolor=INK, linewidth=0.5, label=label,
+            [float(Fraction(value)) for value in values],
+            width=0.32,
+            color=colour,
+            edgecolor=INK,
+            linewidth=0.5,
+            label=label,
         )
         return_axis.bar_label(bars, labels=values, padding=3, fontsize=11, fontweight="bold")
     return_axis.set_xticks(range(len(shells)), labels=shells)
@@ -3457,8 +4879,7 @@ def centroid_memory_figure() -> Path:
 
     alt_shells = ("carrier", "FCC shell")
     retention_details = " and ".join(
-        f"{row['retention']} for the {name}"
-        for name, row in zip(alt_shells, rows, strict=True)
+        f"{row['retention']} for the {name}" for name, row in zip(alt_shells, rows, strict=True)
     )
     return_details = " and ".join(
         f"{row['next_target_given_zero']} and "
@@ -3466,7 +4887,8 @@ def centroid_memory_figure() -> Path:
         for name, row in zip(alt_shells, rows, strict=True)
     )
     return _save(
-        figure, "fig_centroid_memory.png",
+        figure,
+        "fig_centroid_memory.png",
         "Panel A shows common normalised lag covariance for stationary repair and the matched "
         "sampled Ornstein–Uhlenbeck process. On each shell one curve shows both processes. "
         f"The covariance is alpha to the power of the lag, with retention alpha {retention_details}. "
@@ -3482,8 +4904,11 @@ def geometry_transfer_figure() -> Path:
     torus_axis, root_axis, sum_axis, record_axis = axes.ravel()
 
     torus = surface_duality.toroidal_duality_census()
-    torus_cases = (("Unit", torus["unit"]), ("Reciprocal", torus["reciprocal"]),
-                   ("Copied", torus["copied"]))
+    torus_cases = (
+        ("Unit", torus["unit"]),
+        ("Reciprocal", torus["reciprocal"]),
+        ("Copied", torus["copied"]),
+    )
     components = (
         ("Primal", "primal_diagonal", BLUE, "white"),
         ("Dual", "dual_diagonal", ORANGE, INK),
@@ -3496,49 +4921,99 @@ def geometry_transfer_figure() -> Path:
             value = case[field]
             start = left if value >= 0 else Fraction(0)
             midpoint = float(start + value / 2)
-            torus_axis.barh(y, float(value), left=float(start), height=0.43, color=colour,
-                            edgecolor="white", linewidth=0.6, zorder=2)
+            torus_axis.barh(
+                y,
+                float(value),
+                left=float(start),
+                height=0.43,
+                color=colour,
+                edgecolor="white",
+                linewidth=0.6,
+                zorder=2,
+            )
             if field == "remainder_diagonal" and value > 0:
-                torus_axis.annotate(str(value), (midpoint, y), xytext=(0, 10),
-                                    textcoords="offset points", ha="center", va="bottom",
-                                    fontsize=10.5, fontweight="bold")
+                torus_axis.annotate(
+                    str(value),
+                    (midpoint, y),
+                    xytext=(0, 10),
+                    textcoords="offset points",
+                    ha="center",
+                    va="bottom",
+                    fontsize=10.5,
+                    fontweight="bold",
+                )
             else:
-                torus_axis.text(midpoint, y, str(value).replace("-", "−"), va="center",
-                                ha="center", color=ink, fontsize=10.5, fontweight="bold", zorder=4)
+                torus_axis.text(
+                    midpoint,
+                    y,
+                    str(value).replace("-", "−"),
+                    va="center",
+                    ha="center",
+                    color=ink,
+                    fontsize=10.5,
+                    fontweight="bold",
+                    zorder=4,
+                )
             if value > 0:
                 left += value
-    torus_axis.set_yticks(positions, labels=[f"{name} · rank {row['remainder_rank']}"
-                                            for name, row in torus_cases])
+    torus_axis.set_yticks(
+        positions, labels=[f"{name} · rank {row['remainder_rank']}" for name, row in torus_cases]
+    )
     torus_axis.axvline(0, color=INK, linewidth=1.0, zorder=3)
     torus_axis.axvline(1, color=GREY, linewidth=1.0, linestyle="--", zorder=1)
     torus_axis.set_xticks((-0.5, 0, 0.5, 1, 1.5))
-    torus_axis.set(xlim=(-0.62, 1.62), ylim=(2.7, -0.63), xlabel="Normalised diagonal at the selected edge")
+    torus_axis.set(
+        xlim=(-0.62, 1.62), ylim=(2.7, -0.63), xlabel="Normalised diagonal at the selected edge"
+    )
     _panel_title(torus_axis, "A", "The torus leaves a remainder")
     torus_axis.grid(False, axis="y")
     torus_axis.legend(
-        handles=[plt.Rectangle((0, 0), 1, 1, color=colour, label=label)
-                 for label, _, colour, _ in components],
-        loc="upper center", bbox_to_anchor=(0.5, -0.21), ncol=3,
+        handles=[
+            plt.Rectangle((0, 0), 1, 1, color=colour, label=label)
+            for label, _, colour, _ in components
+        ],
+        loc="upper center",
+        bbox_to_anchor=(0.5, -0.21),
+        ncol=3,
     )
 
     quadratic = root_shells.root_shell_quadratics()
     dimensions = [case[0] for case in quadratic]
     variance_ratios = [case[5][0] / case[5][1] for case in quadratic]
     root_axis.axhline(1, color=GREY, linewidth=1.1, linestyle="--", zorder=1)
-    root_axis.plot(dimensions, list(map(float, variance_ratios)), linewidth=1.6, color=BLUE, zorder=2)
+    root_axis.plot(
+        dimensions, list(map(float, variance_ratios)), linewidth=1.6, color=BLUE, zorder=2
+    )
     for dimension, ratio in zip(dimensions, variance_ratios, strict=True):
         isotropic = ratio == 1
-        root_axis.scatter(dimension, float(ratio), marker="D" if isotropic else "o",
-                          facecolor="white" if isotropic else BLUE, edgecolor=BLUE,
-                          linewidth=1.5, s=58, zorder=3)
-        root_axis.annotate(
-            str(ratio), (dimension, float(ratio)), xytext=(0, 8), textcoords="offset points",
-            ha="center", va="bottom", fontsize=11, fontweight="bold",
+        root_axis.scatter(
+            dimension,
+            float(ratio),
+            marker="D" if isotropic else "o",
+            facecolor="white" if isotropic else BLUE,
+            edgecolor=BLUE,
+            linewidth=1.5,
+            s=58,
+            zorder=3,
         )
-    root_axis.set_xticks(dimensions, labels=[fr"$D_{{{value}}}$" for value in dimensions])
+        root_axis.annotate(
+            str(ratio),
+            (dimension, float(ratio)),
+            xytext=(0, 8),
+            textcoords="offset points",
+            ha="center",
+            va="bottom",
+            fontsize=11,
+            fontweight="bold",
+        )
+    root_axis.set_xticks(dimensions, labels=[rf"$D_{{{value}}}$" for value in dimensions])
     root_axis.set_yticks((0.5, 0.75, 1, 1.25))
-    root_axis.set(xlim=(dimensions[0] - 0.38, dimensions[-1] + 0.38), ylim=(0.5, 1.46),
-                  xlabel="Root shell", ylabel="Diagonal / mixed variance")
+    root_axis.set(
+        xlim=(dimensions[0] - 0.38, dimensions[-1] + 0.38),
+        ylim=(0.5, 1.46),
+        xlabel="Root shell",
+        ylabel="Diagonal / mixed variance",
+    )
     _panel_title(root_axis, "B", "Quadratic variance reverses order")
     root_axis.grid(False, axis="x")
 
@@ -3554,38 +5029,74 @@ def geometry_transfer_figure() -> Path:
     }
     for label, key, colour, shift in plane_cases:
         values = [squared_correlations[frequency][key] for frequency in frequencies]
-        bars = sum_axis.bar([frequency + shift for frequency in frequencies], list(map(float, values)),
-                            width=0.32, color=colour, edgecolor=INK, linewidth=0.5, label=label,
-                            hatch="/" if key == "diagonal" else "")
-        sum_axis.bar_label(bars, labels=[f"{float(value):.1%}" for value in values],
-                           padding=3, fontsize=10, fontweight="bold")
-    shell_labels = [f"{frequency} · {screening[f'frequency_{frequency}_axis']['site_count']} sites"
-                    for frequency in frequencies]
+        bars = sum_axis.bar(
+            [frequency + shift for frequency in frequencies],
+            list(map(float, values)),
+            width=0.32,
+            color=colour,
+            edgecolor=INK,
+            linewidth=0.5,
+            label=label,
+            hatch="/" if key == "diagonal" else "",
+        )
+        sum_axis.bar_label(
+            bars,
+            labels=[f"{float(value):.1%}" for value in values],
+            padding=3,
+            fontsize=10,
+            fontweight="bold",
+        )
+    shell_labels = [
+        f"{frequency} · {screening[f'frequency_{frequency}_axis']['site_count']} sites"
+        for frequency in frequencies
+    ]
     sum_axis.set_xticks(frequencies, labels=shell_labels)
     sum_axis.set_yticks((0, 0.25, 0.5, 0.75, 1), labels=("0", "25%", "50%", "75%", "100%"))
-    sum_axis.set(xlim=(0.47, 2.53), ylim=(0, 1.08), xlabel="FCC boundary frequency and size",
-                 ylabel="Squared canonical correlation")
+    sum_axis.set(
+        xlim=(0.47, 2.53),
+        ylim=(0, 1.08),
+        xlabel="FCC boundary frequency and size",
+        ylabel="Squared canonical correlation",
+    )
     _panel_title(sum_axis, "C", "A noisy global sum couples the sides")
     sum_axis.grid(False, axis="x")
     sum_axis.legend(loc="upper center", bbox_to_anchor=(0.5, -0.22), ncol=2)
 
     record_sets = [
-        (frequency, key, colour, screening[f"frequency_{frequency}_{key}"]["partition_sizes"][0],
-         screening[f"frequency_{frequency}_{key}"]["site_count"])
-        for frequency in frequencies for _, key, colour, _ in plane_cases
+        (
+            frequency,
+            key,
+            colour,
+            screening[f"frequency_{frequency}_{key}"]["partition_sizes"][0],
+            screening[f"frequency_{frequency}_{key}"]["site_count"],
+        )
+        for frequency in frequencies
+        for _, key, colour, _ in plane_cases
     ]
     record_positions = (0, 1, 2.35, 3.35)
     for y, (_, _, colour, recorded, total) in zip(record_positions, record_sets, strict=True):
         share = float(Fraction(recorded, total))
         record_axis.barh(y, share, height=0.48, color=colour, edgecolor=INK, linewidth=0.5)
-        record_axis.annotate(f"{recorded} of {total}", (share, y), xytext=(7, 0),
-                             textcoords="offset points", va="center", fontsize=11,
-                             fontweight="bold")
-    record_axis.set_yticks(record_positions, labels=[f"{frequency} · {key.capitalize()}"
-                                                     for frequency, key, *_ in record_sets])
+        record_axis.annotate(
+            f"{recorded} of {total}",
+            (share, y),
+            xytext=(7, 0),
+            textcoords="offset points",
+            va="center",
+            fontsize=11,
+            fontweight="bold",
+        )
+    record_axis.set_yticks(
+        record_positions,
+        labels=[f"{frequency} · {key.capitalize()}" for frequency, key, *_ in record_sets],
+    )
     record_axis.set_xticks((0, 0.15, 0.30, 0.45, 0.60), labels=("0", "15%", "30%", "45%", "60%"))
-    record_axis.set(xlim=(0, 0.64), ylim=(3.85, -0.5), xlabel="Share of boundary sites on the plane",
-                    ylabel="Frequency · plane")
+    record_axis.set(
+        xlim=(0, 0.64),
+        ylim=(3.85, -0.5),
+        xlabel="Share of boundary sites on the plane",
+        ylabel="Frequency · plane",
+    )
     _panel_title(record_axis, "D", "How many sites does the plane record?")
     record_axis.grid(False, axis="y")
 
@@ -3606,7 +5117,8 @@ def geometry_transfer_figure() -> Path:
         for frequency in frequencies
     )
     return _save(
-        figure, "fig_geometry_transfer.png",
+        figure,
+        "fig_geometry_transfer.png",
         "Panel A shows primal, dual and remainder diagonals at the same torus edge. "
         f"The weighted cases set the selected primal conductance to {torus['changed_weight']}. "
         f"{torus_details}. The remainder trace is {torus['unit']['remainder_trace']} in every case. "
@@ -3656,10 +5168,25 @@ def jitterbug_figure() -> Path:
             for a, b in edges
         ]
         for depth, a, b, colour, width, linestyle in sorted(segments):
-            axis.plot(view[[a, b], 0], view[[a, b], 1], color=colour, linewidth=width,
-                      linestyle=linestyle, solid_capstyle="round", alpha=0.94 if depth >= 0 else 0.48)
-        axis.scatter(view[:, 0], view[:, 1], color=INK, alpha=0.95, s=15 if position else 23,
-                     edgecolors="white", linewidths=0.45, zorder=4)
+            axis.plot(
+                view[[a, b], 0],
+                view[[a, b], 1],
+                color=colour,
+                linewidth=width,
+                linestyle=linestyle,
+                solid_capstyle="round",
+                alpha=0.94 if depth >= 0 else 0.48,
+            )
+        axis.scatter(
+            view[:, 0],
+            view[:, 1],
+            color=INK,
+            alpha=0.95,
+            s=15 if position else 23,
+            edgecolors="white",
+            linewidths=0.45,
+            zorder=4,
+        )
         axis.set(xlim=(-2.04, 2.04), ylim=(-2.04, 2.04), aspect="equal")
         axis.set_title(f"{title}\n{label}", fontsize=11.5, linespacing=1.3, fontweight="bold")
         axis.set_axis_off()
@@ -3670,12 +5197,22 @@ def jitterbug_figure() -> Path:
     legend_axis.legend(
         handles=(
             plt.Line2D([], [], color=BLUE, linewidth=2.0, label="Persistent bars"),
-            plt.Line2D([], [], color=VERMILLION, linewidth=1.8, linestyle=(0, (3.0, 2.0)),
-                       label="Diagonals added by the convex hull"),
-            plt.Line2D([], [], color=BLUE, alpha=0.48, linewidth=2.0,
-                       label="Paler strokes lie behind"),
+            plt.Line2D(
+                [],
+                [],
+                color=VERMILLION,
+                linewidth=1.8,
+                linestyle=(0, (3.0, 2.0)),
+                label="Diagonals added by the convex hull",
+            ),
+            plt.Line2D(
+                [], [], color=BLUE, alpha=0.48, linewidth=2.0, label="Paler strokes lie behind"
+            ),
         ),
-        loc="center", ncol=3, columnspacing=2.6, handlelength=2.4,
+        loc="center",
+        ncol=3,
+        columnspacing=2.6,
+        handlelength=2.4,
     )
 
     length_axis = figure.add_subplot(layout[2, :2])
@@ -3683,11 +5220,18 @@ def jitterbug_figure() -> Path:
     # The row of poses is panel A. Its letter stands above the letters of B and C,
     # on the first line of the pose titles, wherever the layout moves the axes.
     pose_axes[0].annotate(
-        "A", xy=(0.0, 1.0),
-        xycoords=matplotlib.transforms.blended_transform_factory(length_axis.transAxes,
-                                                                 pose_axes[0].transAxes),
-        xytext=(0.0, plt.rcParams["axes.titlepad"] + 1.3 * 11.5), textcoords="offset points",
-        ha="left", va="baseline", fontsize=PANEL_TITLE_SIZE, fontweight="bold", color=INK,
+        "A",
+        xy=(0.0, 1.0),
+        xycoords=matplotlib.transforms.blended_transform_factory(
+            length_axis.transAxes, pose_axes[0].transAxes
+        ),
+        xytext=(0.0, plt.rcParams["axes.titlepad"] + 1.3 * 11.5),
+        textcoords="offset points",
+        ha="left",
+        va="baseline",
+        fontsize=PANEL_TITLE_SIZE,
+        fontweight="bold",
+        color=INK,
     )
     t_values = np.linspace(0, 1, 121)
     bar_a, bar_b = bars[0]
@@ -3695,22 +5239,45 @@ def jitterbug_figure() -> Path:
 
     def relative_diagonal(parameter: float) -> float:
         points = np.asarray(jitterbug.scaled_jitterbug_vertices(float(parameter)))
-        return float(np.linalg.norm(points[diag_a] - points[diag_b])
-                     / np.linalg.norm(points[bar_a] - points[bar_b]))
+        return float(
+            np.linalg.norm(points[diag_a] - points[diag_b])
+            / np.linalg.norm(points[bar_a] - points[bar_b])
+        )
 
-    length_axis.plot(t_values, [relative_diagonal(parameter) for parameter in t_values],
-                     color=VERMILLION, linewidth=2.1)
+    length_axis.plot(
+        t_values,
+        [relative_diagonal(parameter) for parameter in t_values],
+        color=VERMILLION,
+        linewidth=2.1,
+    )
     length_axis.axhline(1, color=GREY, linestyle="--", linewidth=1.05)
     length_axis.axvline(float(ico), color=GREY, linestyle="--", linewidth=1.05)
-    length_axis.scatter([float(ico), float(half)], [1, relative_diagonal(half)], color=VERMILLION,
-                        edgecolors="white", linewidths=0.8, s=60, zorder=4)
-    length_axis.annotate("Equal lengths", (float(ico), 1), xytext=(8, 9),
-                         textcoords="offset points", ha="left", fontsize=10)
+    length_axis.scatter(
+        [float(ico), float(half)],
+        [1, relative_diagonal(half)],
+        color=VERMILLION,
+        edgecolors="white",
+        linewidths=0.8,
+        s=60,
+        zorder=4,
+    )
+    length_axis.annotate(
+        "Equal lengths",
+        (float(ico), 1),
+        xytext=(8, 9),
+        textcoords="offset points",
+        ha="left",
+        fontsize=10,
+    )
     length_axis.set(
-        xlim=(1.025, -0.025), ylim=(0, 1.51), xlabel="Contraction parameter $t$",
+        xlim=(1.025, -0.025),
+        ylim=(0, 1.51),
+        xlabel="Contraction parameter $t$",
         ylabel="Short diagonal / bar length",
     )
-    length_axis.set_xticks((1, float(ico), float(half), 0), labels=("$1$", r"$1/\varphi$", "$1/2$", "$0$"))
+    length_axis.set_xticks(
+        (1, float(ico), float(half), 0), labels=("$1$", r"$1/\varphi$", "$1/2$", "$0$")
+    )
     length_axis.set_yticks((0, 0.5, 1, math.sqrt(2)), labels=("$0$", "$0.5$", "$1$", r"$\sqrt{2}$"))
     _panel_title(length_axis, "B", "Hull geometry")
     length_axis.grid(False, axis="x")
@@ -3718,37 +5285,78 @@ def jitterbug_figure() -> Path:
     # Truncate the visible curve before the pole and show its direction of growth.
     quarter = Fraction(1, 4)
     weight_parameters = (Fraction(1), ico, half, quarter)
-    weights = [jitterbug_inference.jitterbug_coordinate_inference(parameter)["tuned_weight"]
-               for parameter in weight_parameters]
+    weights = [
+        jitterbug_inference.jitterbug_coordinate_inference(parameter)["tuned_weight"]
+        for parameter in weight_parameters
+    ]
     weight_grid = [Fraction(step, 96) for step in range(21, 97)]
-    weight_line = [jitterbug_inference.jitterbug_coordinate_inference(parameter)["tuned_weight"]
-                   for parameter in weight_grid]
-    weight_axis.plot(list(map(float, weight_grid)), list(map(float, weight_line)),
-                     color=GREEN, linewidth=2.1, label="Tuned")
+    weight_line = [
+        jitterbug_inference.jitterbug_coordinate_inference(parameter)["tuned_weight"]
+        for parameter in weight_grid
+    ]
+    weight_axis.plot(
+        list(map(float, weight_grid)),
+        list(map(float, weight_line)),
+        color=GREEN,
+        linewidth=2.1,
+        label="Tuned",
+    )
     inverse_square_grid = [float(parameter) for parameter in weight_grid[:-1]]
-    weight_axis.plot(inverse_square_grid, [1 / relative_diagonal(t)**2 for t in inverse_square_grid],
-                     color=VERMILLION, linestyle="--", alpha=0.8, linewidth=1.65, label="Inverse-square")
+    weight_axis.plot(
+        inverse_square_grid,
+        [1 / relative_diagonal(t) ** 2 for t in inverse_square_grid],
+        color=VERMILLION,
+        linestyle="--",
+        alpha=0.8,
+        linewidth=1.65,
+        label="Inverse-square",
+    )
     weight_axis.axhline(1, color=GREY, linestyle=":", linewidth=1.5, label="Unit")
-    weight_axis.scatter(list(map(float, weight_parameters)), list(map(float, weights)),
-                        color=GREEN, edgecolors="white", linewidths=0.8, s=55, zorder=4)
+    weight_axis.scatter(
+        list(map(float, weight_parameters)),
+        list(map(float, weights)),
+        color=GREEN,
+        edgecolors="white",
+        linewidths=0.8,
+        s=55,
+        zorder=4,
+    )
     for parameter, value in zip(weight_parameters[1:3], weights[1:3], strict=True):
         weight_axis.annotate(
-            format_value(value), (float(parameter), float(value)), xytext=(0, 9),
-            textcoords="offset points", ha="center", va="bottom", fontsize=11, fontweight="bold",
+            format_value(value),
+            (float(parameter), float(value)),
+            xytext=(0, 9),
+            textcoords="offset points",
+            ha="center",
+            va="bottom",
+            fontsize=11,
+            fontweight="bold",
         )
-    weight_axis.text(0.52, 0.80, r"$w_*\to\infty$ as $t\to0$", transform=weight_axis.transAxes,
-                     fontsize=10, color=GREEN)
-    weight_axis.set(xlim=(1.035, 0.19), ylim=(-0.15, 8.9),
-                    xlabel="Contraction parameter $t$", ylabel="Diagonal conductance")
-    weight_axis.set_xticks(list(map(float, weight_parameters)),
-                          labels=("$1$", r"$1/\varphi$", "$1/2$", "$1/4$"))
+    weight_axis.text(
+        0.52,
+        0.80,
+        r"$w_*\to\infty$ as $t\to0$",
+        transform=weight_axis.transAxes,
+        fontsize=10,
+        color=GREEN,
+    )
+    weight_axis.set(
+        xlim=(1.035, 0.19),
+        ylim=(-0.15, 8.9),
+        xlabel="Contraction parameter $t$",
+        ylabel="Diagonal conductance",
+    )
+    weight_axis.set_xticks(
+        list(map(float, weight_parameters)), labels=("$1$", r"$1/\varphi$", "$1/2$", "$1/4$")
+    )
     weight_axis.set_yticks((0, 2, 4, 6, 8))
     _panel_title(weight_axis, "C", "Gaussian inference model")
     weight_axis.legend(loc="upper left", fontsize=10)
     weight_axis.grid(False, axis="x")
 
     return _save(
-        figure, "fig_jitterbug.png",
+        figure,
+        "fig_jitterbug.png",
         "Panel A: four views share one rotation, projection and scale. The cuboctahedron at t=1, "
         "regular icosahedral hull at t=1/phi, and post-icosahedral hull at t=1/2 each have "
         "twelve separate joints. At t=0 the joints meet in pairs at six octahedral vertices, "
@@ -3827,7 +5435,9 @@ def _cell_centres(level: int, rotation: np.ndarray) -> tuple[np.ndarray, np.ndar
     return points, centres / np.linalg.norm(centres, axis=1)[:, None]
 
 
-def _draw_goldberg_sphere(axis: plt.Axes, level: int, highlight: int, rotation: np.ndarray) -> Counter:
+def _draw_goldberg_sphere(
+    axis: plt.Axes, level: int, highlight: int, rotation: np.ndarray
+) -> Counter:
     """Draw the front faces of one cell graph and one cell with its Goldberg neighbours.
 
     A Goldberg face is drawn when its centre, a triangulation vertex, faces the
@@ -3838,8 +5448,9 @@ def _draw_goldberg_sphere(axis: plt.Axes, level: int, highlight: int, rotation: 
     points, cells = _cell_centres(level, rotation)
     boundaries = federation_model.goldberg_faces(level)
     graph = federation_model.cell_graph(level)
-    axis.add_patch(plt.Circle((0, 0), 1.0, facecolor="#F3F6F9", edgecolor="#A2AFBD",
-                              linewidth=0.8, zorder=0))
+    axis.add_patch(
+        plt.Circle((0, 0), 1.0, facecolor="#F3F6F9", edgecolor="#A2AFBD", linewidth=0.8, zorder=0)
+    )
     links: set[tuple[int, int]] = set()
     shown: set[int] = set()
     for vertex in range(len(boundaries)):
@@ -3848,26 +5459,67 @@ def _draw_goldberg_sphere(axis: plt.Axes, level: int, highlight: int, rotation: 
         boundary = boundaries[vertex]
         outline = cells[list(boundary)]
         pentagon = len(boundary) == 5
-        axis.fill(outline[:, 0], outline[:, 1], facecolor=ORANGE if pentagon else SKY,
-                  alpha=0.30 + 0.55 * points[vertex, 2], edgecolor="none", zorder=1)
+        axis.fill(
+            outline[:, 0],
+            outline[:, 1],
+            facecolor=ORANGE if pentagon else SKY,
+            alpha=0.30 + 0.55 * points[vertex, 2],
+            edgecolor="none",
+            zorder=1,
+        )
         if pentagon:
-            axis.scatter(points[vertex, 0], points[vertex, 1], marker="p", s=70 if level else 85,
-                         facecolor="white", edgecolor=INK, linewidth=0.8, zorder=3)
+            axis.scatter(
+                points[vertex, 0],
+                points[vertex, 1],
+                marker="p",
+                s=70 if level else 85,
+                facecolor="white",
+                edgecolor=INK,
+                linewidth=0.8,
+                zorder=3,
+            )
         shown.update(boundary)
         links.update((min(a, b), max(a, b)) for a, b in zip(boundary, boundary[1:] + boundary[:1]))
     for a, b in sorted(links):
-        axis.plot(cells[[a, b], 0], cells[[a, b], 1], color=INK, linewidth=1.1 if level == 0 else 0.8,
-                  zorder=2)
+        axis.plot(
+            cells[[a, b], 0],
+            cells[[a, b], 1],
+            color=INK,
+            linewidth=1.1 if level == 0 else 0.8,
+            zorder=2,
+        )
     front = sorted(shown)
     axis.scatter(cells[front, 0], cells[front, 1], s=18 if level == 0 else 8, color=INK, zorder=3)
     neighbours = [other for _, other in graph[highlight]]
     for other in neighbours:
-        axis.plot(cells[[highlight, other], 0], cells[[highlight, other], 1], color=GREEN,
-                  linewidth=3.4 if level == 0 else 2.8, solid_capstyle="round", zorder=4)
-    axis.scatter(cells[neighbours, 0], cells[neighbours, 1], marker="D", s=100 if level == 0 else 66,
-                 facecolor=GREEN, edgecolor=INK, linewidth=0.9, zorder=5)
-    axis.scatter(cells[highlight, 0], cells[highlight, 1], marker="o", s=165 if level == 0 else 105,
-                 facecolor=VERMILLION, edgecolor=INK, linewidth=1.0, zorder=6)
+        axis.plot(
+            cells[[highlight, other], 0],
+            cells[[highlight, other], 1],
+            color=GREEN,
+            linewidth=3.4 if level == 0 else 2.8,
+            solid_capstyle="round",
+            zorder=4,
+        )
+    axis.scatter(
+        cells[neighbours, 0],
+        cells[neighbours, 1],
+        marker="D",
+        s=100 if level == 0 else 66,
+        facecolor=GREEN,
+        edgecolor=INK,
+        linewidth=0.9,
+        zorder=5,
+    )
+    axis.scatter(
+        cells[highlight, 0],
+        cells[highlight, 1],
+        marker="o",
+        s=165 if level == 0 else 105,
+        facecolor=VERMILLION,
+        edgecolor=INK,
+        linewidth=1.0,
+        zorder=6,
+    )
     axis.set_xlim(-1.03, 1.03)
     axis.set_ylim(-1.03, 1.03)
     axis.set_aspect("equal")
@@ -3884,13 +5536,18 @@ def _perpendicular_basis(direction: np.ndarray) -> tuple[np.ndarray, np.ndarray]
 
 
 def _in_plane_turn(angle: float) -> np.ndarray:
-    return np.array([[math.cos(angle), -math.sin(angle), 0.0],
-                     [math.sin(angle), math.cos(angle), 0.0],
-                     [0.0, 0.0, 1.0]])
+    return np.array(
+        [
+            [math.cos(angle), -math.sin(angle), 0.0],
+            [math.sin(angle), math.cos(angle), 0.0],
+            [0.0, 0.0, 1.0],
+        ]
+    )
 
 
-def _view_of_port(port: np.ndarray, target: np.ndarray, edges: np.ndarray,
-                  points: np.ndarray) -> np.ndarray:
+def _view_of_port(
+    port: np.ndarray, target: np.ndarray, edges: np.ndarray, points: np.ndarray
+) -> np.ndarray:
     """Turn a carrier so ``port`` lies on its outline in the image direction ``target``.
 
     Among the viewing directions perpendicular to the port, the one that keeps
@@ -3907,8 +5564,9 @@ def _view_of_port(port: np.ndarray, target: np.ndarray, edges: np.ndarray,
     return best
 
 
-def _gateway_view(ports: np.ndarray, gateways: tuple[int, ...], edges: np.ndarray,
-                  turning: float) -> np.ndarray:
+def _gateway_view(
+    ports: np.ndarray, gateways: tuple[int, ...], edges: np.ndarray, turning: float
+) -> np.ndarray:
     """View a cell near the axis of its gateway triangle, gateway zero at the top.
 
     The gateways lie on the outline when the cell is seen along that axis, but
@@ -3924,7 +5582,8 @@ def _gateway_view(ports: np.ndarray, gateways: tuple[int, ...], edges: np.ndarra
     for tilt in np.radians(np.arange(0.0, 31.0, 3.0)):
         for azimuth in np.radians(np.arange(0.0, 360.0, 10.0)):
             direction = math.cos(tilt) * centre + math.sin(tilt) * (
-                math.cos(azimuth) * first + math.sin(azimuth) * second)
+                math.cos(azimuth) * first + math.sin(azimuth) * second
+            )
             view = _facing(direction, ports[gateways[0]])
             placed = (ports @ view.T)[:, :2]
             score = _edge_clearance(placed, edges)
@@ -3965,55 +5624,128 @@ def federation_figure() -> Path:
         return figure.add_axes((left / width, bottom / height, across / width, up / height))
 
     def heading(left: float, text: str) -> None:
-        figure.text(left / width, 5.58 / height, text, ha="left", va="bottom", fontsize=12,
-                    fontweight="bold", color=INK)
+        figure.text(
+            left / width,
+            5.58 / height,
+            text,
+            ha="left",
+            va="bottom",
+            fontsize=12,
+            fontweight="bold",
+            color=INK,
+        )
 
     sphere_size, sphere_bottom = 2.95, 2.50
-    level_axes = (place(0.10, sphere_bottom, sphere_size, sphere_size),
-                  place(3.40, sphere_bottom, sphere_size, sphere_size))
+    level_axes = (
+        place(0.10, sphere_bottom, sphere_size, sphere_size),
+        place(3.40, sphere_bottom, sphere_size, sphere_size),
+    )
     blanket_axis = place(6.66, 2.16, 3.66, 3.36)
     table_axis = place(0.02, 0.02, 10.36, 1.40)
 
     sizes = {}
-    for letter, level, axis, cell in (("A", 0, level_axes[0], highlight),
-                                      ("B", 1, level_axes[1], centre_child)):
+    for letter, level, axis, cell in (
+        ("A", 0, level_axes[0], highlight),
+        ("B", 1, level_axes[1], centre_child),
+    ):
         sizes[level] = _draw_goldberg_sphere(axis, level, cell, rotation)
         row = dual[level]
         if dict(sorted(sizes[level].items())) != row["goldberg_face_sizes"]:
             raise ValueError("the drawn Goldberg faces must be the census faces")
         faces = " + ".join(
-            _counted(count, "pentagon" if size == 5 else "hexagon",
-                     "pentagons" if size == 5 else "hexagons")
+            _counted(
+                count,
+                "pentagon" if size == 5 else "hexagon",
+                "pentagons" if size == 5 else "hexagons",
+            )
             for size, count in sorted(sizes[level].items())
         )
         heading(0.10 if level == 0 else 3.40, f"{letter}  Level {level}: {row['cells']} cells")
-        axis.text(0.5, -0.015, f"{row['cell_links']} links  ·  {faces}", transform=axis.transAxes,
-                  ha="center", va="top", fontsize=10.5)
+        axis.text(
+            0.5,
+            -0.015,
+            f"{row['cell_links']} links  ·  {faces}",
+            transform=axis.transAxes,
+            ha="center",
+            va="top",
+            fontsize=10.5,
+        )
     # The legend marks draw a face as the spheres do: an orange pentagon carries
     # a white pentagon mark, and a hexagon is blue.
     level_axes[0].legend(
         handles=[
-            (plt.Line2D([], [], marker="p", linestyle="", markersize=17, markerfacecolor=ORANGE,
-                        markeredgecolor="none", alpha=0.85),
-             plt.Line2D([], [], marker="p", linestyle="", markersize=8, markerfacecolor="white",
-                        markeredgecolor=INK, markeredgewidth=0.8)),
-            plt.Line2D([], [], marker="h", linestyle="", markersize=16, markerfacecolor=SKY,
-                       markeredgecolor="none", alpha=0.85),
+            (
+                plt.Line2D(
+                    [],
+                    [],
+                    marker="p",
+                    linestyle="",
+                    markersize=17,
+                    markerfacecolor=ORANGE,
+                    markeredgecolor="none",
+                    alpha=0.85,
+                ),
+                plt.Line2D(
+                    [],
+                    [],
+                    marker="p",
+                    linestyle="",
+                    markersize=8,
+                    markerfacecolor="white",
+                    markeredgecolor=INK,
+                    markeredgewidth=0.8,
+                ),
+            ),
+            plt.Line2D(
+                [],
+                [],
+                marker="h",
+                linestyle="",
+                markersize=16,
+                markerfacecolor=SKY,
+                markeredgecolor="none",
+                alpha=0.85,
+            ),
         ],
         labels=["pentagonal face", "hexagonal face"],
         handler_map={tuple: matplotlib.legend_handler.HandlerTuple(ndivide=1)},
-        loc="upper center", bbox_to_anchor=(0.5, -0.085), ncol=1, fontsize=10.5,
-        handletextpad=0.4, borderaxespad=0.0,
+        loc="upper center",
+        bbox_to_anchor=(0.5, -0.085),
+        ncol=1,
+        fontsize=10.5,
+        handletextpad=0.4,
+        borderaxespad=0.0,
     )
     level_axes[1].legend(
         handles=[
-            plt.Line2D([], [], marker="o", linestyle="", markersize=11, markerfacecolor=VERMILLION,
-                       markeredgecolor=INK, label="chosen cell"),
-            plt.Line2D([], [], marker="D", color=GREEN, linewidth=2.6, markersize=8,
-                       markerfacecolor=GREEN, markeredgecolor=INK, label="its Goldberg neighbours"),
+            plt.Line2D(
+                [],
+                [],
+                marker="o",
+                linestyle="",
+                markersize=11,
+                markerfacecolor=VERMILLION,
+                markeredgecolor=INK,
+                label="chosen cell",
+            ),
+            plt.Line2D(
+                [],
+                [],
+                marker="D",
+                color=GREEN,
+                linewidth=2.6,
+                markersize=8,
+                markerfacecolor=GREEN,
+                markeredgecolor=INK,
+                label="its Goldberg neighbours",
+            ),
         ],
-        loc="upper center", bbox_to_anchor=(0.5, -0.085), ncol=1, fontsize=10.5,
-        handletextpad=0.4, borderaxespad=0.0,
+        loc="upper center",
+        bbox_to_anchor=(0.5, -0.085),
+        ncol=1,
+        fontsize=10.5,
+        handletextpad=0.4,
+        borderaxespad=0.0,
     )
 
     # --- panel C: one cell's ports, gateways and blanket --------------------
@@ -4046,51 +5778,123 @@ def federation_figure() -> Path:
         if normal @ corners.mean(axis=0) < 0.0:
             normal = -normal
         if normal[2] > 0.0:
-            front.update((min(a, b), max(a, b)) for a, b in ((face[0], face[1]), (face[1], face[2]),
-                                                             (face[0], face[2])))
+            front.update(
+                (min(a, b), max(a, b))
+                for a, b in ((face[0], face[1]), (face[1], face[2]), (face[0], face[2]))
+            )
     for a, b in carrier.edges:
         seen = (a, b) in front
-        blanket_axis.plot(centre_points[[a, b], 0] * radius, centre_points[[a, b], 1] * radius,
-                          color=INK if seen else GREY, linewidth=1.2 if seen else 0.8,
-                          linestyle="-" if seen else (0, (3, 2)), zorder=2)
+        blanket_axis.plot(
+            centre_points[[a, b], 0] * radius,
+            centre_points[[a, b], 1] * radius,
+            color=INK if seen else GREY,
+            linewidth=1.2 if seen else 0.8,
+            linestyle="-" if seen else (0, (3, 2)),
+            zorder=2,
+        )
     for side, (other, partner) in enumerate(zip(neighbours, partners, strict=True)):
         start = centre_points[gateways[side], :2] * radius
         direction = start / np.linalg.norm(start)
         view = _view_of_port(ports[partner], -direction, edges, ports)
         local = (ports @ view.T)[:, :2] * small + direction * spacing
         for a, b in carrier.edges:
-            blanket_axis.plot(local[[a, b], 0], local[[a, b], 1], color="#AEB9C4", linewidth=0.75,
-                              zorder=1)
+            blanket_axis.plot(
+                local[[a, b], 0], local[[a, b], 1], color="#AEB9C4", linewidth=0.75, zorder=1
+            )
         others = [port for port in range(carrier.port_count) if port != partner]
         blanket_axis.scatter(local[others, 0], local[others, 1], s=11, color="#8C99A6", zorder=2)
-        blanket_axis.plot([start[0], local[partner, 0]], [start[1], local[partner, 1]],
-                          color=GREEN, linewidth=2.6, linestyle=(0, (4, 2)), zorder=3)
-        blanket_axis.scatter(*local[partner], marker="D", s=250, facecolor=GREEN, edgecolor=INK,
-                             linewidth=1.0, zorder=5)
-        blanket_axis.text(*local[partner], str(partner), ha="center", va="center", fontsize=10,
-                          fontweight="bold", color="white", zorder=6)
+        blanket_axis.plot(
+            [start[0], local[partner, 0]],
+            [start[1], local[partner, 1]],
+            color=GREEN,
+            linewidth=2.6,
+            linestyle=(0, (4, 2)),
+            zorder=3,
+        )
+        blanket_axis.scatter(
+            *local[partner],
+            marker="D",
+            s=250,
+            facecolor=GREEN,
+            edgecolor=INK,
+            linewidth=1.0,
+            zorder=5,
+        )
+        blanket_axis.text(
+            *local[partner],
+            str(partner),
+            ha="center",
+            va="center",
+            fontsize=10,
+            fontweight="bold",
+            color="white",
+            zorder=6,
+        )
         middle = direction * spacing
         if direction[1] > 0.5:  # the upper neighbour is named beside its carrier
-            blanket_axis.text(middle[0] + small + 0.12, middle[1], f"cell {other}", ha="left",
-                              va="center", fontsize=10.5, color=INK)
+            blanket_axis.text(
+                middle[0] + small + 0.12,
+                middle[1],
+                f"cell {other}",
+                ha="left",
+                va="center",
+                fontsize=10.5,
+                color=INK,
+            )
         else:  # the lower neighbours are named beneath theirs
-            blanket_axis.text(middle[0], middle[1] - small - 0.12, f"cell {other}", ha="center",
-                              va="top", fontsize=10.5, color=INK)
+            blanket_axis.text(
+                middle[0],
+                middle[1] - small - 0.12,
+                f"cell {other}",
+                ha="center",
+                va="top",
+                fontsize=10.5,
+                color=INK,
+            )
         extent = np.vstack((extent, local))
     interior = [port for port in range(carrier.port_count) if port not in gateways]
     # Two-digit port numbers need the larger marks to stay inside them.
-    blanket_axis.scatter(centre_points[interior, 0] * radius, centre_points[interior, 1] * radius,
-                         s=290, facecolor="white", edgecolor=INK, linewidth=1.1, zorder=4)
-    blanket_axis.scatter(centre_points[list(gateways), 0] * radius,
-                         centre_points[list(gateways), 1] * radius, marker="s", s=265,
-                         facecolor=VERMILLION, edgecolor=INK, linewidth=1.0, zorder=4)
+    blanket_axis.scatter(
+        centre_points[interior, 0] * radius,
+        centre_points[interior, 1] * radius,
+        s=290,
+        facecolor="white",
+        edgecolor=INK,
+        linewidth=1.1,
+        zorder=4,
+    )
+    blanket_axis.scatter(
+        centre_points[list(gateways), 0] * radius,
+        centre_points[list(gateways), 1] * radius,
+        marker="s",
+        s=265,
+        facecolor=VERMILLION,
+        edgecolor=INK,
+        linewidth=1.0,
+        zorder=4,
+    )
     for port in range(carrier.port_count):
-        blanket_axis.text(*(centre_points[port, :2] * radius), str(port), ha="center", va="center",
-                          fontsize=9.7, fontweight="bold",
-                          color="white" if port in gateways else INK, zorder=5)
+        blanket_axis.text(
+            *(centre_points[port, :2] * radius),
+            str(port),
+            ha="center",
+            va="center",
+            fontsize=9.7,
+            fontweight="bold",
+            color="white" if port in gateways else INK,
+            zorder=5,
+        )
     lowest = float(np.min(centre_points[:, 1])) * radius
-    blanket_axis.text(0.0, lowest - 0.36, f"cell {highlight}", ha="center", va="center",
-                      fontsize=10.5, color=VERMILLION, fontweight="bold")
+    blanket_axis.text(
+        0.0,
+        lowest - 0.36,
+        f"cell {highlight}",
+        ha="center",
+        va="center",
+        fontsize=10.5,
+        color=VERMILLION,
+        fontweight="bold",
+    )
     # Equal data units on both axes: the box is filled across, centred upright.
     # Equal data units on both axes: the drawing and its labels fill the box.
     left_edge, right_edge = float(extent[:, 0].min()) - 0.12, float(extent[:, 0].max()) + 0.12
@@ -4104,25 +5908,63 @@ def federation_figure() -> Path:
     heading(6.66, "C  A cell's Gaussian blanket")
     blanket_axis.legend(
         handles=[
-            plt.Line2D([], [], marker="o", linestyle="", markersize=10, markerfacecolor="white",
-                       markeredgecolor=INK, label=f"{len(interior)} interior ports"),
-            plt.Line2D([], [], marker="D", linestyle="", markersize=9, markerfacecolor=GREEN,
-                       markeredgecolor=INK, label=f"blanket: {blanket_size} partners"),
-            plt.Line2D([], [], marker="s", linestyle="", markersize=10, markerfacecolor=VERMILLION,
-                       markeredgecolor=INK, label=f"{len(gateways)} own gateways"),
-            plt.Line2D([], [], color=GREEN, linewidth=2.4, linestyle=(0, (4, 2)),
-                       label="external seam"),
+            plt.Line2D(
+                [],
+                [],
+                marker="o",
+                linestyle="",
+                markersize=10,
+                markerfacecolor="white",
+                markeredgecolor=INK,
+                label=f"{len(interior)} interior ports",
+            ),
+            plt.Line2D(
+                [],
+                [],
+                marker="D",
+                linestyle="",
+                markersize=9,
+                markerfacecolor=GREEN,
+                markeredgecolor=INK,
+                label=f"blanket: {blanket_size} partners",
+            ),
+            plt.Line2D(
+                [],
+                [],
+                marker="s",
+                linestyle="",
+                markersize=10,
+                markerfacecolor=VERMILLION,
+                markeredgecolor=INK,
+                label=f"{len(gateways)} own gateways",
+            ),
+            plt.Line2D(
+                [], [], color=GREEN, linewidth=2.4, linestyle=(0, (4, 2)), label="external seam"
+            ),
         ],
-        loc="upper center", bbox_to_anchor=(0.5, 0.0), ncol=2, fontsize=10.5,
-        handletextpad=0.4, columnspacing=0.9, borderaxespad=0.0,
+        loc="upper center",
+        bbox_to_anchor=(0.5, 0.0),
+        ncol=2,
+        fontsize=10.5,
+        handletextpad=0.4,
+        columnspacing=0.9,
+        borderaxespad=0.0,
     )
 
     # --- panel D: the exact counts by level -----------------------------------
     table_axis.set_axis_off()
     table_axis.set_xlim(0, 10.36)
     table_axis.set_ylim(0, 1.40)
-    table_axis.text(0.08, 1.30, "D  Exact counts by refinement level", ha="left", va="center",
-                    fontsize=12, fontweight="bold", color=INK)
+    table_axis.text(
+        0.08,
+        1.30,
+        "D  Exact counts by refinement level",
+        ha="left",
+        va="center",
+        fontsize=12,
+        fontweight="bold",
+        color=INK,
+    )
     columns = (  # header, x in inches, alignment
         ("Level\n(frequency)", 0.10, "left"),
         ("Cells", 1.70, "right"),
@@ -4144,25 +5986,46 @@ def federation_figure() -> Path:
             spanning = _grouped(pair["cell_graph"])
         else:
             spanning = "equal in float log-determinant"
-        rows.append((f"{level}  ($f$ = {row['frequency']})", row["cells"], row["cell_links"],
-                     f"{face_sizes.get(5, 0)} + {face_sizes.get(6, 0)}", row["ports"],
-                     row["seams"], census["faces"], spanning))
+        rows.append(
+            (
+                f"{level}  ($f$ = {row['frequency']})",
+                row["cells"],
+                row["cell_links"],
+                f"{face_sizes.get(5, 0)} + {face_sizes.get(6, 0)}",
+                row["ports"],
+                row["seams"],
+                census["faces"],
+                spanning,
+            )
+        )
     # A column that reaches five digits groups every entry of four or more digits.
     for index in (1, 2, 4, 5, 6):
         grouped = max(values[index] for values in rows) >= 10_000
         for position, values in enumerate(rows):
             number = values[index]
-            text = (f"{number:,}".replace(",", "\u2009") if grouped and number >= 1000
-                    else str(number))
-            rows[position] = (*values[:index], text, *values[index + 1:])
+            text = (
+                f"{number:,}".replace(",", "\u2009") if grouped and number >= 1000 else str(number)
+            )
+            rows[position] = (*values[:index], text, *values[index + 1 :])
     for name, x, align in columns:
-        table_axis.text(x, 0.735, name, ha=align, va="bottom", fontsize=10.5, fontweight="bold",
-                        color=INK, linespacing=1.15)
+        table_axis.text(
+            x,
+            0.735,
+            name,
+            ha=align,
+            va="bottom",
+            fontsize=10.5,
+            fontweight="bold",
+            color=INK,
+            linespacing=1.15,
+        )
     table_axis.plot([0.05, 10.32], [0.70, 0.70], color=GREY, linewidth=0.8)
     for y, values in zip((0.56, 0.34, 0.12), rows, strict=True):
         for (_, x, align), value in zip(columns, values, strict=True):
             table_axis.text(x, y, value, ha=align, va="center", fontsize=10.5, color=INK)
-    tree_text = " and ".join(str(trees["exact"][level]["cell_graph"]) for level in sorted(trees["exact"]))
+    tree_text = " and ".join(
+        str(trees["exact"][level]["cell_graph"]) for level in sorted(trees["exact"])
+    )
     return _save(
         figure,
         "fig_federations.png",
@@ -4195,14 +6058,23 @@ def jitterbug_poster_figure() -> Path:
         from jitterbug_poster import draw_jitterbug_poster
 
     figure, alt = draw_jitterbug_poster(
-        _rotation(math.radians(45), math.radians(35)), colours=PROGRAMME_COLOURS,
-        text_colours=PROGRAMME_TEXT, glyphs=PROGRAMME_GLYPHS, ink=INK,
+        _rotation(math.radians(45), math.radians(35)),
+        colours=PROGRAMME_COLOURS,
+        text_colours=PROGRAMME_TEXT,
+        glyphs=PROGRAMME_GLYPHS,
+        ink=INK,
     )
     FIGURES.mkdir(parents=True, exist_ok=True)
     target = FIGURES / "fig_ga_jitterbug.png"
-    _write_graphic(figure, target, dpi=300,
-                   title="Fuller's Jitterbug: From an FCC shell to paired octahedral sites")
-    shutil.copyfile(target.with_suffix(".pdf"), FIGURES / "OPH-FEP-Synergetics_Jitterbug_Poster.pdf")
+    _write_graphic(
+        figure,
+        target,
+        dpi=300,
+        title="Fuller's Jitterbug: From an FCC shell to paired octahedral sites",
+    )
+    shutil.copyfile(
+        target.with_suffix(".pdf"), FIGURES / "OPH-FEP-Synergetics_Jitterbug_Poster.pdf"
+    )
     plt.close(figure)
     ALT_TEXT[target.name] = alt
     return target
@@ -4212,7 +6084,10 @@ def reciprocal_readers_figure() -> Path:
     """Show the conditional signals and their decision value across preparation priors."""
     readings = by_key()["fresh-pair-reader-risk"].run().values
     figure, (signals, risks) = plt.subplots(
-        1, 2, figsize=(10.0, 3.85), layout="constrained",
+        1,
+        2,
+        figsize=(10.0, 3.85),
+        layout="constrained",
         gridspec_kw={"width_ratios": [0.94, 1.16]},
     )
 
@@ -4222,19 +6097,36 @@ def reciprocal_readers_figure() -> Path:
     ):
         values = [readings[f"{reader}_{state}"] for reader in ("link", "phase")]
         ys = np.array([1, 0]) + offset
-        signals.scatter([float(value) for value in values], ys, s=67, marker=marker,
-                        edgecolor=colour, facecolor=fill, linewidths=1.6, label=label, zorder=3)
+        signals.scatter(
+            [float(value) for value in values],
+            ys,
+            s=67,
+            marker=marker,
+            edgecolor=colour,
+            facecolor=fill,
+            linewidths=1.6,
+            label=label,
+            zorder=3,
+        )
         for value, y in zip(values, ys, strict=True):
             # Place the endpoint label inside the unit interval.
             right = value == 1
-            signals.annotate(str(value), (float(value), y), xytext=(-9 if right else 9, 0),
-                             textcoords="offset points", ha="right" if right else "left",
-                             va="center", color=INK, fontsize=10)
+            signals.annotate(
+                str(value),
+                (float(value), y),
+                xytext=(-9 if right else 9, 0),
+                textcoords="offset points",
+                ha="right" if right else "left",
+                va="center",
+                color=INK,
+                fontsize=10,
+            )
     signals.axhline(0.50, color=GA_RULE, lw=0.8)
     signals.grid(False, axis="y")
     signals.legend(loc="lower left", borderpad=0, labelspacing=0.3, handletextpad=0.45)
-    signals.set(xlim=(-0.055, 1.055), ylim=(-0.88, 1.48),
-                xlabel="Probability of a positive reading")
+    signals.set(
+        xlim=(-0.055, 1.055), ylim=(-0.88, 1.48), xlabel="Probability of a positive reading"
+    )
     signals.set_xticks((0, 0.5, 1), ("0", "½", "1"))
     signals.set_yticks((1, 0), ("Link reader", "Phase reader"))
     _panel_title(signals, "A", "Signal given the preparation")
@@ -4244,25 +6136,54 @@ def reciprocal_readers_figure() -> Path:
     threshold = readings["phase_threshold"]
     equal = Fraction(1, 2)
     xs = np.array(prior, dtype=float)
-    risks.fill_between(xs, np.array(phase, dtype=float), np.array(link, dtype=float),
-                       color="#D9E6EE", zorder=1)
+    risks.fill_between(
+        xs, np.array(phase, dtype=float), np.array(link, dtype=float), color="#D9E6EE", zorder=1
+    )
     risks.axvline(float(threshold), color=GREY, linestyle=":", linewidth=1.15)
     risks.axvline(float(equal), color=GREY, linestyle=":", linewidth=1.15)
     for reader, ys, colour, linestyle, marker, offset, layer in (
         ("Link", link, INK, "--", "o", (8, 0), 3.5),
         ("Phase", phase, BLUE, "-", "s", (9, 7), 3),
     ):
-        risks.plot(xs, [float(y) for y in ys], color=colour, linestyle=linestyle,
-                   linewidth=2.25, label=f"{reader} reader", zorder=layer)
+        risks.plot(
+            xs,
+            [float(y) for y in ys],
+            color=colour,
+            linestyle=linestyle,
+            linewidth=2.25,
+            label=f"{reader} reader",
+            zorder=layer,
+        )
         risk = readings[f"{reader.lower()}_risk"]
-        risks.scatter(float(equal), float(risk), s=50, marker=marker, facecolor="white",
-                      edgecolor=colour, linewidths=1.6, zorder=4)
-        risks.annotate(str(risk), (float(equal), float(risk)), xytext=offset,
-                       textcoords="offset points", ha="left", va="center", color=INK)
-    risks.set(xlabel="Prior probability of a coherent pair", ylabel="Minimum error",
-              xlim=(-0.025, 1.025), ylim=(-0.024, 0.605))
-    risks.set_xticks((0, float(threshold), float(equal), 1),
-                     ("0", f"{threshold}\nswitch", "1/2\nequal odds", "1"))
+        risks.scatter(
+            float(equal),
+            float(risk),
+            s=50,
+            marker=marker,
+            facecolor="white",
+            edgecolor=colour,
+            linewidths=1.6,
+            zorder=4,
+        )
+        risks.annotate(
+            str(risk),
+            (float(equal), float(risk)),
+            xytext=offset,
+            textcoords="offset points",
+            ha="left",
+            va="center",
+            color=INK,
+        )
+    risks.set(
+        xlabel="Prior probability of a coherent pair",
+        ylabel="Minimum error",
+        xlim=(-0.025, 1.025),
+        ylim=(-0.024, 0.605),
+    )
+    risks.set_xticks(
+        (0, float(threshold), float(equal), 1),
+        ("0", f"{threshold}\nswitch", "1/2\nequal odds", "1"),
+    )
     risks.set_yticks((0, 0.25, 0.5), ("0", "1/4", "1/2"))
     risks.grid(False, axis="x")
     risks.legend(loc="upper right", fontsize=9.5, borderpad=0, labelspacing=0.3)
@@ -4352,9 +6273,7 @@ def main() -> int:
         if name.endswith("_figure") and callable(obj) and obj not in builders
     }
     if unrendered:
-        raise RuntimeError(
-            f"figure builders missing from the builders tuple: {sorted(unrendered)}"
-        )
+        raise RuntimeError(f"figure builders missing from the builders tuple: {sorted(unrendered)}")
     for builder in builders:
         print(builder())
     print(write_registry())
@@ -4365,4 +6284,3 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
-

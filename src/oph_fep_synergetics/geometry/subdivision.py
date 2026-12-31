@@ -63,9 +63,7 @@ def icosahedron_edges() -> tuple[tuple[int, int], ...]:
     edge_length = min(distance for _, _, distance in pairwise if distance > TIGHT_TOLERANCE)
     return tuple(
         sorted(
-            (a, b)
-            for a, b, distance in pairwise
-            if abs(distance - edge_length) <= EDGE_TOLERANCE
+            (a, b) for a, b, distance in pairwise if abs(distance - edge_length) <= EDGE_TOLERANCE
         )
     )
 
@@ -73,7 +71,9 @@ def icosahedron_edges() -> tuple[tuple[int, int], ...]:
 def icosahedron_faces() -> tuple[tuple[int, int, int], ...]:
     """Return the 20 triangular faces of the regular icosahedron."""
     edges = set(icosahedron_edges())
-    adjacency: dict[int, set[int]] = {vertex: set() for vertex in range(len(icosahedron_vertices()))}
+    adjacency: dict[int, set[int]] = {
+        vertex: set() for vertex in range(len(icosahedron_vertices()))
+    }
     for a, b in edges:
         adjacency[a].add(b)
         adjacency[b].add(a)

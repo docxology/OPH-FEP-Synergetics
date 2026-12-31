@@ -58,10 +58,9 @@ def _native_pair_lags(
         tuple(int(joint in pair) for joint in range(joints))
         for pair in combinations(range(joints), 2)
     )
-    counts = (
-        weight.denominator * _attempt_counts(states, jitterbug_rigid_edges())
-        + weight.numerator * _attempt_counts(states, jitterbug_matching_edges())
-    )
+    counts = weight.denominator * _attempt_counts(
+        states, jitterbug_rigid_edges()
+    ) + weight.numerator * _attempt_counts(states, jitterbug_matching_edges())
     pair_loads = np.asarray(states, dtype=object) @ replication - Fraction(2, sites)
     normalizer = 2 * mass * weight.denominator
     # Use a transpose for the past step so the two-lag route follows the
@@ -87,7 +86,9 @@ def _projection_checks(weight: Fraction) -> dict[str, int | Fraction]:
     vertex_products = vertices @ vertices.T
     odd = vertex_products / Fraction(2)
     even = centered - odd
-    octahedral = np.asarray(laplacian_matrix((vertex_products == 0).astype(int).tolist()), dtype=object)
+    octahedral = np.asarray(
+        laplacian_matrix((vertex_products == 0).astype(int).tolist()), dtype=object
+    )
 
     joint_to_site = geometry["joint_to_vertex"]
     replication = identity[list(joint_to_site)]
@@ -102,12 +103,18 @@ def _projection_checks(weight: Fraction) -> dict[str, int | Fraction]:
     difference_precision = differences.T @ precision @ differences / Fraction(2)
 
     pair_covariance = replication.T @ covariance @ replication / Fraction(4)
-    pair_marginal = np.asarray(_exact_inverse((pair_covariance + constant).tolist()), dtype=object) - constant
-    expected_marginal = row["pair_mean_odd_precision"] * odd + row["pair_mean_even_precision"] * even
+    pair_marginal = (
+        np.asarray(_exact_inverse((pair_covariance + constant).tolist()), dtype=object) - constant
+    )
+    expected_marginal = (
+        row["pair_mean_odd_precision"] * odd + row["pair_mean_even_precision"] * even
+    )
 
-    lag_zero, lag_one, lag_two = _native_pair_lags(replication, weight, Fraction(row["attempt_mass"]))
+    lag_zero, lag_one, lag_two = _native_pair_lags(
+        replication, weight, Fraction(row["attempt_mass"])
+    )
     lag_defect = lag_two - lag_one @ lag_one
-    scaled_defect = lag_defect * row["attempt_mass"]**2
+    scaled_defect = lag_defect * row["attempt_mass"] ** 2
     pair_softening = 2 * pair_precision - pair_marginal
     return {
         **row,
@@ -118,11 +125,15 @@ def _projection_checks(weight: Fraction) -> dict[str, int | Fraction]:
         ),
         "matrix_gaussian_marginal_matches": (
             np.array_equal(pair_marginal, expected_marginal)
-            and bool(np.all(pair_marginal[vertex_products == -1] == row["pair_mean_opposite_precision"]))
+            and bool(
+                np.all(pair_marginal[vertex_products == -1] == row["pair_mean_opposite_precision"])
+            )
         ),
         "native_pair_lag_matches": (
             np.array_equal(lag_zero, centered)
-            and np.array_equal(lag_one, row["odd_lag_one_retention"] * odd + row["even_lag_one_retention"] * even)
+            and np.array_equal(
+                lag_one, row["odd_lag_one_retention"] * odd + row["even_lag_one_retention"] * even
+            )
             and np.array_equal(lag_defect, row["odd_lag_two_defect"] * odd)
             and np.array_equal(scaled_defect @ scaled_defect, scaled_defect)
         ),
@@ -135,7 +146,9 @@ def _projection_checks(weight: Fraction) -> dict[str, int | Fraction]:
 
 @cache
 def _projection_samples() -> tuple[dict[str, int | Fraction], ...]:
-    return tuple(_projection_checks(weight) for weight in (Fraction(0), Fraction(3, 2), Fraction(15, 4)))
+    return tuple(
+        _projection_checks(weight) for weight in (Fraction(0), Fraction(3, 2), Fraction(15, 4))
+    )
 
 
 def jitterbug_pair_projection_census() -> tuple[dict[str, int | Fraction], ...]:

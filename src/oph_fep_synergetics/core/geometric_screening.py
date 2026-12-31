@@ -39,7 +39,9 @@ def _component_sizes(neighbours: tuple[set[int], ...], records: tuple[int, ...])
     return tuple(sorted(sizes))
 
 
-def _minimum_separators(adjacency: Adjacency) -> tuple[int, tuple[tuple[tuple[int, ...], int], ...]]:
+def _minimum_separators(
+    adjacency: Adjacency,
+) -> tuple[int, tuple[tuple[tuple[int, ...], int], ...]]:
     """Enumerate record sets through the first budget that disconnects the graph."""
     ports = range(len(adjacency))
     neighbours = tuple({j for j, edge in enumerate(row) if edge} for row in adjacency)
@@ -61,7 +63,9 @@ def _hemispheres(signs: tuple[int, ...]) -> tuple[tuple[int, ...], tuple[int, ..
 
 
 def _crossing_seams(
-    adjacency: Adjacency, positive: tuple[int, ...], negative: tuple[int, ...],
+    adjacency: Adjacency,
+    positive: tuple[int, ...],
+    negative: tuple[int, ...],
 ) -> tuple[tuple[int, int], ...]:
     return tuple((port, other) for port in positive for other in negative if adjacency[port][other])
 
@@ -99,7 +103,8 @@ def _plane_census(vertices: tuple[Point, ...], adjacency: Adjacency) -> _PlaneCe
         covariance = _exact_inverse([[Fraction(laplacian[i][j]) for j in free] for i in free])
         cross_zero = all(
             covariance[i][j] == 0
-            for i in range(len(positive)) for j in range(len(positive), len(free))
+            for i in range(len(positive))
+            for j in range(len(positive), len(free))
         )
         inverse_matches_seams &= cross_zero == (not seams)
         # Jacobi's identity writes the Gaussian conditional information as
@@ -125,7 +130,9 @@ def _plane_census(vertices: tuple[Point, ...], adjacency: Adjacency) -> _PlaneCe
             for (size, positive, negative, seams, ratio), count in sorted(classes.items())
         ),
         "vertex_spanned_planes": len(signs_by_records),
-        "screening_planes": sum(count for (_, _, _, seams, _), count in classes.items() if seams == 0),
+        "screening_planes": sum(
+            count for (_, _, _, seams, _), count in classes.items() if seams == 0
+        ),
         "minimum_separator_size": min_records,
         "minimum_separator_component_counts": min_record_component_sizes,
         "inverse_matches_seams": inverse_matches_seams,

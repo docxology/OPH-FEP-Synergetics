@@ -3,8 +3,8 @@
 from __future__ import annotations
 
 import math
-from fractions import Fraction
 import re
+from fractions import Fraction
 
 import pytest
 
@@ -17,13 +17,13 @@ from oph_fep_synergetics.core import (
     d_stability_free_energy_form,
     gated_descent_census,
     icosahedral_carrier,
-    invariants as invariant_module,
     path_multiplicity_census,
     path_multiplicity_values,
     routh_first_column,
     shell_gap,
-    symmetry as symmetry_module,
 )
+from oph_fep_synergetics.core import invariants as invariant_module
+from oph_fep_synergetics.core import symmetry as symmetry_module
 from oph_fep_synergetics.core.sheaf import carrier_sheaf
 from oph_fep_synergetics.geometry import (
     cuboctahedron_adjacency,
@@ -468,21 +468,21 @@ def test_probe_derived_values_match_the_executed_probes():
         assert result.passed, entry.key
         values = result.values
         if name.endswith(":min"):
-            expected = min(values[name[: -4]])
+            expected = min(values[name[:-4]])
         elif name.endswith(":row"):
-            stem = name[: -4]
+            stem = name[:-4]
             expected = tuple(
                 values[stem + suffix] for suffix in ("_external", "_blanket", "_internal")
             )
         elif name.endswith(":max"):
-            expected = max(values[name[: -4]])
+            expected = max(values[name[:-4]])
         elif name.endswith(":absmax"):
-            expected = abs(max(values[name[: -7]], key=abs))
+            expected = abs(max(values[name[:-7]], key=abs))
         elif re.search(r":\d+$", name):
             stem, _, index = name.rpartition(":")
             expected = values[stem][int(index)]
         elif name.endswith(":sortedtail"):
-            expected = tuple(sorted(values[name[: -11]]))[1:]
+            expected = tuple(sorted(values[name[:-11]]))[1:]
         elif entry.key in components:
             expected = values[name][components[entry.key]]
         else:
@@ -594,8 +594,10 @@ def test_orbit_values_separate_the_source_bound_from_the_measured():
     assert radius.value == 0.84
     assert period.value == 7.58
     assert all("Agreement and Surprise" in value.source for value in (radius, period))
-    assert all(value.source.startswith("two_node_relaxation_orbit")
-               for value in (radius_estimate, period_estimate))
+    assert all(
+        value.source.startswith("two_node_relaxation_orbit")
+        for value in (radius_estimate, period_estimate)
+    )
     assert radius_estimate.value >= radius.value
     # The source states two decimals; the measurement rounds to them.
     assert round(period_estimate.value, 2) == period.value
@@ -656,11 +658,9 @@ def test_registry_counts_are_derived_from_the_registry():
     assert _value("jitterbug.registry_obstructions").value == sum(
         entry.kind == "disagreement" for entry in jitterbug
     )
-    assert (
-        _value("jitterbug.registry_identifications").value
-        + _value("jitterbug.registry_obstructions").value
-        == len(jitterbug)
-    )
+    assert _value("jitterbug.registry_identifications").value + _value(
+        "jitterbug.registry_obstructions"
+    ).value == len(jitterbug)
 
 
 def test_invariant_values_match_the_executed_invariants():
@@ -670,9 +670,11 @@ def test_invariant_values_match_the_executed_invariants():
     assert float(invariant_module.marginal_variance()) == pytest.approx(7 / 36, abs=1e-15)
     assert _value("gmrf.marginal_variance").value == pytest.approx(7 / 36, abs=1e-15)
     assert set(invariant_module.blanket_sizes()) == {_value("gmrf.blanket_size").value} == {5}
-    assert set(invariant_module.pairwise_precision().values()) == {
-        _value("gmrf.pairwise_precision").value
-    } == {-1}
+    assert (
+        set(invariant_module.pairwise_precision().values())
+        == {_value("gmrf.pairwise_precision").value}
+        == {-1}
+    )
 
 
 def test_sheaf_values_match_the_executed_chain_complex():
@@ -694,20 +696,32 @@ def test_symmetry_values_match_the_executed_group():
     assert rotations + reflections == order
     equivariance = symmetry_module.law_equivariance()
     assert _value("symmetry.orbits").value == equivariance["orbits"] == 4
-    assert _value("symmetry.outcome_multisets").value == equivariance["distinct_outcome_multisets"] == 3
-    assert _value("symmetry.configurations").value == len(
-        icosahedral_carrier().shell_configurations(total=2)
-    ) == 78
+    assert (
+        _value("symmetry.outcome_multisets").value
+        == equivariance["distinct_outcome_multisets"]
+        == 3
+    )
+    assert (
+        _value("symmetry.configurations").value
+        == len(icosahedral_carrier().shell_configurations(total=2))
+        == 78
+    )
 
 
 def test_geometry_values_match_the_executed_solids_and_cell():
     ico = icosahedron_tetravolume()
     assert _value("icosahedron.tetravolume").value == ico["tetravolume"]
     assert ico["tetravolume"] == pytest.approx(2.5 * (3 * math.sqrt(2) + math.sqrt(10)), abs=1e-12)
-    assert _value("icosahedron.tetravolume_squared").value == pytest.approx(175 + 75 * math.sqrt(5), abs=1e-9)
+    assert _value("icosahedron.tetravolume_squared").value == pytest.approx(
+        175 + 75 * math.sqrt(5), abs=1e-9
+    )
     assert _value("icosahedron.faces_reoriented").value == ico["faces_reoriented"] == 10
     assert _value("icosahedron.degree").value == icosahedral_carrier().degree(0) == 5
-    assert _value("cuboctahedron.degree").value == max(sum(row) for row in cuboctahedron_adjacency()) == 4
+    assert (
+        _value("cuboctahedron.degree").value
+        == max(sum(row) for row in cuboctahedron_adjacency())
+        == 4
+    )
     volumes = derived_volume_ratios()
     assert _value("cuboctahedron.tetravolume").value == volumes["cuboctahedron"] == 20
     assert not float(ico["tetravolume"]).is_integer()
@@ -720,16 +734,22 @@ def test_geometry_values_match_the_executed_solids_and_cell():
 def test_packing_values_match_the_executed_cell_and_density():
     cell = voronoi_cell()
     assert (
-        _value("voronoi.vertices").value,
-        _value("voronoi.faces").value,
-        _value("voronoi.edges").value,
-    ) == (cell["vertex_count"], cell["face_count"], cell["edge_count"]) == (14, 12, 24)
+        (
+            _value("voronoi.vertices").value,
+            _value("voronoi.faces").value,
+            _value("voronoi.edges").value,
+        )
+        == (cell["vertex_count"], cell["face_count"], cell["edge_count"])
+        == (14, 12, 24)
+    )
     assert cell["vertex_count"] - cell["edge_count"] + cell["face_count"] == 2
     density = packing_density()
     assert _value("packing.density").value == pytest.approx(density["density"], abs=1e-15)
     assert _value("packing.density").value == pytest.approx(math.pi / (3 * math.sqrt(2)), abs=1e-12)
     assert _value("packing.cell_tetravolume").value == pytest.approx(6.0, abs=1e-9)
-    assert _value("packing.ball_tetravolume").value == pytest.approx(math.pi * math.sqrt(2), abs=1e-9)
+    assert _value("packing.ball_tetravolume").value == pytest.approx(
+        math.pi * math.sqrt(2), abs=1e-9
+    )
 
 
 def test_free_energy_and_kl_values_match_the_lattice():
@@ -743,7 +763,9 @@ def test_free_energy_and_kl_values_match_the_lattice():
             carriage.setdefault(0.5 * float(squared_norm(site)), set()).add(k)
     shared = tuple(sorted(level for level, shells in carriage.items() if len(shells) > 1))
     assert _value("shell.shared_free_energy_levels").value == shared == (36.0, 52.0)
-    assert _value("kl.step_squared_distance").value == float(squared_norm(neighbor_moves()[0])) == 8.0
+    assert (
+        _value("kl.step_squared_distance").value == float(squared_norm(neighbor_moves()[0])) == 8.0
+    )
     assert _value("kl.one_step").value == 0.5 * _value("kl.step_squared_distance").value == 4.0
 
 

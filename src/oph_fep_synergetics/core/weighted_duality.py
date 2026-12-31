@@ -12,7 +12,9 @@ from .planar_duality import Edge, Matrix, PlanarDuality, carrier_planar_duality,
 
 
 def _normalised_covariance(
-    edges: tuple[Edge, ...], rank: int, roots: tuple[Fraction, ...],
+    edges: tuple[Edge, ...],
+    rank: int,
+    roots: tuple[Fraction, ...],
 ) -> tuple[Matrix, Fraction]:
     """Build a weighted precision and cofactor, then measure edge contrasts."""
     zero = Fraction(0)
@@ -44,25 +46,35 @@ def _rank_one_update(unit: Matrix, root: Fraction) -> Matrix:
     scale = change / (1 + change * unit[0][0])
     roots = (root,) + (Fraction(1),) * (len(unit) - 1)
     return tuple(
-        tuple(roots[i] * roots[j] * (entry - scale * unit[i][0] * unit[0][j])
-              for j, entry in enumerate(row))
+        tuple(
+            roots[i] * roots[j] * (entry - scale * unit[i][0] * unit[0][j])
+            for j, entry in enumerate(row)
+        )
         for i, row in enumerate(unit)
     )
 
 
 def _sum_defect(primal: Matrix, dual: Matrix) -> int:
-    return sum(left + right != int(i == j)
-               for i, (primal_row, dual_row) in enumerate(zip(primal, dual, strict=True))
-               for j, (left, right) in enumerate(zip(primal_row, dual_row, strict=True)))
+    return sum(
+        left + right != int(i == j)
+        for i, (primal_row, dual_row) in enumerate(zip(primal, dual, strict=True))
+        for j, (left, right) in enumerate(zip(primal_row, dual_row, strict=True))
+    )
 
 
 def _nonzero_cut_pairings(
-    pair: PlanarDuality, primal: tuple[Fraction, ...], dual: tuple[Fraction, ...],
+    pair: PlanarDuality,
+    primal: tuple[Fraction, ...],
+    dual: tuple[Fraction, ...],
 ) -> int:
     """Count nonzero entries of B diag(sqrt(g h)) C transpose directly."""
     entries: dict[Edge, Fraction] = defaultdict(Fraction)
     for (a, b), (c, d), left, right in zip(
-        pair.primal_edges, pair.dual_edges, primal, dual, strict=True,
+        pair.primal_edges,
+        pair.dual_edges,
+        primal,
+        dual,
+        strict=True,
     ):
         gain = left * right
         entries[a, c] += gain
@@ -83,7 +95,7 @@ def _weighted_pair_census(pair: PlanarDuality) -> tuple[tuple[str, object], ...]
     reciprocal, dual_trees = _normalised_covariance(pair.dual_edges, dual_rank, reciprocal_roots)
     copied, _ = _normalised_covariance(pair.dual_edges, dual_rank, roots)
     rescaled, _ = _normalised_covariance(pair.dual_edges, dual_rank, rescaled_roots)
-    weight = roots[0]**2
+    weight = roots[0] ** 2
     return (
         ("edge_count", count),
         ("entries_checked", count * count),
@@ -98,11 +110,14 @@ def _weighted_pair_census(pair: PlanarDuality) -> tuple[tuple[str, object], ...]
         ("rescaled_reciprocal_defect_entries", _sum_defect(primal, rescaled)),
         ("copied_defect_entries", _sum_defect(primal, copied)),
         ("copied_cut_pairing_nonzeros", _nonzero_cut_pairings(pair, roots, roots)),
-        ("rank_one_checks_agree", (
-            _rank_one_update(pair.primal_covariance, roots[0]) == primal
-            and _rank_one_update(pair.dual_covariance, reciprocal_roots[0]) == reciprocal
-            and _rank_one_update(pair.dual_covariance, roots[0]) == copied
-        )),
+        (
+            "rank_one_checks_agree",
+            (
+                _rank_one_update(pair.primal_covariance, roots[0]) == primal
+                and _rank_one_update(pair.dual_covariance, reciprocal_roots[0]) == reciprocal
+                and _rank_one_update(pair.dual_covariance, roots[0]) == copied
+            ),
+        ),
         ("weighted_tree_counts", (primal_trees, dual_trees)),
     )
 

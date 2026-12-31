@@ -30,10 +30,15 @@ def test_pair_projection_matches_direct_gaussian_and_native_routes():
     assert tuple(row["odd_lag_two_defect"] for row in rows) == (F(1, 576), F(1, 1089), F(4, 8649))
     for row in rows:
         assert row["lag_defect_rank"] == 3
-        assert all(row[key] for key in (
-            "matrix_pair_blocks_match", "matrix_gaussian_marginal_matches",
-            "native_pair_lag_matches", "matrix_common_coupling_matches",
-        ))
+        assert all(
+            row[key]
+            for key in (
+                "matrix_pair_blocks_match",
+                "matrix_gaussian_marginal_matches",
+                "native_pair_lag_matches",
+                "matrix_common_coupling_matches",
+            )
+        )
     rows[0]["lag_defect_rank"] = 0
     assert jitterbug_pair_projection_census()[0]["lag_defect_rank"] == 3
 

@@ -71,7 +71,9 @@ def _rewrite_census() -> _RewriteCensus:
     }
     return {
         "ungated_normal_forms": sum(not targets for targets in ungated.values()),
-        "ungated_has_cycle": any(state in ungated[target] for state in states for target in ungated[state]),
+        "ungated_has_cycle": any(
+            state in ungated[target] for state in states for target in ungated[state]
+        ),
         "binary_is_closed_connected_class": all(reach[state] == binary for state in binary),
         "all_reach_binary_class": all(binary <= seen for seen in reach.values()),
         "ungated_confluent": all(
@@ -103,8 +105,9 @@ def _attempt_counts(states: tuple[State, ...], seams: tuple[tuple[int, int], ...
     indices = {state: i for i, state in enumerate(states)}
     counts = np.zeros((len(states), len(states)), dtype=np.int64)
     for i, state in enumerate(states):
-        targets = Counter(native_repair(state, seam, coin).after
-                          for seam in seams for coin in (0, 1))
+        targets = Counter(
+            native_repair(state, seam, coin).after for seam in seams for coin in (0, 1)
+        )
         for target, multiplicity in targets.items():
             counts[i, indices[target]] = multiplicity
     return counts
@@ -186,7 +189,9 @@ def first_entry_census() -> dict[str, int | bool | str]:
         "uniform_doubled_entry_pair_mass": str(support[0]),
         "stationary_pair_mass": str(uniform_pair_mass),
         "entry_to_stationary_support_ratio": str(support[0] / uniform_pair_mass),
-        "entry_to_stationary_total_variation": str(sum(abs(p - uniform_pair_mass) for p in entry) / 2),
+        "entry_to_stationary_total_variation": str(
+            sum(abs(p - uniform_pair_mass) for p in entry) / 2
+        ),
         "entry_one_port_occupancy": str(entry_marginals[0]),
         "stationary_one_port_occupancy": str(stationary_marginals[0]),
         "entry_one_port_marginals_match": entry_marginals == stationary_marginals,
@@ -206,7 +211,9 @@ def repair_distance_lumping_census() -> dict[str, object]:
     distances = graph_distances(adjacency)
     outward, inward = intersection_array(adjacency)
     states, counts = _full_shell_attempt_counts()
-    positions = [tuple(port for port, load in enumerate(state) for _ in range(load)) for state in states]
+    positions = [
+        tuple(port for port, load in enumerate(state) for _ in range(load)) for state in states
+    ]
     classes = np.asarray([distances[a][b] for a, b in positions], dtype=np.intp)
     class_count = len(outward) + 1
     membership = np.eye(class_count, dtype=np.int64)[classes]
@@ -292,7 +299,9 @@ def _contrast_lumping_case(
     draws = 2 * len(seams)
 
     variance_classes = sorted(set(variances))
-    class_indices = np.asarray([variance_classes.index(value) for value in variances], dtype=np.intp)
+    class_indices = np.asarray(
+        [variance_classes.index(value) for value in variances], dtype=np.intp
+    )
     membership = np.eye(len(variance_classes), dtype=np.int64)[class_indices]
     sizes = membership.sum(axis=0)
     projected = counts @ membership
@@ -303,8 +312,10 @@ def _contrast_lumping_case(
     distance_counts = counts @ distance_membership
     distance_lumpable = all(
         np.all(rows == rows[0])
-        for rows in (distance_counts[distance_indices == group]
-                     for group in range(distance_membership.shape[1]))
+        for rows in (
+            distance_counts[distance_indices == group]
+            for group in range(distance_membership.shape[1])
+        )
     )
 
     # Independently count occupied-to-empty moves. Each seam with one token
@@ -331,10 +342,16 @@ def _contrast_lumping_case(
         )
         adjacent_attempts = int(distance_counts[row, 0])
         adjacency_counts_match &= adjacent_attempts == 2 * common_neighbors
-        witnesses.setdefault(variances[row], (
-            (left, right), str(chords[row]), str(variances[row]), common_neighbors,
-            str(Fraction(adjacent_attempts, draws)),
-        ))
+        witnesses.setdefault(
+            variances[row],
+            (
+                (left, right),
+                str(chords[row]),
+                str(variances[row]),
+                common_neighbors,
+                str(Fraction(adjacent_attempts, draws)),
+            ),
+        )
 
     return {
         "attempts_per_state": draws,
@@ -346,13 +363,17 @@ def _contrast_lumping_case(
         "contrast_lumpable": bool(np.array_equal(projected, membership @ quotient)),
         "distance_lumpable": distance_lumpable,
         "chord_partition_matches": (
-            len(set(zip(chords, variances, strict=True))) == len(set(chords)) == len(variance_classes)
+            len(set(zip(chords, variances, strict=True)))
+            == len(set(chords))
+            == len(variance_classes)
         ),
         "all_rows_match_token_moves": bool(np.array_equal(projected, move_counts)),
-        "class_uniform_lift": bool(np.array_equal(
-            (membership.T @ counts) * sizes[class_indices],
-            sizes[:, None] * quotient[:, class_indices],
-        )),
+        "class_uniform_lift": bool(
+            np.array_equal(
+                (membership.T @ counts) * sizes[class_indices],
+                sizes[:, None] * quotient[:, class_indices],
+            )
+        ),
         "stationary_class_masses": tuple(str(Fraction(int(size), len(states))) for size in sizes),
         "stationarity_verified": bool(np.array_equal(sizes @ quotient, draws * sizes)),
         "distance_two_adjacency_counts_match": adjacency_counts_match,
@@ -461,7 +482,9 @@ def _binary_ensemble_census() -> dict[str, int | bool]:
         kl = float(support @ np.log(support * len(states)))
         chi_squared *= beta**2
         kl_monotone &= kl <= previous + 1e-12
-        chi_squared_bounded &= len(states) * float(np.sum((p - 1 / len(states))**2)) <= chi_squared + 1e-12
+        chi_squared_bounded &= (
+            len(states) * float(np.sum((p - 1 / len(states)) ** 2)) <= chi_squared + 1e-12
+        )
         previous = kl
     return {
         "binary_chain_states": len(states),
@@ -473,7 +496,9 @@ def _binary_ensemble_census() -> dict[str, int | bool]:
         "binary_chain_stationary_dimension": int(np.count_nonzero(abs(eigenvalues - 1) < 1e-12)),
         "binary_chain_gap_matches_port_gap": bool(abs(eigenvalues[-2] - beta) < 1e-12),
         "binary_chain_nonnegative_spectrum": bool(eigenvalues[0] >= -1e-12),
-        "binary_chain_mean_operator_intertwines": bool(np.array_equal(counts @ loads, loads @ mean_step)),
+        "binary_chain_mean_operator_intertwines": bool(
+            np.array_equal(counts @ loads, loads @ mean_step)
+        ),
         "binary_chain_sample_kl_monotone": bool(kl_monotone),
         "binary_chain_sample_chi_squared_bound": bool(chi_squared_bounded),
     }

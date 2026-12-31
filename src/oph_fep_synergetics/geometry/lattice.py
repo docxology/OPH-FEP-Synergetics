@@ -301,10 +301,7 @@ def cuboctahedron_edges() -> tuple[tuple[int, int], ...]:
 def _cliques(adjacency: tuple[tuple[int, ...], ...], size: int) -> Iterator[tuple[int, ...]]:
     count = len(adjacency)
     for combination in itertools.combinations(range(count), size):
-        if all(
-            adjacency[a][b]
-            for a, b in itertools.combinations(combination, 2)
-        ):
+        if all(adjacency[a][b] for a, b in itertools.combinations(combination, 2)):
             yield combination
 
 
@@ -332,10 +329,11 @@ def _square_cycle(
 ) -> tuple[int, ...] | None:
     """Return a 4-cycle ordering of four vertices, or ``None``."""
     for ordering in itertools.permutations(vertices):
-        if all(
-            adjacency[ordering[i]][ordering[(i + 1) % 4]]
-            for i in range(4)
-        ) and not adjacency[ordering[0]][ordering[2]] and not adjacency[ordering[1]][ordering[3]]:
+        if (
+            all(adjacency[ordering[i]][ordering[(i + 1) % 4]] for i in range(4))
+            and not adjacency[ordering[0]][ordering[2]]
+            and not adjacency[ordering[1]][ordering[3]]
+        ):
             return ordering
     return None
 
@@ -362,10 +360,7 @@ def cuboctahedron_volume() -> Fraction:
 def octahedron_vertices() -> tuple[Quadray, ...]:
     """The six octahedral sites ``e_i + e_j`` in the canonical gauge."""
     axes = [Quadray(1, 0, 0, 0), Quadray(0, 1, 0, 0), Quadray(0, 0, 1, 0), Quadray(0, 0, 0, 1)]
-    return tuple(
-        (axes[i] + axes[j]).normalize()
-        for i, j in itertools.combinations(range(4), 2)
-    )
+    return tuple((axes[i] + axes[j]).normalize() for i, j in itertools.combinations(range(4), 2))
 
 
 def octahedron_volume() -> Fraction:
@@ -595,9 +590,7 @@ def voronoi_cell() -> _VoronoiCell:
             )
         pyramid += area * inradius / 3.0
 
-    constraint_values = [
-        dot(vertex, neighbour) for vertex in vertices for neighbour in neighbours
-    ]
+    constraint_values = [dot(vertex, neighbour) for vertex in vertices for neighbour in neighbours]
     return {
         "vertices": tuple(vertices),
         "faces": tuple(cell_faces),

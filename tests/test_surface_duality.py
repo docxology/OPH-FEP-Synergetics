@@ -19,10 +19,15 @@ def test_toroidal_reciprocal_covariance_leaves_two_harmonic_periods():
     unit, reciprocal = census["unit"], census["reciprocal"]
     assert unit["uniform_direction_blocks_match"] is True
     assert (unit["primal_diagonal"], unit["dual_diagonal"], unit["remainder_diagonal"]) == (
-        Fraction(4, 9), Fraction(4, 9), Fraction(1, 9),
+        Fraction(4, 9),
+        Fraction(4, 9),
+        Fraction(1, 9),
     )
-    assert (reciprocal["primal_diagonal"], reciprocal["dual_diagonal"],
-            reciprocal["remainder_diagonal"]) == (Fraction(16, 21), Fraction(1, 6), Fraction(1, 14))
+    assert (
+        reciprocal["primal_diagonal"],
+        reciprocal["dual_diagonal"],
+        reciprocal["remainder_diagonal"],
+    ) == (Fraction(16, 21), Fraction(1, 6), Fraction(1, 14))
     assert unit["period_gram"] == ((1, 0), (0, 1))
     assert reciprocal["period_gram"] == ((Fraction(8, 7), 0), (0, 1))
     assert census["rescaled_reciprocal"] == reciprocal
@@ -71,4 +76,6 @@ def test_toroidal_nonreciprocal_defect_has_fixed_trace_and_extra_rank():
         assert np.count_nonzero(spectrum < -1e-10) == row["cross_pairing_rank"]
         np.testing.assert_allclose(spectrum[-2:], (1.0, 1.0), atol=1e-10)
         if name == "unit":
-            np.testing.assert_allclose(defect, np.kron(np.eye(2), np.full((9, 9), 1 / 9)), atol=1e-10)
+            np.testing.assert_allclose(
+                defect, np.kron(np.eye(2), np.full((9, 9), 1 / 9)), atol=1e-10
+            )

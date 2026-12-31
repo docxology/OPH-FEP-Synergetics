@@ -45,17 +45,15 @@ def _graph_covariance(vertex_count: int, edges: tuple[Edge, ...]) -> tuple[Matri
     zero = Fraction(0)
     green = [[zero] * vertex_count] + [[zero, *row] for row in inverse]
     covariance = tuple(
-        tuple(
-            green[a][c] - green[a][d] - green[b][c] + green[b][d]
-            for c, d in edges
-        )
+        tuple(green[a][c] - green[a][d] - green[b][c] + green[b][d] for c, d in edges)
         for a, b in edges
     )
     return covariance, spanning_tree_number_of_adjacency(adjacency)
 
 
 def _paired_covariances(
-    primal_vertices: int, primal_edges: tuple[Edge, ...],
+    primal_vertices: int,
+    primal_edges: tuple[Edge, ...],
     oriented_faces: tuple[tuple[int, ...], ...],
 ) -> PlanarDuality:
     """Use the oriented boundary of each face to align the dual edge signs."""
@@ -92,7 +90,11 @@ def _paired_covariances(
     # Both grounded inverses exist, so their cut ranks are the node counts
     # minus one. Orthogonality and Euler's count exhaust the edge space.
     return PlanarDuality(
-        primal_edges, paired_edges, primal, dual, (primal_vertices - 1, face_count - 1),
+        primal_edges,
+        paired_edges,
+        primal,
+        dual,
+        (primal_vertices - 1, face_count - 1),
         (primal_trees, dual_trees),
     )
 
@@ -128,9 +130,7 @@ def planar_duality_census() -> dict[str, _PlanarFamily]:
         primal, dual = pair.primal_covariance, pair.dual_covariance
         count = len(pair.primal_edges)
         matching_entries = sum(
-            primal[i][j] + dual[i][j] == int(i == j)
-            for i in range(count)
-            for j in range(count)
+            primal[i][j] + dual[i][j] == int(i == j) for i in range(count) for j in range(count)
         )
         results[name] = {
             "edge_count": count,

@@ -40,16 +40,23 @@ def _atomic_write(path: Path, data: bytes, mode: int) -> None:
 
 
 def is_gate_version(runtime: object) -> bool:
-    return isinstance(runtime, str) and re.fullmatch(rf"{re.escape(PYTHON_VERSION)}\.\d+", runtime) is not None
+    return (
+        isinstance(runtime, str)
+        and re.fullmatch(rf"{re.escape(PYTHON_VERSION)}\.\d+", runtime) is not None
+    )
 
 
 def _is_commit(commit: str) -> bool:
-    return re.fullmatch(r"(?:[0-9a-f]{40}|[0-9a-f]{64})", commit) is not None and bool(commit.strip("0"))
+    return re.fullmatch(r"(?:[0-9a-f]{40}|[0-9a-f]{64})", commit) is not None and bool(
+        commit.strip("0")
+    )
 
 
 def record_pass(root: Path, commit: str, runtime: str) -> Path:
     if not _is_commit(commit) or not is_gate_version(runtime):
-        raise ValueError("A local CI pass requires a full commit ID and the requested Python runtime.")
+        raise ValueError(
+            "A local CI pass requires a full commit ID and the requested Python runtime."
+        )
     payload = {"schema": SCHEMA, "commit": commit, "python": runtime, "result": "passed"}
     path = _receipt_path(root, commit)
     _atomic_write(path, (json.dumps(payload, indent=2) + "\n").encode(), 0o600)
@@ -59,12 +66,20 @@ def record_pass(root: Path, commit: str, runtime: str) -> Path:
 def _passed(root: Path, commit: str) -> bool:
     try:
         record = json.loads(_receipt_path(root, commit).read_text(encoding="utf-8"))
-    except (OSError, ValueError):
+    except (
+        OSError,
+        ValueError,
+    ):
         return False
     if not isinstance(record, dict) or set(record) != {"schema", "commit", "python", "result"}:
         return False
-    return (type(record["schema"]) is int and record["schema"] == SCHEMA and record["commit"] == commit
-            and record["result"] == "passed" and is_gate_version(record["python"]))
+    return (
+        type(record["schema"]) is int
+        and record["schema"] == SCHEMA
+        and record["commit"] == commit
+        and record["result"] == "passed"
+        and is_gate_version(record["python"])
+    )
 
 
 def pre_push(root: Path, updates: Iterable[str]) -> None:
@@ -78,13 +93,18 @@ def pre_push(root: Path, updates: Iterable[str]) -> None:
         if not _is_commit(commit):
             raise ValueError("An update to refs/heads/main must publish a tested commit.")
         if not _passed(root, commit):
-            raise ValueError(f"{commit} is missing a passing local CI receipt for Python {PYTHON_VERSION}.\n"
-                             f"Check out and test the commit before pushing to main.\n  {RUN_GATE}")
+            raise ValueError(
+                f"{commit} is missing a passing local CI receipt for Python {PYTHON_VERSION}.\n"
+                f"Check out and test the commit before pushing to main.\n  {RUN_GATE}"
+            )
 
 
 def _git_path(root: Path, *args: str) -> Path:
-    return Path(subprocess.check_output(("git", "rev-parse", "--path-format=absolute", *args),
-                                        cwd=root, text=True).strip())
+    return Path(
+        subprocess.check_output(
+            ("git", "rev-parse", "--path-format=absolute", *args), cwd=root, text=True
+        ).strip()
+    )
 
 
 def install(root: Path) -> Path:
@@ -92,7 +112,9 @@ def install(root: Path) -> Path:
     default = _git_path(root, "--git-common-dir") / "hooks" / "pre-push"
     if hook != default or hook.parent.is_symlink() or hook.is_symlink():
         raise ValueError(f"Git uses a custom hook location. Review it before installing: {hook}")
-    if hook.exists() and (not hook.is_file() or HOOK_MARKER not in hook.read_bytes().splitlines()[:2]):
+    if hook.exists() and (
+        not hook.is_file() or HOOK_MARKER not in hook.read_bytes().splitlines()[:2]
+    ):
         raise ValueError(f"An existing pre-push hook is installed: {hook}")
     _atomic_write(hook, Path(__file__).read_bytes(), 0o755)
     return hook

@@ -158,7 +158,7 @@ OPH's twelve-port carrier has twelve ports, thirty seams and twenty faces and is
 - Synergetics: Icosahedron: twelve vertices, thirty edges, twenty faces.
 - Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py
 
-[`_probe_port_chart`](../src/oph_fep_synergetics/analysis/registry.py#L164) · [Scope index](#scope-synergetics-oph)
+[`_probe_port_chart`](../src/oph_fep_synergetics/analysis/registry.py#L168) · [Scope index](#scope-synergetics-oph)
 
 **Probe values**
 
@@ -180,7 +180,7 @@ The carrier Laplacian L = 5I - A defines the seam-disagreement energy and the me
 - Synergetics: The icosahedron's graph: a twelve-vertex kissing arrangement, but not the A3 coordination shell, which is the cuboctahedron.
 - Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py; OPH Lean/ObserverPatchHolography/EqualSeamSelection.lean:362-372 (selected_thirty_seam_repair)
 
-[`_probe_spectral_gap`](../src/oph_fep_synergetics/analysis/registry.py#L200) · [Scope index](#scope-oph-fep)
+[`_probe_spectral_gap`](../src/oph_fep_synergetics/analysis/registry.py#L204) · [Scope index](#scope-oph-fep)
 
 **Probe values**
 
@@ -205,7 +205,7 @@ The total-two load shell contains 78 configurations, of which 66 are binary. Enu
 - Synergetics: No counterpart: a load shell, a level set of total load, is not a coordination shell of the lattice.
 - Source: OPH model/candidate_laws/contrast_memory_spherical_v1/replay.py:48-53 (cell) and the paper, Section 6.2
 
-[`_probe_shell_counts`](../src/oph_fep_synergetics/analysis/registry.py#L239) · [Scope index](#scope-oph-fep)
+[`_probe_shell_counts`](../src/oph_fep_synergetics/analysis/registry.py#L243) · [Scope index](#scope-oph-fep)
 
 **Probe values**
 
@@ -227,7 +227,7 @@ The fair-coin load update conserves total load on every transition and lowers th
 - Synergetics: A minimal-energy local readjustment of the honeycomb.
 - Source: OPH model/candidate_laws/contrast_memory_spherical_v1/law.py:29-33 (native_event) and the 'Agreement and Surprise' paper, Section 6.2
 
-[`_probe_native_law`](../src/oph_fep_synergetics/analysis/registry.py#L262) · [Scope index](#scope-oph-fep)
+[`_probe_native_law`](../src/oph_fep_synergetics/analysis/registry.py#L266) · [Scope index](#scope-oph-fep)
 
 **Probe values**
 
@@ -247,7 +247,7 @@ On the carrier with a proper Gaussian record prior, harmonic extension, a separa
 - Synergetics: A minimal-energy configuration of the coordination framework.
 - Source: Mueller, 'Agreement and Surprise: Local Repair, Dynamics and the Limits of Equilibrium', preprint of 22 October 2026 (PhilPapers MUEAAS-2), Theorem 7 items 2 and 3; FEP_Formal fep-001 for the variational bound and its equality at the posterior
 
-[`_probe_variational_equivalence`](../src/oph_fep_synergetics/analysis/registry.py#L315) · [Scope index](#scope-oph-fep)
+[`_probe_variational_equivalence`](../src/oph_fep_synergetics/analysis/registry.py#L321) · [Scope index](#scope-oph-fep)
 
 **Probe values**
 
@@ -284,7 +284,7 @@ On the carrier with a Gaussian record prior, the update residual bounds Bayesian
 - Synergetics: No counterpart; the geometry supplies no probabilistic reading.
 - Source: Mueller, 'Agreement and Surprise: Local Repair, Dynamics and the Limits of Equilibrium', preprint of 22 October 2026 (PhilPapers MUEAAS-2), Theorem 7 item 5 and Table 7; FEP_Formal fep-001 for the variational bound and its equality at the posterior
 
-[`_probe_free_energy_dictionary`](../src/oph_fep_synergetics/analysis/registry.py#L435) · [Scope index](#scope-oph-fep)
+[`_probe_free_energy_dictionary`](../src/oph_fep_synergetics/analysis/registry.py#L443) · [Scope index](#scope-oph-fep)
 
 **Probe values**
 
@@ -320,7 +320,7 @@ Patch agreement is the global-section condition of a cellular sheaf over the car
 - Synergetics: Heterogeneous local states agreeing through interface maps.
 - Source: Mueller, 'Agreement and Surprise: Local Repair, Dynamics and the Limits of Equilibrium', preprint of 22 October 2026 (PhilPapers MUEAAS-2), Section 7.2 and Theorem 7 (the cellular sheaf over the carrier complex); FEP_Formal fep-086 for the scalar precision-weighted error of one seam
 
-[`_probe_sheaf_agreement`](../src/oph_fep_synergetics/analysis/registry.py#L568) · [Scope index](#scope-oph-fep)
+[`_probe_sheaf_agreement`](../src/oph_fep_synergetics/analysis/registry.py#L578) · [Scope index](#scope-oph-fep)
 
 **Probe values**
 
@@ -344,7 +344,7 @@ Fair-coin repair's sharp certificate is a spectral gap: the mean repair operator
 - Synergetics: No counterpart.
 - Source: Mueller, 'Agreement and Surprise: Local Repair, Dynamics and the Limits of Equilibrium', preprint of 22 October 2026 (PhilPapers MUEAAS-2), Section 6.2 ('which certificate a law admits'); OPH Lean/ObserverPatchHolography/EqualSeamSelection.lean:362-372 (selected_thirty_seam_repair)
 
-[`_probe_certificate_species`](../src/oph_fep_synergetics/analysis/registry.py#L611) · [Scope index](#scope-oph-fep)
+[`_probe_certificate_species`](../src/oph_fep_synergetics/analysis/registry.py#L621) · [Scope index](#scope-oph-fep)
 
 **Probe values**
 
@@ -368,7 +368,7 @@ The grounded carrier Laplacian has determinant 5184000, the number of spanning t
 - Synergetics: The icosahedron's own graph, counted by its seam structure.
 - Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py
 
-[`_probe_tree_number`](../src/oph_fep_synergetics/analysis/registry.py#L663) · [Scope index](#scope-oph-fep)
+[`_probe_tree_number`](../src/oph_fep_synergetics/analysis/registry.py#L673) · [Scope index](#scope-oph-fep)
 
 **Probe values**
 
@@ -392,7 +392,7 @@ The proper Gaussian with precision L + I/n has the carrier's seam graph as its c
 - Synergetics: Every vertex of the icosahedron is five-coordinated.
 - Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py; Mueller, 'Agreement and Surprise: Local Repair, Dynamics and the Limits of Equilibrium', preprint of 22 October 2026 (PhilPapers MUEAAS-2), Section 7.2
 
-[`_probe_gmrf_independence`](../src/oph_fep_synergetics/analysis/registry.py#L716) · [Scope index](#scope-oph-fep)
+[`_probe_gmrf_independence`](../src/oph_fep_synergetics/analysis/registry.py#L726) · [Scope index](#scope-oph-fep)
 
 **Probe values**
 
@@ -421,7 +421,7 @@ For the carrier's scalar sheaf, dim H^0 = 1 counts the constant global sections 
 - Synergetics: A closed triangulated surface: the graph's Euler characteristic is 12 - 30 = -18, the surface's is 12 - 30 + 20 = 2, and the faces account for the difference.
 - Source: Mueller, 'Agreement and Surprise: Local Repair, Dynamics and the Limits of Equilibrium', preprint of 22 October 2026 (PhilPapers MUEAAS-2), Section 7.2 and Theorem 7 (the cellular sheaf over the carrier complex)
 
-[`_probe_sheaf_cohomology`](../src/oph_fep_synergetics/analysis/registry.py#L771) · [Scope index](#scope-oph-fep)
+[`_probe_sheaf_cohomology`](../src/oph_fep_synergetics/analysis/registry.py#L783) · [Scope index](#scope-oph-fep)
 
 **Probe values**
 
@@ -458,7 +458,7 @@ The carrier's automorphism group has order 120 and acts transitively on the twel
 - Synergetics: The full icosahedral group of the icosahedron.
 - Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py
 
-[`_probe_icosahedral_symmetry`](../src/oph_fep_synergetics/analysis/registry.py#L826) · [Scope index](#scope-synergetics-oph)
+[`_probe_icosahedral_symmetry`](../src/oph_fep_synergetics/analysis/registry.py#L838) · [Scope index](#scope-synergetics-oph)
 
 **Probe values**
 
@@ -483,7 +483,7 @@ The carrier Laplacian has four eigenspaces of dimensions 1, 3, 5 and 3, correspo
 - Synergetics: The icosahedral group's real irreducible representations of dimensions 1, 3, 3 and 5 appear as the eigenspaces.
 - Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py
 
-[`_probe_eigenspace_irreducibility`](../src/oph_fep_synergetics/analysis/registry.py#L857) · [Scope index](#scope-synergetics-oph)
+[`_probe_eigenspace_irreducibility`](../src/oph_fep_synergetics/analysis/registry.py#L869) · [Scope index](#scope-synergetics-oph)
 
 **Probe values**
 
@@ -509,7 +509,7 @@ The fair-coin load update is equivariant transition by transition: for all 120 a
 - Synergetics: The icosahedral group acting on the coordination structure.
 - Source: OPH model/candidate_laws/contrast_memory_spherical_v1/law.py:29-33 (native_event) and the 'Agreement and Surprise' paper, Section 6.2
 
-[`_probe_law_equivariance`](../src/oph_fep_synergetics/analysis/registry.py#L900) · [Scope index](#scope-synergetics-oph)
+[`_probe_law_equivariance`](../src/oph_fep_synergetics/analysis/registry.py#L910) · [Scope index](#scope-synergetics-oph)
 
 **Probe values**
 
@@ -536,7 +536,7 @@ Equal-covariance Gaussian KL is half the squared Mahalanobis distance. At unit c
 - Synergetics: The IVM's squared distance in quadray coordinates.
 - Source: Mueller, 'Agreement and Surprise: Local Repair, Dynamics and the Limits of Equilibrium', preprint of 22 October 2026 (PhilPapers MUEAAS-2), Theorem 7 item 5; QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/chapters/03_quadray_methods.md
 
-[`_probe_kl_lattice_metric`](../src/oph_fep_synergetics/analysis/registry.py#L943) · [Scope index](#scope-fep-synergetics)
+[`_probe_kl_lattice_metric`](../src/oph_fep_synergetics/analysis/registry.py#L953) · [Scope index](#scope-fep-synergetics)
 
 **Probe values**
 
@@ -558,7 +558,7 @@ On the total-load-two shell the ungated fair-coin relation is confluent but does
 - Synergetics: No counterpart.
 - Source: OPH model/evaluation/EVIDENCE.md:183 and :1808 (PR-01); Lean/ObserverPatchHolography/Primitives.lean:1045-1050 (confluence_of_commuting_enabled_moves) and :1193-1194 (demoCarrier_not_confluent); model/candidate_laws/mamenas_visser/openwave/row_02/native_flight/test_native_flight.py:52-77 (the one-step stay from an adjacent pair)
 
-[`_probe_pr01`](../src/oph_fep_synergetics/analysis/registry.py#L990) · [Scope index](#scope-oph-fep)
+[`_probe_pr01`](../src/oph_fep_synergetics/analysis/registry.py#L1002) · [Scope index](#scope-oph-fep)
 
 **Probe values**
 
@@ -613,7 +613,7 @@ Minimum interface energy, the negative log of the unnormalised interior integral
 - Synergetics: No counterpart.
 - Source: Mueller, 'Agreement and Surprise: Local Repair, Dynamics and the Limits of Equilibrium', preprint of 22 October 2026 (PhilPapers MUEAAS-2), Section 7.1 and Theorem 7 item 3; the three free-energy quantities distinguished here; FEP_Formal fep-001 for the variational bound and its equality at the posterior
 
-[`_probe_energy_name_collision`](../src/oph_fep_synergetics/analysis/registry.py#L1089) · [Scope index](#scope-oph-fep)
+[`_probe_energy_name_collision`](../src/oph_fep_synergetics/analysis/registry.py#L1101) · [Scope index](#scope-oph-fep)
 
 **Probe values**
 
@@ -649,7 +649,7 @@ Eliminating an interior mediator leaves a genuinely three-way boundary term: the
 - Synergetics: No counterpart.
 - Source: Mueller, 'Agreement and Surprise: Local Repair, Dynamics and the Limits of Equilibrium', preprint of 22 October 2026 (PhilPapers MUEAAS-2), Proposition 8; Hansen and Ghrist's sheaf Kron reduction obstruction
 
-[`_probe_mediator`](../src/oph_fep_synergetics/analysis/registry.py#L1244) · [Scope index](#scope-oph-fep)
+[`_probe_mediator`](../src/oph_fep_synergetics/analysis/registry.py#L1254) · [Scope index](#scope-oph-fep)
 
 **Probe values**
 
@@ -682,7 +682,7 @@ A blanket visible in the stationary statistics need not bound the dynamics: with
 - Synergetics: No counterpart.
 - Source: Mueller, 'Agreement and Surprise: Local Repair, Dynamics and the Limits of Equilibrium', preprint of 22 October 2026 (PhilPapers MUEAAS-2), Proposition 11; Da Costa et al., Bayesian Mechanics for Stationary Processes; FEP_Formal fep-141 for the finite discrete-time converse (factorised transitions preserve the blanket) and fep-163 for the constant skew solenoidal term
 
-[`_probe_stationary_blanket`](../src/oph_fep_synergetics/analysis/registry.py#L1330) · [Scope index](#scope-oph-fep)
+[`_probe_stationary_blanket`](../src/oph_fep_synergetics/analysis/registry.py#L1355) · [Scope index](#scope-oph-fep)
 
 **Probe values**
 
@@ -706,7 +706,7 @@ One stationary density is shared by a family of laws: the diffusion dx = -(Gamma
 - Synergetics: No counterpart.
 - Source: Mueller, 'Agreement and Surprise: Local Repair, Dynamics and the Limits of Equilibrium', preprint of 22 October 2026 (PhilPapers MUEAAS-2), Proposition 9; Hwang, Hwang-Ma and Sheu (1993); Lelièvre, Nier and Pavliotis (2013); FEP_Formal fep-163 for the constant skew solenoidal term and fep-160 for the finite-state reversible and circulation split
 
-[`_probe_solenoidal`](../src/oph_fep_synergetics/analysis/registry.py#L1347) · [Scope index](#scope-oph-fep)
+[`_probe_solenoidal`](../src/oph_fep_synergetics/analysis/registry.py#L1372) · [Scope index](#scope-oph-fep)
 
 **Probe values**
 
@@ -728,7 +728,7 @@ A linear rest admits a free-energy form exactly when it is stable, and one posit
 - Synergetics: No counterpart.
 - Source: Mueller, 'Agreement and Surprise: Local Repair, Dynamics and the Limits of Equilibrium', preprint of 22 October 2026 (PhilPapers MUEAAS-2), Proposition 10 and Section 4.1
 
-[`_probe_d_stability`](../src/oph_fep_synergetics/analysis/registry.py#L1397) · [Scope index](#scope-oph-fep)
+[`_probe_d_stability`](../src/oph_fep_synergetics/analysis/registry.py#L1424) · [Scope index](#scope-oph-fep)
 
 **Probe values**
 
@@ -769,7 +769,7 @@ Agreement and dissipation are state functions while finite phases are path funct
 - Synergetics: No counterpart.
 - Source: Mueller, 'Agreement and Surprise: Local Repair, Dynamics and the Limits of Equilibrium', preprint of 22 October 2026 (PhilPapers MUEAAS-2), Proposition 6 and Section 4.4
 
-[`_probe_schedule_path`](../src/oph_fep_synergetics/analysis/registry.py#L1502) · [Scope index](#scope-oph-fep)
+[`_probe_schedule_path`](../src/oph_fep_synergetics/analysis/registry.py#L1527) · [Scope index](#scope-oph-fep)
 
 **Probe values**
 
@@ -789,7 +789,7 @@ Two histories can share the present observation and need different futures, so a
 - Synergetics: No counterpart.
 - Source: Mueller, 'Agreement and Surprise: Local Repair, Dynamics and the Limits of Equilibrium', preprint of 22 October 2026 (PhilPapers MUEAAS-2), Proposition 4 and Section 4.2; OPH book/20-chapter-19.md:157-163 (the two-event observer)
 
-[`_probe_reduction`](../src/oph_fep_synergetics/analysis/registry.py#L1515) · [Scope index](#scope-oph-fep)
+[`_probe_reduction`](../src/oph_fep_synergetics/analysis/registry.py#L1543) · [Scope index](#scope-oph-fep)
 
 **Probe values**
 
@@ -819,7 +819,7 @@ Exact case analysis gives the origin as the only fixed point of the clipped two-
 - Synergetics: No counterpart.
 - Source: Mueller, 'Agreement and Surprise: Local Repair, Dynamics and the Limits of Equilibrium', preprint of 22 October 2026 (PhilPapers MUEAAS-2), Proposition 15 and Appendix A.3
 
-[`_probe_existence_without_reachability`](../src/oph_fep_synergetics/analysis/registry.py#L1573) · [Scope index](#scope-oph-fep)
+[`_probe_existence_without_reachability`](../src/oph_fep_synergetics/analysis/registry.py#L1601) · [Scope index](#scope-oph-fep)
 
 **Probe values**
 
@@ -859,7 +859,7 @@ For J = [[-1, 2], [0, -1]] and a state loss derivative c = (1, 0), the direct nu
 - Synergetics: No counterpart.
 - Source: Mueller, 'Agreement and Surprise: Local Repair, Dynamics and the Limits of Equilibrium', preprint of 22 October 2026 (PhilPapers MUEAAS-2), Appendix B ('directed interactions')
 
-[`_probe_directed_gradient`](../src/oph_fep_synergetics/analysis/registry.py#L1637) · [Scope index](#scope-oph-fep)
+[`_probe_directed_gradient`](../src/oph_fep_synergetics/analysis/registry.py#L1667) · [Scope index](#scope-oph-fep)
 
 **Probe values**
 
@@ -879,7 +879,7 @@ A local minimum of an independently defined discrepancy can be incompatible: on 
 - Synergetics: No counterpart.
 - Source: Mueller, 'Agreement and Surprise: Local Repair, Dynamics and the Limits of Equilibrium', preprint of 22 October 2026 (PhilPapers MUEAAS-2), Section 4.1
 
-[`_probe_four_cycle`](../src/oph_fep_synergetics/analysis/registry.py#L1650) · [Scope index](#scope-oph-fep)
+[`_probe_four_cycle`](../src/oph_fep_synergetics/analysis/registry.py#L1680) · [Scope index](#scope-oph-fep)
 
 **Probe values**
 
@@ -901,7 +901,7 @@ The twelve-around-one shell and the carrier are not the same solid although each
 - Synergetics: The vector equilibrium is the twelve-around-one cuboctahedron; the icosahedron is a different twelve-vertex solid.
 - Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py; QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/chapters/03_quadray_methods.md
 
-[`_probe_cuboctahedron_vs_icosahedron`](../src/oph_fep_synergetics/analysis/registry.py#L1662) · [Scope index](#scope-synergetics-oph)
+[`_probe_cuboctahedron_vs_icosahedron`](../src/oph_fep_synergetics/analysis/registry.py#L1692) · [Scope index](#scope-synergetics-oph)
 
 **Probe values**
 
@@ -931,7 +931,7 @@ The IVM shell index is not a function of the free energy: shell two spans three 
 - Synergetics: The shells are the 10 k^2 + 2 lattice points on the surface of the frequency-k vector equilibrium, at graph distance k from the centre.
 - Source: QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/chapters/03_quadray_methods.md
 
-[`_probe_shell_vs_free_energy`](../src/oph_fep_synergetics/analysis/registry.py#L1718) · [Scope index](#scope-fep-synergetics)
+[`_probe_shell_vs_free_energy`](../src/oph_fep_synergetics/analysis/registry.py#L1748) · [Scope index](#scope-fep-synergetics)
 
 **Probe values**
 
@@ -959,7 +959,7 @@ Quadray coordinates give exact IVM geometry: twelve neighbour moves at squared d
 - Synergetics: The IVM/quadray framework supplies the lattice, the shell counts and the volumes exactly.
 - Source: QuadMath src/quadmath/core/quadray.py and src/quadmath/lattice/omni_numbering.py
 
-[`_probe_quadray_ivm`](../src/oph_fep_synergetics/analysis/registry.py#L1781) · [Scope index](#scope-synergetics-oph)
+[`_probe_quadray_ivm`](../src/oph_fep_synergetics/analysis/registry.py#L1811) · [Scope index](#scope-synergetics-oph)
 
 **Probe values**
 
@@ -988,7 +988,7 @@ For the scalar energy in the probe, the contrast between parameter derivatives a
 - Synergetics: No counterpart.
 - Source: Mueller, 'Agreement and Surprise: Local Repair, Dynamics and the Limits of Equilibrium', preprint of 22 October 2026 (PhilPapers MUEAAS-2), Theorem 21 (Scellier and Bengio)
 
-[`_probe_equilibrium_propagation`](../src/oph_fep_synergetics/analysis/registry.py#L1834) · [Scope index](#scope-oph-fep)
+[`_probe_equilibrium_propagation`](../src/oph_fep_synergetics/analysis/registry.py#L1868) · [Scope index](#scope-oph-fep)
 
 **Probe values**
 
@@ -1011,7 +1011,7 @@ For a symmetric payoff A, the replicator field is the Shahshahani gradient of F(
 - Synergetics: No counterpart.
 - Source: Mueller, 'Agreement and Surprise: Local Repair, Dynamics and the Limits of Equilibrium', preprint of 22 October 2026 (PhilPapers MUEAAS-2), Section 6.3; FEP_Formal fep-106 for the replicator field as a natural gradient
 
-[`_probe_replicator`](../src/oph_fep_synergetics/analysis/registry.py#L1846) · [Scope index](#scope-oph-fep)
+[`_probe_replicator`](../src/oph_fep_synergetics/analysis/registry.py#L1880) · [Scope index](#scope-oph-fep)
 
 **Probe values**
 
@@ -1038,7 +1038,7 @@ Twelve is the kissing number in three dimensions and both arrangements attain it
 - Synergetics: The vector equilibrium has contacts between outer spheres. The icosahedral arrangement has gaps between them.
 - Source: QuadMath shell_count and IVM_NEIGHBOR_MOVES; OPH carrier counts
 
-[`_probe_kissing_twelve`](../src/oph_fep_synergetics/analysis/registry.py#L1884) · [Scope index](#scope-synergetics-oph)
+[`_probe_kissing_twelve`](../src/oph_fep_synergetics/analysis/registry.py#L1918) · [Scope index](#scope-synergetics-oph)
 
 **Probe values**
 
@@ -1066,7 +1066,7 @@ Synergetics' tetravolume accounting extends to the carrier's own solid: the regu
 - Synergetics: The tetravolume of the regular icosahedron, measured against the equal-edge tetrahedron.
 - Source: QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/chapters/03_quadray_methods.md
 
-[`_probe_icosahedron_tetravolume`](../src/oph_fep_synergetics/analysis/registry.py#L1952) · [Scope index](#scope-synergetics-oph)
+[`_probe_icosahedron_tetravolume`](../src/oph_fep_synergetics/analysis/registry.py#L1986) · [Scope index](#scope-synergetics-oph)
 
 **Probe values**
 
@@ -1103,7 +1103,7 @@ The IVM's Voronoi cell is a rhombic dodecahedron with fourteen vertices, twelve 
 - Synergetics: The rhombic dodecahedron's six tetravolumes, derived here from the cell rather than read from the table.
 - Source: QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/chapters/03_quadray_methods.md
 
-[`_probe_packing_density`](../src/oph_fep_synergetics/analysis/registry.py#L2025) · [Scope index](#scope-synergetics-oph)
+[`_probe_packing_density`](../src/oph_fep_synergetics/analysis/registry.py#L2061) · [Scope index](#scope-synergetics-oph)
 
 **Probe values**
 
@@ -1142,7 +1142,7 @@ Under their stated conventions, the three calculations give distinct kinds of ex
 - Synergetics: Tetravolumes of the prime vector: integral on the IVM, algebraic irrational on the icosahedron.
 - Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py; QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/chapters/03_quadray_methods.md; Mueller, 'Agreement and Surprise: Local Repair, Dynamics and the Limits of Equilibrium', preprint of 22 October 2026 (PhilPapers MUEAAS-2), Section 6.2 (mean gap only); arithmetic comparison derived here
 
-[`_probe_tetravolume_arithmetic`](../src/oph_fep_synergetics/analysis/registry.py#L2102) · [Scope index](#scope-three-way)
+[`_probe_tetravolume_arithmetic`](../src/oph_fep_synergetics/analysis/registry.py#L2138) · [Scope index](#scope-three-way)
 
 **Probe values**
 
@@ -1176,7 +1176,7 @@ The precision carries a metric neither programme computes: the effective resista
 - Synergetics: A lattice metric on the same twelve sites, counted in whole steps rather than in resistances.
 - Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py; resistance ladder derived here from the carrier Laplacian
 
-[`_probe_effective_resistance`](../src/oph_fep_synergetics/analysis/registry.py#L2155) · [Scope index](#scope-oph-fep)
+[`_probe_effective_resistance`](../src/oph_fep_synergetics/analysis/registry.py#L2193) · [Scope index](#scope-oph-fep)
 
 **Probe values**
 
@@ -1200,7 +1200,7 @@ On every pair of carrier ports the two-record Schur complement is the difference
 - Synergetics: The graph distance classes select the three resistance values.
 - Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py; Schur complement of the interface precision and the grounded Laplacian definition of resistance
 
-[`_probe_two_record_resistance`](../src/oph_fep_synergetics/analysis/registry.py#L1196) · [Scope index](#scope-oph-fep)
+[`_probe_two_record_resistance`](../src/oph_fep_synergetics/analysis/registry.py#L1206) · [Scope index](#scope-oph-fep)
 
 **Probe values**
 
@@ -1220,7 +1220,7 @@ The shells of ports around a port are 5, 5 and 1, not the lattice's 12, 42 and 9
 - Synergetics: IVM shells 10k^2 + 2 around a lattice site.
 - Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py; QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/chapters/03_quadray_methods.md
 
-[`_probe_vertex_shells`](../src/oph_fep_synergetics/analysis/registry.py#L2180) · [Scope index](#scope-synergetics-oph)
+[`_probe_vertex_shells`](../src/oph_fep_synergetics/analysis/registry.py#L2220) · [Scope index](#scope-synergetics-oph)
 
 **Probe values**
 
@@ -1243,7 +1243,7 @@ The carrier's subgraph census, computed from the derived graph alone, is asserte
 - Synergetics: The icosahedron's twenty faces and the dodecahedron's twelve pentagonal faces.
 - Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py; QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/chapters/03_quadray_methods.md
 
-[`_probe_subgraph_census`](../src/oph_fep_synergetics/analysis/registry.py#L2208) · [Scope index](#scope-synergetics-oph)
+[`_probe_subgraph_census`](../src/oph_fep_synergetics/analysis/registry.py#L2248) · [Scope index](#scope-synergetics-oph)
 
 **Probe values**
 
@@ -1265,7 +1265,7 @@ OPH's derived chart is the icosahedron's triangulation, so Synergetics' angular-
 - Synergetics: The icosahedron's five-fold vertex figures, whose angular accounting is the classical one.
 - Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py; QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/chapters/03_quadray_methods.md
 
-[`_probe_angle_defect`](../src/oph_fep_synergetics/analysis/registry.py#L2227) · [Scope index](#scope-synergetics-oph)
+[`_probe_angle_defect`](../src/oph_fep_synergetics/analysis/registry.py#L2267) · [Scope index](#scope-synergetics-oph)
 
 **Probe values**
 
@@ -1287,7 +1287,7 @@ OPH's derived chart is the icosahedron's triangulation, so Synergetics' angular-
 - Synergetics: The vector equilibrium is the cuboctahedron, and its count is 576 squared.
 - Source: QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/chapters/03_quadray_methods.md; OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py
 
-[`_probe_twelve_around_one_families`](../src/oph_fep_synergetics/analysis/registry.py#L2250) · [Scope index](#scope-synergetics-oph)
+[`_probe_twelve_around_one_families`](../src/oph_fep_synergetics/analysis/registry.py#L2291) · [Scope index](#scope-synergetics-oph)
 
 **Probe values**
 
@@ -1311,7 +1311,7 @@ The twelve-around-one cell and the cuboctahedron are duals edge for edge: 14 ver
 - Synergetics: The rhombic dodecahedron's six and the cuboctahedron's twenty tetravolumes.
 - Source: QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/chapters/03_quadray_methods.md; OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py
 
-[`_probe_dual_cells`](../src/oph_fep_synergetics/analysis/registry.py#L2281) · [Scope index](#scope-synergetics-oph)
+[`_probe_dual_cells`](../src/oph_fep_synergetics/analysis/registry.py#L2322) · [Scope index](#scope-synergetics-oph)
 
 **Probe values**
 
@@ -1340,7 +1340,7 @@ Conjugation of sqrt 5 (fixing sqrt 2) fixes the counting invariants and moves th
 - Synergetics: Tetravolumes in sqrt 2 Q(sqrt 5), whose squares lie in Q(sqrt 5); the volume moves under the conjugation, which fixes sqrt 2.
 - Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py; QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/chapters/03_quadray_methods.md; conjugation and norm derived here
 
-[`_probe_conjugation_norm`](../src/oph_fep_synergetics/analysis/registry.py#L2329) · [Scope index](#scope-three-way)
+[`_probe_conjugation_norm`](../src/oph_fep_synergetics/analysis/registry.py#L2372) · [Scope index](#scope-three-way)
 
 **Probe values**
 
@@ -1367,7 +1367,7 @@ On the binary shell each fair-coin repair, under its fair coin, is exact Bayesia
 - Synergetics: No counterpart.
 - Source: Mueller, 'Agreement and Surprise: Local Repair, Dynamics and the Limits of Equilibrium', preprint of 22 October 2026 (PhilPapers MUEAAS-2), Sections 6.2 and 7.3; OPH Lean/Thermodynamics/NativeBinaryThermodynamics.lean:104-111 (fairSwap_eq_heatBath), Lean/ObserverPatchHolography/Bridges/FiniteConditionalRepair.lean:44-65 (heatBathKernel_eq_conditionalResamplingKernel) and docs/registers/OBSERVABLES.json:8841-8875 (PR-07); the synthesis paper's section on entropy and thermodynamic laws from repair
 
-[`_probe_repair_is_conditioning`](../src/oph_fep_synergetics/analysis/registry.py#L2367) · [Scope index](#scope-oph-fep)
+[`_probe_repair_is_conditioning`](../src/oph_fep_synergetics/analysis/registry.py#L2409) · [Scope index](#scope-oph-fep)
 
 **Probe values**
 
@@ -1408,7 +1408,7 @@ For uniform seam choice and fair repair on the binary shell, the Dirichlet form 
 - Synergetics: The carrier's icosahedral seams index the resampling steps.
 - Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py; Chlebicka, Łatuszyński and Miasojedow (2025), §2.2, for Gibbs projections; finite-shell comparison derived here
 
-[`_probe_binary_conditional_variance`](../src/oph_fep_synergetics/analysis/registry.py#L2457) · [Scope index](#scope-oph-fep)
+[`_probe_binary_conditional_variance`](../src/oph_fep_synergetics/analysis/registry.py#L2502) · [Scope index](#scope-oph-fep)
 
 **Probe values**
 
@@ -1429,7 +1429,7 @@ On the edge-length-two regular icosahedron, each squared chord equals 40 times t
 - Synergetics: Euclidean chords of the regular icosahedron at the stated edge scale.
 - Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py; Osting (2023) for the regular-polyhedron eigenspace; Klein and Randić (1993) for resistance; exact comparison derived here
 
-[`_probe_carrier_spectral_chords`](../src/oph_fep_synergetics/analysis/registry.py#L2469) · [Scope index](#scope-fep-synergetics)
+[`_probe_carrier_spectral_chords`](../src/oph_fep_synergetics/analysis/registry.py#L2514) · [Scope index](#scope-fep-synergetics)
 
 **Probe values**
 
@@ -1453,7 +1453,7 @@ Under uniform fair attempts on the load-two shell, the exit time from a doubled 
 - Synergetics: The icosahedral graph determines how many seams meet the initial port.
 - Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py; Kemeny and Snell (1976), §3.2 for first passage; exact transient and entrance blocks derived here
 
-[`_probe_repair_first_entry`](../src/oph_fep_synergetics/analysis/registry.py#L2504) · [Scope index](#scope-oph-fep)
+[`_probe_repair_first_entry`](../src/oph_fep_synergetics/analysis/registry.py#L2551) · [Scope index](#scope-oph-fep)
 
 **Probe values**
 
@@ -1486,7 +1486,7 @@ Occupied-port graph distance, with zero for a double, is a strong four-state lum
 - Synergetics: The carrier intersection array supplies the interclass attempt counts.
 - Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py; Kemeny and Snell (1976), theorem 6.3.2 for strong lumpability; exact quotient derived here
 
-[`_probe_repair_distance_lumping`](../src/oph_fep_synergetics/analysis/registry.py#L2527) · [Scope index](#scope-oph-fep)
+[`_probe_repair_distance_lumping`](../src/oph_fep_synergetics/analysis/registry.py#L2574) · [Scope index](#scope-oph-fep)
 
 **Probe values**
 
@@ -1512,7 +1512,7 @@ With a nonempty set of clamped records in the unit Gaussian carrier, the determi
 - Synergetics: Distances between the selected ports classify the tested layouts.
 - Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py; Chaiken (1982) for the all-minors matrix-tree theorem; exact layout census derived here
 
-[`_probe_grounded_forest_precision`](../src/oph_fep_synergetics/analysis/registry.py#L2543) · [Scope index](#scope-oph-fep)
+[`_probe_grounded_forest_precision`](../src/oph_fep_synergetics/analysis/registry.py#L2590) · [Scope index](#scope-oph-fep)
 
 **Probe values**
 
@@ -1533,7 +1533,7 @@ On the unit Gaussian carrier, extending any optimal pair of clamped records by a
 - Synergetics: The optimal pair and triple layouts have distinct carrier geometries.
 - Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py; exhaustive grounded determinant census here
 
-[`_probe_greedy_record_placement`](../src/oph_fep_synergetics/analysis/registry.py#L2568) · [Scope index](#scope-oph-fep)
+[`_probe_greedy_record_placement`](../src/oph_fep_synergetics/analysis/registry.py#L2621) · [Scope index](#scope-oph-fep)
 
 **Probe values**
 
@@ -1559,7 +1559,7 @@ With corresponding edge orientations and unit precision, the primal and dual int
 - Synergetics: The same identity holds for the cuboctahedral shell and its rhombic dodecahedral dual.
 - Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py; QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/chapters/03_quadray_methods.md; Furrer, Hungerbühler and Jantschgi (2020) for dual resistance; exact full matrices derived here
 
-[`_probe_planar_dual_covariance`](../src/oph_fep_synergetics/analysis/registry.py#L2596) · [Scope index](#scope-three-way)
+[`_probe_planar_dual_covariance`](../src/oph_fep_synergetics/analysis/registry.py#L2649) · [Scope index](#scope-three-way)
 
 **Probe values**
 
@@ -1579,7 +1579,7 @@ On the edge-length-two FCC first shell, squared chords equal 32 times the first 
 - Synergetics: The first coordination shell has an explicit integer quadray realisation.
 - Source: QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/chapters/03_quadray_methods.md; Klein and Randić (1993) for effective resistance; exact projector and chord comparison derived here
 
-[`_probe_cuboctahedral_spectral_chords`](../src/oph_fep_synergetics/analysis/registry.py#L2626) · [Scope index](#scope-fep-synergetics)
+[`_probe_cuboctahedral_spectral_chords`](../src/oph_fep_synergetics/analysis/registry.py#L2689) · [Scope index](#scope-fep-synergetics)
 
 **Probe values**
 
@@ -1600,7 +1600,7 @@ On the FCC first shell, pairs two graph steps apart have squared chords 8 or 12 
 - Synergetics: The geometry of the cuboctahedron distinguishes the two types.
 - Source: QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/chapters/03_quadray_methods.md; all-pairs resistance comparison derived here
 
-[`_probe_cuboctahedral_distance_split`](../src/oph_fep_synergetics/analysis/registry.py#L2645) · [Scope index](#scope-fep-synergetics)
+[`_probe_cuboctahedral_distance_split`](../src/oph_fep_synergetics/analysis/registry.py#L2708) · [Scope index](#scope-fep-synergetics)
 
 **Probe values**
 
@@ -1619,7 +1619,7 @@ The intrinsic Gaussian contrast variance of the loaded pair is a strongly lumpab
 - Synergetics: The same local rule on the first IVM shell has four geometric pair classes.
 - Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py; QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/chapters/03_quadray_methods.md; Kemeny and Snell (1976) for strong lumpability; fair-coin enumeration and hop comparison derived here
 
-[`_probe_repair_contrast_quotient`](../src/oph_fep_synergetics/analysis/registry.py#L2661) · [Scope index](#scope-three-way)
+[`_probe_repair_contrast_quotient`](../src/oph_fep_synergetics/analysis/registry.py#L2728) · [Scope index](#scope-three-way)
 
 **Probe values**
 
@@ -1640,7 +1640,7 @@ Graph distance is a Markov record for fair binary repair on the OPH carrier. On 
 - Synergetics: Two kinds of cuboctahedral pairs are two steps apart and have different common-neighbour counts.
 - Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py; QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/chapters/03_quadray_methods.md; exact hop and variance enumeration derived here
 
-[`_probe_repair_distance_counterexample`](../src/oph_fep_synergetics/analysis/registry.py#L2688) · [Scope index](#scope-three-way)
+[`_probe_repair_distance_counterexample`](../src/oph_fep_synergetics/analysis/registry.py#L2757) · [Scope index](#scope-three-way)
 
 **Probe values**
 
@@ -1664,7 +1664,7 @@ For both matched spherical graph pairs, the conductance-normalised intrinsic edg
 - Synergetics: The first FCC shell and the rhombic dodecahedral Voronoi cell form the second matched graph pair.
 - Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py; QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/chapters/03_quadray_methods.md; Furrer, Hungerbühler and Jantschgi (2020), weighted diagonal identity; full projector criterion and checks derived here
 
-[`_probe_reciprocal_dual_weights`](../src/oph_fep_synergetics/analysis/registry.py#L2717) · [Scope index](#scope-three-way)
+[`_probe_reciprocal_dual_weights`](../src/oph_fep_synergetics/analysis/registry.py#L2790) · [Scope index](#scope-three-way)
 
 **Probe values**
 
@@ -1682,7 +1682,7 @@ Copying a nonuniform positive conductance pattern to the dual destroys Gaussian 
 - Synergetics: The same obstruction occurs for the cuboctahedral shell and its Voronoi dual.
 - Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py; QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/chapters/03_quadray_methods.md; nonuniform weight obstruction and exact witnesses derived here
 
-[`_probe_copied_dual_weight_obstruction`](../src/oph_fep_synergetics/analysis/registry.py#L2732) · [Scope index](#scope-three-way)
+[`_probe_copied_dual_weight_obstruction`](../src/oph_fep_synergetics/analysis/registry.py#L2810) · [Scope index](#scope-three-way)
 
 **Probe values**
 
@@ -1702,7 +1702,7 @@ Evaluating trace-free quadratic forms at unit vertex directions identifies their
 - Synergetics: Quadratic evaluations at the unit directions of the first IVM shell provide the comparison.
 - Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py; QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/chapters/03_quadray_methods.md; Delsarte, Goethals and Seidel (1977) for spherical designs; exact frames and precisions derived here
 
-[`_probe_quadratic_even_field`](../src/oph_fep_synergetics/analysis/registry.py#L2750) · [Scope index](#scope-three-way)
+[`_probe_quadratic_even_field`](../src/oph_fep_synergetics/analysis/registry.py#L2843) · [Scope index](#scope-three-way)
 
 **Probe values**
 
@@ -1725,7 +1725,7 @@ The carrier and FCC shell both have isotropic linear evaluation frames. Quadrati
 - Synergetics: The fourth moments of the cuboctahedral directions distinguish Frobenius-unit forms related by a rotation.
 - Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py; QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/chapters/03_quadray_methods.md; exact quadratic covariance comparison derived here
 
-[`_probe_quadratic_isotropy_obstruction`](../src/oph_fep_synergetics/analysis/registry.py#L2783) · [Scope index](#scope-three-way)
+[`_probe_quadratic_isotropy_obstruction`](../src/oph_fep_synergetics/analysis/registry.py#L2879) · [Scope index](#scope-three-way)
 
 **Probe values**
 
@@ -1746,7 +1746,7 @@ No plane through the centre of the OPH carrier screens its strict halves in the 
 - Synergetics: Both coordinate and body-diagonal equators of the FCC first shell remove all cross-plane seams.
 - Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py; QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/chapters/03_quadray_methods.md; Dempster (1972) for Gaussian precision zeros; plane and determinant censuses derived here
 
-[`_probe_central_plane_screening`](../src/oph_fep_synergetics/analysis/registry.py#L2806) · [Scope index](#scope-three-way)
+[`_probe_central_plane_screening`](../src/oph_fep_synergetics/analysis/registry.py#L2910) · [Scope index](#scope-three-way)
 
 **Probe values**
 
@@ -1769,7 +1769,7 @@ On both twelve-vertex shells, the stationary binary repair centroid has the same
 - Synergetics: The geometric coordinate fields supply the slow modes on the carrier and the FCC shell. Opposite loaded pairs collapse to the same centroid.
 - Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py; QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/chapters/03_quadray_methods.md; Uhlenbeck and Ornstein (1930) for the Gaussian process; exact centroid comparison derived here
 
-[`_probe_repair_centroid_memory`](../src/oph_fep_synergetics/analysis/registry.py#L2824) · [Scope index](#scope-three-way)
+[`_probe_repair_centroid_memory`](../src/oph_fep_synergetics/analysis/registry.py#L2930) · [Scope index](#scope-three-way)
 
 **Probe values**
 
@@ -1789,7 +1789,7 @@ For a connected simple regular graph, fair binary repair has an exact graph-dist
 - Synergetics: Distance-regular geometry supplies the intersection counts, checked on the four-dimensional cube beyond the original shells.
 - Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py; Biggs (1993) for monotone resistance on distance-regular graphs; equivalence and cube witness derived here
 
-[`_probe_distance_regular_repair`](../src/oph_fep_synergetics/analysis/registry.py#L2847) · [Scope index](#scope-three-way)
+[`_probe_distance_regular_repair`](../src/oph_fep_synergetics/analysis/registry.py#L2964) · [Scope index](#scope-three-way)
 
 **Probe values**
 
@@ -1817,7 +1817,7 @@ In the family K_(m,m+1) for m at least two, small-part pairs and cross-part pair
 - Synergetics: The explicit two-part incidence geometry gives a family outside the nearest-neighbour shells.
 - Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py; QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/chapters/03_quadray_methods.md for the baseline shell comparison; bipartite proof and exact checks derived here
 
-[`_probe_bipartite_contrast_collision`](../src/oph_fep_synergetics/analysis/registry.py#L2861) · [Scope index](#scope-three-way)
+[`_probe_bipartite_contrast_collision`](../src/oph_fep_synergetics/analysis/registry.py#L2983) · [Scope index](#scope-three-way)
 
 **Probe values**
 
@@ -1834,7 +1834,7 @@ On the periodic FCC graph modulo four, equal contrast variance, graph distance, 
 - Synergetics: The nearest-neighbour steps act on the even-parity periodic FCC lattice.
 - Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py; QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/chapters/03_quadray_methods.md; periodic Fourier and move witnesses derived here
 
-[`_probe_periodic_fcc_contrast_collision`](../src/oph_fep_synergetics/analysis/registry.py#L2873) · [Scope index](#scope-three-way)
+[`_probe_periodic_fcc_contrast_collision`](../src/oph_fep_synergetics/analysis/registry.py#L3000) · [Scope index](#scope-three-way)
 
 **Probe values**
 
@@ -1868,7 +1868,7 @@ For weighted fair repair at a fixed binary load, the stationary covariance of a 
 - Synergetics: The coordinate columns of the unit-weight 24-cell furnish an invariant space beyond the first FCC shell.
 - Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py; Caputo, Liggett and Richthammer (2010) for symmetric exclusion; Cohn et al. (2007) for the D4 root shell; closure criterion derived here
 
-[`_probe_linear_lag_closure`](../src/oph_fep_synergetics/analysis/registry.py#L2895) · [Scope index](#scope-three-way)
+[`_probe_linear_lag_closure`](../src/oph_fep_synergetics/analysis/registry.py#L3026) · [Scope index](#scope-three-way)
 
 **Probe values**
 
@@ -1892,7 +1892,7 @@ Strengthening one seam of the 24-cell leaves its geometric coordinate frame unch
 - Synergetics: A single weighted chord breaks the coordinate-space invariance of the original root-shell geometry.
 - Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py; Cohn et al. (2007) for the 24-cell graph geometry; weighted defect derived here
 
-[`_probe_single_seam_lag_obstruction`](../src/oph_fep_synergetics/analysis/registry.py#L2906) · [Scope index](#scope-three-way)
+[`_probe_single_seam_lag_obstruction`](../src/oph_fep_synergetics/analysis/registry.py#L3043) · [Scope index](#scope-three-way)
 
 **Probe values**
 
@@ -1918,7 +1918,7 @@ With reciprocal conductances up to global scale on a closed orientable cellulati
 - Synergetics: A periodic square lattice supplies two independent winding directions beyond the spherical solids.
 - Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py; de Goes et al. (2016) for discrete harmonic forms; weighted covariance and square torus witness derived here
 
-[`_probe_surface_harmonic_covariance`](../src/oph_fep_synergetics/analysis/registry.py#L2917) · [Scope index](#scope-three-way)
+[`_probe_surface_harmonic_covariance`](../src/oph_fep_synergetics/analysis/registry.py#L3061) · [Scope index](#scope-three-way)
 
 **Probe values**
 
@@ -1946,7 +1946,7 @@ On the square torus, copying a strengthened conductance from the primal to the d
 - Synergetics: The periodic cellulation separates the true winding modes from the extra directions created by nonreciprocal weights.
 - Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py; de Goes et al. (2016); exact nonreciprocal torus witness and rank formula derived here
 
-[`_probe_copied_surface_weight_obstruction`](../src/oph_fep_synergetics/analysis/registry.py#L2931) · [Scope index](#scope-three-way)
+[`_probe_copied_surface_weight_obstruction`](../src/oph_fep_synergetics/analysis/registry.py#L3082) · [Scope index](#scope-three-way)
 
 **Probe values**
 
@@ -1967,7 +1967,7 @@ On nearest-neighbour D_d root shells for d at least three, the quadratic observa
 - Synergetics: The D3 cuboctahedral IVM shell starts the family, and the 24-cell is the unique isotropic case within it.
 - Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py; QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/chapters/03_quadray_methods.md; Cohn et al. (2007) for the 24-cell; exact shell formulas derived here
 
-[`_probe_root_shell_quadratic_precision`](../src/oph_fep_synergetics/analysis/registry.py#L2945) · [Scope index](#scope-three-way)
+[`_probe_root_shell_quadratic_precision`](../src/oph_fep_synergetics/analysis/registry.py#L3100) · [Scope index](#scope-three-way)
 
 **Probe values**
 
@@ -1986,7 +1986,7 @@ Coordinate and signed body-diagonal central planes separate the strict sides of 
 - Synergetics: Even lattice parity rules out a seam crossing without touching one of these planes at every shell frequency.
 - Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py; QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/chapters/03_quadray_methods.md; parity and plane-count argument derived here
 
-[`_probe_fcc_plane_screen_transfer`](../src/oph_fep_synergetics/analysis/registry.py#L2955) · [Scope index](#scope-three-way)
+[`_probe_fcc_plane_screen_transfer`](../src/oph_fep_synergetics/analysis/registry.py#L3114) · [Scope index](#scope-three-way)
 
 **Probe values**
 
@@ -2005,7 +2005,7 @@ Under a global zero-sum condition, a geometric seam separator still leaves a ran
 - Synergetics: Frequency-one and frequency-two FCC boundaries supply exact coordinate and body-diagonal witnesses.
 - Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py; QuadMath src/quadmath/core/quadray.py, src/quadmath/lattice/omni_numbering.py and the polyhedra table in docs/chapters/03_quadray_methods.md; Bolin and Wallin (2021) for Gaussian linear constraints; rank-one and FCC witnesses derived here
 
-[`_probe_centered_gaussian_screen_obstruction`](../src/oph_fep_synergetics/analysis/registry.py#L2966) · [Scope index](#scope-three-way)
+[`_probe_centered_gaussian_screen_obstruction`](../src/oph_fep_synergetics/analysis/registry.py#L3128) · [Scope index](#scope-three-way)
 
 **Probe values**
 
@@ -2026,7 +2026,7 @@ A fixed-bar Jitterbug branch carries the cuboctahedral joints through a regular 
 - Synergetics: Eight rigid triangles deform the vector equilibrium through the regular icosahedron.
 - Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py; Fuller (1975), §460 and fig. 460.08; Verheyen (1989); Stachel (1994), motion M_O; exact landmark census here
 
-[`_probe_jitterbug_rigid_motion`](../src/oph_fep_synergetics/analysis/registry.py#L2982) · [Scope index](#scope-synergetics-oph)
+[`_probe_jitterbug_rigid_motion`](../src/oph_fep_synergetics/analysis/registry.py#L3147) · [Scope index](#scope-synergetics-oph)
 
 **Probe values**
 
@@ -2051,7 +2051,7 @@ On the open contraction branch the convex hull includes six short diagonals in a
 - Synergetics: The former square regions are skew and the hull uses the short diagonal before its length equals the bar length.
 - Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py; Fuller (1975), fig. 460.08; Fuller (1979), §938.13; supporting-plane and chord tests here
 
-[`_probe_jitterbug_graph_obstruction`](../src/oph_fep_synergetics/analysis/registry.py#L3019) · [Scope index](#scope-synergetics-oph)
+[`_probe_jitterbug_graph_obstruction`](../src/oph_fep_synergetics/analysis/registry.py#L3191) · [Scope index](#scope-synergetics-oph)
 
 **Probe values**
 
@@ -2074,7 +2074,7 @@ Adding a common conductance on the Jitterbug short matching yields an exact Gaus
 - Synergetics: The rigid bars supply the fixed base graph and the hull supplies the candidate extra seams.
 - Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py; Fuller (1979), §938.13 for the extra edges; exact weighted precision and resistance derived here
 
-[`_probe_jitterbug_weighted_precision`](../src/oph_fep_synergetics/analysis/registry.py#L3048) · [Scope index](#scope-three-way)
+[`_probe_jitterbug_weighted_precision`](../src/oph_fep_synergetics/analysis/registry.py#L3226) · [Scope index](#scope-three-way)
 
 **Probe values**
 
@@ -2094,7 +2094,7 @@ At every pose with distinct joints on the contraction branch, the moving coordin
 - Synergetics: The joint coordinate ratio runs from the vector equilibrium through the golden-ratio landmark and approaches the coalesced limit.
 - Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py; Stachel (1994) for geometric motion; exact covariance closure and matrix witnesses derived here
 
-[`_probe_jitterbug_coordinate_closure`](../src/oph_fep_synergetics/analysis/registry.py#L3069) · [Scope index](#scope-three-way)
+[`_probe_jitterbug_coordinate_closure`](../src/oph_fep_synergetics/analysis/registry.py#L3252) · [Scope index](#scope-three-way)
 
 **Probe values**
 
@@ -2112,7 +2112,7 @@ Past the icosahedron the hull stays connected but nearest-only seams give six is
 - Synergetics: The short matching coalesces, while new nearest pairs on the distinct octahedral sites are the doubled-bar positions.
 - Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py; Fuller (1975), fig. 460.08; Kusner et al. (2018), §5.5 for the sphere protocol; exact threshold and graph witnesses derived here
 
-[`_probe_jitterbug_nearest_only`](../src/oph_fep_synergetics/analysis/registry.py#L3094) · [Scope index](#scope-three-way)
+[`_probe_jitterbug_nearest_only`](../src/oph_fep_synergetics/analysis/registry.py#L3282) · [Scope index](#scope-three-way)
 
 **Probe values**
 
@@ -2136,7 +2136,7 @@ Unit hull conductances lose coordinate lag closure past the icosahedron. Inverse
 - Synergetics: The closing diagonal length shrinks at a different rate from the inverse of the unique tuned conductance.
 - Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py; Stachel (1994) for the branch; exact matrix counterexamples derived here
 
-[`_probe_jitterbug_weight_policy`](../src/oph_fep_synergetics/analysis/registry.py#L3122) · [Scope index](#scope-three-way)
+[`_probe_jitterbug_weight_policy`](../src/oph_fep_synergetics/analysis/registry.py#L3325) · [Scope index](#scope-three-way)
 
 **Probe values**
 
@@ -2157,7 +2157,7 @@ Infinite tuned matching conductance forces equality within each coalescing pair.
 - Synergetics: Each of the twelve octahedral edges is the location of two physical bars at the limit.
 - Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py; Fuller (1975), fig. 460.08; Bolin and Wallin (2021) for Gaussian constraints; limit calculated here
 
-[`_probe_jitterbug_octahedral_gaussian`](../src/oph_fep_synergetics/analysis/registry.py#L3147) · [Scope index](#scope-three-way)
+[`_probe_jitterbug_octahedral_gaussian`](../src/oph_fep_synergetics/analysis/registry.py#L3363) · [Scope index](#scope-three-way)
 
 **Probe values**
 
@@ -2179,7 +2179,7 @@ Identifying coincident geometry and Gaussian field values does not yield a Marko
 - Synergetics: Coalescence identifies positions while persistent bars retain their labelled endpoints.
 - Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py; Fuller (1975), fig. 460.08 for geometry; stationary two-step witness derived here
 
-[`_probe_jitterbug_pair_load_memory`](../src/oph_fep_synergetics/analysis/registry.py#L3173) · [Scope index](#scope-three-way)
+[`_probe_jitterbug_pair_load_memory`](../src/oph_fep_synergetics/analysis/registry.py#L3391) · [Scope index](#scope-three-way)
 
 **Probe values**
 
@@ -2198,7 +2198,7 @@ On the accelerated clock proportional to total attempt weight, infinitely fast m
 - Synergetics: Coalescing joint pairs become the six octahedral sites, with two bar attempts per quotient edge.
 - Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py; Stachel (1994) for the limit geometry; Giardinà et al. (2009), §3.2 for partial exclusion; averaging and lag laws derived here
 
-[`_probe_jitterbug_averaged_repair`](../src/oph_fep_synergetics/analysis/registry.py#L3186) · [Scope index](#scope-three-way)
+[`_probe_jitterbug_averaged_repair`](../src/oph_fep_synergetics/analysis/registry.py#L3412) · [Scope index](#scope-three-way)
 
 **Probe values**
 
@@ -2219,7 +2219,7 @@ Instantaneous conductance tuning leaves a nonzero covariance residual when the g
 - Synergetics: Moving labelled joints changes the linear readout even with the same bars and matching.
 - Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py; Stachel (1994) for the linkage; moving protocol and witness derived here
 
-[`_probe_jitterbug_moving_closure`](../src/oph_fep_synergetics/analysis/registry.py#L3202) · [Scope index](#scope-three-way)
+[`_probe_jitterbug_moving_closure`](../src/oph_fep_synergetics/analysis/registry.py#L3451) · [Scope index](#scope-three-way)
 
 **Probe values**
 
@@ -2243,7 +2243,7 @@ The six fixed sign-supported slots realise all linear lag covariances as a time-
 - Synergetics: The three spatial coordinates are pose-dependent combinations within this fixed six-dimensional space.
 - Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py; Stachel (1994) for geometry; Kalman (1960) for state-space representation; invariant readout derived here
 
-[`_probe_jitterbug_augmented_lag`](../src/oph_fep_synergetics/analysis/registry.py#L3229) · [Scope index](#scope-three-way)
+[`_probe_jitterbug_augmented_lag`](../src/oph_fep_synergetics/analysis/registry.py#L3488) · [Scope index](#scope-three-way)
 
 **Probe values**
 
@@ -2261,7 +2261,7 @@ Finite elimination of pair differences gives a positive opposite-site Gaussian p
 - Synergetics: Two bars per quotient edge still connect persistent label pairs before hard equality.
 - Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py; Fuller (1975), fig. 460.08 for geometry; Dörfler and Bullo (2013) for Kron reduction; rotated projection derived here
 
-[`_probe_jitterbug_pair_projection`](../src/oph_fep_synergetics/analysis/registry.py#L3240) · [Scope index](#scope-three-way)
+[`_probe_jitterbug_pair_projection`](../src/oph_fep_synergetics/analysis/registry.py#L3504) · [Scope index](#scope-three-way)
 
 **Probe values**
 
@@ -2282,7 +2282,7 @@ A prescribed moving linear readout has a Gaussian Markov covariance match exactl
 - Synergetics: Alternating edge weights on a square distinguish the coordinate modes and the alternating-sign mode.
 - Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py. Caputo et al. (2010) for exclusion and Kalman (1960) for state space. split criterion and witnesses derived here
 
-[`_probe_moving_readout_history`](../src/oph_fep_synergetics/analysis/registry.py#L3263) · [Scope index](#scope-three-way)
+[`_probe_moving_readout_history`](../src/oph_fep_synergetics/analysis/registry.py#L3542) · [Scope index](#scope-three-way)
 
 **Probe values**
 
@@ -2302,7 +2302,7 @@ Testing only consecutive triples can miss a nonzero covariance residual over a l
 - Synergetics: The initial and final readouts include both square coordinate modes, and the middle readouts include one.
 - Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py. weighted square control derived here
 
-[`_probe_consecutive_readout_obstruction`](../src/oph_fep_synergetics/analysis/registry.py#L3286) · [Scope index](#scope-three-way)
+[`_probe_consecutive_readout_obstruction`](../src/oph_fep_synergetics/analysis/registry.py#L3571) · [Scope index](#scope-three-way)
 
 **Probe values**
 
@@ -2322,7 +2322,7 @@ External equitability of a fixed pair partition is equivalent to equality of Gau
 - Synergetics: Pairs define retained common site values and internal differences. the weight balance is tested pair by pair.
 - Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py. Schaub et al. (2016), §II for Laplacian equitability. Gaussian and repair criterion derived here
 
-[`_probe_balanced_pair_transfer`](../src/oph_fep_synergetics/analysis/registry.py#L3310) · [Scope index](#scope-three-way)
+[`_probe_balanced_pair_transfer`](../src/oph_fep_synergetics/analysis/registry.py#L3604) · [Scope index](#scope-three-way)
 
 **Probe values**
 
@@ -2342,7 +2342,7 @@ A conventional site Laplacian for the marginal pair means can coexist with a non
 - Synergetics: Consecutive pairs along a chain isolate how the geometry of site assignment affects the sign.
 - Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py. Dörfler and Bullo (2013) for vertex elimination. rotated pair averages on paths calculated here
 
-[`_probe_pair_precision_sign_obstruction`](../src/oph_fep_synergetics/analysis/registry.py#L3327) · [Scope index](#scope-three-way)
+[`_probe_pair_precision_sign_obstruction`](../src/oph_fep_synergetics/analysis/registry.py#L3623) · [Scope index](#scope-three-way)
 
 **Probe values**
 
@@ -2363,7 +2363,7 @@ External equitability can preserve every linear lag while stationary pair counts
 - Synergetics: Adjacent pairs on a square have equal external degrees despite incomplete cross-pair connections.
 - Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py. Kemeny and Snell (1976), Theorem 6.3.2 for lumpability. weighted pair condition and square witness derived here
 
-[`_probe_pair_count_lumpability`](../src/oph_fep_synergetics/analysis/registry.py#L3344) · [Scope index](#scope-three-way)
+[`_probe_pair_count_lumpability`](../src/oph_fep_synergetics/analysis/registry.py#L3649) · [Scope index](#scope-three-way)
 
 **Probe values**
 
@@ -2384,7 +2384,7 @@ A moving pair partition can break Gaussian covariance closure and stationary-ini
 - Synergetics: The regular tetrahedral seam graph admits different opposite-edge pairings of its four vertices.
 - Source: OPH model/executable_model/carrier.py (CELL_SEAMS, Carrier.laplacian, cell_checks) and symmetry.py (rotations); the oriented faces ORIENTED_FACES of evidence/source_net_causal_poset/build_causal_poset.py. Kemeny and Snell (1976) for fixed-partition lumpability. switching control derived here
 
-[`_probe_switching_pair_obstruction`](../src/oph_fep_synergetics/analysis/registry.py#L3365) · [Scope index](#scope-three-way)
+[`_probe_switching_pair_obstruction`](../src/oph_fep_synergetics/analysis/registry.py#L3675) · [Scope index](#scope-three-way)
 
 **Probe values**
 
@@ -2403,7 +2403,7 @@ On the 66 binary configurations of the total-two shell, the kernel of fair-coin 
 - Synergetics: No counterpart: the kernel depends on the carrier's seams, not on its geometry.
 - Source: OPH model/candidate_laws/mamenas_visser/openwave/row_20/comparison_green/ComparisonGreen.lean (swap_branch_sum, measured_pair_mean); OPH model/candidate_laws/contrast_memory_spherical_v1/law.py (native_event); Lean/Thermodynamics/NativeBinaryThermodynamics.lean (fairSwap_eq_heatBath); Lean/ObserverPatchHolography/EqualSeamSelection.lean (selected_thirty_seam_repair)
 
-[`_probe_comparison_native_kernel`](../src/oph_fep_synergetics/analysis/registry.py#L3396) · [Scope index](#scope-oph-fep)
+[`_probe_comparison_native_kernel`](../src/oph_fep_synergetics/analysis/registry.py#L3714) · [Scope index](#scope-oph-fep)
 
 **Probe values**
 
@@ -2436,7 +2436,7 @@ The synthetic federations of 20, 80 and 320 cells, obtained from the carrier fac
 - Synergetics: Fuller's frequency-f geodesic sphere and its Goldberg dual, whose face count 10 f^2 + 2 is also the IVM shell count.
 - Source: OPH model/executable_model/carrier.py (CELL_SEAMS, federation, federation_checks), model/executable_model/spherical_carrier.py (SphericalCarrier.census) and model/experiments/seam_program/test_clocked_field.py (test_triangulation_hypothesis_on_every_released_federation); the construction is reimplemented and the federation arrays are not read
 
-[`_probe_federation_geodesic_dual`](../src/oph_fep_synergetics/analysis/registry.py#L3446) · [Scope index](#scope-synergetics-oph)
+[`_probe_federation_geodesic_dual`](../src/oph_fep_synergetics/analysis/registry.py#L3768) · [Scope index](#scope-synergetics-oph)
 
 **Probe values**
 
@@ -2470,7 +2470,7 @@ In the proper Gaussian with precision L_F + I/n on a federation's port graph, ev
 - Synergetics: Each geodesic triangle meets its three edge neighbours across its three sides.
 - Source: OPH model/executable_model/carrier.py (CELL_SEAMS, federation, federation_checks), model/executable_model/spherical_carrier.py (SphericalCarrier.census) and model/experiments/seam_program/test_clocked_field.py (test_triangulation_hypothesis_on_every_released_federation); the construction is reimplemented and the federation arrays are not read
 
-[`_probe_federation_cell_blanket`](../src/oph_fep_synergetics/analysis/registry.py#L3507) · [Scope index](#scope-three-way)
+[`_probe_federation_cell_blanket`](../src/oph_fep_synergetics/analysis/registry.py#L3837) · [Scope index](#scope-three-way)
 
 **Probe values**
 
@@ -2493,7 +2493,7 @@ The cell graph of each federation has the spanning-tree number of its geodesic t
 - Synergetics: Planar duality between the geodesic sphere and its Goldberg dual.
 - Source: OPH model/executable_model/carrier.py (CELL_SEAMS, federation, federation_checks), model/executable_model/spherical_carrier.py (SphericalCarrier.census) and model/experiments/seam_program/test_clocked_field.py (test_triangulation_hypothesis_on_every_released_federation); the construction is reimplemented and the federation arrays are not read; Kirchhoff's matrix-tree theorem
 
-[`_probe_federation_dual_tree_number`](../src/oph_fep_synergetics/analysis/registry.py#L3544) · [Scope index](#scope-three-way)
+[`_probe_federation_dual_tree_number`](../src/oph_fep_synergetics/analysis/registry.py#L3878) · [Scope index](#scope-three-way)
 
 **Probe values**
 
@@ -2513,7 +2513,7 @@ The geodesic cell graph and every hypothesis of OPH's federation_checks leave th
 - Synergetics: The geodesic description fixes the cell graph but not the port at which each side is attached.
 - Source: OPH model/executable_model/validation.py (FEDERATION_SEAM_SHA256, registered_seam_digest); model/evaluation/test_evaluation.py (test_swapping_gateway_partners_preserves_counts_but_changes_the_labelled_federation)
 
-[`_probe_gateway_labelling`](../src/oph_fep_synergetics/analysis/registry.py#L3576) · [Scope index](#scope-three-way)
+[`_probe_gateway_labelling`](../src/oph_fep_synergetics/analysis/registry.py#L3911) · [Scope index](#scope-three-way)
 
 **Probe values**
 
@@ -2537,7 +2537,7 @@ No federation's seams form a single symmetry orbit: under either gateway rule, e
 - Synergetics: On the refined geodesic sphere the icosahedral group is no longer edge-transitive.
 - Source: OPH Lean/ObserverPatchHolography/EqualSeamSelection.lean (selected_thirty_seam_repair, exactCountingRepair_eq_id_sub_graphLaplacian); model/executable_model/carrier.py (federation_checks)
 
-[`_probe_federation_seam_orbits`](../src/oph_fep_synergetics/analysis/registry.py#L3603) · [Scope index](#scope-synergetics-oph)
+[`_probe_federation_seam_orbits`](../src/oph_fep_synergetics/analysis/registry.py#L3944) · [Scope index](#scope-synergetics-oph)
 
 **Probe values**
 
@@ -2559,7 +2559,7 @@ Journal versions on the enrolled Goldberg graph coincide with distance balls. Th
 - Synergetics: Breadth-first distances on the independently generated dual graph give the expected journal horizon and sealing version.
 - Source: OPH Reciprocal Seam engine.py (observer_journal); independent Goldberg constructions
 
-[`_probe_journal_closure`](../src/oph_fep_synergetics/analysis/registry.py#L3632) · [Scope index](#scope-synergetics-oph)
+[`_probe_journal_closure`](../src/oph_fep_synergetics/analysis/registry.py#L3981) · [Scope index](#scope-synergetics-oph)
 
 **Probe values**
 
@@ -2590,7 +2590,7 @@ For a coherent pair versus its dephased control, the phase reader improves on th
 - Synergetics: The prepared two-state code supplies the finite domain. Surrounding lattice geometry does not determine the reader.
 - Source: OPH StrictBirthReaders.lean (fresh_birth_reads); FEP_Formal finite-map-information/ChannelComparison.lean (IsPostprocessing)
 
-[`_probe_reader_risk`](../src/oph_fep_synergetics/analysis/registry.py#L3643) · [Scope index](#scope-oph-fep)
+[`_probe_reader_risk`](../src/oph_fep_synergetics/analysis/registry.py#L3993) · [Scope index](#scope-oph-fep)
 
 **Probe values**
 
@@ -2624,7 +2624,7 @@ On the tested trivalent Goldberg charts the declared electric step preserves div
 - Synergetics: Oriented face incidence and corner counts determine the field precision.
 - Source: OPH Reciprocal Seam SPEC.md and AreaWeightedFaceStep.lean (area_weighted_identity); independent Goldberg charts
 
-[`_probe_field_measure`](../src/oph_fep_synergetics/analysis/registry.py#L3663) · [Scope index](#scope-three-way)
+[`_probe_field_measure`](../src/oph_fep_synergetics/analysis/registry.py#L4016) · [Scope index](#scope-three-way)
 
 **Probe values**
 
@@ -2648,7 +2648,7 @@ The trivalent field stability bound fails on the cuboctahedron. The alternating 
 - Synergetics: Triangle and square faces give an alternating mode of the area-normalized face Laplacian.
 - Source: OPH AreaWeightedFaceStep.lean; independently constructed cuboctahedral face incidence
 
-[`_probe_field_stability`](../src/oph_fep_synergetics/analysis/registry.py#L3672) · [Scope index](#scope-three-way)
+[`_probe_field_stability`](../src/oph_fep_synergetics/analysis/registry.py#L4031) · [Scope index](#scope-three-way)
 
 **Probe values**
 
@@ -2672,7 +2672,7 @@ On two synthetic oriented loops joined by a bridge, two bridge-flux preparations
 - Synergetics: A joining bridge outside both oriented face boundaries has zero seam-face incidence.
 - Source: OPH post-release native_record_provenance/measure.py (response and assay); synthetic joined hexagons
 
-[`_probe_receiver_visibility`](../src/oph_fep_synergetics/analysis/registry.py#L3681) · [Scope index](#scope-three-way)
+[`_probe_receiver_visibility`](../src/oph_fep_synergetics/analysis/registry.py#L4042) · [Scope index](#scope-three-way)
 
 **Probe values**
 
@@ -2695,7 +2695,7 @@ Uniform seam repair agrees with conservative lattice heat on the first FCC ball.
 - Synergetics: The central site and its FCC neighbours have unequal degrees in the truncated ball.
 - Source: QuadMath ivm_dynamics.py (conservative_heat_step, heat_step); uniform one-marker seam repair
 
-[`_probe_fcc_heat`](../src/oph_fep_synergetics/analysis/registry.py#L3691) · [Scope index](#scope-three-way)
+[`_probe_fcc_heat`](../src/oph_fep_synergetics/analysis/registry.py#L4052) · [Scope index](#scope-three-way)
 
 **Probe values**
 

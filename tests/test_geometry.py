@@ -50,12 +50,11 @@ from oph_fep_synergetics.geometry import (
     sites_through_shell,
     squared_distance,
     squared_norm,
+    tetra_volume,
     tetrahedron_vertices,
     tetrahedron_volume,
-    tetra_volume,
     to_xyz,
 )
-
 
 # ---------------------------------------------------------------------------
 # Quadray coordinates
@@ -74,9 +73,7 @@ def test_neighbour_moves_are_equidistant_and_never_closer():
     moves = neighbor_moves()
     assert squared_norm(moves[0]) == NEIGHBOR_SQUARED_DISTANCE == 8
     assert all(squared_norm(move) == 8 for move in moves)
-    pairwise = {
-        squared_distance(a, b) for a, b in itertools.combinations(moves, 2)
-    }
+    pairwise = {squared_distance(a, b) for a, b in itertools.combinations(moves, 2)}
     assert min(pairwise) == 8
     assert len(neighbor_sites()) == 12
 
@@ -121,7 +118,7 @@ def test_embedding_has_four_tetrahedral_columns():
 
 
 def test_xyz_round_trip_is_exact_on_shell_sites():
-    for (a, b, c, d) in sites_through_shell(2):
+    for a, b, c, d in sites_through_shell(2):
         point = Quadray(a, b, c, d)
         assert from_xyz(*to_xyz(point)) == point.normalize()
 

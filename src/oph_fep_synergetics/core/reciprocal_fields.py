@@ -44,10 +44,12 @@ def _chart_check(level: int) -> dict:
     scale = lcm(3, *map(int, degrees))
     scaled_lower = -(2 * scale // degrees)[:, None] * boundary.T
     scaled_upper = (scale // 3) * boundary
-    step = np.block([
-        [scale**2 * edge_eye + scaled_upper @ scaled_lower, scale * scaled_upper],
-        [scale * scaled_lower, scale**2 * face_eye],
-    ])
+    step = np.block(
+        [
+            [scale**2 * edge_eye + scaled_upper @ scaled_lower, scale * scaled_upper],
+            [scale * scaled_lower, scale**2 * face_eye],
+        ]
+    )
     # Six times the symmetric precision of the conserved quadratic form.
     precision = np.block([[6 * edge_eye, -boundary], [-boundary.T, np.diag(degrees)]])
     geometry_defect = 3 * np.diag(degrees) - 2 * boundary.T @ boundary - corners.T @ corners
@@ -71,8 +73,9 @@ def _chart_check(level: int) -> dict:
         "geometry_identity": not np.any(geometry_defect),
         "divergence_preserved": bool(np.array_equal(div_readout @ step, scale**2 * div_readout)),
         "precision_preserved": not np.any(precision_defect),
-        "gaussian_covariance_preserved": bool(np.allclose(
-            pushed_covariance, covariance, rtol=0, atol=1e-12)),
+        "gaussian_covariance_preserved": bool(
+            np.allclose(pushed_covariance, covariance, rtol=0, atol=1e-12)
+        ),
         "gaussian_kl_preserved": max(abs(kl_before - exact_kl), abs(kl_after - exact_kl)) < 1e-11,
         "displaced_kl": exact_kl,
         "faces": faces,
@@ -87,8 +90,13 @@ def reciprocal_field_census() -> dict:
     |h| < 2/3. The calculations here use the declared step h=1/3.
     """
     base, refined = _chart_check(0), _chart_check(1)
-    flags = ("geometry_identity", "divergence_preserved", "precision_preserved",
-             "gaussian_covariance_preserved", "gaussian_kl_preserved")
+    flags = (
+        "geometry_identity",
+        "divergence_preserved",
+        "precision_preserved",
+        "gaussian_covariance_preserved",
+        "gaussian_kl_preserved",
+    )
     return {
         **{key: bool(base[key] and refined[key]) for key in flags},
         "displaced_kl": base["displaced_kl"],
@@ -116,18 +124,23 @@ def cuboctahedral_field_control() -> dict:
     trace = modal[0][0] + modal[1][1]
     determinant = modal[0][0] * modal[1][1] - modal[0][1] * modal[1][0]
     return {
-        "alternating_eigenvalue": eigenvalue, "step": step,
-        "mode_trace": trace, "mode_determinant": determinant,
+        "alternating_eigenvalue": eigenvalue,
+        "step": step,
+        "mode_trace": trace,
+        "mode_determinant": determinant,
         "growing_mode": determinant == 1 and abs(trace) > 2,
-        "triangle_faces": int(np.sum(degrees == 3)), "square_faces": int(np.sum(degrees == 4)),
-        "registered_step_trace": 2 - Fraction(1, 3)**2 * eigenvalue,
+        "triangle_faces": int(np.sum(degrees == 3)),
+        "square_faces": int(np.sum(degrees == 4)),
+        "registered_step_trace": 2 - Fraction(1, 3) ** 2 * eigenvalue,
     }
 
 
 def _fcc_comparison(points: tuple) -> dict:
     """Compare the complete transition matrices on a ball or its outer shell."""
-    distances = {(i, j): sum((a - b)**2 for a, b in zip(points[i], points[j]))
-                 for i, j in combinations(range(len(points)), 2)}
+    distances = {
+        (i, j): sum((a - b) ** 2 for a, b in zip(points[i], points[j]))
+        for i, j in combinations(range(len(points)), 2)
+    }
     shortest = min(distances.values())
     edges = [pair for pair, distance in distances.items() if distance == shortest]
     adjacency = np.zeros((len(points), len(points)), dtype=int)
@@ -151,16 +164,21 @@ def _fcc_comparison(points: tuple) -> dict:
                     counts[start, start] += 1
     conservative_counts = offers * eye - np.diag(degrees) + adjacency
     symmetric = (1 - float(alpha)) * eye + float(alpha) * (
-        adjacency / np.sqrt(np.outer(degrees, degrees)))
+        adjacency / np.sqrt(np.outer(degrees, degrees))
+    )
     distribution = counts[:, 0] / offers
     relative_entropy = sum(p * log(len(points) * p) for p in distribution if p)
     return {
-        "sites": len(points), "seams": len(edges), "alpha": alpha,
+        "sites": len(points),
+        "seams": len(edges),
+        "alpha": alpha,
         "native_matches_conservative": bool(np.array_equal(counts, conservative_counts)),
         "uniform_stationary": bool(np.all(counts.sum(axis=1) == offers)),
         "native_mass": Fraction(int(counts[:, 0].sum()), offers),
         "symmetric_mass": float(symmetric[:, 0].sum()),
-        "symmetric_matches_native": bool(np.allclose(symmetric, counts / offers, rtol=0, atol=1e-15)),
+        "symmetric_matches_native": bool(
+            np.allclose(symmetric, counts / offers, rtol=0, atol=1e-15)
+        ),
         "centre_retention": Fraction(int(counts[0, 0]), offers),
         "kl_to_uniform_decreased": bool(relative_entropy < log(len(points))),
         "degrees": tuple(sorted(set(map(int, degrees)))),
@@ -177,6 +195,8 @@ def fcc_heat_census() -> dict:
     ball = _fcc_comparison(((0, 0, 0),) + shell)
     control = _fcc_comparison(shell)
     return {
-        **ball, "regular_control_matches": control["native_matches_conservative"]
-        and control["symmetric_matches_native"], "regular_alpha": control["alpha"],
+        **ball,
+        "regular_control_matches": control["native_matches_conservative"]
+        and control["symmetric_matches_native"],
+        "regular_alpha": control["alpha"],
     }

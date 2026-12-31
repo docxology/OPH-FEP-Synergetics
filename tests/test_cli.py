@@ -11,8 +11,7 @@ from pathlib import Path
 
 import pytest
 
-from oph_fep_synergetics import __version__
-from oph_fep_synergetics import cli
+from oph_fep_synergetics import __version__, cli
 from oph_fep_synergetics.cli import main
 from oph_fep_synergetics.manuscript_variables import as_dict
 
@@ -200,7 +199,9 @@ def test_sources_reports_absent_checkouts(capsys, tmp_path):
     assert capsys.readouterr().out.count("pin:     absent") == 4
 
 
-@pytest.mark.skipif(VAULT_ROOT is None or not VAULT_ROOT.is_dir(), reason="the vault checkout is not available")
+@pytest.mark.skipif(
+    VAULT_ROOT is None or not VAULT_ROOT.is_dir(), reason="the vault checkout is not available"
+)
 def test_sources_checks_a_live_vault(capsys):
     assert main(["sources", "--vault-root", str(VAULT_ROOT)]) == 0
     out = capsys.readouterr().out
@@ -218,7 +219,10 @@ def test_sources_json(capsys):
     assert main(["sources", "--json"]) == 0
     payload = json.loads(capsys.readouterr().out)
     assert [source["id"] for source in payload["sources"]] == [
-        "oph", "fep_formal", "quadmath", "large_defect_collider",
+        "oph",
+        "fep_formal",
+        "quadmath",
+        "large_defect_collider",
     ]
     assert all(source["cited"] > 0 for source in payload["sources"])
     assert [check["status"] for check in payload["checks"]] == ["unavailable"] * 4
@@ -227,7 +231,7 @@ def test_sources_json(capsys):
     assert [r["id"] for r in oph["readings"]] == ["post-r2081"]
     assert oph["readings"][0]["cited"] == ["response, assay", "native origin and receiver reports"]
     assert payload["checks"][0]["available_revisions"] == {"r2081": None, "post-r2081": None}
-    receipt, = payload["receipts"]
+    (receipt,) = payload["receipts"]
     assert receipt["id"] == "level_one_observations"
     assert receipt["url"].endswith("/observations/level1/manifest.json")
     assert len(receipt["sha256"]) == 64
@@ -273,9 +277,7 @@ def test_the_console_script_is_declared():
     except importlib.metadata.PackageNotFoundError:
         pytest.skip("the distribution is not installed in this environment")
     scripts = {
-        entry.name
-        for entry in distribution.entry_points
-        if entry.group == "console_scripts"
+        entry.name for entry in distribution.entry_points if entry.group == "console_scripts"
     }
     assert scripts == {"oph-fep-synergetics"}
 
@@ -299,33 +301,55 @@ def _fake_registry(monkeypatch, probe):
     from oph_fep_synergetics.analysis import Correspondence, registry
 
     entry = Correspondence(
-        key="fake", kind=registry.ISOMORPHISM, pair=registry.OPH_FEP, claim="", oph="",
-        fep="", synergetics="", status="exact", source="", probe=probe,
+        key="fake",
+        kind=registry.ISOMORPHISM,
+        pair=registry.OPH_FEP,
+        claim="",
+        oph="",
+        fep="",
+        synergetics="",
+        status="exact",
+        source="",
+        probe=probe,
     )
     monkeypatch.setattr(registry, "CORRESPONDENCES", (entry,))
 
 
 def test_verify_json_names_non_finite_values(capsys, monkeypatch):
     import math
+    from fractions import Fraction
 
     import numpy as np
 
-    from fractions import Fraction
-
     from oph_fep_synergetics.geometry import Surd5
 
-    _fake_registry(monkeypatch, lambda: (
-        True, {
-            "nan": math.nan, "inf": -math.inf, "array": np.array([1.0, np.inf]), "ok": 0.5,
-            "set": frozenset({3, 1}), "exact": (Fraction(7, 36), Surd5(5, -1)),
-            "flag": np.bool_(True), "count": np.int64(4),
-        },
-    ))
+    _fake_registry(
+        monkeypatch,
+        lambda: (
+            True,
+            {
+                "nan": math.nan,
+                "inf": -math.inf,
+                "array": np.array([1.0, np.inf]),
+                "ok": 0.5,
+                "set": frozenset({3, 1}),
+                "exact": (Fraction(7, 36), Surd5(5, -1)),
+                "flag": np.bool_(True),
+                "count": np.int64(4),
+            },
+        ),
+    )
     assert main(["verify", "--json"]) == 0
     values = _strict_json(capsys.readouterr().out)["results"][0]["values"]
     assert values == {
-        "nan": "nan", "inf": "-inf", "array": [1.0, "inf"], "ok": 0.5,
-        "set": [1, 3], "exact": ["7/36", "5 - 1 sqrt 5"], "flag": True, "count": 4,
+        "nan": "nan",
+        "inf": "-inf",
+        "array": [1.0, "inf"],
+        "ok": 0.5,
+        "set": [1, 3],
+        "exact": ["7/36", "5 - 1 sqrt 5"],
+        "flag": True,
+        "count": 4,
     }
 
 

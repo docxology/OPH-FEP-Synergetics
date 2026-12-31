@@ -44,7 +44,10 @@ def quadratic_mode_census() -> dict[str, _Mode]:
     carrier = exact_icosahedron_vertices()
     carrier_adj = tuple(
         tuple(
-            int(sum(delta * delta for delta in (a - b for a, b in zip(left, right, strict=True))) == 4)
+            int(
+                sum(delta * delta for delta in (a - b for a, b in zip(left, right, strict=True)))
+                == 4
+            )
             for right in carrier
         )
         for left in carrier
@@ -60,25 +63,37 @@ def quadratic_mode_census() -> dict[str, _Mode]:
         ("fcc", fcc, cuboctahedron_adjacency()),
     ):
         radius_squared = sum(value * value for value in points[0])
-        modes = np.asarray([
-            (x * x - y * y, x * x + y * y - 2 * z * z, 2 * x * y, 2 * x * z, 2 * y * z)
-            for x, y, z in points
-        ], dtype=object) / radius_squared
+        modes = (
+            np.asarray(
+                [
+                    (x * x - y * y, x * x + y * y - 2 * z * z, 2 * x * y, 2 * x * z, 2 * y * z)
+                    for x, y, z in points
+                ],
+                dtype=object,
+            )
+            / radius_squared
+        )
         frame = modes.T @ modes
         laplacian = np.asarray(laplacian_matrix(adjacency))
         stiffness = laplacian @ modes
         prec = modes.T @ stiffness
-        differences = np.asarray([
-            modes[i] - modes[j]
-            for i, row in enumerate(adjacency) for j, edge in enumerate(row)
-            if i < j and edge
-        ], dtype=object)
+        differences = np.asarray(
+            [
+                modes[i] - modes[j]
+                for i, row in enumerate(adjacency)
+                for j, edge in enumerate(row)
+                if i < j and edge
+            ],
+            dtype=object,
+        )
         frame_values = tuple(_rational(frame[i, i] / norm) for i, norm in enumerate(norms))
         precisions = tuple(_rational(prec[i, i] / norm) for i, norm in enumerate(norms))
         eigenvalues = tuple(p / f for p, f in zip(precisions, frame_values, strict=True))
         xyz = np.asarray(points, dtype=object)
         result[name] = {
-            "linear_frame_isotropic": bool(np.array_equal(xyz.T @ xyz, np.eye(3, dtype=int) * (4 * radius_squared))),
+            "linear_frame_isotropic": bool(
+                np.array_equal(xyz.T @ xyz, np.eye(3, dtype=int) * (4 * radius_squared))
+            ),
             "quadratic_modes_centered": all(value == 0 for value in modes.sum(axis=0)),
             "frame_orthogonal": np.array_equal(frame, np.diag(frame.diagonal())),
             "precision_orthogonal": np.array_equal(prec, np.diag(prec.diagonal())),

@@ -76,7 +76,9 @@ def _return_probabilities(
 
 
 def _uniform_cross_blocks(graph: np.ndarray, pairs: Pairing) -> bool:
-    return all(len(set(graph[np.ix_(left, right)].flat)) == 1 for left, right in combinations(pairs, 2))
+    return all(
+        len(set(graph[np.ix_(left, right)].flat)) == 1 for left, right in combinations(pairs, 2)
+    )
 
 
 def _inverse(matrix: np.ndarray) -> np.ndarray:
@@ -94,7 +96,9 @@ def _pair_projection_case(graph: np.ndarray, pairs: Pairing) -> dict[str, object
     imbalance = differences.T @ graph @ replication
     correction = coupling.T @ _inverse(hidden) @ coupling
     site_precision = 2 * (visible - correction)
-    literal_laplacian = all(site_precision[i, j] <= 0 for i, j in combinations(range(site_count), 2))
+    literal_laplacian = all(
+        site_precision[i, j] <= 0 for i, j in combinations(range(site_count), 2)
+    )
 
     # Invert the full centered Gaussian first, then project the covariance
     # and invert again on centered literal site means.

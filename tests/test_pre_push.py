@@ -22,7 +22,9 @@ def test_main_requires_the_python_314_receipt_for_the_pushed_object(tmp_path):
 
     legacy = previous.parent.parent / CANDIDATE / "3.12.json"
     legacy.parent.mkdir()
-    legacy.write_text(json.dumps({"schema": 1, "commit": CANDIDATE, "python": "3.12.16", "result": "passed"}))
+    legacy.write_text(
+        json.dumps({"schema": 1, "commit": CANDIDATE, "python": "3.12.16", "result": "passed"})
+    )
     with pytest.raises(ValueError, match=r"Python 3\.14"):
         receipts.pre_push(tmp_path, [update()])
     with pytest.raises(ValueError, match="requested Python runtime"):
@@ -30,7 +32,12 @@ def test_main_requires_the_python_314_receipt_for_the_pushed_object(tmp_path):
     other = receipts.record_pass(tmp_path, CANDIDATE, "3.14.10")
     receipts.pre_push(tmp_path, [update()])
     record = json.loads(other.read_text())
-    for wrong in ({"commit": PREVIOUS}, {"python": "3.12.16"}, {"result": "failed"}, {"schema": True}):
+    for wrong in (
+        {"commit": PREVIOUS},
+        {"python": "3.12.16"},
+        {"result": "failed"},
+        {"schema": True},
+    ):
         other.write_text(json.dumps(record | wrong))
         with pytest.raises(ValueError, match="Python 3.14"):
             receipts.pre_push(tmp_path, [update()])
@@ -61,7 +68,9 @@ def test_install_keeps_an_unrelated_hook_and_installs_an_executable_copy(tmp_pat
     assert receipts.install(tmp_path) == hook.resolve()
     assert os.access(hook, os.X_OK)
     assert receipts.install(tmp_path) == hook.resolve()
-    subprocess.run(["git", "config", "--local", "core.hooksPath", "custom-hooks"], cwd=tmp_path, check=True)
+    subprocess.run(
+        ["git", "config", "--local", "core.hooksPath", "custom-hooks"], cwd=tmp_path, check=True
+    )
     with pytest.raises(ValueError, match="custom hook location"):
         receipts.install(tmp_path)
     assert not (tmp_path / "custom-hooks").exists()

@@ -78,7 +78,9 @@ def test_proper_precision_shifts_only_the_diagonal():
 def test_independence_matches_the_proper_gaussian_graph():
     carrier = icosahedral_carrier()
     assert independence_matches_graph(carrier) is True
-    assert by_key()["gmrf-independence"].run().values["conditional_covariance_matches_seams"] is True
+    assert (
+        by_key()["gmrf-independence"].run().values["conditional_covariance_matches_seams"] is True
+    )
     pair = (0, 3)
     assert pair[1] not in carrier.neighbours(pair[0])
     others = tuple(port for port in range(carrier.port_count) if port not in pair)

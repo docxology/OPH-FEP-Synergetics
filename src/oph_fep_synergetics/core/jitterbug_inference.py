@@ -100,7 +100,9 @@ class _Coordinate(TypedDict):
     unit_rod_chord_factor: Fraction | Surd5 | None
 
 
-def jitterbug_coordinate_inference(t: ExactNumber, weight: ExactNumber | None = None) -> _Coordinate:
+def jitterbug_coordinate_inference(
+    t: ExactNumber, weight: ExactNumber | None = None
+) -> _Coordinate:
     """Evaluate stationary coordinate-covariance closure at a fixed pose.
 
     Between the cuboctahedron and the open octahedral endpoint, sample seams
@@ -182,13 +184,16 @@ def _weighted_matrix_checks(weight: Fraction, expected: _Weighted) -> _WeightedC
     # from these exact traces of successive integer matrix powers.
     for exponent in range(1, len(scaled) + 1):
         power = power @ matrix
-        target = (2 * (6 * denominator)**exponent
-                  + 3 * (4 * denominator + 2 * numerator)**exponent + 3 * odd_current)
+        target = (
+            2 * (6 * denominator) ** exponent
+            + 3 * (4 * denominator + 2 * numerator) ** exponent
+            + 3 * odd_current
+        )
         traces_match &= power.trace() == target
         odd_previous, odd_current = odd_current, odd_sum * odd_current - odd_product * odd_previous
 
     cofactor = laplacian_determinant(scaled)
-    unit_tree_weight = Fraction(cofactor, denominator**(len(scaled) - 1))
+    unit_tree_weight = Fraction(cofactor, denominator ** (len(scaled) - 1))
     return {
         "matrix_spectrum_matches": bool(traces_match),
         "matrix_tree_weight_matches": unit_tree_weight == expected["tree_weight"],
@@ -211,7 +216,9 @@ class _CoordinateChecks(TypedDict):
     matrix_chord_factor_matches: NotRequired[bool]
 
 
-def _coordinate_matrix_checks(t: ExactNumber, weight: Fraction, expected: _Coordinate) -> _CoordinateChecks:
+def _coordinate_matrix_checks(
+    t: ExactNumber, weight: Fraction, expected: _Coordinate
+) -> _CoordinateChecks:
     precision, green, _ = _graph_matrices(weight)
     coordinates = np.asarray(jitterbug_vertices(t), dtype=object)
     gram = coordinates.T @ coordinates
@@ -229,10 +236,13 @@ def _coordinate_matrix_checks(t: ExactNumber, weight: Fraction, expected: _Coord
     rod_squared = sum(value * value for value in coordinates[i] - coordinates[j])
     direct_stationary_variance = (centroids.T @ centroids) / (len(pairs) * rod_squared)
     result: _CoordinateChecks = {
-        "matrix_lag_defect_matches": np.array_equal(exact_defect, identity * expected["lag_two_defect"]),
+        "matrix_lag_defect_matches": np.array_equal(
+            exact_defect, identity * expected["lag_two_defect"]
+        ),
         "matrix_lag_one_matches": np.array_equal(lag_one, identity * expected["lag_one_retention"]),
         "matrix_centroid_variance_matches": np.array_equal(
-            direct_stationary_variance, identity * expected["unit_rod_twice_centroid_variance"],
+            direct_stationary_variance,
+            identity * expected["unit_rod_twice_centroid_variance"],
         ),
     }
     if expected["coordinate_covariance_closes"]:
@@ -241,7 +251,8 @@ def _coordinate_matrix_checks(t: ExactNumber, weight: Fraction, expected: _Coord
         if factor is None or eigenvalue is None:
             raise ValueError("a closed coordinate mode requires both eigenvalue and chord factor")
         result["matrix_coordinate_mode_matches"] = np.array_equal(
-            precision @ coordinates, coordinates * eigenvalue,
+            precision @ coordinates,
+            coordinates * eigenvalue,
         )
         projection = (coordinates @ coordinates.T) / variance
         low_mode = projection @ green @ projection
@@ -322,7 +333,9 @@ def _octahedral_quotient() -> tuple[_OctahedralQuotient, np.ndarray]:
         adjacency[i][j] = adjacency[j][i] = count
     precision = np.asarray(laplacian_matrix(adjacency), dtype=object)
     constant = Fraction(1, size)
-    centered_covariance = np.asarray(_exact_inverse((precision + constant).tolist()), dtype=object) - constant
+    centered_covariance = (
+        np.asarray(_exact_inverse((precision + constant).tolist()), dtype=object) - constant
+    )
     axial = (vertices @ vertices.T) * Fraction(1, 2)
     even = identity - axial - constant
     low_covariance = axial @ centered_covariance @ axial
@@ -335,12 +348,14 @@ def _octahedral_quotient() -> tuple[_OctahedralQuotient, np.ndarray]:
     contrasts: dict[int | Fraction, set[tuple[Fraction, ...]]] = {}
     for i, j in combinations(range(size), 2):
         chord = sum(value * value for value in vertices[i] - vertices[j]) / Fraction(2)
-        contrasts.setdefault(chord, set()).add(tuple(
-            matrix[i, i] + matrix[j, j] - 2 * matrix[i, j]
-            for matrix in (centered_covariance, low_covariance)
-        ))
-    (adjacent, axial_adjacent), = contrasts[1]
-    (opposite, axial_opposite), = contrasts[2]
+        contrasts.setdefault(chord, set()).add(
+            tuple(
+                matrix[i, i] + matrix[j, j] - 2 * matrix[i, j]
+                for matrix in (centered_covariance, low_covariance)
+            )
+        )
+    ((adjacent, axial_adjacent),) = contrasts[1]
+    ((opposite, axial_opposite),) = contrasts[2]
     normalized = [[value // 2 for value in row] for row in precision.tolist()]
     return {
         "sites": size,
@@ -354,7 +369,8 @@ def _octahedral_quotient() -> tuple[_OctahedralQuotient, np.ndarray]:
         "opposite_coordinate_variance": axial_opposite,
         "unit_rod_chord_factor": 1 / axial_adjacent,
         "matrix_spectrum_matches": bool(
-            np.array_equal(precision @ axial, 8 * axial) and np.array_equal(precision @ even, 12 * even)
+            np.array_equal(precision @ axial, 8 * axial)
+            and np.array_equal(precision @ even, 12 * even)
             and np.array_equal(precision.sum(axis=1), np.zeros(size, dtype=object))
         ),
         "matrix_hard_quotient_matches": bool(
@@ -375,7 +391,10 @@ class _Nearest(TypedDict):
 def _nearest_only(t: Fraction) -> _Nearest:
     edges = jitterbug_snapshot(t)["shortest_pairs"]
     sites = len(jitterbug_vertices(t))
-    matching = edges == jitterbug_matching_edges() and len({site for edge in edges for site in edge}) == sites
+    matching = (
+        edges == jitterbug_matching_edges()
+        and len({site for edge in edges for site in edge}) == sites
+    )
     # A Laplacian on disjoint two-site edges has one zero mode per edge.
     nullity = len(edges) if matching else None
     return {
@@ -404,8 +423,12 @@ def _finite_pair_mean_checks(weight: Fraction, pair_means: np.ndarray) -> _PairM
         "pair_mean_opposite_variance": opposite,
         "matrix_pair_mean_variances_match": all(
             covariance[i, i] + covariance[j, j] - 2 * covariance[i, j]
-            == (adjacent if sum((a - b) * (a - b) for a, b in zip(vertices[i], vertices[j], strict=True)) == 2
-                else opposite)
+            == (
+                adjacent
+                if sum((a - b) * (a - b) for a, b in zip(vertices[i], vertices[j], strict=True))
+                == 2
+                else opposite
+            )
             for i, j in combinations(range(len(vertices)), 2)
         ),
     }
@@ -425,7 +448,7 @@ def _tuned_contraction_scales(t: Fraction) -> dict[str, Fraction]:
         "unit_rod_twice_centroid_variance": centroid_variance.a,
         "unit_rod_chord_factor": chord_factor.a,
         "closing_variance_over_t": 1 / mixed + 4 / odd,
-        "precision_entropy_ratio_times_t_six": (mixed * odd / 48)**3,
+        "precision_entropy_ratio_times_t_six": (mixed * odd / 48) ** 3,
     }
 
 
@@ -434,7 +457,9 @@ class _ContinuationSample(_CoordinateSample, _Nearest, _PairMeans):
 
 
 @cache
-def _contraction_samples() -> tuple[tuple[_ContinuationSample, ...], _OctahedralQuotient, dict[str, Fraction]]:
+def _contraction_samples() -> tuple[
+    tuple[_ContinuationSample, ...], _OctahedralQuotient, dict[str, Fraction]
+]:
     quotient, pair_means = _octahedral_quotient()
     rows: list[_ContinuationSample] = []
     half, third, quarter = Fraction(1, 2), Fraction(1, 3), Fraction(1, 4)
@@ -446,11 +471,22 @@ def _contraction_samples() -> tuple[tuple[_ContinuationSample, ...], _Octahedral
         ("half-inverse-square", half, "inverse-square"),
         ("third-inverse-square", third, "inverse-square"),
     ):
-        weights = {"tuned": 1 / t - t, "unit": Fraction(1), "inverse-square": (1 + t * t - t) / (2 * t * t)}
+        weights = {
+            "tuned": 1 / t - t,
+            "unit": Fraction(1),
+            "inverse-square": (1 + t * t - t) / (2 * t * t),
+        }
         weight = weights[policy]
         result = jitterbug_coordinate_inference(t, weight)
-        rows.append({"case": case, **result, **_coordinate_matrix_checks(t, weight, result),
-                     **_nearest_only(t), **_finite_pair_mean_checks(weight, pair_means)})
+        rows.append(
+            {
+                "case": case,
+                **result,
+                **_coordinate_matrix_checks(t, weight, result),
+                **_nearest_only(t),
+                **_finite_pair_mean_checks(weight, pair_means),
+            }
+        )
     limits = {
         **_tuned_contraction_scales(Fraction(0)),
         # At fixed unit conductance the leakage numerator tends to -1 and

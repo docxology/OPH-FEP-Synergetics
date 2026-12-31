@@ -17,23 +17,24 @@ from oph_fep_synergetics.geometry.quadray import _to_xyz_int
 
 def _d3_shell(frequency):
     return [
-        point for point in product(range(-frequency, frequency + 1), repeat=3)
-        if sum(point) % 2 == 0
-        and max(max(map(abs, point)), sum(map(abs, point)) // 2) == frequency
+        point
+        for point in product(range(-frequency, frequency + 1), repeat=3)
+        if sum(point) % 2 == 0 and max(max(map(abs, point)), sum(map(abs, point)) // 2) == frequency
     ]
 
 
 def test_separating_plane_families_on_larger_fcc_boundaries():
     moves = _d3_shell(1)
-    normals = ((1, 0, 0), (0, 1, 0), (0, 0, 1),
-               *((1, y, z) for y, z in product((-1, 1), repeat=2)))
+    normals = ((1, 0, 0), (0, 1, 0), (0, 0, 1), *((1, y, z) for y, z in product((-1, 1), repeat=2)))
     for frequency in range(1, 5):
         sites = set(_d3_shell(frequency))
         assert sites == {
             tuple(value // 2 for value in _to_xyz_int(point)) for point in generate_shell(frequency)
         }
         for normal in normals:
-            sides = {point: sum(x * y for x, y in zip(point, normal, strict=True)) for point in sites}
+            sides = {
+                point: sum(x * y for x, y in zip(point, normal, strict=True)) for point in sites
+            }
             on_plane = 4 * frequency if sum(map(abs, normal)) == 1 else 6 * frequency
             assert sum(value == 0 for value in sides.values()) == on_plane
             assert sum(value > 0 for value in sides.values()) == (len(sites) - on_plane) // 2
@@ -43,13 +44,18 @@ def test_separating_plane_families_on_larger_fcc_boundaries():
                     assert value * sides.get(neighbour, 0) >= 0
 
 
-@pytest.mark.parametrize(("frequency", "plane", "partition", "side_variance", "ratio", "hard"), (
-    (1, "axis", (4, 4, 4), F(2), F(9, 5), F(-1, 16)),
-    (1, "diagonal", (6, 3, 3), F(3, 2), F(25, 16), F(-1, 12)),
-    (2, "axis", (8, 17, 17), F(1123, 48), F(1371241, 110112), F(-867, 35936)),
-    (2, "diagonal", (12, 15, 15), F(216, 11), F(51529, 4873), F(-49, 2112)),
-))
-def test_exact_fcc_witness_against_independent_joint_gaussians(frequency, plane, partition, side_variance, ratio, hard):
+@pytest.mark.parametrize(
+    ("frequency", "plane", "partition", "side_variance", "ratio", "hard"),
+    (
+        (1, "axis", (4, 4, 4), F(2), F(9, 5), F(-1, 16)),
+        (1, "diagonal", (6, 3, 3), F(3, 2), F(25, 16), F(-1, 12)),
+        (2, "axis", (8, 17, 17), F(1123, 48), F(1371241, 110112), F(-867, 35936)),
+        (2, "diagonal", (12, 15, 15), F(216, 11), F(51529, 4873), F(-49, 2112)),
+    ),
+)
+def test_exact_fcc_witness_against_independent_joint_gaussians(
+    frequency, plane, partition, side_variance, ratio, hard
+):
     key = f"frequency_{frequency}_{plane}"
     witness = fcc_sum_constraint_census().pop(key)
     assert witness["partition_sizes"] == partition
@@ -78,7 +84,8 @@ def test_exact_fcc_witness_against_independent_joint_gaussians(frequency, plane,
     full_centered = np.linalg.inv(laplacian + projector) - projector
     cross_records = full_centered[np.ix_(free, records)]
     hard_conditioned = full_centered[np.ix_(free, free)] - cross_records @ np.linalg.solve(
-        full_centered[np.ix_(records, records)], cross_records.T,
+        full_centered[np.ix_(records, records)],
+        cross_records.T,
     )
     cross = hard_conditioned[:split, split:]
     assert np.allclose(cross, np.array(analysis.centered_cross_covariance, dtype=float), atol=1e-13)
@@ -97,7 +104,9 @@ def test_exact_fcc_witness_against_independent_joint_gaussians(frequency, plane,
     # The noisy sum adds an all-ones matrix to the grounded precision at
     # unit observation variance. Three covariance determinants compute I.
     soft = np.linalg.inv(laplacian[np.ix_(free, free)] + np.ones((len(free), len(free))))
-    assert np.allclose(soft[:split, split:], np.array(analysis.soft_cross_covariance, dtype=float), atol=1e-13)
+    assert np.allclose(
+        soft[:split, split:], np.array(analysis.soft_cross_covariance, dtype=float), atol=1e-13
+    )
     parts = (soft[:split, :split], soft[split:, split:], soft)
     first, second, joint = (2 * np.log(np.linalg.cholesky(part).diagonal()).sum() for part in parts)
     assert first + second - joint == pytest.approx(math.log(ratio), abs=1e-12)

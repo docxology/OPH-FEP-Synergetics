@@ -38,11 +38,17 @@ def test_the_drawn_points_realise_the_triangulation_on_the_sphere(level):
     points = np.array(fe.triangulation_points(level))
     assert points.shape == (vertices, 3)
     assert np.allclose(np.linalg.norm(points, axis=1), 1.0)
-    sides = {tuple(sorted(pair)) for face in faces for pair in ((face[0], face[1]), (face[1], face[2]), (face[2], face[0]))}
+    sides = {
+        tuple(sorted(pair))
+        for face in faces
+        for pair in ((face[0], face[1]), (face[1], face[2]), (face[2], face[0]))
+    }
     lengths = [float(np.linalg.norm(points[a] - points[b])) for a, b in sides]
     others = [
         float(np.linalg.norm(points[a] - points[b]))
-        for a in range(vertices) for b in range(a + 1, vertices) if (a, b) not in sides
+        for a in range(vertices)
+        for b in range(a + 1, vertices)
+        if (a, b) not in sides
     ]
     # Every side of the triangulation is shorter than every non-side chord.
     assert max(lengths) < min(others)
@@ -116,7 +122,9 @@ def test_the_cell_graph_is_the_goldberg_dual():
     rows = fe.geodesic_dual_census()["levels"]
     assert [rows[level]["cells"] for level in fe.LEVELS] == [20, 80, 320]
     assert [rows[level]["goldberg_face_sizes"] for level in fe.LEVELS] == [
-        {5: 12}, {5: 12, 6: 30}, {5: 12, 6: 150},
+        {5: 12},
+        {5: 12, 6: 30},
+        {5: 12, 6: 150},
     ]
     assert all(rows[level]["closed_forms_agree"] for level in fe.LEVELS)
     assert [rows[level]["ivm_shell_count"] for level in fe.LEVELS] == [12, 42, 162]

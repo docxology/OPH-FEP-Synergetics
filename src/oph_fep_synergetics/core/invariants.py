@@ -60,10 +60,7 @@ def laplacian_determinant(
     """
     retained = tuple(vertex for vertex in range(len(laplacian)) if vertex not in grounded)
     size = len(retained)
-    matrix = [
-        [Fraction(int(laplacian[i][j])) for j in retained]
-        for i in retained
-    ]
+    matrix = [[Fraction(int(laplacian[i][j])) for j in retained] for i in retained]
     determinant = Fraction(1)
     for column in range(size):
         pivot = next((row for row in range(column, size) if matrix[row][column] != 0), None)
@@ -119,7 +116,9 @@ def tree_number_from_spectrum(carrier: IcosahedralCarrier | None = None) -> floa
 def _exact_inverse(matrix: Sequence[Sequence[Fraction]]) -> list[list[Fraction]]:
     """Gauss-Jordan inverse over the rationals."""
     size = len(matrix)
-    work = [list(row) + [Fraction(int(i == j)) for j in range(size)] for i, row in enumerate(matrix)]
+    work = [
+        list(row) + [Fraction(int(i == j)) for j in range(size)] for i, row in enumerate(matrix)
+    ]
     for column in range(size):
         pivot = next(r for r in range(column, size) if work[r][column] != 0)
         work[column], work[pivot] = work[pivot], work[column]
@@ -205,7 +204,11 @@ def independence_matches_graph(carrier: IcosahedralCarrier | None = None) -> boo
     carrier = carrier or icosahedral_carrier()
     pattern = independence_pattern(carrier)
     adjacency = np.rint(carrier.adjacency_matrix()).astype(int)
-    return all(pattern[i][j] == bool(adjacency[i][j]) for i in range(carrier.port_count) for j in range(carrier.port_count))
+    return all(
+        pattern[i][j] == bool(adjacency[i][j])
+        for i in range(carrier.port_count)
+        for j in range(carrier.port_count)
+    )
 
 
 def pairwise_precision(carrier: IcosahedralCarrier | None = None) -> dict[tuple[int, int], int]:
