@@ -12,10 +12,12 @@ def test_reciprocal_conductances_complement_after_normalisation():
     assert (carrier["edge_count"], carrier["entries_checked"]) == (30, 900)
     assert (ivm["edge_count"], ivm["entries_checked"]) == (24, 576)
     assert (carrier["primal_variance"], carrier["reciprocal_dual_variance"]) == (
-        Fraction(44, 63), Fraction(19, 63),
+        Fraction(44, 63),
+        Fraction(19, 63),
     )
     assert (ivm["primal_variance"], ivm["reciprocal_dual_variance"]) == (
-        Fraction(44, 57), Fraction(13, 57),
+        Fraction(44, 57),
+        Fraction(13, 57),
     )
     assert carrier["reciprocal_raw_variance_sum"] == Fraction(29, 21)
     assert ivm["reciprocal_raw_variance_sum"] == Fraction(21, 19)

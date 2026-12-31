@@ -20,9 +20,7 @@ from oph_fep_synergetics.core import (
 
 
 def identity_edge(u: int = 0, v: int = 1, weight: float = 1.0) -> EdgeRestriction:
-    return EdgeRestriction(
-        u=u, v=v, map_u=np.array([[weight]]), map_v=np.array([[weight]])
-    )
+    return EdgeRestriction(u=u, v=v, map_u=np.array([[weight]]), map_v=np.array([[weight]]))
 
 
 def test_chain_laplacian_is_the_path_laplacian():

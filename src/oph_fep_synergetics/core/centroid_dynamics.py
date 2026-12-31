@@ -66,12 +66,15 @@ def _centroid_case(
     geometric_jump_counts = []
     for index in zero_fibre:
         left, right = pairs[index]
-        geometric_jump_counts.append(sum(
-            tuple(x - y for x, y in zip(vertices[destination], vertices[mover], strict=True)) == target
-            for mover, fixed in ((left, right), (right, left))
-            for destination, edge in enumerate(adjacency[mover])
-            if edge and destination != fixed
-        ))
+        geometric_jump_counts.append(
+            sum(
+                tuple(x - y for x, y in zip(vertices[destination], vertices[mover], strict=True))
+                == target
+                for mover, fixed in ((left, right), (right, left))
+                for destination, edge in enumerate(adjacency[mover])
+                if edge and destination != fixed
+            )
+        )
 
     return {
         "attempts_per_state": draws,
@@ -80,12 +83,14 @@ def _centroid_case(
             np.array_equal(counts, counts.T) and np.all(counts.sum(axis=1) == draws)
         ),
         "coordinate_eigenvalue": str(eigenvalue),
-        "coordinate_mode_verified": bool(np.array_equal(laplacian_coordinates, coordinates * eigenvalue)),
+        "coordinate_mode_verified": bool(
+            np.array_equal(laplacian_coordinates, coordinates * eigenvalue)
+        ),
         "retention": str(retention),
         "retention_parts": tuple(map(str, retention.parts())),
-        "conditional_mean_verified": bool(np.array_equal(
-            counts @ centroids, centroids * (retention * draws)
-        )),
+        "conditional_mean_verified": bool(
+            np.array_equal(counts @ centroids, centroids * (retention * draws))
+        ),
         "one_axis_variance": str(axis_variance),
         "stationary_variance_verified": bool(
             np.all(centroids.sum(axis=0) == 0)
@@ -96,9 +101,8 @@ def _centroid_case(
         "zero_fibre_size": len(zero_fibre),
         "zero_fibre_jump_counts": tuple(sorted(leave.tolist())),
         "witness_matches_edge_moves": bool(np.array_equal(leave, geometric_jump_counts)),
-        "witness_matches_reversible_formula": next_given_previous_target == Fraction(
-            int(leave @ leave), draws * int(leave.sum())
-        ),
+        "witness_matches_reversible_formula": next_given_previous_target
+        == Fraction(int(leave @ leave), draws * int(leave.sum())),
         "next_target_given_zero": str(next_given_zero),
         "next_target_given_previous_target_and_zero": str(next_given_previous_target),
         "stationary_centroid_non_markov": next_given_zero != next_given_previous_target,
@@ -117,17 +121,29 @@ def centroid_gaussian_census() -> dict[str, dict[str, object]]:
     """
     carrier = icosahedral_carrier()
     fcc_vertices = tuple(
-        tuple(Fraction(sum(weight * component for weight, component in zip(
-            axis, site.as_tuple(), strict=True
-        )), 2) for axis in EMBEDDING)
+        tuple(
+            Fraction(
+                sum(
+                    weight * component
+                    for weight, component in zip(axis, site.as_tuple(), strict=True)
+                ),
+                2,
+            )
+            for axis in EMBEDDING
+        )
         for site in cuboctahedron_neighbors()
     )
     return {
         "carrier": _centroid_case(
-            exact_icosahedron_vertices(), 4, (0, 2, 0),
+            exact_icosahedron_vertices(),
+            4,
+            (0, 2, 0),
             carrier.adjacency_matrix().astype(int).tolist(),
         ),
         "cuboctahedron": _centroid_case(
-            fcc_vertices, 2, (0, 1, -1), cuboctahedron_adjacency(),
+            fcc_vertices,
+            2,
+            (0, 1, -1),
+            cuboctahedron_adjacency(),
         ),
     }

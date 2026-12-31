@@ -30,24 +30,28 @@ def render_overview() -> str:
         staircase.append(f"H{x:.1f}V{y:.1f}")
     marks = []
     for version, ((x, y), n) in enumerate(zip(points, counts, strict=True)):
-        marks.extend((
-            f'<circle cx="{x:.1f}" cy="{y:.1f}" r="4.5" fill="#096b72"/>',
-            f'<text x="{x:.1f}" y="{y-12:.1f}" class="value" text-anchor="middle">{n}</text>',
-            f'<text x="{x:.1f}" y="{y0+23}" class="tick" text-anchor="middle">{version}</text>',
-        ))
+        marks.extend(
+            (
+                f'<circle cx="{x:.1f}" cy="{y:.1f}" r="4.5" fill="#096b72"/>',
+                f'<text x="{x:.1f}" y="{y - 12:.1f}" class="value" text-anchor="middle">{n}</text>',
+                f'<text x="{x:.1f}" y="{y0 + 23}" class="tick" text-anchor="middle">{version}</text>',
+            )
+        )
     bars = []
     origin, width = 242, 396
-    for i, (label, key, colour) in enumerate((
-        ("Link reader", "link_risk", "#576374"), ("Phase reader", "phase_risk", "#93530e")
-    )):
+    for i, (label, key, colour) in enumerate(
+        (("Link reader", "link_risk", "#576374"), ("Phase reader", "phase_risk", "#93530e"))
+    ):
         risk = readers[key]
         y = 383 + i * 42
         length = float(risk) * width
-        bars.extend((
-            f'<text x="50" y="{y+7}" class="axis">{label}</text>',
-            f'<rect x="{origin}" y="{y-9}" width="{length:.1f}" height="17" fill="{colour}"/>',
-            f'<text x="{origin+length+12:.1f}" y="{y+7}" class="value">{risk}</text>',
-        ))
+        bars.extend(
+            (
+                f'<text x="50" y="{y + 7}" class="axis">{label}</text>',
+                f'<rect x="{origin}" y="{y - 9}" width="{length:.1f}" height="17" fill="{colour}"/>',
+                f'<text x="{origin + length + 12:.1f}" y="{y + 7}" class="value">{risk}</text>',
+            )
+        )
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 504" role="img" aria-labelledby="title desc">
   <title id="title">What reaches an observer, and what can it infer?</title>
   <desc id="desc">{desc}</desc>
@@ -62,17 +66,17 @@ def render_overview() -> str:
   <text x="38" y="45" class="heading">How far do records travel?</text>
   <text x="38" y="76" class="axis">Distinct origins known to one home on the {journal["level0_homes"]}-home Goldberg graph</text>
   <path d="M{x0} {y0}H{x1}" fill="none" stroke="#9caab3"/>
-  <path d="{' '.join(staircase)}" fill="none" stroke="#096b72" stroke-width="3"/>
-  {' '.join(marks)}
+  <path d="{" ".join(staircase)}" fill="none" stroke="#096b72" stroke-width="3"/>
+  {" ".join(marks)}
   <text x="388" y="277" class="tick" text-anchor="middle">Local journal version</text>
   <path d="M38 293H742" stroke="#c3cdd3"/>
   <text x="38" y="330" class="heading">How well can a reader distinguish the preparations?</text>
   <text x="38" y="358" class="axis">Minimum error for a coherent or dephased pair at equal prior odds</text>
-  {' '.join(bars)}
+  {" ".join(bars)}
   <path d="M{origin} 449h{width}m-{width} -81v81" fill="none" stroke="#9caab3"/>
   <g class="tick" text-anchor="middle">
-    <text x="{origin}" y="473">0</text><text x="{origin+width/2}" y="473">½</text>
-    <text x="{origin+width}" y="473">1</text>
+    <text x="{origin}" y="473">0</text><text x="{origin + width / 2}" y="473">½</text>
+    <text x="{origin + width}" y="473">1</text>
   </g>
 </svg>
 '''

@@ -176,9 +176,7 @@ def test_gated_schedule_reaches_rest_and_lowers_energy(carrier):
 
 def test_ungated_schedule_moves_at_mismatch_one_without_descent(carrier):
     """A state-changing native repair can leave pathwise load energy flat."""
-    history, final = simulate_repairs(
-        ONE_AT_ZERO, [(0, 1)], steps=1, coins=(0,), min_mismatch=1
-    )
+    history, final = simulate_repairs(ONE_AT_ZERO, [(0, 1)], steps=1, coins=(0,), min_mismatch=1)
     assert len(history) == 1
     assert history[0].current == 1
     assert history[0].energy_decrease == 0.0

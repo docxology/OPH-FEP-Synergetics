@@ -15,12 +15,12 @@ from oph_fep_synergetics.geometry import (
     icosahedron_vertices,
     packing_density,
     quadratic_norm,
+    solids,
     tetravolume_galois_norm,
     voronoi_cell,
     voronoi_cell_tetravolume,
     voronoi_cell_volume,
 )
-from oph_fep_synergetics.geometry import solids
 
 
 def test_shortest_edge_of_the_icosahedron_is_two():
@@ -32,7 +32,9 @@ def test_regular_tetrahedron_volume():
 
 
 def test_icosahedron_volume():
-    assert solids.icosahedron_volume(2.0) == pytest.approx(5 / 12 * (3 + math.sqrt(5)) * 8, abs=1e-9)
+    assert solids.icosahedron_volume(2.0) == pytest.approx(
+        5 / 12 * (3 + math.sqrt(5)) * 8, abs=1e-9
+    )
 
 
 def test_orient_faces_outward_flips_ten_of_twenty():
@@ -67,7 +69,9 @@ def test_icosahedron_tetravolume_signature():
     assert report["faces_reoriented"] == 10
     assert report["edge_spread"] == 0.0
     assert report["edge"] == pytest.approx(2.0, abs=1e-12)
-    assert report["tetravolume"] == pytest.approx(2.5 * (3 * math.sqrt(2) + math.sqrt(10)), abs=1e-9)
+    assert report["tetravolume"] == pytest.approx(
+        2.5 * (3 * math.sqrt(2) + math.sqrt(10)), abs=1e-9
+    )
     assert report["tetravolume_squared"] == pytest.approx(175 + 75 * math.sqrt(5), abs=1e-9)
     assert report["exact_squared_parts"] == (175, 75)
     assert report["exact_squared_residual"] < 1e-9

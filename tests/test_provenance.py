@@ -20,8 +20,8 @@ from oph_fep_synergetics.analysis import (
     check_pins,
     head_of,
     load_sources,
+    provenance,
 )
-from oph_fep_synergetics.analysis import provenance
 
 
 def test_the_committed_pin_file_is_found():
@@ -93,19 +93,33 @@ def test_fep_formal_topics_are_pinned_exactly_where_they_are_used():
     from oph_fep_synergetics.manuscript_variables import MANUSCRIPT_VALUES
 
     pin = {pin.id: pin for pin in load_sources()}["fep_formal"]
-    topics = {cited.symbol: cited for cited in pin.cited if re.fullmatch(r"fep-\d{3}", cited.symbol)}
-    used = {topic for entry in CORRESPONDENCES for topic in re.findall(r"\bfep-\d{3}\b", entry.source)}
+    topics = {
+        cited.symbol: cited for cited in pin.cited if re.fullmatch(r"fep-\d{3}", cited.symbol)
+    }
+    used = {
+        topic for entry in CORRESPONDENCES for topic in re.findall(r"\bfep-\d{3}\b", entry.source)
+    }
     concordance = Path(__file__).resolve().parents[1] / "data" / "ontology_concordance.json"
     ontology = json.loads(concordance.read_text(encoding="utf-8"))
     for group in ontology["groups"]:
         for entry in group["entries"]:
             used.update(
-                pointer["symbol"] for pointer in entry.get("pinned_sources", []) if pointer["id"] == "fep_formal"
+                pointer["symbol"]
+                for pointer in entry.get("pinned_sources", [])
+                if pointer["id"] == "fep_formal"
             )
     assert used == set(topics)
     assert sorted(topics) == [
-        "fep-001", "fep-010", "fep-058", "fep-063", "fep-086",
-        "fep-106", "fep-139", "fep-141", "fep-160", "fep-163",
+        "fep-001",
+        "fep-010",
+        "fep-058",
+        "fep-063",
+        "fep-086",
+        "fep-106",
+        "fep-139",
+        "fep-141",
+        "fep-160",
+        "fep-163",
     ]
     roster = next(value.value for value in MANUSCRIPT_VALUES if value.key == "fep_formal.topics")
     assert all(1 <= int(topic[4:]) <= roster for topic in topics)
@@ -181,7 +195,9 @@ def test_local_ci_requires_the_archived_packaged_register(
     archived = tmp_path / "external.json"
     archived.write_bytes(DEFAULT_SOURCES.read_bytes())
     bundled.write_bytes(
-        b'{"schema": 1, "sources": []}' if installed_register == "different" else archived.read_bytes()
+        b'{"schema": 1, "sources": []}'
+        if installed_register == "different"
+        else archived.read_bytes()
     )
     monkeypatch.setenv(SOURCES_ENV, str(archived))
     pdf = tmp_path / "placeholder.pdf"
@@ -285,7 +301,7 @@ def test_the_level_one_receipt_is_registered_and_feeds_the_archive_values():
     from oph_fep_synergetics.manuscript_variables.archived_observations import ARCHIVED_OBSERVATIONS
 
     receipts = load_receipts()
-    receipt, = receipts
+    (receipt,) = receipts
     assert receipt.id == "level_one_observations"
     assert receipt.url.startswith("https://")
     assert re.fullmatch(r"[a-f0-9]{64}", receipt.sha256)
@@ -430,8 +446,12 @@ def test_pin_check_matched_is_a_property_of_status():
 def test_supplementary_revision_resolves_independently_of_live_head(tmp_path):
     target = tmp_path / "source"
     head = _point_head_at_a_commit(target)
-    pin = replace(load_sources()[0], checkout="source", commit="0" * 40,
-                  readings=(provenance.SourceReading("supplement", head, "test"),))
+    pin = replace(
+        load_sources()[0],
+        checkout="source",
+        commit="0" * 40,
+        readings=(provenance.SourceReading("supplement", head, "test"),),
+    )
     check = check_pins((pin,), vault_root=tmp_path)[0]
     assert check.status == "moved"
     assert check.available_revisions == {"r2081": False, "supplement": True}
@@ -441,7 +461,7 @@ def test_schema_one_register_without_supplementary_fields(tmp_path):
     source = load_sources()[1].raw
     path = tmp_path / "legacy.json"
     path.write_text(json.dumps({"schema": 1, "sources": [source]}))
-    loaded, = load_sources(path)
+    (loaded,) = load_sources(path)
     assert loaded.edition == "primary"
     assert loaded.readings == ()
     assert loaded.revisions == {"primary": source["commit"]}

@@ -64,7 +64,8 @@ def test_quadray_residues_classify_tetrahedral_and_octahedral_holes():
         for translation in ((0, 0, 0), (4, 2, 2)):
             centre = tuple(residue + coordinate for coordinate in translation)
             candidates = [
-                site for site in product(*(range(value - 2, value + 3) for value in centre))
+                site
+                for site in product(*(range(value - 2, value + 3) for value in centre))
                 if all(coordinate % 2 == 0 for coordinate in site) and sum(site) % 4 == 0
             ]
             minimum = min(distance_squared(centre, site) for site in candidates)
@@ -72,6 +73,7 @@ def test_quadray_residues_classify_tetrahedral_and_octahedral_holes():
             pair_distances = Counter(distance_squared(a, b) for a, b in combinations(nearest, 2))
             assert minimum == geometry["minimum_squared_distances"][residue]
             assert len(nearest) == geometry["nearest_counts"][residue]
-            assert tuple(sorted(pair_distances.items())) == (
-                geometry["nearest_pair_squared_distance_counts"][residue]
+            assert (
+                tuple(sorted(pair_distances.items()))
+                == (geometry["nearest_pair_squared_distance_counts"][residue])
             )

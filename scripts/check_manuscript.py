@@ -186,14 +186,23 @@ def main(argv: list[str] | None = None) -> int:
     paper = paper if isinstance(paper, dict) else {}
     title = paper.get("title")
     version = paper.get("version")
-    check("manuscript.metadata", isinstance(title, str) and bool(title.strip()) and isinstance(version, str) and bool(version.strip()), f"title={title!r} version={version!r}")
+    check(
+        "manuscript.metadata",
+        isinstance(title, str)
+        and bool(title.strip())
+        and isinstance(version, str)
+        and bool(version.strip()),
+        f"title={title!r} version={version!r}",
+    )
 
     files = config.get("files")
     names: list[str] = []
     if not isinstance(files, list) or not files:
         check("manuscript.files", False, "config.yaml: files must be a non-empty list")
     else:
-        bad_entries = [repr(item) for item in files if not isinstance(item, str) or not item.strip()]
+        bad_entries = [
+            repr(item) for item in files if not isinstance(item, str) or not item.strip()
+        ]
         if bad_entries:
             check("manuscript.files", False, f"invalid entries: {', '.join(bad_entries)}")
         else:
@@ -219,9 +228,21 @@ def main(argv: list[str] | None = None) -> int:
         if PLACEHOLDER.search(text):
             placeholders.append(name)
         hashes[name] = sha256(candidate)
-    check("manuscript.files.inside", not escaping, ", ".join(escaping) or "all sections stay inside docs/manuscript/")
-    check("manuscript.files.exist", not missing, ", ".join(missing) or "all listed sections exist and are non-empty")
-    check("manuscript.placeholders", not placeholders, ", ".join(placeholders) or "no unresolved placeholders")
+    check(
+        "manuscript.files.inside",
+        not escaping,
+        ", ".join(escaping) or "all sections stay inside docs/manuscript/",
+    )
+    check(
+        "manuscript.files.exist",
+        not missing,
+        ", ".join(missing) or "all listed sections exist and are non-empty",
+    )
+    check(
+        "manuscript.placeholders",
+        not placeholders,
+        ", ".join(placeholders) or "no unresolved placeholders",
+    )
 
     bib_path = base / "references.bib"
     if not bib_path.is_file() or bib_path.stat().st_size == 0:
@@ -229,7 +250,11 @@ def main(argv: list[str] | None = None) -> int:
     else:
         bib_text = bib_path.read_text(encoding="utf-8", errors="replace")
         entries = len(re.findall(r"^@\w+\s*\{", bib_text, re.M))
-        check("manuscript.references", entries > 0, f"{entries} bibliography entr{'y' if entries == 1 else 'ies'}; sha256={sha256(bib_path)}")
+        check(
+            "manuscript.references",
+            entries > 0,
+            f"{entries} bibliography entr{'y' if entries == 1 else 'ies'}; sha256={sha256(bib_path)}",
+        )
 
     if hashes:
         print(f"[PASS] manuscript.hashes: {len(hashes)} section digest(s) verified")
@@ -245,7 +270,11 @@ def main(argv: list[str] | None = None) -> int:
                 candidate = base / name
                 if not candidate.is_file() or sha256(candidate) != expected:
                     stale.append(f"source:{name}")
-            if manifest.get("bibliography") and bib_path.is_file() and sha256(bib_path) != manifest["bibliography"]:
+            if (
+                manifest.get("bibliography")
+                and bib_path.is_file()
+                and sha256(bib_path) != manifest["bibliography"]
+            ):
                 stale.append("bibliography")
             if manifest.get("config") and sha256(config_path) != manifest["config"]:
                 stale.append("config")
@@ -254,7 +283,9 @@ def main(argv: list[str] | None = None) -> int:
                 candidate = out_dir / name
                 if not candidate.is_file() or sha256(candidate) != expected:
                     stale.append(f"output:{name}")
-            check("manuscript.render.manifest", not stale, ", ".join(stale) or "manifest hashes match")
+            check(
+                "manuscript.render.manifest", not stale, ", ".join(stale) or "manifest hashes match"
+            )
         except Exception as error:
             check("manuscript.render.manifest", False, f"invalid manifest: {error}")
     else:

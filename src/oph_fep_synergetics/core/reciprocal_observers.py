@@ -99,7 +99,9 @@ def _journal_check(peers: Peers) -> _JournalCheck:
         "ties": ties,
         "versions_checked": comparisons,
         "bfs_defects": defects,
-        "schedule_defects": sum(left != right for left, right in zip(histories, reverse, strict=True)),
+        "schedule_defects": sum(
+            left != right for left, right in zip(histories, reverse, strict=True)
+        ),
     }
 
 
@@ -123,15 +125,20 @@ def journal_census() -> dict[str, int | tuple[int, ...]]:
         raise ValueError("the record from owner 0 must have an arrival side at owner 3")
     return {
         "level0_origin_counts": small["home_zero_origin_counts"],
-        "level0_homes": small["homes"], "level1_homes": large["homes"],
-        "level0_seal": small["max_seal"], "level1_seal": large["max_seal"],
-        "level0_min_seal": small["min_seal"], "level1_min_seal": large["min_seal"],
+        "level0_homes": small["homes"],
+        "level1_homes": large["homes"],
+        "level0_seal": small["max_seal"],
+        "level1_seal": large["max_seal"],
+        "level0_min_seal": small["min_seal"],
+        "level1_min_seal": large["min_seal"],
         "tied_goldberg_pairs": small["ties"] + large["ties"],
         "versions_checked": sum(run["versions_checked"] for run in (small, large, control)),
         "bfs_defects": sum(run["bfs_defects"] for run in (small, large, control)),
         "schedule_defects": sum(run["schedule_defects"] for run in (small, large, control)),
-        "isolated_records": len(restricted[4][-1]), "isolated_seal": len(restricted[4]) - 1,
-        "connected_records": len(restricted[0][-1]), "diamond_tie_side": tie_side,
+        "isolated_records": len(restricted[4][-1]),
+        "isolated_seal": len(restricted[4]) - 1,
+        "connected_records": len(restricted[0][-1]),
+        "diamond_tie_side": tie_side,
     }
 
 
@@ -172,8 +179,13 @@ def reader_census() -> dict:
     dephased = ((half, 0), (0, half))
     link_zero = ((1, 0), (0, 0))
     events = {"link": link_zero, "phase": phase_hit}
-    result: dict[str, Fraction | tuple[int, int] | tuple[tuple[int, int], ...]
-                 | tuple[tuple[Fraction, Fraction, Fraction], ...]] = {}
+    result: dict[
+        str,
+        Fraction
+        | tuple[int, int]
+        | tuple[tuple[int, int], ...]
+        | tuple[tuple[Fraction, Fraction, Fraction], ...],
+    ] = {}
     result["native_phase_hit"] = _born_hit(native_density, native_hit)
     result["single_basis_flip_hit"] = _born_hit(coherent, native_hit)
     # A double carries charge -3 on the left. A transfer raises the left
@@ -203,7 +215,10 @@ def reader_census() -> dict:
             if total:
                 breakpoints.add(dephased_likelihood / total)
         result[f"{name}_enumerated_risk"] = min(
-            sum((joint[state][y] for state, y in product(range(2), repeat=2) if rule[y] != state), Fraction(0))
+            sum(
+                (joint[state][y] for state, y in product(range(2), repeat=2) if rule[y] != state),
+                Fraction(0),
+            )
             for rule in product(range(2), repeat=2)
         )
         result[f"{name}_posterior_yes"] = joint[0][0] / (joint[0][0] + joint[1][0])
@@ -258,9 +273,11 @@ def bridge_census() -> dict[str, int | Fraction]:
         y = recurrence[-1]
         recurrence.append(2 * y - recurrence[-2] - h_squared * (1 + 6 * y))
     return {
-        "steps": len(face) - 1, "bridge_local_change": local_bridge[0] - local_reference[0],
+        "steps": len(face) - 1,
+        "bridge_local_change": local_bridge[0] - local_reference[0],
         "bridge_final_local_change": local_bridge[-1] - local_reference[-1],
         "bridge_remote_change": max(abs(a - b) for a, b in zip(bridge, reference, strict=True)),
-        "same_face_first": face[1], "same_face_fourth": face[4],
+        "same_face_first": face[1],
+        "same_face_fourth": face[4],
         "recurrence_defect": max(abs(a - b) for a, b in zip(face, recurrence, strict=True)),
     }

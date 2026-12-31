@@ -12,7 +12,6 @@ from oph_fep_synergetics.analysis import (
     DISAGREEMENT,
     FEP_SYNERGETICS,
     ISOMORPHISM,
-    KINDS as REGISTRY_KINDS,
     OPH_FEP,
     PAIRS,
     SYNERGETICS_OPH,
@@ -23,6 +22,7 @@ from oph_fep_synergetics.analysis import (
     summary,
     verify,
 )
+from oph_fep_synergetics.analysis import KINDS as REGISTRY_KINDS
 
 STATUS_VOCABULARY = {"exact", "exact-on-domain", "obstructed", "not-reproduced"}
 KINDS = (ISOMORPHISM, DISAGREEMENT, COMPLEMENTARITY)
@@ -67,10 +67,16 @@ def test_registry_covers_every_pairwise_scope():
     assert set(index) == set(PAIRS)
     counts = {pair: len(entries) for pair, entries in index.items()}
     assert counts == {OPH_FEP: 33, FEP_SYNERGETICS: 5, SYNERGETICS_OPH: 19, THREE_WAY: 44}
-    cross_counts = {pair: tuple(sum(entry.kind == kind for entry in entries) for kind in KINDS)
-                    for pair, entries in index.items()}
-    assert cross_counts == {OPH_FEP: (17, 12, 4), FEP_SYNERGETICS: (3, 2, 0),
-                            SYNERGETICS_OPH: (9, 5, 5), THREE_WAY: (18, 23, 3)}
+    cross_counts = {
+        pair: tuple(sum(entry.kind == kind for entry in entries) for kind in KINDS)
+        for pair, entries in index.items()
+    }
+    assert cross_counts == {
+        OPH_FEP: (17, 12, 4),
+        FEP_SYNERGETICS: (3, 2, 0),
+        SYNERGETICS_OPH: (9, 5, 5),
+        THREE_WAY: (18, 23, 3),
+    }
     assert sum(counts.values()) == len(CORRESPONDENCES)
     for pair, entries in index.items():
         assert all(entry.pair == pair for entry in entries)
@@ -122,25 +128,50 @@ def test_selection_limits_the_run():
 def test_pair_selection_limits_the_run_to_one_pairwise_scope():
     results = verify(pairs=(THREE_WAY,))
     assert [result.key for result in results] == [
-        "tetravolume-arithmetic", "conjugation-norm", "planar-dual-covariance",
-        "repair-contrast-quotient", "repair-distance-counterexample", "reciprocal-dual-weights",
-        "copied-dual-weight-obstruction", "quadratic-even-field", "quadratic-isotropy-obstruction",
-        "central-plane-screening", "repair-centroid-memory",
-        "distance-regular-repair", "bipartite-contrast-collision", "periodic-fcc-contrast-collision",
-        "linear-lag-closure", "single-seam-lag-obstruction", "surface-harmonic-covariance",
-        "copied-surface-weight-obstruction", "root-shell-quadratic-precision",
-        "fcc-plane-screen-transfer", "centered-gaussian-screen-obstruction",
-        "jitterbug-weighted-precision", "jitterbug-coordinate-closure",
-        "jitterbug-nearest-only-obstruction", "jitterbug-weight-policy-obstruction",
-        "jitterbug-octahedral-gaussian-limit", "jitterbug-pair-load-memory",
-        "jitterbug-averaged-repair-limit", "jitterbug-moving-closure-obstruction",
-        "jitterbug-augmented-lag-realization", "jitterbug-pair-projection-defect",
-        "moving-readout-history", "consecutive-readout-obstruction", "balanced-pair-transfer",
-        "pair-precision-sign-obstruction", "pair-count-lumpability-obstruction", "switching-pair-obstruction",
+        "tetravolume-arithmetic",
+        "conjugation-norm",
+        "planar-dual-covariance",
+        "repair-contrast-quotient",
+        "repair-distance-counterexample",
+        "reciprocal-dual-weights",
+        "copied-dual-weight-obstruction",
+        "quadratic-even-field",
+        "quadratic-isotropy-obstruction",
+        "central-plane-screening",
+        "repair-centroid-memory",
+        "distance-regular-repair",
+        "bipartite-contrast-collision",
+        "periodic-fcc-contrast-collision",
+        "linear-lag-closure",
+        "single-seam-lag-obstruction",
+        "surface-harmonic-covariance",
+        "copied-surface-weight-obstruction",
+        "root-shell-quadratic-precision",
+        "fcc-plane-screen-transfer",
+        "centered-gaussian-screen-obstruction",
+        "jitterbug-weighted-precision",
+        "jitterbug-coordinate-closure",
+        "jitterbug-nearest-only-obstruction",
+        "jitterbug-weight-policy-obstruction",
+        "jitterbug-octahedral-gaussian-limit",
+        "jitterbug-pair-load-memory",
+        "jitterbug-averaged-repair-limit",
+        "jitterbug-moving-closure-obstruction",
+        "jitterbug-augmented-lag-realization",
+        "jitterbug-pair-projection-defect",
+        "moving-readout-history",
+        "consecutive-readout-obstruction",
+        "balanced-pair-transfer",
+        "pair-precision-sign-obstruction",
+        "pair-count-lumpability-obstruction",
+        "switching-pair-obstruction",
         "federation-cell-blanket",
-        "federation-dual-tree-number", "gateway-labelling-obstruction",
-        "reciprocal-field-gaussian", "cuboctahedral-field-stability",
-        "bridge-reader-obstruction", "fcc-heat-mass-obstruction",
+        "federation-dual-tree-number",
+        "gateway-labelling-obstruction",
+        "reciprocal-field-gaussian",
+        "cuboctahedral-field-stability",
+        "bridge-reader-obstruction",
+        "fcc-heat-mass-obstruction",
     ]
     for pair in PAIRS:
         selected = verify(pairs=(pair,))
@@ -204,7 +235,10 @@ def test_spectral_gap_values():
     assert values["exact_lambda_1"] == "5 - 1 sqrt 5"
     assert values["exact_shell_gap"] == "1/12 - 1/60 sqrt 5"
     assert values["exact_spectrum"] == (
-        ("0", 1), ("5 - 1 sqrt 5", 3), ("6", 5), ("5 + 1 sqrt 5", 3),
+        ("0", 1),
+        ("5 - 1 sqrt 5", 3),
+        ("6", 5),
+        ("5 + 1 sqrt 5", 3),
     )
 
 
@@ -313,9 +347,7 @@ def test_free_energy_name_collision_values():
     assert abs(values["chain_control_normalised_surprisal_residual"]) < 1e-12
     assert values["chain_control_contrast_records"] == (1, -1)
     assert values["chain_control_exact_record_change_divergences"] == ("1/3", "0")
-    assert values["chain_control_record_change_divergences"] == pytest.approx(
-        (1 / 3, 0), abs=1e-12
-    )
+    assert values["chain_control_record_change_divergences"] == pytest.approx((1 / 3, 0), abs=1e-12)
     assert values["chain_control_posterior_divergences"] == pytest.approx(
         values["chain_control_record_change_divergences"], abs=1e-12
     )
@@ -521,7 +553,6 @@ def test_repair_is_conditioning_values():
     assert values["off_shell_null_datum"] == 300
 
 
-
 def test_sheaf_cohomology_rank_has_three_routes():
     values = by_key()["sheaf-cohomology"].run().values
     assert values["coboundary_rank"] == values["coboundary_rank_exact"] == 11
@@ -533,7 +564,10 @@ def test_sheaf_cohomology_rank_has_three_routes():
 def test_eigenspace_irreducibility_has_an_exact_character_route():
     values = by_key()["eigenspace-irreducibility"].run().values
     assert values["exact_eigenspace_dimensions"] == {
-        "0": 1, "5 - 1 sqrt 5": 3, "6": 5, "5 + 1 sqrt 5": 3,
+        "0": 1,
+        "5 - 1 sqrt 5": 3,
+        "6": 5,
+        "5 + 1 sqrt 5": 3,
     }
     assert values["character_norms"] == ("1", "1", "1", "1")
     assert values["permutation_character_norm"] == "4"
@@ -553,8 +587,16 @@ def test_a_probe_that_raises_is_reported_as_a_failure():
         raise ZeroDivisionError("division by zero in Q(sqrt 5)")
 
     entry = Correspondence(
-        key="broken", kind=ISOMORPHISM, pair=OPH_FEP, claim="", oph="", fep="",
-        synergetics="", status="exact", source="", probe=broken,
+        key="broken",
+        kind=ISOMORPHISM,
+        pair=OPH_FEP,
+        claim="",
+        oph="",
+        fep="",
+        synergetics="",
+        status="exact",
+        source="",
+        probe=broken,
     )
     result = entry.run()
     assert result.passed is False

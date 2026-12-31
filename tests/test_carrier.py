@@ -164,7 +164,9 @@ def test_isomorphism_of_the_carrier_with_itself_is_the_identity(carrier):
     witness = carrier_isomorphism(carrier, carrier)
     assert witness is not None
     for port in range(12):
-        assert set(carrier.neighbours(port)) == {witness[other] for other in carrier.neighbours(port)}
+        assert set(carrier.neighbours(port)) == {
+            witness[other] for other in carrier.neighbours(port)
+        }
 
 
 def test_isomorphism_returns_none_for_a_triangle_free_carrier(carrier):

@@ -14,8 +14,9 @@ _ANCHOR = re.compile(rf"(?<!\S)#({_LABEL})(?=\s|$)")
 _CITATION_GROUP = re.compile(r"\[(-?@[^\[\]]+)\]")
 _REFERENCE = re.compile(rf"(?:^|;)\s*-?@({_LABEL})(?=[\s,;]|$)")
 _COMMENT = re.compile(r"<!--.*?-->", re.DOTALL)
-_FENCE = re.compile(r"^ {0,3}(?P<marker>`{3,}|~{3,})[^\n]*\n.*?^ {0,3}(?P=marker)[ \t]*$",
-                    re.MULTILINE | re.DOTALL)
+_FENCE = re.compile(
+    r"^ {0,3}(?P<marker>`{3,}|~{3,})[^\n]*\n.*?^ {0,3}(?P=marker)[ \t]*$", re.MULTILINE | re.DOTALL
+)
 _INLINE_CODE = re.compile(r"(?P<ticks>`+)[^\n]*?(?P=ticks)")
 _FIGURE = re.compile(
     r"^!\[(?P<caption>.*?)\]\(\.\./\.\./output/figures/(?P<filename>fig_[a-z0-9_]+\.png)\)"
@@ -46,19 +47,29 @@ class ManuscriptReferences:
 
     def problems(self) -> list[str]:
         """Require unique targets and a use in text for each numbered object."""
-        repeated = [f"duplicate label {label} in {', '.join(sections)}"
-                    for label, sections in self.declared.items() if len(sections) != 1]
-        unknown = [f"no target for {label} in {', '.join(sections)}"
-                   for label, sections in self.cited_by.items() if label not in self.declared]
-        unused = [f"no in-text reference to {label} in {', '.join(sections)}"
-                  for label, sections in self.declared.items()
-                  if not label.startswith("sec:") and label not in self.cited_by]
+        repeated = [
+            f"duplicate label {label} in {', '.join(sections)}"
+            for label, sections in self.declared.items()
+            if len(sections) != 1
+        ]
+        unknown = [
+            f"no target for {label} in {', '.join(sections)}"
+            for label, sections in self.cited_by.items()
+            if label not in self.declared
+        ]
+        unused = [
+            f"no in-text reference to {label} in {', '.join(sections)}"
+            for label, sections in self.declared.items()
+            if not label.startswith("sec:") and label not in self.cited_by
+        ]
         return repeated + unknown + unused
 
 
 def read_sections(manuscript: Path) -> dict[str, str]:
     """Read numbered sections in render order, including the ontology supplement."""
-    return {path.name: path.read_text(encoding="utf-8") for path in sorted(manuscript.glob("[0-9]*.md"))}
+    return {
+        path.name: path.read_text(encoding="utf-8") for path in sorted(manuscript.glob("[0-9]*.md"))
+    }
 
 
 def formal_claim_ledger(project_root: Path) -> dict[str, list[dict[str, str]]]:
@@ -75,14 +86,16 @@ def formal_claim_ledger(project_root: Path) -> dict[str, list[dict[str, str]]]:
             continue
         (section,) = sections
         path = (manuscript / section).as_posix()
-        claims.append({
-            "claim_id": label,
-            "kind": "citation",
-            "value": label,
-            "source": f"{path}#{label}",
-            "artifact_path": path,
-            "source_tier": "authored_formal_label",
-        })
+        claims.append(
+            {
+                "claim_id": label,
+                "kind": "citation",
+                "value": label,
+                "source": f"{path}#{label}",
+                "artifact_path": path,
+                "source_tier": "authored_formal_label",
+            }
+        )
     return {"claims": claims}
 
 
@@ -105,7 +118,9 @@ def index_references(sections: Mapping[str, str]) -> ManuscriptReferences:
                 if label.startswith("fig:"):
                     figures.append(Figure(label, match["filename"], match["caption"]))
             # The figure declaration cannot serve as its own reference.
-            references.extend(label for label in _citations(match["caption"]) if label not in anchors)
+            references.extend(
+                label for label in _citations(match["caption"]) if label not in anchors
+            )
         labels = _INLINE_CODE.sub("", visible)
         for attrs in _ATTRIBUTES.findall(labels):
             for label in _ANCHOR.findall(attrs):

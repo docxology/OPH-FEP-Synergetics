@@ -41,21 +41,41 @@ def draw_jitterbug_observation_limits() -> tuple[plt.Figure, str]:
         defect = jitterbug_motion_defect(a, b, pose)
         exact_defects.append(defect)
         point = (float(pose), float(defect))
-        motion.scatter(*point, color=colour, marker=marker, s=54,
-                       edgecolor="white", linewidth=0.85, zorder=6)
-        motion.annotate(
-            f"{label}\n${defect}$", point, xytext=offset, textcoords="offset points",
-            ha=align, va=valign, fontsize=10.1, linespacing=1.25, color=INK,
+        motion.scatter(
+            *point, color=colour, marker=marker, s=54, edgecolor="white", linewidth=0.85, zorder=6
         )
-    motion.set(xlim=(0.235, 0.624), ylim=(-0.020, 0.014),
-               xlabel="Final pose $c$", ylabel="Normalised covariance residual")
+        motion.annotate(
+            f"{label}\n${defect}$",
+            point,
+            xytext=offset,
+            textcoords="offset points",
+            ha=align,
+            va=valign,
+            fontsize=10.1,
+            linespacing=1.25,
+            color=INK,
+        )
+    motion.set(
+        xlim=(0.235, 0.624),
+        ylim=(-0.020, 0.014),
+        xlabel="Final pose $c$",
+        ylabel="Normalised covariance residual",
+    )
     motion.set_xticks((0.25, 1 / 3, 0.5, 0.6), labels=("$1/4$", "$1/3$", "$1/2$", "$3/5$"))
     motion.set_yticks((-0.02, -0.01, 0, 0.01))
     motion.yaxis.set_major_formatter(StrMethodFormatter("{x:g}"))
-    motion.set_title("A  Moving geometric coordinates", loc="left", fontweight="bold", fontsize=12,
-                     color=INK)
-    motion.text(0.035, 0.945, f"Departure poses $a={a}$, $b={b}$",
-                transform=motion.transAxes, va="top", fontsize=10.3, color=INK)
+    motion.set_title(
+        "A  Moving geometric coordinates", loc="left", fontweight="bold", fontsize=12, color=INK
+    )
+    motion.text(
+        0.035,
+        0.945,
+        f"Departure poses $a={a}$, $b={b}$",
+        transform=motion.transAxes,
+        va="top",
+        fontsize=10.3,
+        color=INK,
+    )
 
     weight_grid = [Fraction(step, 8) for step in range(97)]
     samples = [jitterbug_pair_projection(weight) for weight in weight_grid]
@@ -68,22 +88,46 @@ def draw_jitterbug_observation_limits() -> tuple[plt.Figure, str]:
         (precision, "pair_mean_opposite_precision", BLUE, "s", 1, "-"),
         (lag, "odd_lag_two_defect", GREEN, "o", 1000, "--"),
     ):
-        axis.plot(weights, [float(row[key] * scale) for row in samples], color=colour, linestyle=line, linewidth=2.25)
+        axis.plot(
+            weights,
+            [float(row[key] * scale) for row in samples],
+            color=colour,
+            linestyle=line,
+            linewidth=2.25,
+        )
         axis.axvline(float(reference_weight), color=GREY, linestyle=":", linewidth=1.0, zorder=1)
         value = reference[key]
         point = (float(reference_weight), float(value * scale))
-        axis.scatter(*point, color=colour, marker=marker, s=55, edgecolor="white", linewidth=0.85, zorder=5)
-        axis.annotate(f"${value}$", point, xytext=(13, 8), textcoords="offset points",
-                      color=INK, fontsize=10.3, ha="left", va="bottom")
+        axis.scatter(
+            *point, color=colour, marker=marker, s=55, edgecolor="white", linewidth=0.85, zorder=5
+        )
+        axis.annotate(
+            f"${value}$",
+            point,
+            xytext=(13, 8),
+            textcoords="offset points",
+            color=INK,
+            fontsize=10.3,
+            ha="left",
+            va="bottom",
+        )
         axis.set_xlim(-0.2, 12.2)
         axis.grid(False, axis="x")
-    precision.set_title("B  Pair readouts at the same conductance", loc="left", fontweight="bold", fontsize=12,
-                        color=INK)
+    precision.set_title(
+        "B  Pair readouts at the same conductance",
+        loc="left",
+        fontweight="bold",
+        fontsize=12,
+        color=INK,
+    )
     precision.set(ylabel="Opposite-site\nprecision entry", ylim=(0, 1.10))
     precision.set_yticks((0, 0.5, 1))
     precision.tick_params(axis="x", bottom=False, labelbottom=False)
-    lag.set(ylabel="Normalised pair-total\nlag-two defect ($\\times 10^{-3}$)",
-            xlabel="Matching conductance $w$ (unit bars)", ylim=(0, 1.96))
+    lag.set(
+        ylabel="Normalised pair-total\nlag-two defect ($\\times 10^{-3}$)",
+        xlabel="Matching conductance $w$ (unit bars)",
+        ylim=(0, 1.96),
+    )
     lag.set_xticks((0, 1.5, 4, 8, 12), labels=("$0$", "$3/2$", "$4$", "$8$", "$12$"))
     lag.set_yticks((0, 0.5, 1, 1.5))
     for axis in (precision, lag):

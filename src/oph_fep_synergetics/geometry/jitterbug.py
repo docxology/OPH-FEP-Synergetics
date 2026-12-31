@@ -73,8 +73,7 @@ def jitterbug_rigid_triangles() -> tuple[Triangle, ...]:
     triangles = []
     for signs in product(_SIGNS, repeat=3):
         first, second, third = (
-            _JOINT_INDEX[axis, signs[(axis + 1) % 3], signs[(axis + 2) % 3]]
-            for axis in range(3)
+            _JOINT_INDEX[axis, signs[(axis + 1) % 3], signs[(axis + 2) % 3]] for axis in range(3)
         )
         # A coordinate reflection flips winding at fixed outward normal.
         triangles.append((first, second, third) if prod(signs) > 0 else (first, third, second))
@@ -84,9 +83,15 @@ def jitterbug_rigid_triangles() -> tuple[Triangle, ...]:
 @cache
 def jitterbug_rigid_edges() -> tuple[Edge, ...]:
     """Return the twenty-four physical bars of the triangular panels."""
-    return tuple(sorted({
-        edge for triangle in jitterbug_rigid_triangles() for edge in combinations(sorted(triangle), 2)
-    }))
+    return tuple(
+        sorted(
+            {
+                edge
+                for triangle in jitterbug_rigid_triangles()
+                for edge in combinations(sorted(triangle), 2)
+            }
+        )
+    )
 
 
 @cache
@@ -154,19 +159,26 @@ def _jitterbug_snapshot(t: Surd5) -> _Snapshot:
     vertices = tuple(dict.fromkeys(joints))
     joint_to_vertex = tuple(vertices.index(joint) for joint in joints)
     facets = convex_facets(vertices)
-    hull_edges = tuple(sorted({
-        _edge(a, b) for face in facets for a, b in zip(face, face[1:] + face[:1], strict=True)
-    }))
-    bar_counts = Counter(_edge(joint_to_vertex[a], joint_to_vertex[b])
-                         for a, b in jitterbug_rigid_edges())
+    hull_edges = tuple(
+        sorted(
+            {_edge(a, b) for face in facets for a, b in zip(face, face[1:] + face[:1], strict=True)}
+        )
+    )
+    bar_counts = Counter(
+        _edge(joint_to_vertex[a], joint_to_vertex[b]) for a, b in jitterbug_rigid_edges()
+    )
     bars = tuple(sorted(bar_counts))
-    matching = tuple(sorted(
-        _edge(joint_to_vertex[a], joint_to_vertex[b])
-        for a, b in jitterbug_matching_edges() if joint_to_vertex[a] != joint_to_vertex[b]
-    ))
+    matching = tuple(
+        sorted(
+            _edge(joint_to_vertex[a], joint_to_vertex[b])
+            for a, b in jitterbug_matching_edges()
+            if joint_to_vertex[a] != joint_to_vertex[b]
+        )
+    )
     expected_hull = set(bars) if t in (0, 1) else set(bars) | set(matching)
     expected_rigid_faces = {
-        _rotate_face(tuple(joint_to_vertex[joint] for joint in face)) for face in jitterbug_rigid_triangles()
+        _rotate_face(tuple(joint_to_vertex[joint] for joint in face))
+        for face in jitterbug_rigid_triangles()
     }
     lengths = {
         edge: _squared_chord(vertices[edge[0]], vertices[edge[1]])
@@ -179,7 +191,9 @@ def _jitterbug_snapshot(t: Surd5) -> _Snapshot:
     matching_squared = 4 * t * t
     shortest = tuple(edge for edge, length in lengths.items() if length == minimum)
     contacts = tuple(edge for edge, length in lengths.items() if length == radius_squared)
-    overlaps = tuple(edge for edge, length in lengths.items() if (length - radius_squared).sign() < 0)
+    overlaps = tuple(
+        edge for edge, length in lengths.items() if (length - radius_squared).sign() < 0
+    )
     return {
         "parameter": t,
         "vertices": vertices,
@@ -205,12 +219,13 @@ def _jitterbug_snapshot(t: Surd5) -> _Snapshot:
         "matching_squared_length": matching_squared,
         "minimum_squared_length": minimum,
         "radius_squared": radius_squared,
-        "pair_squared_length_counts": tuple(sorted(
-            Counter(lengths.values()).items(), key=lambda row: length_order(row[0])
-        )),
+        "pair_squared_length_counts": tuple(
+            sorted(Counter(lengths.values()).items(), key=lambda row: length_order(row[0]))
+        ),
         "bar_lengths_match": all(lengths[edge] == bar_squared for edge in bars),
         "matching_lengths_match": all(
-            _squared_chord(joints[a], joints[b]) == matching_squared for a, b in jitterbug_matching_edges()
+            _squared_chord(joints[a], joints[b]) == matching_squared
+            for a, b in jitterbug_matching_edges()
         ),
         "rigid_orientations_match": expected_rigid_faces <= set(facets),
         "hull_matches_designated_graph": set(hull_edges) == expected_hull,
@@ -262,6 +277,7 @@ def _component_sizes(vertex_count: int, edges: tuple[Edge, ...]) -> tuple[int, .
 
 def _labelled_chord_coefficients() -> dict[Edge, tuple[int, int, int]]:
     """Derive each chord's coefficients in the basis 1, t, t squared."""
+
     def endpoint_difference(x: Parameter, y: Parameter) -> int:
         delta = x - y
         if isinstance(delta, Surd5) or delta.denominator != 1:
@@ -271,8 +287,12 @@ def _labelled_chord_coefficients() -> dict[Edge, tuple[int, int, int]]:
     initial, final = jitterbug_vertices(0), jitterbug_vertices(1)
     coefficients = {}
     for left, right in combinations(range(len(initial)), 2):
-        base = tuple(endpoint_difference(x, y) for x, y in zip(initial[left], initial[right], strict=True))
-        at_one = tuple(endpoint_difference(x, y) for x, y in zip(final[left], final[right], strict=True))
+        base = tuple(
+            endpoint_difference(x, y) for x, y in zip(initial[left], initial[right], strict=True)
+        )
+        at_one = tuple(
+            endpoint_difference(x, y) for x, y in zip(final[left], final[right], strict=True)
+        )
         slope = tuple(x - y for x, y in zip(at_one, base, strict=True))
         coefficients[left, right] = (
             sum(x * x for x in base),
@@ -337,8 +357,9 @@ def jitterbug_contraction_census() -> _ContractionCensus:
         vertex_count = snapshot["vertex_count"]
         joint_to_vertex = snapshot["joint_to_vertex"]
         measured_classes = {
-            _edge(joint_to_vertex[a], joint_to_vertex[b]):
-                constant + linear * parameter + quadratic * parameter * parameter
+            _edge(joint_to_vertex[a], joint_to_vertex[b]): constant
+            + linear * parameter
+            + quadratic * parameter * parameter
             for (a, b), (constant, linear, quadratic) in coefficients.items()
             if joint_to_vertex[a] != joint_to_vertex[b]
         }
@@ -350,7 +371,8 @@ def jitterbug_contraction_census() -> _ContractionCensus:
             "outer_overlaps": snapshot["overlap_pair_count"],
             "hull_edge_count": snapshot["hull_edge_count"],
             "class_formula_matches": (
-                dict(Counter(measured_classes.values())) == dict(snapshot["pair_squared_length_counts"])
+                dict(Counter(measured_classes.values()))
+                == dict(snapshot["pair_squared_length_counts"])
             ),
         }
 
@@ -362,10 +384,15 @@ def jitterbug_contraction_census() -> _ContractionCensus:
     coalesced = octahedron["joint_to_vertex"]
 
     def project_edges(edges: tuple[Edge, ...]) -> tuple[Edge, ...]:
-        return tuple(sorted({
-            _edge(coalesced[a], coalesced[b])
-            for a, b in edges if coalesced[a] != coalesced[b]
-        }))
+        return tuple(
+            sorted(
+                {
+                    _edge(coalesced[a], coalesced[b])
+                    for a, b in edges
+                    if coalesced[a] != coalesced[b]
+                }
+            )
+        )
 
     limit_of_nearest = project_edges(contracted["shortest_pairs"])
     vertices_at_limit = octahedron["vertex_count"]
@@ -375,19 +402,29 @@ def jitterbug_contraction_census() -> _ContractionCensus:
         "squared_chord_class_counts": tuple(sorted(Counter(coefficients.values()).items())),
         "bar_polynomial_matches": tuple(
             edge for edge, row in coefficients.items() if row == (2, -2, 2)
-        ) == jitterbug_rigid_edges(),
+        )
+        == jitterbug_rigid_edges(),
         "matching_polynomial_matches": tuple(
             edge for edge, row in coefficients.items() if row == (0, 0, 4)
-        ) == jitterbug_matching_edges(),
+        )
+        == jitterbug_matching_edges(),
         "sphere_contact_threshold_squared": str(SPHERE_CONTACT_PARAMETER_SQUARED),
-        "threshold_contact_edges": tuple(edge for edge, sign in threshold_gaps.items() if sign == 0),
+        "threshold_contact_edges": tuple(
+            edge for edge, sign in threshold_gaps.items() if sign == 0
+        ),
         "threshold_overlap_edges": tuple(edge for edge, sign in threshold_gaps.items() if sign < 0),
         "coalescence": {
             "nearest_quotient_edge_count": len(limit_of_nearest),
-            "nearest_quotient_component_sizes": _component_sizes(vertices_at_limit, limit_of_nearest),
+            "nearest_quotient_component_sizes": _component_sizes(
+                vertices_at_limit, limit_of_nearest
+            ),
             "octahedral_nearest_edge_count": len(nearest_after_collapse),
-            "octahedral_nearest_component_sizes": _component_sizes(vertices_at_limit, nearest_after_collapse),
-            "bar_quotient_matches_octahedron": project_edges(contracted["bar_edges"]) == nearest_after_collapse,
-            "hull_quotient_matches_octahedron": project_edges(contracted["hull_edges"]) == nearest_after_collapse,
+            "octahedral_nearest_component_sizes": _component_sizes(
+                vertices_at_limit, nearest_after_collapse
+            ),
+            "bar_quotient_matches_octahedron": project_edges(contracted["bar_edges"])
+            == nearest_after_collapse,
+            "hull_quotient_matches_octahedron": project_edges(contracted["hull_edges"])
+            == nearest_after_collapse,
         },
     }

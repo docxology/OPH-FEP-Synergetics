@@ -79,7 +79,9 @@ def test_ontology_supplement_rejects_unresolved_evidence(tmp_path, monkeypatch):
             renderer.render_ontology()
     document = json.loads(original)
     tested_entry = next(
-        entry for group in document["groups"] for entry in group["entries"]
+        entry
+        for group in document["groups"]
+        for entry in group["entries"]
         if entry["relation"] == "model-correspondence"
     )
     tested_entry["probes"] = []
@@ -144,8 +146,10 @@ def test_the_concordance_reports_no_uncited_formal_statement():
     renderer = _load_renderer()
     concordance = renderer.render_concordance()
     assert "never cited" not in concordance
-    assert ("| `prop:ivm` | prop | [`02_framework.md`](manuscript/02_framework.md) | "
-            "[`01_introduction.md`](manuscript/01_introduction.md)") in concordance
+    assert (
+        "| `prop:ivm` | prop | [`02_framework.md`](manuscript/02_framework.md) | "
+        "[`01_introduction.md`](manuscript/01_introduction.md)"
+    ) in concordance
 
 
 def test_format_probe_value_renders_containers_and_scalars():
@@ -179,15 +183,25 @@ def test_verification_guide_has_one_portable_name():
     names = [p.name for p in docs.iterdir() if p.name.casefold() == "verification.md"]
     assert names == ["verification.md"]
     guide = (docs / names[0]).read_text(encoding="utf-8")
-    for heading in ("Quick checks", "Local CI", "Replay a reader comparison", "Render the manuscript"):
+    for heading in (
+        "Quick checks",
+        "Local CI",
+        "Replay a reader comparison",
+        "Render the manuscript",
+    ):
         assert f"## {heading}\n" in guide
 
 
 def test_every_relative_link_in_the_guides_resolves():
     broken = []
     guides = [
-        "README.md", "AGENTS.md", "docs/README.md", "docs/SCOPE.md",
-        "docs/PROVENANCE.md", "docs/verification.md", "docs/manuscript/README.md",
+        "README.md",
+        "AGENTS.md",
+        "docs/README.md",
+        "docs/SCOPE.md",
+        "docs/PROVENANCE.md",
+        "docs/verification.md",
+        "docs/manuscript/README.md",
         "docs/manuscript/MANUSCRIPT_STATUS.md",
     ]
     for relative_path in guides:
@@ -320,8 +334,11 @@ def test_numerical_evidence_has_current_sources_and_exact_occurrences():
             path = ROOT / occurrence["path"]
             assert path.resolve().is_relative_to(ROOT / "docs/manuscript")
             digest = occurrence["line_sha256"]
-            lines = [line.strip() for line in path.read_text().splitlines()
-                     if hashlib.sha256(line.strip().encode()).hexdigest() == digest]
+            lines = [
+                line.strip()
+                for line in path.read_text().splitlines()
+                if hashlib.sha256(line.strip().encode()).hexdigest() == digest
+            ]
             assert lines, key
             if locator:
                 assert "@" + locator[1] in lines[0], key

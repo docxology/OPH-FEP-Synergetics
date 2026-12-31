@@ -11,7 +11,6 @@ from .invariants import _exact_inverse
 from .native_dynamics import _attempt_counts
 from .surface_duality import _rank_fraction
 
-
 _SQUARE = ((0, 1), (2, 3), (0, 2), (1, 3))
 
 
@@ -63,10 +62,16 @@ def _residual(
 
 
 def _hidden_components(
-    steps: tuple[np.ndarray, ...], frames: tuple[np.ndarray, ...], first: int, middle: int, last: int
+    steps: tuple[np.ndarray, ...],
+    frames: tuple[np.ndarray, ...],
+    first: int,
+    middle: int,
+    last: int,
 ) -> tuple[np.ndarray, np.ndarray]:
     visible = frames[middle]
-    hidden = np.eye(len(visible), dtype=object) - visible @ _inverse(visible.T @ visible) @ visible.T
+    hidden = (
+        np.eye(len(visible), dtype=object) - visible @ _inverse(visible.T @ visible) @ visible.T
+    )
     left = hidden @ _transport(steps, first, middle).T @ frames[first]
     right = hidden @ _transport(steps, middle, last) @ frames[last]
     return left, right
@@ -104,7 +109,9 @@ class _MovingReadout(TypedDict):
 @cache
 def _moving_readout_census() -> _MovingReadout:
     # Independent routes use joint incidence and concrete native repair attempts.
-    states = tuple(tuple(int(vertex in loads) for vertex in range(4)) for loads in combinations(range(4), 2))
+    states = tuple(
+        tuple(int(vertex in loads) for vertex in range(4)) for loads in combinations(range(4), 2)
+    )
     state_matrix = np.asarray(states, dtype=object)
     edge_counts = tuple(_attempt_counts(states, (edge,)).astype(object) for edge in _SQUARE)
     weights = ((1, 1, 2, 2), (2, 2, 1, 1), (1, 1, 2, 2))
@@ -112,23 +119,41 @@ def _moving_readout_census() -> _MovingReadout:
     native_steps = tuple(_native_step(edge_counts, row) for row in weights)
     # For k=2, each sign mode has variance (4 terms) times k(4-k)/(4*3).
     mode_variance = Fraction(4, 3)
-    x, y, z = (np.array(mode, dtype=object).reshape(4, 1) for mode in (
-        (1, 1, -1, -1), (1, -1, 1, -1), (1, -1, -1, 1),
-    ))
+    x, y, z = (
+        np.array(mode, dtype=object).reshape(4, 1)
+        for mode in (
+            (1, 1, -1, -1),
+            (1, -1, 1, -1),
+            (1, -1, -1, 1),
+        )
+    )
     three_time = (
-        (x + y, x, x + y), (x + y, x, x - y), (x + y, x, x + z),
+        (x + y, x, x + y),
+        (x + y, x, x - y),
+        (x + y, x, x + z),
     )
     delayed = (x + y, x, x, x + y)
-    changing_basis = tuple(np.column_stack(columns) for columns in (
-        (x, y), (x + y, x - y), (2 * x, y - x), (x - y, 2 * y),
-    ))
+    changing_basis = tuple(
+        np.column_stack(columns)
+        for columns in (
+            (x, y),
+            (x + y, x - y),
+            (2 * x, y - x),
+            (x - y, 2 * y),
+        )
+    )
 
     transported = (x + y, 4 * x + 5 * y, x + y, 4 * x + 5 * y)
     all_frames = (*three_time, delayed, changing_basis, transported)
-    covariances = tuple(_cross_covariances(vertex_steps, frames, Fraction(4)) for frames in all_frames)
+    covariances = tuple(
+        _cross_covariances(vertex_steps, frames, Fraction(4)) for frames in all_frames
+    )
     native_covariances = tuple(
-        _cross_covariances(native_steps, tuple(state_matrix @ frame for frame in frames),
-                           len(states) * mode_variance)
+        _cross_covariances(
+            native_steps,
+            tuple(state_matrix @ frame for frame in frames),
+            len(states) * mode_variance,
+        )
         for frames in all_frames
     )
     native_matches_transport = all(
@@ -167,14 +192,21 @@ def _moving_readout_census() -> _MovingReadout:
         ),
         "transported_moving_closes": (
             _rank_fraction(np.column_stack(transported[:2]) / Fraction(1)) == 2
-            and all(np.array_equal(vertex_steps[i] @ transported[i], factor * transported[i + 1])
-                    for i, factor in enumerate((Fraction(1, 6), Fraction(10, 3), Fraction(1, 6))))
-            and all(not np.any(_residual(covariances[5], i, j, k)) for i, j, k in combinations(range(4), 3))
+            and all(
+                np.array_equal(vertex_steps[i] @ transported[i], factor * transported[i + 1])
+                for i, factor in enumerate((Fraction(1, 6), Fraction(10, 3), Fraction(1, 6)))
+            )
+            and all(
+                not np.any(_residual(covariances[5], i, j, k))
+                for i, j, k in combinations(range(4), 3)
+            )
         ),
         "native_matches_transport": native_matches_transport,
         "split_factorisation_matches": split_factorisation_matches,
-        "uniform_stationary": all(np.array_equal(step, step.T) and bool(np.all(step.sum(axis=1) == 1))
-                                  for step in native_steps),
+        "uniform_stationary": all(
+            np.array_equal(step, step.T) and bool(np.all(step.sum(axis=1) == 1))
+            for step in native_steps
+        ),
     }
 
 

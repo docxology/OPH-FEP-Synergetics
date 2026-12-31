@@ -120,8 +120,8 @@ from .sheaf import (
     carrier_sheaf,
     coboundary_matrix,
     coboundary_rank,
-    exact_coboundary_rank,
     cohomology_dimensions,
+    exact_coboundary_rank,
     linear_chain_sheaf,
 )
 from .symmetry import (

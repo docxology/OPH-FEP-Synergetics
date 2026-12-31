@@ -98,7 +98,9 @@ def test_repair_distance_lumping_is_exact_and_has_a_distinct_spectrum():
     }
     quotient = np.asarray(result["attempt_count_matrix"]) / result["attempts_per_state"]
     rates = np.sort(np.linalg.eigvals(quotient))
-    np.testing.assert_allclose(rates, [(25 - math.sqrt(3)) / 30, 5 / 6, (25 + math.sqrt(3)) / 30, 1])
+    np.testing.assert_allclose(
+        rates, [(25 - math.sqrt(3)) / 30, 5 / 6, (25 + math.sqrt(3)) / 30, 1]
+    )
     assert 1 - rates[-2] > (5 - math.sqrt(5)) / 60
 
 

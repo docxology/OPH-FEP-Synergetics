@@ -16,7 +16,7 @@ def test_diamond_preserves_previous_versions_and_native_side_order():
         journals = _exchange(ports, order)
         root = journals[3]
         assert [set(row) for row in root] == [{3}, {1, 2, 3}, {0, 1, 2, 3}, {0, 1, 2, 3}]
-        assert root[2][0] == (0, 2, 0)   # Supplier 2 occupies side zero at home 3.
+        assert root[2][0] == (0, 2, 0)  # Supplier 2 occupies side zero at home 3.
         assert root[1][1] == (1, 1, 1)
         assert root[1][2] == (2, 1, 0)
         assert journals[4] == [{4: (1, 0, None)}, {4: (1, 0, None)}]

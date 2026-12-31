@@ -21,7 +21,10 @@ from matplotlib.patches import FancyBboxPatch, Polygon, Rectangle
 from oph_fep_synergetics.core.jitterbug_inference import jitterbug_contraction_census
 from oph_fep_synergetics.core.jitterbug_motion import jitterbug_motion_defect
 from oph_fep_synergetics.core.jitterbug_projection import jitterbug_pair_projection
-from oph_fep_synergetics.core.pair_projection_transfer import pair_projection_transfer_census, switching_pair_census
+from oph_fep_synergetics.core.pair_projection_transfer import (
+    pair_projection_transfer_census,
+    switching_pair_census,
+)
 from oph_fep_synergetics.core.readout_motion import moving_readout_census
 from oph_fep_synergetics.geometry import jitterbug
 
@@ -49,8 +52,14 @@ def _pose(axis, parameter, rotation, bars, diagonals, colours, ink, *, highlight
         bars = sorted({tuple(sorted((index[a], index[b]))) for a, b in bars})
     view = points @ rotation.T
     if highlight:
-        axis.add_patch(Polygon(view[list(highlight), :2], facecolor=_pale(colours["Synergetics"]),
-                               edgecolor="none", zorder=1))
+        axis.add_patch(
+            Polygon(
+                view[list(highlight), :2],
+                facecolor=_pale(colours["Synergetics"]),
+                edgecolor="none",
+                zorder=1,
+            )
+        )
     segments = [
         (view[[a, b], 2].mean(), a, b, colour, width, style)
         for edges, colour, width, style in (
@@ -60,8 +69,15 @@ def _pose(axis, parameter, rotation, bars, diagonals, colours, ink, *, highlight
         for a, b in edges
     ]
     for depth, a, b, colour, width, style in sorted(segments):
-        axis.plot(*view[[a, b], :2].T, color=colour, linewidth=width, linestyle=style,
-                  alpha=0.95 if depth > 0 or not bars else 0.43, solid_capstyle="round", zorder=2)
+        axis.plot(
+            *view[[a, b], :2].T,
+            color=colour,
+            linewidth=width,
+            linestyle=style,
+            alpha=0.95 if depth > 0 or not bars else 0.43,
+            solid_capstyle="round",
+            zorder=2,
+        )
     axis.scatter(*view[:, :2].T, s=12, color=ink, edgecolors=PAPER, linewidths=0.45, zorder=3)
     axis.set(xlim=(-2.07, 2.07), ylim=(-2.05, 2.05), aspect="equal")
     axis.set_axis_off()
@@ -82,8 +98,14 @@ def _run(figure, x, y, pieces: Iterable[tuple[str, dict]], *, align="left", **co
         artist.set_x(artist.get_position()[0] - shift)
 
 
-def draw_jitterbug_poster(rotation, *, colours: Mapping[str, str], text_colours: Mapping[str, str],
-                          glyphs: Mapping[str, str], ink: str):
+def draw_jitterbug_poster(
+    rotation,
+    *,
+    colours: Mapping[str, str],
+    text_colours: Mapping[str, str],
+    glyphs: Mapping[str, str],
+    ink: str,
+):
     """Return the poster figure and a text alternative for the manuscript.
 
     ``colours``, ``text_colours`` and ``glyphs`` map each programme (``OPH``,
@@ -111,39 +133,74 @@ def draw_jitterbug_poster(rotation, *, colours: Mapping[str, str], text_colours:
     rank = post_ico["vertex_count"] - half_tuned["nearest_only_nullity"]
     nullity = half_tuned["nearest_only_centered_nullity"]
     decay = inference["tuned_limit"]["mass_clock_covariance_decay_rate"]
-    shared_bar_weight, = set(limit["bar_multiplicities"])
+    (shared_bar_weight,) = set(limit["bar_multiplicities"])
 
     figure = plt.figure(figsize=(8.5, 11), facecolor=PAPER)
 
     def text(x, y, content, size, *, colour=ink, weight="normal", align="left", **kwargs):
-        return figure.text(x, y, content, fontsize=size, color=colour, fontweight=weight,
-                           ha=align, va="top", linespacing=1.24, **kwargs)
+        return figure.text(
+            x,
+            y,
+            content,
+            fontsize=size,
+            color=colour,
+            fontweight=weight,
+            ha=align,
+            va="top",
+            linespacing=1.24,
+            **kwargs,
+        )
 
     def column_rule(top, bottom):
-        figure.add_artist(Line2D([0.512, 0.512], [bottom, top], transform=figure.transFigure,
-                                 color=RULE, linewidth=0.8))
+        figure.add_artist(
+            Line2D(
+                [0.512, 0.512],
+                [bottom, top],
+                transform=figure.transFigure,
+                color=RULE,
+                linewidth=0.8,
+            )
+        )
 
     def rule(y):
-        figure.add_artist(Line2D([0.049, 0.951], [y, y], transform=figure.transFigure,
-                                 color=RULE, linewidth=0.9))
+        figure.add_artist(
+            Line2D([0.049, 0.951], [y, y], transform=figure.transFigure, color=RULE, linewidth=0.9)
+        )
 
     programmes = ("OPH", "FEP", "Synergetics")
     for index, programme in enumerate(programmes):
-        figure.add_artist(Rectangle((index / 3, 0.993), 1 / 3, 0.007, transform=figure.transFigure,
-                                    facecolor=colours[programme], edgecolor="none"))
+        figure.add_artist(
+            Rectangle(
+                (index / 3, 0.993),
+                1 / 3,
+                0.007,
+                transform=figure.transFigure,
+                facecolor=colours[programme],
+                edgecolor="none",
+            )
+        )
     header = []
-    for programme, name in (("Synergetics", "SYNERGETICS"), ("OPH", "OBSERVER PATCH HOLOGRAPHY"),
-                            ("FEP", "FREE ENERGY PRINCIPLE")):
-        header += [(glyphs[programme] + " ", {"color": colours[programme]}),
-                   (name + "     ", {"color": text_colours[programme], "fontweight": "bold"})]
+    for programme, name in (
+        ("Synergetics", "SYNERGETICS"),
+        ("OPH", "OBSERVER PATCH HOLOGRAPHY"),
+        ("FEP", "FREE ENERGY PRINCIPLE"),
+    ):
+        header += [
+            (glyphs[programme] + " ", {"color": colours[programme]}),
+            (name + "     ", {"color": text_colours[programme], "fontweight": "bold"}),
+        ]
     _run(figure, 0.050, 0.962, header, fontsize=SMALL)
     text(0.049, 0.931, "Fuller’s Jitterbug", 35, weight="bold")
     text(0.050, 0.874, "From an FCC shell to paired octahedral sites", 20, weight="bold")
-    text(0.050, 0.828,
-         f"{len(triangles)} rigid triangles stay hinged at their corners while the {len(bars)} bars keep their length.\n"
-         "The regular icosahedral hull has the same seam graph as observer patch holography (OPH).\n"
-         r"The ratio $t$ compares each joint’s smaller in-plane coordinate magnitude to its larger one.",
-         11.0, colour=MUTED)
+    text(
+        0.050,
+        0.828,
+        f"{len(triangles)} rigid triangles stay hinged at their corners while the {len(bars)} bars keep their length.\n"
+        "The regular icosahedral hull has the same seam graph as observer patch holography (OPH).\n"
+        r"The ratio $t$ compares each joint’s smaller in-plane coordinate magnitude to its larger one.",
+        11.0,
+        colour=MUTED,
+    )
 
     rule(0.771)
     text(0.050, 0.756, "Four poses at the same bar length and scale", 15, weight="bold")
@@ -152,18 +209,35 @@ def draw_jitterbug_poster(rotation, *, colours: Mapping[str, str], text_colours:
     legend.legend(
         handles=[
             Line2D([], [], color=colours["Synergetics"], linewidth=2, label="Fixed bar (Fuller)"),
-            Rectangle((0, 0), 1, 1, facecolor=_pale(colours["Synergetics"]),
-                      label="Same rigid triangle"),
-            Line2D([], [], color=colours["OPH"], linewidth=2, linestyle=(0, (3, 2)),
-                   label="Hull diagonal (OPH seam)"),
-        ], loc="center left", ncol=3, bbox_to_anchor=(-0.012, 0.45), fontsize=10.2,
-        frameon=False, columnspacing=2.2, handlelength=2.3,
+            Rectangle(
+                (0, 0), 1, 1, facecolor=_pale(colours["Synergetics"]), label="Same rigid triangle"
+            ),
+            Line2D(
+                [],
+                [],
+                color=colours["OPH"],
+                linewidth=2,
+                linestyle=(0, (3, 2)),
+                label="Hull diagonal (OPH seam)",
+            ),
+        ],
+        loc="center left",
+        ncol=3,
+        bbox_to_anchor=(-0.012, 0.45),
+        fontsize=10.2,
+        frameon=False,
+        columnspacing=2.2,
+        handlelength=2.3,
     )
 
     landmarks = (
         (1, "Cuboctahedron", r"$t=1$", "FCC coordination shell"),
-        (golden, "Regular icosahedron", r"$t=(\sqrt{5}-1)/2$",
-         f"{carrier['hull_edge_count']} equal hull edges"),
+        (
+            golden,
+            "Regular icosahedron",
+            r"$t=(\sqrt{5}-1)/2$",
+            f"{carrier['hull_edge_count']} equal hull edges",
+        ),
         (half, "After the icosahedron", r"$t=1/2$", "Diagonals shorter than bars"),
         (0, "Octahedral limit", r"$t=0$", f"{limit['vertex_count']} sites, two joints each"),
     )
@@ -172,13 +246,29 @@ def draw_jitterbug_poster(rotation, *, colours: Mapping[str, str], text_colours:
     for index, (parameter, title, label, detail) in enumerate(landmarks):
         center = 0.156 + index * 0.230
         if parameter == half:
-            figure.add_artist(FancyBboxPatch(
-                (center - 0.112, 0.479), 0.224, 0.200, boxstyle="round,pad=0.007,rounding_size=0.010",
-                transform=figure.transFigure, facecolor=HIGHLIGHT, edgecolor="none", zorder=-1,
-            ))
+            figure.add_artist(
+                FancyBboxPatch(
+                    (center - 0.112, 0.479),
+                    0.224,
+                    0.200,
+                    boxstyle="round,pad=0.007,rounding_size=0.010",
+                    transform=figure.transFigure,
+                    facecolor=HIGHLIGHT,
+                    edgecolor="none",
+                    zorder=-1,
+                )
+            )
         axis = figure.add_axes((center - 0.104, 0.554, 0.208, 0.138), facecolor="none")
-        _pose(axis, parameter, rotation, bars, matching if 0 < float(parameter) < 1 else (),
-              colours, ink, highlight=highlight if parameter else ())
+        _pose(
+            axis,
+            parameter,
+            rotation,
+            bars,
+            matching if 0 < float(parameter) < 1 else (),
+            colours,
+            ink,
+            highlight=highlight if parameter else (),
+        )
         text(center, 0.549, title, 10.6, align="center", weight="bold")
         text(center, 0.526, label, SMALL, align="center", colour=MUTED)
         text(center, 0.502, detail, SMALL, align="center", colour=MUTED)
@@ -194,66 +284,121 @@ def draw_jitterbug_poster(rotation, *, colours: Mapping[str, str], text_colours:
     comparison = figure.add_axes((0.052, 0.329, 0.143, 0.071), facecolor="none")
     _pose(comparison, half, rotation, (), matching, colours, ink)
     text(0.125, 0.329, "Nearest seams", SMALL, align="center", colour=text_colours["OPH"])
-    text(0.205, 0.391,
-         f"Hull  ·  {post_ico['hull_edge_count']} seams, connected\n"
-         f"Nearest  ·  {half_tuned['nearest_only_seams']} disjoint dimers\n"
-         f"Precision rank {rank}, {nullity} extra null modes",
-         SMALL, colour=MUTED)
+    text(
+        0.205,
+        0.391,
+        f"Hull  ·  {post_ico['hull_edge_count']} seams, connected\n"
+        f"Nearest  ·  {half_tuned['nearest_only_seams']} disjoint dimers\n"
+        f"Precision rank {rank}, {nullity} extra null modes",
+        SMALL,
+        colour=MUTED,
+    )
 
     text(0.540, 0.416, r"Tune the diagonal weight $w=1/t-t$", 10.8, weight="bold")
-    text(0.540, 0.391,
-         "With unit bars, tuning closes coordinate\n"
-         "lag covariances at each fixed pose.\n"
-         rf"At $t=1/3$ it needs ${third_inverse_square['tuned_weight']}$."
-         rf" Inverse-square gives ${third_inverse_square['closing_weight']}$.",
-         SMALL, colour=MUTED)
+    text(
+        0.540,
+        0.391,
+        "With unit bars, tuning closes coordinate\n"
+        "lag covariances at each fixed pose.\n"
+        rf"At $t=1/3$ it needs ${third_inverse_square['tuned_weight']}$."
+        rf" Inverse-square gives ${third_inverse_square['closing_weight']}$.",
+        SMALL,
+        colour=MUTED,
+    )
 
     rule(0.311)
     text(0.050, 0.297, "Jitterbug readouts and the paired limit", 12.6, weight="bold")
     text(0.050, 0.270, "Moving coordinates", 10.2, weight="bold", colour=text_colours["FEP"])
-    text(0.050, 0.250,
-         f"Contraction leaves residual {moving}.\n"
-         f"A hold gives zero, reversal gives {reversing}.\n"
-         "Six fixed components recover the covariance.",
-         SMALL, colour=MUTED)
+    text(
+        0.050,
+        0.250,
+        f"Contraction leaves residual {moving}.\n"
+        f"A hold gives zero, reversal gives {reversing}.\n"
+        "Six fixed components recover the covariance.",
+        SMALL,
+        colour=MUTED,
+    )
     text(0.540, 0.270, "Pair means and totals", 10.2, weight="bold", colour=text_colours["FEP"])
-    text(0.540, 0.250,
-         rf"At $w=3/2$, hidden differences give precision $\!+{pair['pair_mean_opposite_precision']}$" "\n"
-         rf"across opposite sites and odd lag defect ${pair['odd_lag_two_defect']}$." "\n"
-         rf"At the paired limit, precision is ${shared_bar_weight}L_{{\rm oct}}$ and" "\n"
-         rf"accelerated repair has coordinate lag factor $e^{{-{decay}s}}$.",
-         SMALL, colour=MUTED)
+    text(
+        0.540,
+        0.250,
+        rf"At $w=3/2$, hidden differences give precision $\!+{pair['pair_mean_opposite_precision']}$"
+        "\n"
+        rf"across opposite sites and odd lag defect ${pair['odd_lag_two_defect']}$."
+        "\n"
+        rf"At the paired limit, precision is ${shared_bar_weight}L_{{\rm oct}}$ and"
+        "\n"
+        rf"accelerated repair has coordinate lag factor $e^{{-{decay}s}}$.",
+        SMALL,
+        colour=MUTED,
+    )
 
     rule(0.183)
     text(0.050, 0.170, "Beyond the linkage", 12.6, weight="bold")
     text(0.050, 0.144, "Changing readouts", 10.2, weight="bold", colour=text_colours["FEP"])
-    text(0.050, 0.124,
-         f"A weighted square passes both local triple checks.\n"
-         f"A longer lag leaves residual {motion['endpoint_defects'][0]}.\n"
-         f"Switching tetrahedral pairs leaves {switched['lag_two_residual']}.",
-         SMALL, colour=MUTED)
+    text(
+        0.050,
+        0.124,
+        f"A weighted square passes both local triple checks.\n"
+        f"A longer lag leaves residual {motion['endpoint_defects'][0]}.\n"
+        f"Switching tetrahedral pairs leaves {switched['lag_two_residual']}.",
+        SMALL,
+        colour=MUTED,
+    )
     text(0.540, 0.144, "Fixed pair readouts", 10.2, weight="bold", colour=text_colours["FEP"])
-    text(0.540, 0.124,
-         "Equal external degrees close all linear lags.\n"
-         "Pair counts can still depend on the past. The\n"
-         f"square's return probability changes {square_present} → {square_past}.",
-         SMALL, colour=MUTED)
+    text(
+        0.540,
+        0.124,
+        "Equal external degrees close all linear lags.\n"
+        "Pair counts can still depend on the past. The\n"
+        f"square's return probability changes {square_present} → {square_past}.",
+        SMALL,
+        colour=MUTED,
+    )
 
     rule(0.071)
-    text(0.050, 0.060, "Daniel Ari Friedman · Bernhard Mueller  |  Observers, Blankets, and Screens",
-         SMALL, weight="bold")
-    text(0.050, 0.041, "Derivations and probes: the paper’s Jitterbug supplement", SMALL,
-         colour=MUTED)
-    text(0.951, 0.041, "github.com/docxology/OPH-FEP-Synergetics", SMALL,
-         colour=text_colours["FEP"], align="right", url=REPOSITORY)
-    _run(figure, 0.050, 0.022, [
-        ("Sources: ", {"color": MUTED}),
-        ("Fuller, Synergetics, fig. 460.08",
-         {"url": "https://rwgrayprojects.com/synergetics/s04/figs/f6008.html"}),
-        ("  ·  ", {"color": MUTED}),
-        ("Stachel, The HEUREKA-Polyhedron",
-         {"url": "https://www.geometrie.tuwien.ac.at/stachel/060_Heureka.pdf"}),
-    ], fontsize=SMALL, color=text_colours["FEP"])
+    text(
+        0.050,
+        0.060,
+        "Daniel Ari Friedman · Bernhard Mueller  |  Observers, Blankets, and Screens",
+        SMALL,
+        weight="bold",
+    )
+    text(
+        0.050,
+        0.041,
+        "Derivations and probes: the paper’s Jitterbug supplement",
+        SMALL,
+        colour=MUTED,
+    )
+    text(
+        0.951,
+        0.041,
+        "github.com/docxology/OPH-FEP-Synergetics",
+        SMALL,
+        colour=text_colours["FEP"],
+        align="right",
+        url=REPOSITORY,
+    )
+    _run(
+        figure,
+        0.050,
+        0.022,
+        [
+            ("Sources: ", {"color": MUTED}),
+            (
+                "Fuller, Synergetics, fig. 460.08",
+                {"url": "https://rwgrayprojects.com/synergetics/s04/figs/f6008.html"},
+            ),
+            ("  ·  ", {"color": MUTED}),
+            (
+                "Stachel, The HEUREKA-Polyhedron",
+                {"url": "https://www.geometrie.tuwien.ac.at/stachel/060_Heureka.pdf"},
+            ),
+        ],
+        fontsize=SMALL,
+        color=text_colours["FEP"],
+    )
 
     alt = (
         f"Fuller's Jitterbug is a linkage of {len(triangles)} rigid triangles and {len(bars)} fixed bars, "

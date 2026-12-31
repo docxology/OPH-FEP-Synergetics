@@ -54,8 +54,10 @@ class CellularSheaf:
         self.stalk_dims = tuple(index(d) for d in stalk_dims)
         if not self.stalk_dims or any(d <= 0 for d in self.stalk_dims):
             raise ValueError("stalk dimensions must be positive")
-        self.node_names = tuple(node_names) if node_names is not None else tuple(
-            f"n{i}" for i in range(len(self.stalk_dims))
+        self.node_names = (
+            tuple(node_names)
+            if node_names is not None
+            else tuple(f"n{i}" for i in range(len(self.stalk_dims)))
         )
         if len(self.node_names) != len(self.stalk_dims):
             raise ValueError("node_names must match the number of stalks")
@@ -71,7 +73,10 @@ class CellularSheaf:
                 raise ValueError("edge restriction maps must be matrices")
             if map_u.shape[0] != map_v.shape[0]:
                 raise ValueError("edge restriction maps must share an edge stalk")
-            if map_u.shape[1] != self.stalk_dims[edge.u] or map_v.shape[1] != self.stalk_dims[edge.v]:
+            if (
+                map_u.shape[1] != self.stalk_dims[edge.u]
+                or map_v.shape[1] != self.stalk_dims[edge.v]
+            ):
                 raise ValueError("edge restriction map shape does not match its stalk")
             if not np.isfinite(map_u).all() or not np.isfinite(map_v).all():
                 raise ValueError("edge restriction maps must be finite")
@@ -116,10 +121,7 @@ class CellularSheaf:
     def coboundary(self, vector: np.ndarray) -> np.ndarray:
         """Return the stacked edge disagreements ``(delta z)_a``."""
         nodes = self.unpack(vector)
-        pieces = [
-            edge.map_v @ nodes[edge.v] - edge.map_u @ nodes[edge.u]
-            for edge in self.edges
-        ]
+        pieces = [edge.map_v @ nodes[edge.v] - edge.map_u @ nodes[edge.u] for edge in self.edges]
         return np.concatenate(pieces) if pieces else np.zeros(0)
 
     def laplacian(self) -> np.ndarray:
@@ -201,15 +203,9 @@ class CellularSheaf:
             if tolerance is not None and not self.is_global_section(solution, tolerance=tolerance):
                 raise ValueError("the clamped assignment is not a global section")
             return nodes
-        free_indices = [
-            index
-            for node in free
-            for index in range(offsets[node], offsets[node + 1])
-        ]
+        free_indices = [index for node in free for index in range(offsets[node], offsets[node + 1])]
         observed_indices = [
-            index
-            for node in sorted(observed)
-            for index in range(offsets[node], offsets[node + 1])
+            index for node in sorted(observed) for index in range(offsets[node], offsets[node + 1])
         ]
         l_ff = laplacian[np.ix_(free_indices, free_indices)]
         l_fo = laplacian[np.ix_(free_indices, observed_indices)]
@@ -230,11 +226,7 @@ class CellularSheaf:
         if not interior:
             return True
         offsets = self.offsets()
-        indices = [
-            index
-            for node in interior
-            for index in range(offsets[node], offsets[node + 1])
-        ]
+        indices = [index for node in interior for index in range(offsets[node], offsets[node + 1])]
         block = coboundary_matrix(self)[:, indices]
         return bool(np.linalg.matrix_rank(block, tol=tolerance) == len(indices))
 
@@ -424,7 +416,9 @@ def surface_cohomology(
     seams = list(carrier.edges)
     seam_index = {seam: index for index, seam in enumerate(seams)}
     ports = carrier.port_count
-    faces = [tuple(face) for face in (oriented_faces if oriented_faces is not None else carrier.faces)]
+    faces = [
+        tuple(face) for face in (oriented_faces if oriented_faces is not None else carrier.faces)
+    ]
     delta0 = []
     for a, b in seams:
         row = [0] * ports

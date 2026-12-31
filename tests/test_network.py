@@ -21,7 +21,12 @@ from oph_fep_synergetics.core.network import (
     resistance_ladder,
     subgraph_census,
 )
-from oph_fep_synergetics.geometry import Surd5, cuboctahedron_adjacency, cuboctahedron_neighbors, to_xyz
+from oph_fep_synergetics.geometry import (
+    Surd5,
+    cuboctahedron_adjacency,
+    cuboctahedron_neighbors,
+    to_xyz,
+)
 
 
 def _adjacency() -> list[list[int]]:
@@ -31,7 +36,10 @@ def _adjacency() -> list[list[int]]:
 
 def _relabel(adjacency: list[list[int]], permutation: list[int]) -> list[list[int]]:
     """Return the adjacency matrix under a vertex permutation."""
-    return [[adjacency[permutation[i]][permutation[j]] for j in range(len(adjacency))] for i in range(len(adjacency))]
+    return [
+        [adjacency[permutation[i]][permutation[j]] for j in range(len(adjacency))]
+        for i in range(len(adjacency))
+    ]
 
 
 def test_carrier_adjacency_is_twelve_by_twelve_five_regular_with_thirty_edges():
@@ -145,10 +153,14 @@ def test_carrier_chords_recover_only_the_lowest_mode_contrast_variance():
     chord_gram = -0.5 * center @ chord_squared @ center
     inferred_full_gram = -0.5 * center @ full_variances @ center
     np.testing.assert_allclose(inferred_full_gram, full_covariance, atol=1e-12)
-    assert comparison["ranks"] == (
-        np.linalg.matrix_rank(inferred_full_gram),
-        np.linalg.matrix_rank(chord_gram),
-    ) == (11, 3)
+    assert (
+        comparison["ranks"]
+        == (
+            np.linalg.matrix_rank(inferred_full_gram),
+            np.linalg.matrix_rank(chord_gram),
+        )
+        == (11, 3)
+    )
 
 
 def test_fcc_shell_geometry_compares_two_distinct_distance_two_classes():

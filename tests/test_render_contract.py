@@ -86,10 +86,14 @@ def test_caption_pages_count_each_page_separately():
 
 
 def test_caption_inventory_requires_every_number_once():
-    pages = _pages("  Figure 1: earlier panel\nTable 2: second table", "Figure 1: duplicate\n  Table 1: first table")
+    pages = _pages(
+        "  Figure 1: earlier panel\nTable 2: second table",
+        "Figure 1: duplicate\n  Table 1: first table",
+    )
     assert check_render.caption_inventory(pages, "Table", 2) == (True, "table captions: 2/2")
     assert check_render.caption_inventory(pages, "Figure", 2) == (
-        False, "figure captions: 2/2 (missing [2]; repeated [1])",
+        False,
+        "figure captions: 2/2 (missing [2]; repeated [1])",
     )
 
 
@@ -179,18 +183,25 @@ def test_the_rendered_pdf_keeps_the_front_matter_and_ontology_supplement():
     assert "Pragma Research, Active Inference Institute" in cover[second_author:]
     assert "0009-0002-5638-6240" in cover[second_author:]
     supplement_page = next(
-        index for index, page in enumerate(pages)
+        index
+        for index, page in enumerate(pages)
         if re.search(r"(?m)^\s*\d+\s+Ontology concordance\s*$", page)
     )
     references_page = next(
-        index for index, page in enumerate(pages)
+        index
+        for index, page in enumerate(pages)
         if re.search(r"(?m)^\s*\d+\s+References\s*$", page)
     )
     assert supplement_page < references_page
-    ontology = json.loads((PROJECT / "data" / "ontology_concordance.json").read_text(encoding="utf-8"))
+    ontology = json.loads(
+        (PROJECT / "data" / "ontology_concordance.json").read_text(encoding="utf-8")
+    )
     group_pages = [
-        next(index for index in range(supplement_page, references_page)
-             if re.search(rf"(?m)^\s*\d+\.\d+\s+{re.escape(group['title'])}\s*$", pages[index]))
+        next(
+            index
+            for index in range(supplement_page, references_page)
+            if re.search(rf"(?m)^\s*\d+\.\d+\s+{re.escape(group['title'])}\s*$", pages[index])
+        )
         for group in ontology["groups"]
     ]
     assert group_pages == sorted(set(group_pages))

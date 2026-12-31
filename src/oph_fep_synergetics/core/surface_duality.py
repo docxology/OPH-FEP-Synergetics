@@ -22,9 +22,7 @@ def _square_torus() -> tuple[tuple[Edge, ...], tuple[Edge, ...], np.ndarray, np.
         return x % side + side * (y % side)
 
     edges = tuple(
-        (vertex(x, y), vertex(x + dx, y + dy))
-        for dx, dy in ((1, 0), (0, 1))
-        for x, y in sites
+        (vertex(x, y), vertex(x + dx, y + dy)) for dx, dy in ((1, 0), (0, 1)) for x, y in sites
     )
     incidence = np.zeros((len(sites), len(edges)), dtype=int)
     positions = {}
@@ -66,7 +64,8 @@ def _rank_fraction(matrix: np.ndarray) -> int:
 
 
 def _harmonic_from_periods(
-    weighted_boundary: np.ndarray, weighted_incidence: np.ndarray,
+    weighted_boundary: np.ndarray,
+    weighted_incidence: np.ndarray,
     roots: tuple[Fraction, ...],
 ) -> tuple[np.ndarray, np.ndarray]:
     """Find closed and coclosed representatives with unit winding periods."""
@@ -157,7 +156,9 @@ def _toroidal_census() -> tuple[_TorusBase, dict[str, _TorusRow]]:
             "is_projector": bool(np.array_equal(remainder @ remainder, remainder)),
         }
         if cross_rank == 0:
-            harmonic, gram = _harmonic_from_periods(weighted_boundary, weighted_incidence, primal_roots)
+            harmonic, gram = _harmonic_from_periods(
+                weighted_boundary, weighted_incidence, primal_roots
+            )
             row["harmonic_periods_match"] = bool(np.array_equal(remainder, harmonic))
             row["period_gram"] = tuple(tuple(line) for line in gram.tolist())
         if name == "unit":

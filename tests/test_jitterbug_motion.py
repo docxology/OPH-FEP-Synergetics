@@ -4,7 +4,10 @@ from fractions import Fraction
 
 import pytest
 
-from oph_fep_synergetics.core.jitterbug_motion import jitterbug_motion_census, jitterbug_motion_defect
+from oph_fep_synergetics.core.jitterbug_motion import (
+    jitterbug_motion_census,
+    jitterbug_motion_defect,
+)
 from oph_fep_synergetics.geometry.exact import Surd5
 from oph_fep_synergetics.geometry.jitterbug import ICOSAHEDRON_PARAMETER
 
@@ -16,7 +19,10 @@ def test_contracting_coordinate_covariance_does_not_close():
     row = census["samples"]["contracting"]
     assert row["poses"] == (Fraction(3, 5), Fraction(1, 2), Fraction(1, 3))
     assert row["raw_coordinate_covariances"] == (
-        Fraction(164575, 248292), Fraction(1885, 2508), Fraction(245, 363), Fraction(25, 33)
+        Fraction(164575, 248292),
+        Fraction(1885, 2508),
+        Fraction(245, 363),
+        Fraction(25, 33),
     )
     assert row["raw_coordinate_lag_defect"] == Fraction(-841, 124146)
     assert row["coordinate_lag_defect"] == Fraction(-841, 75240)

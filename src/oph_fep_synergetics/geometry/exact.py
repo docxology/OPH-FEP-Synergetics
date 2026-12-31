@@ -185,7 +185,11 @@ def _centroid(points: Sequence[Sequence[Scalar]]) -> Point:
     total: list[Scalar] = [Fraction(0), Fraction(0), Fraction(0)]
     for point in points:
         total = [total[i] + point[i] for i in range(3)]
-    return (total[0] * Fraction(1, count), total[1] * Fraction(1, count), total[2] * Fraction(1, count))
+    return (
+        total[0] * Fraction(1, count),
+        total[1] * Fraction(1, count),
+        total[2] * Fraction(1, count),
+    )
 
 
 def _as_exact(point: Iterable[object]) -> Point:

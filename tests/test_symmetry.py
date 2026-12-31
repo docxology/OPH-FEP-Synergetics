@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from collections import Counter
+from fractions import Fraction
 
 import numpy as np
 import pytest
@@ -20,7 +21,6 @@ from oph_fep_synergetics.core import (
     rotation_subgroup,
 )
 from oph_fep_synergetics.core import carrier as carrier_module
-from fractions import Fraction
 
 
 @pytest.fixture
@@ -30,8 +30,12 @@ def relabelled_carrier():
     old_labels = tuple(new_labels.index(port) for port in range(reference.port_count))
     carrier = carrier_module.IcosahedralCarrier(
         vertices=tuple(reference.vertices[port] for port in old_labels),
-        edges=tuple(sorted(tuple(sorted(new_labels[port] for port in seam)) for seam in reference.edges)),
-        faces=tuple(sorted(tuple(sorted(new_labels[port] for port in face)) for face in reference.faces)),
+        edges=tuple(
+            sorted(tuple(sorted(new_labels[port] for port in seam)) for seam in reference.edges)
+        ),
+        faces=tuple(
+            sorted(tuple(sorted(new_labels[port] for port in face)) for face in reference.faces)
+        ),
     )
     return carrier, new_labels, old_labels
 
@@ -46,7 +50,9 @@ def test_every_automorphism_preserves_adjacency():
     neighbours = carrier_module.OPH_NEIGHBOURS
     for permutation in carrier_automorphisms():
         for port in range(12):
-            assert sorted(permutation[j] for j in neighbours[port]) == list(neighbours[permutation[port]])
+            assert sorted(permutation[j] for j in neighbours[port]) == list(
+                neighbours[permutation[port]]
+            )
 
 
 def test_the_identity_is_an_automorphism():
@@ -147,10 +153,15 @@ def test_probe_budget_requires_a_positive_integer():
 def test_eigenspace_characters_decide_irreducibility_exactly():
     report = eigenspace_characters()
     assert {key: entry["dim"] for key, entry in report["eigenspaces"].items()} == {
-        "0": 1, "5 - 1 sqrt 5": 3, "6": 5, "5 + 1 sqrt 5": 3,
+        "0": 1,
+        "5 - 1 sqrt 5": 3,
+        "6": 5,
+        "5 + 1 sqrt 5": 3,
     }
-    assert all(entry["character_norm"] == 1 and entry["irreducible"] is True
-               for entry in report["eigenspaces"].values())
+    assert all(
+        entry["character_norm"] == 1 and entry["irreducible"] is True
+        for entry in report["eigenspaces"].values()
+    )
     # Burnside: orbits on ordered port pairs are the four distance classes.
     assert report["permutation_character_norm"] == Fraction(4)
     assert report["irreducible_constituents"] == 4
@@ -198,7 +209,9 @@ def test_outcome_census_is_invariant_under_carrier_relabelling(relabelled_carrie
     assert carrier.edges != reference.edges
     for configuration in reference.shell_configurations(total=2):
         moved = tuple(configuration[port] for port in old_labels)
-        assert descent_outcome_multiset(moved, carrier) == descent_outcome_multiset(configuration, reference)
+        assert descent_outcome_multiset(moved, carrier) == descent_outcome_multiset(
+            configuration, reference
+        )
     assert law_equivariance(carrier) == law_equivariance(reference)
 
 

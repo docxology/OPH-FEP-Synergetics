@@ -24,7 +24,11 @@ def test_pair_projection_sign_can_disagree_with_lag_closure():
     for row in rows.values():
         assert row["gaussian_marginal_matches"] and row["native_lags_match"]
         assert row["balance_formula_matches"]
-        assert row["pair_balanced"] == row["static_correction_vanishes"] == (row["lag_two_defect_trace"] == 0)
+        assert (
+            row["pair_balanced"]
+            == row["static_correction_vanishes"]
+            == (row["lag_two_defect_trace"] == 0)
+        )
 
 
 def test_external_balance_and_count_lumpability_differ():

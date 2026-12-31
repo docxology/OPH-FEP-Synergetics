@@ -36,9 +36,9 @@ from .registry import (
     Correspondence,
     CorrespondenceResult,
     by_key,
-    display_kind,
     by_kind,
     by_pair,
+    display_kind,
     summary,
     verify,
 )

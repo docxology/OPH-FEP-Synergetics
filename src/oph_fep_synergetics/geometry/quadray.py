@@ -71,20 +71,14 @@ class Quadray:
         return Quadray(self.a - shift, self.b - shift, self.c - shift, self.d - shift)
 
     def __add__(self, other: "Quadray") -> "Quadray":
-        return Quadray(
-            self.a + other.a, self.b + other.b, self.c + other.c, self.d + other.d
-        )
+        return Quadray(self.a + other.a, self.b + other.b, self.c + other.c, self.d + other.d)
 
     def __sub__(self, other: "Quadray") -> "Quadray":
-        return Quadray(
-            self.a - other.a, self.b - other.b, self.c - other.c, self.d - other.d
-        )
+        return Quadray(self.a - other.a, self.b - other.b, self.c - other.c, self.d - other.d)
 
     def scale(self, factor: int) -> "Quadray":
         """Return ``factor * q`` component-wise."""
-        return Quadray(
-            factor * self.a, factor * self.b, factor * self.c, factor * self.d
-        )
+        return Quadray(factor * self.a, factor * self.b, factor * self.c, factor * self.d)
 
     def __iter__(self):
         return iter(self.as_tuple())
@@ -120,10 +114,7 @@ def _to_xyz_int(
     """Apply the integer embedding without a floating-point conversion."""
     rows = _rows(embedding)
     values = _components(point)
-    x, y, z = (
-        sum(weight * value for weight, value in zip(row, values))
-        for row in rows
-    )
+    x, y, z = (sum(weight * value for weight, value in zip(row, values)) for row in rows)
     return x, y, z
 
 
@@ -172,10 +163,7 @@ def from_xyz(
         return Quadray(*(_round_half_up(value - shift) for value in rhs))
     # The minimum-norm preimage lies in the row space: q = M.T @ y.
     # Substituting into M @ q = xyz gives the 3x3 system (M @ M.T) @ y = xyz.
-    gram = [
-        [Fraction(sum(a * b for a, b in zip(row, other))) for other in rows]
-        for row in rows
-    ]
+    gram = [[Fraction(sum(a * b for a, b in zip(row, other))) for other in rows] for row in rows]
     _solve_in_place(gram, rhs)
     rounded = (
         _round_half_up(sum((value * weight for value, weight in zip(column, rhs)), Fraction(0)))
@@ -203,9 +191,7 @@ def _solve_in_place(matrix: list[list[Fraction]], rhs: list[Fraction]) -> None:
                 matrix[row][k] -= factor * matrix[column][k]
             rhs[row] -= factor * rhs[column]
     for row in range(size - 1, -1, -1):
-        total = rhs[row] - sum(
-            matrix[row][column] * rhs[column] for column in range(row + 1, size)
-        )
+        total = rhs[row] - sum(matrix[row][column] * rhs[column] for column in range(row + 1, size))
         rhs[row] = total / matrix[row][row]
 
 

@@ -14,10 +14,10 @@ Usage::
 from __future__ import annotations
 
 import argparse
-from collections import Counter
 import json
 import re
 import sys
+from collections import Counter
 from pathlib import Path
 from typing import Sequence
 
@@ -25,11 +25,11 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "src"))
 
-from scripts.manuscript_refs import index_references, read_sections  # noqa: E402
-from scripts.overview_figure import render_overview  # noqa: E402
 from oph_fep_synergetics.analysis import CORRESPONDENCES, display_kind, summary, verify  # noqa: E402
 from oph_fep_synergetics.analysis.provenance import load_sources  # noqa: E402
 from oph_fep_synergetics.manuscript_variables import MANUSCRIPT_VALUES, token_for  # noqa: E402
+from scripts.manuscript_refs import index_references, read_sections  # noqa: E402
+from scripts.overview_figure import render_overview  # noqa: E402
 
 DOCS = ROOT / "docs"
 
@@ -59,9 +59,16 @@ def format_probe_value(value: object) -> str:
 def format_registry_measurement(name: str, value: object) -> str:
     """Keep printed precision portable while leaving raw probe values intact."""
     if isinstance(value, float):
-        diagnostic = ("residual" in name or name.endswith("_error") or name in {
-            "stationary_gradient_norm", "edge_spread", "f_zero_norm",
-        })
+        diagnostic = (
+            "residual" in name
+            or name.endswith("_error")
+            or name
+            in {
+                "stationary_gradient_norm",
+                "edge_spread",
+                "f_zero_norm",
+            }
+        )
         if diagnostic and abs(value) < 1e-9:
             return "abs < 1e-9"
         roundoff_diagnostic = name in {
@@ -78,8 +85,9 @@ def format_registry_measurement(name: str, value: object) -> str:
             return format(value, ".5g")
         return format(value, ".9g")
     if isinstance(value, dict):
-        return ", ".join(f"{key}={format_registry_measurement(str(key), item)}"
-                         for key, item in value.items())
+        return ", ".join(
+            f"{key}={format_registry_measurement(str(key), item)}" for key, item in value.items()
+        )
     if isinstance(value, (tuple, list)):
         return "(" + ", ".join(format_registry_measurement(name, item) for item in value) + ")"
     return format_probe_value(value)
@@ -116,7 +124,9 @@ def render_registry() -> str:
         lines += ["", f"### Scope `{pair}`", "", "| Probe | Kind | Status |", "| --- | --- | --- |"]
         for entry in CORRESPONDENCES:
             if entry.pair == pair:
-                lines.append(f"| [`{entry.key}`](#{entry.key}) | {display_kind(entry.kind)} | {entry.status} |")
+                lines.append(
+                    f"| [`{entry.key}`](#{entry.key}) | {display_kind(entry.kind)} | {entry.status} |"
+                )
     lines += [
         "",
         "## Reading the measurements",
@@ -204,8 +214,10 @@ def render_concordance() -> str:
     claim_mentions = {
         name: set(re.findall(r"`([a-z0-9-]+)`", text)) for name, text in authored_prose.items()
     }
-    named_by = {entry.key: [name for name, keys in claim_mentions.items() if entry.key in keys]
-                for entry in CORRESPONDENCES}
+    named_by = {
+        entry.key: [name for name, keys in claim_mentions.items() if entry.key in keys]
+        for entry in CORRESPONDENCES
+    }
     outline = manuscript / "MANUSCRIPT_STATUS.md"
     outline_text = outline.read_text(encoding="utf-8")
 
@@ -226,7 +238,11 @@ def render_concordance() -> str:
     ]
     for entry in CORRESPONDENCES:
         named = named_by[entry.key]
-        prose = ", ".join(f"[`{name}`](manuscript/{name})" for name in named) if named else "*no section names it*"
+        prose = (
+            ", ".join(f"[`{name}`](manuscript/{name})" for name in named)
+            if named
+            else "*no section names it*"
+        )
         outlined = "yes" if f"`{entry.key}`" in outline_text else "**no**"
         lines.append(
             f"| [`{entry.key}`](CORRESPONDENCES.md#{entry.key}) | {display_kind(entry.kind)} | {entry.status} | {entry.pair} | {prose} | {outlined} |"
@@ -243,7 +259,11 @@ def render_concordance() -> str:
     ]
     for name in authored:
         keys_here = [entry.key for entry in CORRESPONDENCES if name in named_by[entry.key]]
-        cell = ", ".join(f"[`{key}`](CORRESPONDENCES.md#{key})" for key in keys_here) if keys_here else "*none*"
+        cell = (
+            ", ".join(f"[`{key}`](CORRESPONDENCES.md#{key})" for key in keys_here)
+            if keys_here
+            else "*none*"
+        )
         lines.append(f"| [`{name}`](manuscript/{name}) | {cell} |")
     lines += [
         "",
@@ -254,7 +274,11 @@ def render_concordance() -> str:
     ]
 
     def chapters(names: Sequence[str]) -> str:
-        return ", ".join(f"[`{name}`](manuscript/{name})" for name in names) if names else "*never cited*"
+        return (
+            ", ".join(f"[`{name}`](manuscript/{name})" for name in names)
+            if names
+            else "*never cited*"
+        )
 
     source_by_token = {
         token_for(entry.key): entry.source.replace("|", "\\|") for entry in MANUSCRIPT_VALUES
@@ -265,8 +289,10 @@ def render_concordance() -> str:
             for token in dict.fromkeys(TOKEN_CAPTION.findall(figure.caption))
         ]
         label = figure.label
-        lines.append(f"| `{label}` | {chapters(references.declared[label])} | "
-                     f"{chapters(references.cited_by.get(label, ()))} | {', '.join(sources) or '*none*'} |")
+        lines.append(
+            f"| `{label}` | {chapters(references.declared[label])} | "
+            f"{chapters(references.cited_by.get(label, ()))} | {', '.join(sources) or '*none*'} |"
+        )
     lines += [
         "",
         "## Tables",
@@ -275,8 +301,10 @@ def render_concordance() -> str:
         "| --- | --- | --- |",
     ]
     for label in references.labels("tbl"):
-        lines.append(f"| `{label}` | {chapters(references.declared[label])} | "
-                     f"{chapters(references.cited_by.get(label, ()))} |")
+        lines.append(
+            f"| `{label}` | {chapters(references.declared[label])} | "
+            f"{chapters(references.cited_by.get(label, ()))} |"
+        )
     lines += [
         "",
         "## Formal statements and equations",
@@ -286,8 +314,10 @@ def render_concordance() -> str:
     ]
     for kind in ("def", "prop", "eq", "thm", "lem", "cor", "rmk", "exa"):
         for label in references.labels(kind):
-            lines.append(f"| `{label}` | {kind} | {chapters(references.declared[label])} | "
-                         f"{chapters(references.cited_by.get(label, ()))} |")
+            lines.append(
+                f"| `{label}` | {kind} | {chapters(references.declared[label])} | "
+                f"{chapters(references.cited_by.get(label, ()))} |"
+            )
     lines += [
         "",
         "## Values",
@@ -379,7 +409,9 @@ def render_ontology() -> str:
                 raise ValueError(f"{term_id}: {relation} requires an executable probe")
             unknown = (set(probes) - registry_keys) | (set(citations) - bibliography_keys)
             if unknown or not citations:
-                raise ValueError(f"{term_id}: expected cited evidence, unknown keys {sorted(unknown)}")
+                raise ValueError(
+                    f"{term_id}: expected cited evidence, unknown keys {sorted(unknown)}"
+                )
             for pointer in entry.get("pinned_sources", []):
                 source_id, symbol = pointer["id"], pointer.get("symbol")
                 if source_id not in sources:
@@ -388,9 +420,13 @@ def render_ontology() -> str:
                     try:
                         sources[source_id].identifier(symbol)
                     except KeyError as exc:
-                        raise ValueError(f"{term_id}: unknown {source_id} identifier {symbol!r}") from exc
+                        raise ValueError(
+                            f"{term_id}: unknown {source_id} identifier {symbol!r}"
+                        ) from exc
             meaning_text = " ".join(
-                f"**{name}.** {meanings[key]}" for key, name in programmes.items() if key in meanings
+                f"**{name}.** {meanings[key]}"
+                for key, name in programmes.items()
+                if key in meanings
             )
             relation_text = f"**{relations[relation]}.** {entry['limit']}"
             probe_text = ", ".join(f"`{key}`" for key in probes)

@@ -146,9 +146,14 @@ def _integer_rank(matrix: Sequence[Sequence[int]]) -> int:
 _Entry = TypeVar("_Entry", int, Surd5)
 
 
-def _matmul(left: Sequence[Sequence[_Entry]], right: Sequence[Sequence[_Entry]]) -> list[list[_Entry]]:
+def _matmul(
+    left: Sequence[Sequence[_Entry]], right: Sequence[Sequence[_Entry]]
+) -> list[list[_Entry]]:
     columns = list(zip(*right))
-    return [[sum((a * b for a, b in zip(row, column)), start=0 * row[0]) for column in columns] for row in left]
+    return [
+        [sum((a * b for a, b in zip(row, column)), start=0 * row[0]) for column in columns]
+        for row in left
+    ]
 
 
 @overload
@@ -248,7 +253,9 @@ def _native_kernel(states: Sequence[State], carrier: IcosahedralCarrier) -> list
     return kernel
 
 
-def _comparison_kernel(states: Sequence[State], carrier: IcosahedralCarrier) -> list[list[Fraction]]:
+def _comparison_kernel(
+    states: Sequence[State], carrier: IcosahedralCarrier
+) -> list[list[Fraction]]:
     """``(1/|E|) sum_e (I + S_e) / 2`` on classical states, built from permutations only."""
     index = {state: i for i, state in enumerate(states)}
     seams = _seams(carrier)
@@ -293,8 +300,16 @@ def _comparison_native_kernel_census() -> dict[str, object]:
     census = Counter(entry for row in native for entry in row if entry != 0)
     seam_set = set(_seams(carrier))
     stays = {
-        "adjacent": {native[i][i] for i, s in enumerate(states) if tuple(p for p in range(12) if s[p]) in seam_set},
-        "separated": {native[i][i] for i, s in enumerate(states) if tuple(p for p in range(12) if s[p]) not in seam_set},
+        "adjacent": {
+            native[i][i]
+            for i, s in enumerate(states)
+            if tuple(p for p in range(12) if s[p]) in seam_set
+        },
+        "separated": {
+            native[i][i]
+            for i, s in enumerate(states)
+            if tuple(p for p in range(12) if s[p]) not in seam_set
+        },
     }
     hops = {native[i][j] for i in range(size) for j in range(size) if i != j and native[i][j] != 0}
     row_sums = {sum(row) for row in native}
@@ -313,12 +328,18 @@ def _comparison_native_kernel_census() -> dict[str, object]:
     expected = [
         [(1 if i == j else 0) - Fraction(laplacian[i][j], 60) for j in range(12)] for i in range(12)
     ]
-    eigenvalues = (Surd5.of(1), Surd5(Fraction(11, 12), Fraction(1, 60)), Surd5(Fraction(9, 10)),
-                   Surd5(Fraction(11, 12), Fraction(-1, 60)))
+    eigenvalues = (
+        Surd5.of(1),
+        Surd5(Fraction(11, 12), Fraction(1, 60)),
+        Surd5(Fraction(9, 10)),
+        Surd5(Fraction(11, 12), Fraction(-1, 60)),
+    )
     multiplicities = _exact_multiplicities(restriction, eigenvalues)
     measured = np.sort(np.linalg.eigvalsh(np.array(restriction, dtype=float)))
     predicted = np.sort(
-        np.repeat([float(value) for value in eigenvalues], [multiplicities[str(v)] for v in eigenvalues])
+        np.repeat(
+            [float(value) for value in eigenvalues], [multiplicities[str(v)] for v in eigenvalues]
+        )
     )
     return {
         "binary_states": size,
@@ -370,7 +391,9 @@ def _kraus_patterns() -> list[list[list[int]]]:
     ]
 
 
-def _reduced_channel(kraus: Sequence[Sequence[Sequence[int]]], i: int, j: int) -> list[list[Fraction]]:
+def _reduced_channel(
+    kraus: Sequence[Sequence[Sequence[int]]], i: int, j: int
+) -> list[list[Fraction]]:
     """``sum_l K_l |i><j| K_l^T`` with ``K_l = pattern / sqrt 2``, exactly."""
     width = len(_SOURCE_LOADS)
     output = [[Fraction(0)] * width for _ in range(width)]
@@ -419,18 +442,22 @@ def _contrast_write_census() -> dict[str, object]:
     for operator in kraus:
         for i in range(width):
             for j in range(width):
-                completeness[i][j] += Fraction(sum(operator[y][i] * operator[y][j] for y in range(width)), 2)
-    complete = all(completeness[i][j] == (1 if i == j else 0) for i in range(width) for j in range(width))
+                completeness[i][j] += Fraction(
+                    sum(operator[y][i] * operator[y][j] for y in range(width)), 2
+                )
+    complete = all(
+        completeness[i][j] == (1 if i == j else 0) for i in range(width) for j in range(width)
+    )
 
     basis_matches = 0
     for i, (a, b) in enumerate(_SOURCE_LOADS):
         output = _reduced_channel(kraus, i, i)
         expected = _native_seam_distribution((a, b), (0, 1))
-        diagonal = {
-            _SOURCE_LOADS[y]: output[y][y] for y in range(width) if output[y][y] != 0
-        }
+        diagonal = {_SOURCE_LOADS[y]: output[y][y] for y in range(width) if output[y][y] != 0}
         off_diagonal = any(output[y][z] != 0 for y in range(width) for z in range(width) if y != z)
-        if not off_diagonal and diagonal == {loads: Fraction(count, 2) for loads, count in expected.items()}:
+        if not off_diagonal and diagonal == {
+            loads: Fraction(count, 2) for loads, count in expected.items()
+        }:
             basis_matches += 1
 
     carrier = icosahedral_carrier()
@@ -448,7 +475,9 @@ def _contrast_write_census() -> dict[str, object]:
                 if output[y][y] != 0:
                     after = list(state)
                     after[a], after[b] = _SOURCE_LOADS[y]
-                    predicted[tuple(after)] = predicted.get(tuple(after), Fraction(0)) + output[y][y]
+                    predicted[tuple(after)] = (
+                        predicted.get(tuple(after), Fraction(0)) + output[y][y]
+                    )
             native = _native_seam_distribution(state, (a, b))
             if predicted == {loads: Fraction(count, 2) for loads, count in native.items()}:
                 lifted_matches += 1
@@ -548,7 +577,9 @@ def _free_exchange_census() -> dict[str, object]:
         "swaps": size * carrier.seam_count,
         "swaps_preserving_sum_of_squares": swaps_preserving,
         "native_branches": sum(branch_changes.values()),
-        "native_energy_changes": {str(change): count for change, count in sorted(branch_changes.items())},
+        "native_energy_changes": {
+            str(change): count for change, count in sorted(branch_changes.items())
+        },
         "strict_branches": sum(count for change, count in branch_changes.items() if change < 0),
         "agreement_equals_quadratic_form": quadratic_matches,
         "agreement_census": dict(sorted(agreement.items())),
@@ -594,7 +625,9 @@ def _exchange_role_census() -> dict[str, object]:
         for state in one_load
     }
     measured = np.sort(np.linalg.eigvalsh(np.array(hamiltonian, dtype=float)))
-    predicted = np.sort(np.repeat([float(v) for v in halves], [multiplicities[str(v)] for v in halves]))
+    predicted = np.sort(
+        np.repeat([float(v) for v in halves], [multiplicities[str(v)] for v in halves])
+    )
     return {
         "one_load_exchange_is_laplacian": exchange == laplacian,
         "hamiltonian_multiplicities": multiplicities,
@@ -626,7 +659,9 @@ def _one_load_role_spectra() -> dict[str, tuple[tuple[Surd5, int], ...]]:
     one_load = _one_load_states(carrier)
     matrices = {
         "precision": [[Fraction(entry) for entry in row] for row in _laplacian_integers(carrier)],
-        "hamiltonian": [[Fraction(entry, 2) for entry in row] for row in _exchange_generator(one_load, carrier)],
+        "hamiltonian": [
+            [Fraction(entry, 2) for entry in row] for row in _exchange_generator(one_load, carrier)
+        ],
         "repair": _native_kernel(one_load, carrier),
     }
     maps = {
@@ -749,7 +784,10 @@ def _labelled_golden_vertices() -> tuple[tuple[Surd5, Surd5, Surd5], ...]:
         return len(ports[source]) == len(geometric[target])
 
     def mapped_ok(source: int, target: int, mapping: Mapping[int, int]) -> bool:
-        return all((other in ports[source]) == (image in geometric[target]) for other, image in mapping.items())
+        return all(
+            (other in ports[source]) == (image in geometric[target])
+            for other, image in mapping.items()
+        )
 
     mapping = _isomorphism_backtrack(12, order, signature_ok, mapped_ok)
     if mapping is None:  # pragma: no cover - the carrier is the icosahedron
@@ -831,10 +869,12 @@ def _sector_service_census() -> dict[str, object]:
         first_active = any(gamma[i][j] != zero for i in range(3) for j in range(3))
         second_active = any(gamma[i][j] != zero for i in range(3, 6) for j in range(3, 6))
         both_blocks_active += int(first_active and second_active)
-        floats.append((
-            np.array([[float(x) for x in row] for row in gamma]),
-            np.array([[float(x) for x in row] for row in commutator]),
-        ))
+        floats.append(
+            (
+                np.array([[float(x) for x in row] for row in gamma]),
+                np.array([[float(x) for x in row] for row in commutator]),
+            )
+        )
     first = np.diag([1.0, 1.0, 1.0, 0.0, 0.0, 0.0])
     second = np.eye(6) - first
     rng_state = np.array([0.6, -0.3, 0.74, 0.0, 0.0, 0.0], dtype=complex)
@@ -870,7 +910,9 @@ def _sector_service_census() -> dict[str, object]:
 # ---------------------------------------------------------------------------
 
 
-def _pair_sector(carrier: IcosahedralCarrier) -> tuple[tuple[tuple[int, int], ...], list[list[int]], list[int]]:
+def _pair_sector(
+    carrier: IcosahedralCarrier,
+) -> tuple[tuple[tuple[int, int], ...], list[list[int]], list[int]]:
     """Twice the exchange ``(1/2) sum_e (I - SWAP_e)`` on binary pairs, and the seam pairs."""
     pairs = tuple(itertools.combinations(range(carrier.port_count), 2))
     index = {pair: i for i, pair in enumerate(pairs)}
@@ -937,7 +979,10 @@ def _certified_first_read(kappa: int, terms: int) -> dict[str, Fraction]:
     factorial = 1
     for k in range(terms + 1):
         if k:
-            vector = [sum(matrix[i][j] * vector[j] for j in range(size) if matrix[i][j]) for i in range(size)]
+            vector = [
+                sum(matrix[i][j] * vector[j] for j in range(size) if matrix[i][j])
+                for i in range(size)
+            ]
             factorial *= k
         scale = Fraction(1, factorial * 2**k)
         phase = k % 4  # (-i)^k is 1, -i, -1, i
@@ -950,7 +995,9 @@ def _certified_first_read(kappa: int, terms: int) -> dict[str, Fraction]:
     tail = norm_bound ** (terms + 1) / math.factorial(terms + 1)
     tail /= 1 - norm_bound / (terms + 2)
     seam_states = [i for i, flag in enumerate(adjacent) if flag]
-    on_seams = sum((real[i] * real[i] + imaginary[i] * imaginary[i] for i in seam_states), Fraction(0))
+    on_seams = sum(
+        (real[i] * real[i] + imaginary[i] * imaginary[i] for i in seam_states), Fraction(0)
+    )
     error = (2 + tail) * tail
     separated = 1 - on_seams
     return {"separated": separated, "error_bound": error, "norm_bound": norm_bound}
@@ -1113,7 +1160,7 @@ def _rings(carrier: IcosahedralCarrier) -> tuple[tuple[int, int, int, int], ...]
                         continue
                     cycle = (a, b, c, d)
                     k = cycle.index(min(cycle))
-                    first, second, third, fourth = (cycle * 2)[k:k + 4]
+                    first, second, third, fourth = (cycle * 2)[k : k + 4]
                     ring = (first, second, third, fourth)
                     seen.add(ring if ring[1] < ring[3] else (ring[0], ring[3], ring[2], ring[1]))
     return tuple(sorted(seen))
@@ -1151,7 +1198,10 @@ def _cage_flat_band_census() -> dict[str, object]:
     degrees = [carrier.degree(port) for port in range(carrier.port_count)]
     gram = [[sum(x * y for x, y in zip(r1, r2)) for r2 in signed] for r1 in signed]
     unsigned_gram = [
-        [sum(unsigned[p][s] * unsigned[p][t] for p in range(carrier.port_count)) for t in range(len(seams))]
+        [
+            sum(unsigned[p][s] * unsigned[p][t] for p in range(carrier.port_count))
+            for t in range(len(seams))
+        ]
         for s in range(len(seams))
     ]
     identity_holds = all(
@@ -1164,7 +1214,9 @@ def _cage_flat_band_census() -> dict[str, object]:
     diamonds = 0
     for ring in rings:
         diagonals = [
-            (ring[k], ring[k + 2]) for k in range(2) if _ordered_pair(ring[k], ring[k + 2]) in set(seams)
+            (ring[k], ring[k + 2])
+            for k in range(2)
+            if _ordered_pair(ring[k], ring[k + 2]) in set(seams)
         ]
         if len(diagonals) == 1:
             x, y = diagonals[0]
@@ -1172,17 +1224,28 @@ def _cage_flat_band_census() -> dict[str, object]:
             diamonds += int(all(tuple(sorted((x, y, o))) in faces for o in others))
     profiles = [_ring_profile(carrier, ring) for ring in rings]
     loadless = sum(
-        1 for profile in profiles
+        1
+        for profile in profiles
         if all(sum(unsigned[p][s] * profile[s] for s in range(len(seams))) == 0 for p in range(12))
     )
     eigen_ten = sum(
-        1 for profile in profiles
-        if all(sum(gram[s][t] * profile[t] for t in range(len(seams))) == 10 * profile[s] for s in range(len(seams)))
+        1
+        for profile in profiles
+        if all(
+            sum(gram[s][t] * profile[t] for t in range(len(seams))) == 10 * profile[s]
+            for s in range(len(seams))
+        )
     )
     profile_rank = _integer_rank(profiles)
     incidence_rank = _integer_rank(unsigned)
     gram_fractions = [[Fraction(x) for x in row] for row in gram]
-    seam_eigenvalues = (Surd5.of(0), Surd5(Fraction(5), Fraction(-1)), Surd5.of(6), Surd5(Fraction(5), Fraction(1)), Surd5.of(10))
+    seam_eigenvalues = (
+        Surd5.of(0),
+        Surd5(Fraction(5), Fraction(-1)),
+        Surd5.of(6),
+        Surd5(Fraction(5), Fraction(1)),
+        Surd5.of(10),
+    )
     multiplicities = _exact_multiplicities(gram_fractions, seam_eigenvalues)
     mass, hop_squared = Fraction(1), Fraction(1, 2)
     flat_level_squared = mass * mass + hop_squared * 10
@@ -1192,9 +1255,9 @@ def _cage_flat_band_census() -> dict[str, object]:
     law = np.zeros((len(seams) + wedge_count, len(seams) + wedge_count))
     incidence = np.array(signed, dtype=float) / math.sqrt(2.0)
     law[: len(seams), : len(seams)] = np.eye(len(seams))
-    law[len(seams):, len(seams):] = -np.eye(wedge_count)
-    law[: len(seams), len(seams):] = incidence
-    law[len(seams):, : len(seams)] = incidence.T
+    law[len(seams) :, len(seams) :] = -np.eye(wedge_count)
+    law[: len(seams), len(seams) :] = incidence
+    law[len(seams) :, : len(seams)] = incidence.T
     values, vectors = np.linalg.eigh(law)
     start = np.zeros(len(seams) + wedge_count)
     start[: len(seams)] = np.array(profiles[0], dtype=float) / 2.0
@@ -1215,11 +1278,14 @@ def _cage_flat_band_census() -> dict[str, object]:
         "flat_level_squared": str(flat_level_squared),
         "clock_frequency_squared": str(clock_squared),
         "clock_frequency": math.sqrt(float(clock_squared)),
-        "float_levels_carried": tuple(round(float(v), 12) for v in sorted(set(np.round(carried, 12)))),
+        "float_levels_carried": tuple(
+            round(float(v), 12) for v in sorted(set(np.round(carried, 12)))
+        ),
         "float_clock_frequency": clock,
         "float_weight_on_two_levels": float(weights[weights > 1e-12].sum()),
         "published": CAGE_CLOCK_PUBLISHED,
-        "published_matches_to_its_digits": f"{math.sqrt(float(clock_squared)):.5f}" == CAGE_CLOCK_PUBLISHED,
+        "published_matches_to_its_digits": f"{math.sqrt(float(clock_squared)):.5f}"
+        == CAGE_CLOCK_PUBLISHED,
     }
 
 
@@ -1256,7 +1322,8 @@ def _pseudo_inverse_by_shift(laplacian: Sequence[Sequence[int]]) -> list[list[Fr
     size = len(laplacian)
     shift = Fraction(1, size)
     augmented = [
-        [Fraction(laplacian[i][j]) + shift for j in range(size)] + [Fraction(int(i == j)) for j in range(size)]
+        [Fraction(laplacian[i][j]) + shift for j in range(size)]
+        + [Fraction(int(i == j)) for j in range(size)]
         for i in range(size)
     ]
     for column in range(size):
@@ -1285,7 +1352,10 @@ def _pseudo_inverse_by_projectors(laplacian: Sequence[Sequence[int]]) -> list[li
             if other == value:
                 continue
             factor = [
-                [(entry - other if i == j else entry) / (value - other) for j, entry in enumerate(row)]
+                [
+                    (entry - other if i == j else entry) / (value - other)
+                    for j, entry in enumerate(row)
+                ]
                 for i, row in enumerate(matrix)
             ]
             projector = _matmul(projector, factor)

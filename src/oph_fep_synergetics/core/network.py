@@ -29,9 +29,9 @@ from collections import Counter
 from fractions import Fraction
 from typing import Callable, Iterator, Mapping, Sequence, TypedDict
 
-from ..geometry.exact import Surd5
-
 import numpy as np
+
+from ..geometry.exact import Surd5
 
 __all__ = [
     "carrier_resistance_geometry",
@@ -80,10 +80,14 @@ def graph_distances(adjacency: Adjacency) -> tuple[tuple[int, ...], ...]:
 def distance_distribution(adjacency: Adjacency, source: int = 0) -> tuple[int, ...]:
     """Return the number of ports at each distance from ``source``, nearest first."""
     distances = graph_distances(adjacency)[source]
-    return tuple(sum(1 for value in distances if value == step) for step in range(max(distances) + 1))
+    return tuple(
+        sum(1 for value in distances if value == step) for step in range(max(distances) + 1)
+    )
 
 
-def intersection_array(adjacency: Adjacency, source: int = 0) -> tuple[tuple[int, ...], tuple[int, ...]]:
+def intersection_array(
+    adjacency: Adjacency, source: int = 0
+) -> tuple[tuple[int, ...], tuple[int, ...]]:
     """Return the intersection array ``(b, c)`` in its standard form.
 
     For a graph of diameter ``d`` the array is ``{b_0, ..., b_(d-1); c_1, ...,
@@ -119,7 +123,9 @@ def _grounded_inverse(adjacency: Adjacency) -> list[list[Fraction]]:
     size = len(adjacency) - 1
     laplacian = laplacian_matrix(adjacency)
     matrix = [[Fraction(laplacian[i + 1][j + 1]) for j in range(size)] for i in range(size)]
-    inverse = [[Fraction(1 if row == column else 0) for column in range(size)] for row in range(size)]
+    inverse = [
+        [Fraction(1 if row == column else 0) for column in range(size)] for row in range(size)
+    ]
     for column in range(size):
         pivot = next((row for row in range(column, size) if matrix[row][column] != 0), None)
         if pivot is None:
@@ -151,6 +157,7 @@ def _resistance_from_inverse(
     (e_source - e_target)`` expands to ``g_ii + g_jj - 2 g_ij`` over the reduced
     indices, the grounded port contributing zero.
     """
+
     def diagonal(vertex: int) -> Fraction:
         return Fraction(0) if vertex == 0 else inverse[vertex - 1][vertex - 1]
 
@@ -251,7 +258,7 @@ def carrier_resistance_geometry() -> _CarrierResistance:
         classes.setdefault(step, []).append((resistance, Surd5.of(chords[source][target])))
     shells = []
     for step, pairs in sorted(classes.items()):
-        (resistance, chord), = set(pairs)
+        ((resistance, chord),) = set(pairs)
         shells.append((step, resistance, chord, len(pairs)))
 
     laplacian = np.asarray(laplacian_matrix(adjacency), dtype=np.int64)
@@ -274,7 +281,9 @@ def carrier_resistance_geometry() -> _CarrierResistance:
     coordinate_norm_squared = column_gram[0, 0]
     if (
         coordinate_norm_squared == 0
-        or not np.array_equal(column_gram, np.eye(chord_rank, dtype=object) * coordinate_norm_squared)
+        or not np.array_equal(
+            column_gram, np.eye(chord_rank, dtype=object) * coordinate_norm_squared
+        )
         or chord_rank != lowest_multiplicity
     ):
         raise AssertionError("the scaled coordinate columns must be a basis of the eigenspace")
@@ -290,8 +299,7 @@ def carrier_resistance_geometry() -> _CarrierResistance:
         "chord_to_lowest_variance_factor": factor,
         "lowest_mode_variances": tuple(chord / factor for _, _, chord, _ in shells),
         "full_variance_proportional": all(
-            chord * edge_resistance == edge_chord * resistance
-            for _, resistance, chord, _ in shells
+            chord * edge_resistance == edge_chord * resistance for _, resistance, chord, _ in shells
         ),
     }
 
@@ -316,7 +324,10 @@ def cuboctahedral_resistance_geometry() -> _CuboctahedralResistance:
     from ..geometry.quadray import EMBEDDING
 
     adjacency = cuboctahedron_adjacency()
-    xyz = np.asarray([site.as_tuple() for site in cuboctahedron_neighbors()]) @ np.asarray(EMBEDDING).T
+    xyz = (
+        np.asarray([site.as_tuple() for site in cuboctahedron_neighbors()])
+        @ np.asarray(EMBEDDING).T
+    )
     laplacian = np.asarray(laplacian_matrix(adjacency), dtype=np.int64)
     identity = np.eye(len(adjacency), dtype=np.int64)
     eigenvalues = (0, 2, 4, 6)
@@ -345,7 +356,9 @@ def cuboctahedral_resistance_geometry() -> _CuboctahedralResistance:
         or coordinate_norm_squared <= 0
         or spectrum[1][1] != xyz.shape[1]
     ):
-        raise AssertionError("the shell coordinates must form a basis of the first positive eigenspace")
+        raise AssertionError(
+            "the shell coordinates must form a basis of the first positive eigenspace"
+        )
     factor = smallest * coordinate_norm_squared
 
     grounded = _grounded_inverse(adjacency)
@@ -354,8 +367,11 @@ def cuboctahedral_resistance_geometry() -> _CuboctahedralResistance:
     for left, right, resistance in _pair_resistances(adjacency, grounded):
         delta = xyz[left] - xyz[right]
         squared_chord = Fraction(int(delta @ delta), 2)
-        from_spectrum = (spectral_inverse[left, left] + spectral_inverse[right, right]
-                         - 2 * spectral_inverse[left, right])
+        from_spectrum = (
+            spectral_inverse[left, left]
+            + spectral_inverse[right, right]
+            - 2 * spectral_inverse[left, right]
+        )
         if from_spectrum != resistance:
             raise AssertionError("spectral and grounded variances must agree on every pair")
         classes[graph_distance[left][right], squared_chord, resistance, squared_chord / factor] += 1
@@ -441,6 +457,7 @@ def _hamiltonian_cycles(adjacency: Adjacency) -> int:
         return total
 
     return count(1, 0) // 2
+
 
 def _isomorphism_backtrack(
     size: int,

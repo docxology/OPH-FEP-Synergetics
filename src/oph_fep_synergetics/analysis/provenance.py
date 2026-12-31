@@ -161,7 +161,9 @@ def _validate_checkout(source_id: str, checkout: str) -> None:
     # parent components, so a register can be validated on any host.
     path = PureWindowsPath(checkout)
     if not checkout or path.anchor or ".." in path.parts or "\0" in checkout:
-        raise ValueError(f"{source_id}: checkout must be vault-relative without parent traversal: {checkout!r}")
+        raise ValueError(
+            f"{source_id}: checkout must be vault-relative without parent traversal: {checkout!r}"
+        )
 
 
 def load_sources(path: Path | str = DEFAULT_SOURCES) -> tuple[SourcePin, ...]:
@@ -297,7 +299,10 @@ def _read_checkout_head(checkout: Path) -> tuple[str | None, str]:
     """Distinguish missing Git metadata from a failed observation of it."""
     try:
         (checkout / ".git").lstat()
-    except (FileNotFoundError, NotADirectoryError):
+    except (
+        FileNotFoundError,
+        NotADirectoryError,
+    ):
         return None, "absent"
     except OSError:
         return None, "unavailable"
@@ -316,14 +321,27 @@ def _resolve_commit(checkout: Path, revision: str) -> tuple[str | None, str]:
     env["GIT_NO_LAZY_FETCH"] = "1"
     try:
         completed = subprocess.run(
-            ["git", "-C", str(checkout), "--git-dir=.git", "rev-parse", "--verify", "-q", "--end-of-options", revision + "^{commit}"],
+            [
+                "git",
+                "-C",
+                str(checkout),
+                "--git-dir=.git",
+                "rev-parse",
+                "--verify",
+                "-q",
+                "--end-of-options",
+                revision + "^{commit}",
+            ],
             capture_output=True,
             text=True,
             timeout=30,
             stdin=subprocess.DEVNULL,
             env=env,
         )
-    except (OSError, subprocess.SubprocessError):
+    except (
+        OSError,
+        subprocess.SubprocessError,
+    ):
         return None, "unavailable"
     observed = completed.stdout.strip()
     if completed.returncode == 1:
@@ -351,13 +369,29 @@ def check_pins(
     checks: list[PinCheck] = []
     for pin in pins:
         if root is None:
-            checks.append(PinCheck(pin.id, pin.checkout, pin.commit, None, "unavailable",
-                                   dict.fromkeys(pin.revisions)))
+            checks.append(
+                PinCheck(
+                    pin.id,
+                    pin.checkout,
+                    pin.commit,
+                    None,
+                    "unavailable",
+                    dict.fromkeys(pin.revisions),
+                )
+            )
             continue
         confined = _confined_checkout(root, pin.checkout)
         if confined is None:
-            checks.append(PinCheck(pin.id, pin.checkout, pin.commit, None, "unavailable",
-                                   dict.fromkeys(pin.revisions)))
+            checks.append(
+                PinCheck(
+                    pin.id,
+                    pin.checkout,
+                    pin.commit,
+                    None,
+                    "unavailable",
+                    dict.fromkeys(pin.revisions),
+                )
+            )
             continue
         observed, status = _read_checkout_head(confined)
         if observed is not None:

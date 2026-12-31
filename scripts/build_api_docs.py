@@ -66,7 +66,10 @@ def render() -> str:
         rel = path.relative_to(ROOT).as_posix()
         try:
             tree = ast.parse(path.read_text(encoding="utf-8"))
-        except (OSError, SyntaxError):
+        except (
+            OSError,
+            SyntaxError,
+        ):
             continue
         doc = summary(tree)
         entries.append(f"- `{rel}` — {doc}" if doc else f"- `{rel}`")

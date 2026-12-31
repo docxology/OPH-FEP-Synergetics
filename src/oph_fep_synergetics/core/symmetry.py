@@ -20,7 +20,6 @@ Two further results belong to the same object:
 from __future__ import annotations
 
 from collections.abc import Iterable
-
 from fractions import Fraction
 from itertools import product
 from typing import TypedDict
@@ -28,7 +27,12 @@ from typing import TypedDict
 import numpy as np
 
 from ..geometry.exact import Surd5
-from .carrier import IcosahedralCarrier, OPH_ORIENTED_FACES, carrier_isomorphism, icosahedral_carrier
+from .carrier import (
+    OPH_ORIENTED_FACES,
+    IcosahedralCarrier,
+    carrier_isomorphism,
+    icosahedral_carrier,
+)
 from .repair import classify_native_outcome
 
 __all__ = [
@@ -89,8 +93,7 @@ def carrier_automorphisms(
             if candidate in used:
                 continue
             if any(
-                value is not None
-                and (candidate in neighbours[value]) != (index in neighbours[i])
+                value is not None and (candidate in neighbours[value]) != (index in neighbours[i])
                 for i, value in enumerate(images)
             ):
                 continue
@@ -125,9 +128,7 @@ def orbit_sizes(carrier: IcosahedralCarrier | None = None) -> dict[str, int]:
     """
     carrier = carrier or icosahedral_carrier()
     group = carrier_automorphisms(carrier)
-    ports = {
-        frozenset(permutation[i] for permutation in group) for i in range(carrier.port_count)
-    }
+    ports = {frozenset(permutation[i] for permutation in group) for i in range(carrier.port_count)}
     seams = {
         frozenset(frozenset((permutation[a], permutation[b])) for permutation in group)
         for a, b in carrier.edges
@@ -187,7 +188,7 @@ def _commutant_dimension(basis: np.ndarray, group) -> int:
     for permutation in group:
         action = basis.T @ basis[list(permutation)]
         commutator = np.kron(np.eye(dim), action) - np.kron(action.T, np.eye(dim))
-        stacked[row:row + dim * dim] = commutator.reshape(dim * dim, dim * dim)
+        stacked[row : row + dim * dim] = commutator.reshape(dim * dim, dim * dim)
         row += dim * dim
     singular_values = np.linalg.svd(stacked, compute_uv=False)
     tolerance = float(singular_values[0]) * 1e-8
@@ -299,13 +300,20 @@ def eigenspace_characters(carrier: IcosahedralCarrier | None = None) -> _Eigensp
 
     def multiply(left: list[list], right: list[list]) -> list[list]:
         return [
-            [sum((left[i][k] * right[k][j] for k in range(size) if left[i][k] != 0), 0 * right[0][0])
-             for j in range(size)]
+            [
+                sum(
+                    (left[i][k] * right[k][j] for k in range(size) if left[i][k] != 0),
+                    0 * right[0][0],
+                )
+                for j in range(size)
+            ]
             for i in range(size)
         ]
 
     def shifted(value: object) -> list[list]:
-        return [[laplacian[i][j] - (value if i == j else 0) for j in range(size)] for i in range(size)]
+        return [
+            [laplacian[i][j] - (value if i == j else 0) for j in range(size)] for i in range(size)
+        ]
 
     square = multiply(laplacian, laplacian)
     quadratic = [
@@ -315,9 +323,16 @@ def eigenspace_characters(carrier: IcosahedralCarrier | None = None) -> _Eigensp
     annihilator = multiply(multiply(laplacian, shifted(6)), quadratic)
     if any(value != 0 for row in annihilator for value in row):
         raise AssertionError("the carrier Laplacian must satisfy its spectral polynomial")
-    eigenvalues = (Surd5.of(0), Surd5(Fraction(5), Fraction(-1)), Surd5.of(6), Surd5(Fraction(5), Fraction(1)))
+    eigenvalues = (
+        Surd5.of(0),
+        Surd5(Fraction(5), Fraction(-1)),
+        Surd5.of(6),
+        Surd5(Fraction(5), Fraction(1)),
+    )
     if any(value * value - 10 * value + 20 != 0 for value in eigenvalues[1::2]):
-        raise AssertionError("5 +/- sqrt 5 must be the roots of the quadratic factor")  # pragma: no cover
+        raise AssertionError(
+            "5 +/- sqrt 5 must be the roots of the quadratic factor"
+        )  # pragma: no cover
     group = carrier_automorphisms(carrier)
     identity_trace = Surd5.of(0)
     characters: dict[str, tuple[Surd5, ...]] = {}
@@ -327,18 +342,23 @@ def eigenspace_characters(carrier: IcosahedralCarrier | None = None) -> _Eigensp
         projector = [[Surd5.of(int(i == j)) for j in range(size)] for i in range(size)]
         scale = Surd5.of(1)
         for mu in others:
-            projector = multiply(projector, [[Surd5.of(entry) for entry in row] for row in shifted(mu)])
+            projector = multiply(
+                projector, [[Surd5.of(entry) for entry in row] for row in shifted(mu)]
+            )
             scale = scale * (value - mu)
         projector = [[entry / scale for entry in row] for row in projector]
         dimension = sum((projector[i][i] for i in range(size)), Surd5.of(0))
         identity_trace = identity_trace + dimension
         character = tuple(
-            sum((projector[i][permutation[i]] for i in range(size)), Surd5.of(0)) for permutation in group
+            sum((projector[i][permutation[i]] for i in range(size)), Surd5.of(0))
+            for permutation in group
         )
         characters[str(value)] = character
         norm = sum((entry * entry for entry in character), Surd5.of(0)) / len(group)
         if not (dimension.is_rational() and dimension.a.denominator == 1 and norm.is_rational()):
-            raise AssertionError("a projector trace and a character norm must be rational")  # pragma: no cover
+            raise AssertionError(
+                "a projector trace and a character norm must be rational"
+            )  # pragma: no cover
         report[str(value)] = {
             "dim": int(dimension.a),
             "character_norm": norm.a,
@@ -406,13 +426,18 @@ def law_equivariance(carrier: IcosahedralCarrier | None = None) -> dict[str, obj
                 break
         if not invariant:
             break
-    orbits = {frozenset(tuple(configuration[index] for index in permutation) for permutation in group) for configuration in configurations}
+    orbits = {
+        frozenset(tuple(configuration[index] for index in permutation) for permutation in group)
+        for configuration in configurations
+    }
     return {
         "invariant": invariant,
         "configurations": len(configurations),
         "group_order": len(group),
         "orbits": len(orbits),
-        "distinct_outcome_multisets": len({tuple(sorted(outcome.items())) for outcome in outcomes.values()}),
+        "distinct_outcome_multisets": len(
+            {tuple(sorted(outcome.items())) for outcome in outcomes.values()}
+        ),
         "witness": witness,
     }
 
@@ -438,7 +463,9 @@ def transition_equivariance(carrier: IcosahedralCarrier | None = None) -> dict[s
     for configuration in configurations:
         for seam in oriented:
             for coin in (0, 1):
-                table[(configuration, seam, coin)] = tuple(native_repair(configuration, seam, coin).after)
+                table[(configuration, seam, coin)] = tuple(
+                    native_repair(configuration, seam, coin).after
+                )
     checks = 0
     for permutation in group:
         inverse = [0] * len(permutation)
@@ -452,6 +479,10 @@ def transition_equivariance(carrier: IcosahedralCarrier | None = None) -> dict[s
                     after = table[(configuration, (a, b), coin)]
                     expected = tuple(after[index] for index in permutation)
                     if table[(moved, seam, coin)] != expected:
-                        return {"equivariant": False, "checks": checks, "witness": (permutation, configuration, (a, b), coin)}
+                        return {
+                            "equivariant": False,
+                            "checks": checks,
+                            "witness": (permutation, configuration, (a, b), coin),
+                        }
                     checks += 1
     return {"equivariant": True, "checks": checks, "witness": None}

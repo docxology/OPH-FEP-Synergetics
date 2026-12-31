@@ -30,7 +30,9 @@ def _categorical_attempts(
     membership = np.eye(1 + max(categories), dtype=np.int64)[list(categories)]
     sizes = tuple(membership.sum(axis=0).tolist())
     draws = 2 * len(seams)
-    uniform_stationary = bool(np.array_equal(counts, counts.T) and np.all(counts.sum(axis=1) == draws))
+    uniform_stationary = bool(
+        np.array_equal(counts, counts.T) and np.all(counts.sum(axis=1) == draws)
+    )
     return counts @ membership, sizes, draws, uniform_stationary
 
 
@@ -43,9 +45,9 @@ def distance_regular_repair_census() -> dict[str, object]:
 def _distance_regular_repair_census() -> dict[str, object]:
     dimension = 4
     order = 2**dimension
-    hamming = np.asarray([
-        [(left ^ right).bit_count() for right in range(order)] for left in range(order)
-    ])
+    hamming = np.asarray(
+        [[(left ^ right).bit_count() for right in range(order)] for left in range(order)]
+    )
     adjacency = (hamming == 1).astype(np.int64)
     layers = tuple((hamming == step).astype(np.int64) for step in range(dimension + 1))
     inward = hamming
@@ -84,8 +86,9 @@ def _distance_regular_repair_census() -> dict[str, object]:
         "uniform_stationary": uniform,
         "all_rows_match_hamming_moves": bool(np.array_equal(projected, quotient[list(distances)])),
         "distance_matrix_coefficients_match": distance_matrix_coefficients_match,
-        "biggs_matches_grounded": all(resistance == biggs[hamming[left, right] - 1]
-                                     for left, right, resistance in grounded),
+        "biggs_matches_grounded": all(
+            resistance == biggs[hamming[left, right] - 1] for left, right, resistance in grounded
+        ),
         "resistance_strictly_increases": all(left < right for left, right in zip(biggs, biggs[1:])),
     }
 
@@ -114,8 +117,7 @@ def _bipartite_contrast_census(small_side: int) -> dict[str, object]:
     n = m + 1
     ports = m + n
     adjacency = tuple(
-        tuple(int((left < m) != (right < m)) for right in range(ports))
-        for left in range(ports)
+        tuple(int((left < m) != (right < m)) for right in range(ports)) for left in range(ports)
     )
     # Pair categories count the tokens on the larger side.
     types = tuple(int(left >= m) + int(right >= m) for left, right in combinations(range(ports), 2))
@@ -127,7 +129,9 @@ def _bipartite_contrast_census(small_side: int) -> dict[str, object]:
     )
     resistances = (Fraction(2, n), Fraction(m + n - 1, m * n), Fraction(2, m))
     grounded = tuple(resistance for _, _, resistance in pair_resistances(adjacency))
-    shared_successes = tuple(int(row[2]) for row, kind in zip(projected, types, strict=True) if kind < 2)
+    shared_successes = tuple(
+        int(row[2]) for row, kind in zip(projected, types, strict=True) if kind < 2
+    )
     stationary, history = _stationary_probabilities(shared_successes, draws)
     return {
         "side_sizes": (m, n),
@@ -137,15 +141,19 @@ def _bipartite_contrast_census(small_side: int) -> dict[str, object]:
         "resistances": tuple(map(str, resistances)),
         "collision": resistances[0] == resistances[1] != resistances[2],
         "uniform_stationary": uniform,
-        "all_rows_match_bipartite_moves": bool(np.array_equal(projected, np.asarray(quotient)[list(types)])),
+        "all_rows_match_bipartite_moves": bool(
+            np.array_equal(projected, np.asarray(quotient)[list(types)])
+        ),
         "grounded_matches_formula": grounded == tuple(resistances[kind] for kind in types),
         "next_larger_side_probabilities": tuple(
             str(Fraction(int(projected[types.index(kind), 2]), draws)) for kind in (0, 1)
         ),
         "stationary_next_target_given_collision": str(stationary),
         "stationary_next_target_given_previous_target_and_collision": str(history),
-        "stationary_probabilities_match_formula": (stationary, history) == (
-            Fraction(1, 3 * m + 1), Fraction(1, 2 * n),
+        "stationary_probabilities_match_formula": (stationary, history)
+        == (
+            Fraction(1, 3 * m + 1),
+            Fraction(1, 2 * n),
         ),
     }
 
@@ -171,10 +179,15 @@ def _fcc_fourier_resistances(
     # Characters k and k+(2,2,2) agree on the even-parity subgroup. Using both
     # accounts for the factor two in |1 - chi(d)|² = 2(1 - Re chi(d)).
     return {
-        displacement: sum((
-            Fraction(1 - real_character(k, displacement), eigenvalue)
-            for k, eigenvalue in eigenvalues.items() if eigenvalue
-        ), Fraction(0)) / len(sites)
+        displacement: sum(
+            (
+                Fraction(1 - real_character(k, displacement), eigenvalue)
+                for k, eigenvalue in eigenvalues.items()
+                if eigenvalue
+            ),
+            Fraction(0),
+        )
+        / len(sites)
         for displacement in sites
     }
 
@@ -205,7 +218,9 @@ def _periodic_fcc_contrast_census() -> _PeriodicContrast:
     positions = range(period)
     sites = tuple(site for site in product(positions, positions, positions) if sum(site) % 2 == 0)
     offsets = range(-1, 2)
-    steps = tuple(step for step in product(offsets, offsets, offsets) if sum(x * x for x in step) == 2)
+    steps = tuple(
+        step for step in product(offsets, offsets, offsets) if sum(x * x for x in step) == 2
+    )
     modular_steps = {_fcc_displacement(step, origin) for step in steps}
     adjacency = tuple(
         tuple(int(_fcc_displacement(left, right) in modular_steps) for right in sites)
@@ -248,17 +263,23 @@ def _periodic_fcc_contrast_census() -> _PeriodicContrast:
         common_neighbours = sum(
             left * right for left, right in zip(adjacency[pair[0]], adjacency[pair[1]], strict=True)
         )
-        witnesses.append((
-            displacement, distances[pair[0]][pair[1]], common_neighbours, str(grounded[pair]),
-            str(Fraction(counts[target_variance], draws)),
-        ))
+        witnesses.append(
+            (
+                displacement,
+                distances[pair[0]][pair[1]],
+                common_neighbours,
+                str(grounded[pair]),
+                str(Fraction(counts[target_variance], draws)),
+            )
+        )
 
     # Translation invariance means listing each directed displacement from
     # the origin yields the stationary collision-fibre mixture. Each
     # unordered pair occurs twice in the directed count.
     shared_successes = tuple(
         geometric_histogram(displacement).get(target_variance, 0)
-        for displacement, variance in fourier.items() if variance == shared_variance
+        for displacement, variance in fourier.items()
+        if variance == shared_variance
     )
     stationary, history = _stationary_probabilities(shared_successes, draws)
     return {

@@ -35,7 +35,6 @@ from fractions import Fraction
 from typing import Iterable, Sequence, TypedDict
 
 from .subdivision import icosahedron_edges, icosahedron_faces, icosahedron_vertices
-
 from .vectors import (
     TIGHT_TOLERANCE,
     Vector,
@@ -105,9 +104,7 @@ def orient_faces_outward(
     for face in faces:
         a, b, c = (int(index) for index in face)
         normal = cross(subtract(points[b], points[a]), subtract(points[c], points[a]))
-        outward = subtract(
-            scale(add(add(points[a], points[b]), points[c]), 1.0 / 3.0), centre
-        )
+        outward = subtract(scale(add(add(points[a], points[b]), points[c]), 1.0 / 3.0), centre)
         if dot(normal, outward) < 0.0:
             b, c = c, b
             flips += 1
@@ -246,9 +243,7 @@ class _AngleDefects(TypedDict):
     euler_characteristic_times_two: int
 
 
-def angle_defects(
-    faces: Iterable[Sequence[int]], vertex_count: int
-) -> _AngleDefects:
+def angle_defects(faces: Iterable[Sequence[int]], vertex_count: int) -> _AngleDefects:
     """Return the combinatorial angle defect of a triangulated closed surface.
 
     At a vertex where ``k`` equilateral triangles meet, the surface angle sum is

@@ -53,7 +53,9 @@ PANELS = ("Panel 1", "Panel 2", "Panel 3", "Panel 4", "Panel 5")
 PANEL_PAGES = tuple(range(2, 2 + len(PANELS)))
 
 OVERFULL = re.compile(r"Overfull \\[hv]box")
-UNDEFINED_CITATION = re.compile(r"Citation [`'][^']+'[^\n]*undefined|There were undefined citations")
+UNDEFINED_CITATION = re.compile(
+    r"Citation [`'][^']+'[^\n]*undefined|There were undefined citations"
+)
 UNDEFINED_REFERENCE = re.compile(
     r"LaTeX Warning: (?:Reference[^\n]*\bundefined\b|There were undefined references)"
 )
@@ -113,15 +115,25 @@ def caption_pages(pages: list[str]) -> dict[int, int]:
 
 def caption_inventory(pages: list[str], kind: str, expected: int) -> tuple[bool, str]:
     """Compare printed caption numbers with the sequence implied by the source."""
-    counts = Counter(int(number) for page in pages for label, number in CAPTION_LABEL.findall(page)
-                     if label == kind)
+    counts = Counter(
+        int(number)
+        for page in pages
+        for label, number in CAPTION_LABEL.findall(page)
+        if label == kind
+    )
     wanted = set(range(1, expected + 1))
     missing = sorted(wanted - counts.keys())
     unexpected = sorted(counts.keys() - wanted)
     repeated = sorted(number for number, count in counts.items() if count > 1)
-    differences = [f"{name} {items}" for name, items in (
-        ("missing", missing), ("unexpected", unexpected), ("repeated", repeated),
-    ) if items]
+    differences = [
+        f"{name} {items}"
+        for name, items in (
+            ("missing", missing),
+            ("unexpected", unexpected),
+            ("repeated", repeated),
+        )
+        if items
+    ]
     report = f"{kind.lower()} captions: {counts.total()}/{expected}"
     if differences:
         return False, f"{report} ({'; '.join(differences)})"
@@ -200,7 +212,9 @@ def check(
     references = index_references(read_sections(PROJECT / "docs/manuscript"))
     figure_labels = set(references.labels("fig"))
     table_labels = set(references.labels("tbl"))
-    expected = {figure.label: figure.filename for figure in references.figures} | {"fig:cover": "fig_cover.png"}
+    expected = {figure.label: figure.filename for figure in references.figures} | {
+        "fig:cover": "fig_cover.png"
+    }
     for kind, labels in (("Figure", figure_labels), ("Table", table_labels)):
         ok, report = caption_inventory(pages, kind, len(labels))
         lines.append(report)
@@ -225,8 +239,11 @@ def check(
     }
     normalized_pages = [" ".join(page.split()) for page in pages]
     for name, phrases in blocks.items():
-        matches = [index for index, page in enumerate(normalized_pages, 1)
-                   if all(phrase in page for phrase in phrases)]
+        matches = [
+            index
+            for index, page in enumerate(normalized_pages, 1)
+            if all(phrase in page for phrase in phrases)
+        ]
         ok = len(matches) == 1
         lines.append(f"{name} together: {f'page {matches[0]}' if ok else 'FAIL'}")
         passed &= ok
@@ -237,8 +254,14 @@ def check(
             payload = json.loads(registry_file.read_text(encoding="utf-8"))
             entries = payload["figures"]
             observed = {entry["label"]: entry["filename"] for entry in entries}
-            registry_ok = len(entries) == len(observed) and expected == observed and all(entry.get("alt") for entry in entries)
-            lines.append(f"accessibility registry matches image declarations: {'ok' if registry_ok else 'FAIL'}")
+            registry_ok = (
+                len(entries) == len(observed)
+                and expected == observed
+                and all(entry.get("alt") for entry in entries)
+            )
+            lines.append(
+                f"accessibility registry matches image declarations: {'ok' if registry_ok else 'FAIL'}"
+            )
             passed &= registry_ok
         else:
             lines.append(f"accessibility registry: not found at {registry_file}")
@@ -286,10 +309,14 @@ def check(
         if log.is_file():
             log_text = log.read_text(encoding="utf-8", errors="replace")
             # LuaTeX wraps long filenames at its log line limit.
-            print_sources = set(re.findall(r"<use \.\./figures/([^<>/]+\.pdf)>", "".join(log_text.splitlines())))
+            print_sources = set(
+                re.findall(r"<use \.\./figures/([^<>/]+\.pdf)>", "".join(log_text.splitlines()))
+            )
             expected_sources = {Path(name).with_suffix(".pdf").name for name in expected.values()}
             missing = sorted(expected_sources - print_sources)
-            lines.append(f"vector print sources: {len(expected_sources) - len(missing)}/{len(expected_sources)}")
+            lines.append(
+                f"vector print sources: {len(expected_sources) - len(missing)}/{len(expected_sources)}"
+            )
             if missing:
                 lines.append("  missing vector figures: " + ", ".join(missing))
             passed &= not missing
@@ -309,11 +336,15 @@ def check(
             passed = False
         aux = log.with_suffix(".aux")
         if aux.is_file():
-            labels = Counter(label for label, _ in AUX_LABEL.findall(aux.read_text(encoding="utf-8")))
+            labels = Counter(
+                label for label, _ in AUX_LABEL.findall(aux.read_text(encoding="utf-8"))
+            )
             mismatches = sorted((figure_labels | table_labels) ^ labels.keys())
             repeated = sorted(label for label, count in labels.items() if count > 1)
             aux_ok = not mismatches and not repeated
-            lines.append(f"LaTeX figure and table targets: {sum(labels.values())}/{len(figure_labels | table_labels)}")
+            lines.append(
+                f"LaTeX figure and table targets: {sum(labels.values())}/{len(figure_labels | table_labels)}"
+            )
             if mismatches or repeated:
                 lines.append("  mismatched or repeated labels: " + ", ".join(mismatches + repeated))
             passed &= aux_ok

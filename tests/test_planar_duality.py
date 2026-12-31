@@ -80,14 +80,13 @@ def test_dual_face_graphs_match_geometric_dodecahedral_graphs():
     ]
     carrier = carrier_planar_duality()
     assert graphs_are_isomorphic(
-        _adjacency(carrier.cut_ranks[1] + 1, carrier.dual_edges), dodecahedron,
+        _adjacency(carrier.cut_ranks[1] + 1, carrier.dual_edges),
+        dodecahedron,
     )
 
     cell_vertices = ivm_solid_vertices()["rhombic_dodecahedron"]
     cell_edges = [
-        (a, b)
-        for face in convex_facets(cell_vertices)
-        for a, b in zip(face, face[1:] + face[:1])
+        (a, b) for face in convex_facets(cell_vertices) for a, b in zip(face, face[1:] + face[:1])
     ]
     ivm = ivm_planar_duality()
     assert graphs_are_isomorphic(

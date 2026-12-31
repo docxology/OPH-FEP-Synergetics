@@ -17,10 +17,10 @@ import math
 from dataclasses import dataclass
 from fractions import Fraction
 
-from .archived_observations import ARCHIVED_OBSERVATIONS
 from ..analysis import registry as registry_module
 from ..analysis.provenance import load_sources
-from ..core import cohomology_dimensions, controls as control_module, icosahedral_carrier
+from ..core import cohomology_dimensions, icosahedral_carrier
+from ..core import controls as control_module
 from ..core import invariants as invariant_module
 from ..core import network as network_module
 from ..core import symmetry as symmetry_module
@@ -42,6 +42,7 @@ from ..geometry import (
     tetravolume_ratio_squared_exact,
     voronoi_cell,
 )
+from .archived_observations import ARCHIVED_OBSERVATIONS
 
 
 @dataclass(frozen=True)
@@ -102,7 +103,9 @@ def as_tokens() -> dict[str, str]:
         token = token_for(entry.key)
         if token in entries_by_token:
             previous = entries_by_token[token].key
-            raise ValueError(f"Manuscript token {token!r} collides for {previous!r} and {entry.key!r}")
+            raise ValueError(
+                f"Manuscript token {token!r} collides for {previous!r} and {entry.key!r}"
+            )
         entries_by_token[token] = entry
     return {token: format_value(entry.value) for token, entry in entries_by_token.items()}
 
@@ -166,8 +169,11 @@ def _shell_readings() -> dict[str, object]:
         "carrier": shells[1:],
         "lattice": tuple(shell_count(step) for step in range(1, len(shells))),
         "diameter": len(shells) - 1,
-        "intersection": "(" + ", ".join(str(value) for value in onward) + "; "
-        + ", ".join(str(value) for value in back) + ")",
+        "intersection": "("
+        + ", ".join(str(value) for value in onward)
+        + "; "
+        + ", ".join(str(value) for value in back)
+        + ")",
     }
 
 
@@ -308,41 +314,62 @@ _ICOSA = _probe_values("icosahedron-tetravolume")
 def _extension_values() -> tuple[BoundValue, ...]:
     """Bind the quantities used in the finite extensions chapter."""
     groups = (
-        ("repair-first-entry", {
-            "entry.hazard": "hazard_per_attempt",
-            "entry.mean": "mean_attempts",
-            "entry.variance": "variance_attempts",
-            "entry.tv": "entry_to_stationary_total_variation",
-            "entry.port_marginal": "entry_one_port_occupancy",
-            "entry.support_ratio": "entry_to_stationary_support_ratio",
-        }),
-        ("repair-distance-lumping", {
-            "distance.class_sizes": "class_sizes",
-            "distance.stationary_masses": "stationary_class_masses",
-        }),
-        ("grounded-forest-precision", {
-            "forest.pairs_checked": "pairs_checked",
-            "forest.triples_checked": "triples_checked",
-        }),
-        ("greedy-record-placement", {
-            "forest.best_triple": "best_triple_determinant",
-            "forest.worst_triple": "worst_triple_determinant",
-            "forest.greedy_triple": "greedy_triple_determinant",
-            "forest.entropy_ratio": "optimum_to_greedy_ratio",
-        }),
-        ("planar-dual-covariance", {
-            "dual.carrier_resistances": "carrier_resistances",
-            "dual.ivm_resistances": "ivm_resistances",
-            "dual.matrix_entries": "matrix_entries",
-        }),
-        ("cuboctahedral-spectral-chords", {
-            "fcc.chord_factor": "chord_to_lowest_variance_factor",
-            "fcc.kirchhoff_index": "kirchhoff_index",
-        }),
-        ("cuboctahedral-distance-split", {
-            "fcc.distance_two_chords": "distance_two_chords",
-            "fcc.distance_two_resistances": "distance_two_resistances",
-        }),
+        (
+            "repair-first-entry",
+            {
+                "entry.hazard": "hazard_per_attempt",
+                "entry.mean": "mean_attempts",
+                "entry.variance": "variance_attempts",
+                "entry.tv": "entry_to_stationary_total_variation",
+                "entry.port_marginal": "entry_one_port_occupancy",
+                "entry.support_ratio": "entry_to_stationary_support_ratio",
+            },
+        ),
+        (
+            "repair-distance-lumping",
+            {
+                "distance.class_sizes": "class_sizes",
+                "distance.stationary_masses": "stationary_class_masses",
+            },
+        ),
+        (
+            "grounded-forest-precision",
+            {
+                "forest.pairs_checked": "pairs_checked",
+                "forest.triples_checked": "triples_checked",
+            },
+        ),
+        (
+            "greedy-record-placement",
+            {
+                "forest.best_triple": "best_triple_determinant",
+                "forest.worst_triple": "worst_triple_determinant",
+                "forest.greedy_triple": "greedy_triple_determinant",
+                "forest.entropy_ratio": "optimum_to_greedy_ratio",
+            },
+        ),
+        (
+            "planar-dual-covariance",
+            {
+                "dual.carrier_resistances": "carrier_resistances",
+                "dual.ivm_resistances": "ivm_resistances",
+                "dual.matrix_entries": "matrix_entries",
+            },
+        ),
+        (
+            "cuboctahedral-spectral-chords",
+            {
+                "fcc.chord_factor": "chord_to_lowest_variance_factor",
+                "fcc.kirchhoff_index": "kirchhoff_index",
+            },
+        ),
+        (
+            "cuboctahedral-distance-split",
+            {
+                "fcc.distance_two_chords": "distance_two_chords",
+                "fcc.distance_two_resistances": "distance_two_resistances",
+            },
+        ),
     )
     values = []
     for key, bindings in groups:
@@ -355,29 +382,54 @@ def _extension_values() -> tuple[BoundValue, ...]:
 def _three_way_values() -> tuple[BoundValue, ...]:
     """Bind the measured quantities quoted in the three-way chapter."""
     groups = (
-        ("repair-distance-counterexample", (
-            "fcc_middle_variances", "fcc_common_neighbours", "fcc_inward",
-            "fcc_stationary_inward", "fcc_history_inward",
-        )),
+        (
+            "repair-distance-counterexample",
+            (
+                "fcc_middle_variances",
+                "fcc_common_neighbours",
+                "fcc_inward",
+                "fcc_stationary_inward",
+                "fcc_history_inward",
+            ),
+        ),
         ("repair-contrast-quotient", ("fcc_attempts", "fcc_quotient", "fcc_stationary")),
         ("copied-dual-weight-obstruction", ("dual_changed_weight", "dual_copied_sums")),
-        ("quadratic-even-field", (
-            "carrier_quadratic_frame", "fcc_quadratic_frame", "carrier_quadratic_precision",
-            "fcc_quadratic_precisions", "fcc_quadratic_eigenvalues",
-        )),
-        ("quadratic-isotropy-obstruction", (
-            "fcc_diagonal_variance", "fcc_off_diagonal_variance", "fcc_quadratic_variance_ratio",
-        )),
-        ("central-plane-screening", (
-            "carrier_planes", "carrier_cross_seams", "carrier_screen_ratio", "fcc_planes",
-        )),
+        (
+            "quadratic-even-field",
+            (
+                "carrier_quadratic_frame",
+                "fcc_quadratic_frame",
+                "carrier_quadratic_precision",
+                "fcc_quadratic_precisions",
+                "fcc_quadratic_eigenvalues",
+            ),
+        ),
+        (
+            "quadratic-isotropy-obstruction",
+            (
+                "fcc_diagonal_variance",
+                "fcc_off_diagonal_variance",
+                "fcc_quadratic_variance_ratio",
+            ),
+        ),
+        (
+            "central-plane-screening",
+            (
+                "carrier_planes",
+                "carrier_cross_seams",
+                "carrier_screen_ratio",
+                "fcc_planes",
+            ),
+        ),
         ("repair-centroid-memory", ("carrier_centroid_probs", "fcc_centroid_probs")),
     )
     entries: list[BoundValue] = []
     for probe, fields in groups:
         evidence = _probe_values(probe)
-        entries.extend(BoundValue(f"three.{field}", evidence[field], f"probe:{probe}:{field}")
-                       for field in fields)
+        entries.extend(
+            BoundValue(f"three.{field}", evidence[field], f"probe:{probe}:{field}")
+            for field in fields
+        )
     return tuple(entries)
 
 
@@ -385,16 +437,32 @@ def _transfer_values() -> tuple[BoundValue, ...]:
     """Bind the exact measurements quoted in the transfer chapter."""
     groups = (
         ("distance-regular-repair", ("cube_resistances",)),
-        ("periodic-fcc-contrast-collision", (
-            "periodic_fcc_vertices", "periodic_fcc_degree", "periodic_fcc_collision",
-            "periodic_fcc_displacements", "periodic_fcc_target", "periodic_fcc_jumps", "periodic_fcc_history",
-        )),
+        (
+            "periodic-fcc-contrast-collision",
+            (
+                "periodic_fcc_vertices",
+                "periodic_fcc_degree",
+                "periodic_fcc_collision",
+                "periodic_fcc_displacements",
+                "periodic_fcc_target",
+                "periodic_fcc_jumps",
+                "periodic_fcc_history",
+            ),
+        ),
         ("linear-lag-closure", ("24cell_unit_lag",)),
-        ("single-seam-lag-obstruction", (
-            "24cell_weight", "24cell_weighted_lag_two", "24cell_lag_defect",
-        )),
+        (
+            "single-seam-lag-obstruction",
+            (
+                "24cell_weight",
+                "24cell_weighted_lag_two",
+                "24cell_lag_defect",
+            ),
+        ),
         ("surface-harmonic-covariance", ("torus_cells", "torus_unit_residual")),
-        ("copied-surface-weight-obstruction", ("torus_reciprocal_residual", "torus_copied_residual")),
+        (
+            "copied-surface-weight-obstruction",
+            ("torus_reciprocal_residual", "torus_copied_residual"),
+        ),
         ("root-shell-quadratic-precision", ("root_dimensions", "24cell_quadratic_variance")),
         ("fcc-plane-screen-transfer", ("fcc_second_plane_records",)),
         ("centered-gaussian-screen-obstruction", ("fcc_second_sum_ratios",)),
@@ -402,8 +470,10 @@ def _transfer_values() -> tuple[BoundValue, ...]:
     entries: list[BoundValue] = []
     for probe, fields in groups:
         evidence = _probe_values(probe)
-        entries.extend(BoundValue(f"transfer.{field}", evidence[field], f"probe:{probe}:{field}")
-                       for field in fields)
+        entries.extend(
+            BoundValue(f"transfer.{field}", evidence[field], f"probe:{probe}:{field}")
+            for field in fields
+        )
     return tuple(entries)
 
 
@@ -412,46 +482,91 @@ def _readout_transfer_values() -> tuple[BoundValue, ...]:
     groups = (
         ("moving-readout-history", ("triple_defects", "augmentation_dimensions")),
         ("consecutive-readout-obstruction", ("endpoint_defect", "adjacent_covariances")),
-        ("pair-precision-sign-obstruction", ("path4_precision", "path4_lag_trace", "path6_precision")),
+        (
+            "pair-precision-sign-obstruction",
+            ("path4_precision", "path4_lag_trace", "path6_precision"),
+        ),
         ("pair-count-lumpability-obstruction", ("cycle4_history",)),
         ("switching-pair-obstruction", ("switch_lag_defect", "switch_history")),
     )
     entries: list[BoundValue] = []
     for probe, fields in groups:
         evidence = _probe_values(probe)
-        entries.extend(BoundValue(f"readout.{field}", evidence[field], f"probe:{probe}:{field}")
-                       for field in fields)
+        entries.extend(
+            BoundValue(f"readout.{field}", evidence[field], f"probe:{probe}:{field}")
+            for field in fields
+        )
     return tuple(entries)
 
 
 def _jitterbug_values() -> tuple[BoundValue, ...]:
     """Bind the measured quantities quoted for the Jitterbug linkage."""
     groups = (
-        ("jitterbug-rigid-motion", (
-            "rigid_triangles", "rigid_bars", "octahedral_joints", "octahedral_edges",
-        )),
+        (
+            "jitterbug-rigid-motion",
+            (
+                "rigid_triangles",
+                "rigid_bars",
+                "octahedral_joints",
+                "octahedral_edges",
+            ),
+        ),
         ("jitterbug-graph-obstruction", ("icosahedral_edges", "matching_edges")),
-        ("jitterbug-weighted-precision", ("matching_variances", "precision_ratio", "even_diagonal_eigenvalue")),
+        (
+            "jitterbug-weighted-precision",
+            ("matching_variances", "precision_ratio", "even_diagonal_eigenvalue"),
+        ),
         ("jitterbug-coordinate-closure", ("chord_factors",)),
-        ("jitterbug-nearest-only-obstruction", (
-            "contracted_edge_counts", "centred_nullity", "metric_first_vs_collapse_first_edges",
-            "sphere_contact_threshold_squared",
-        )),
-        ("jitterbug-weight-policy-obstruction", (
-            "half_pose_weight", "half_pose_retention", "unit_hull_half_defect", "inverse_square_third_defect",
-        )),
-        ("jitterbug-octahedral-gaussian-limit", ("octahedral_full_contrasts", "octahedral_unit_bar_chord_factor")),
+        (
+            "jitterbug-nearest-only-obstruction",
+            (
+                "contracted_edge_counts",
+                "centred_nullity",
+                "metric_first_vs_collapse_first_edges",
+                "sphere_contact_threshold_squared",
+            ),
+        ),
+        (
+            "jitterbug-weight-policy-obstruction",
+            (
+                "half_pose_weight",
+                "half_pose_retention",
+                "unit_hull_half_defect",
+                "inverse_square_third_defect",
+            ),
+        ),
+        (
+            "jitterbug-octahedral-gaussian-limit",
+            ("octahedral_full_contrasts", "octahedral_unit_bar_chord_factor"),
+        ),
         ("jitterbug-pair-load-memory", ("stationary_return_probabilities_half_pose",)),
-        ("jitterbug-averaged-repair-limit", (
-            "microstate_count", "pair_load_count", "mass_clock_decay_rate", "centred_count_covariance",
-        )),
-        ("jitterbug-moving-closure-obstruction", (
-            "moving_poses", "moving_covariance_scale", "moving_defect", "reversal_defect",
-        )),
+        (
+            "jitterbug-averaged-repair-limit",
+            (
+                "microstate_count",
+                "pair_load_count",
+                "mass_clock_decay_rate",
+                "centred_count_covariance",
+            ),
+        ),
+        (
+            "jitterbug-moving-closure-obstruction",
+            (
+                "moving_poses",
+                "moving_covariance_scale",
+                "moving_defect",
+                "reversal_defect",
+            ),
+        ),
         ("jitterbug-augmented-lag-realization", ("odd_readout_dimension",)),
-        ("jitterbug-pair-projection-defect", (
-            "pair_mean_opposite_precision", "pair_mean_contrast_variances", "pair_odd_lag_defect",
-        )),
+        (
+            "jitterbug-pair-projection-defect",
+            (
+                "pair_mean_opposite_precision",
+                "pair_mean_contrast_variances",
+                "pair_odd_lag_defect",
+            ),
+        ),
     )
     # Supplement-only readings: a probe field quoted under a more specific key,
     # or one row of a probe's per-pose table (the ``:N`` source suffix).
@@ -460,12 +575,42 @@ def _jitterbug_values() -> tuple[BoundValue, ...]:
         ("jitterbug-graph-obstruction", "incidences_intermediate", "incidence_counts", 1),
         ("jitterbug-graph-obstruction", "incidences_icosahedron", "incidence_counts", 2),
         ("jitterbug-graph-obstruction", "incidences_contracted", "incidence_counts", 3),
-        ("jitterbug-nearest-only-obstruction", "threshold_contact_count", "threshold_contact_count", None),
-        ("jitterbug-nearest-only-obstruction", "sphere_overlap_counts", "sphere_overlap_counts", None),
-        ("jitterbug-weight-policy-obstruction", "inverse_square_third_weight", "inverse_square_third_weight", None),
-        ("jitterbug-octahedral-gaussian-limit", "octahedral_limit_spectrum", "pair_mean_spectrum", None),
-        ("jitterbug-pair-load-memory", "witness_probabilities_half_pose", "witness_probabilities_half_pose", None),
-        ("jitterbug-pair-load-memory", "stationary_return_bias_factor", "stationary_return_bias_factor", None),
+        (
+            "jitterbug-nearest-only-obstruction",
+            "threshold_contact_count",
+            "threshold_contact_count",
+            None,
+        ),
+        (
+            "jitterbug-nearest-only-obstruction",
+            "sphere_overlap_counts",
+            "sphere_overlap_counts",
+            None,
+        ),
+        (
+            "jitterbug-weight-policy-obstruction",
+            "inverse_square_third_weight",
+            "inverse_square_third_weight",
+            None,
+        ),
+        (
+            "jitterbug-octahedral-gaussian-limit",
+            "octahedral_limit_spectrum",
+            "pair_mean_spectrum",
+            None,
+        ),
+        (
+            "jitterbug-pair-load-memory",
+            "witness_probabilities_half_pose",
+            "witness_probabilities_half_pose",
+            None,
+        ),
+        (
+            "jitterbug-pair-load-memory",
+            "stationary_return_bias_factor",
+            "stationary_return_bias_factor",
+            None,
+        ),
         ("jitterbug-averaged-repair-limit", "positive_rates", "positive_rates", None),
         ("jitterbug-moving-closure-obstruction", "expanding_defect", "expanding_defect", None),
         ("jitterbug-pair-projection-defect", "pair_projection_weights", "sample_weights", None),
@@ -474,71 +619,108 @@ def _jitterbug_values() -> tuple[BoundValue, ...]:
     entries: list[BoundValue] = []
     for probe, fields in groups:
         evidence = _probe_values(probe)
-        entries.extend(BoundValue(f"jitterbug.{field}", evidence[field], f"probe:{probe}:{field}")
-                       for field in fields)
+        entries.extend(
+            BoundValue(f"jitterbug.{field}", evidence[field], f"probe:{probe}:{field}")
+            for field in fields
+        )
     for probe, key, field, row in renamed:
         evidence = _probe_values(probe)
         if row is None:
-            entries.append(BoundValue(f"jitterbug.{key}", evidence[field], f"probe:{probe}:{field}"))
+            entries.append(
+                BoundValue(f"jitterbug.{key}", evidence[field], f"probe:{probe}:{field}")
+            )
         else:
-            entries.append(BoundValue(f"jitterbug.{key}", tuple(_series(_series(evidence[field])[row])),
-                                      f"probe:{probe}:{field}:{row}",
-                                      note="bars, hull edges, nearest pairs and outer sphere contacts"))
+            entries.append(
+                BoundValue(
+                    f"jitterbug.{key}",
+                    tuple(_series(_series(evidence[field])[row])),
+                    f"probe:{probe}:{field}:{row}",
+                    note="bars, hull edges, nearest pairs and outer sphere contacts",
+                )
+            )
     entries.extend(_jitterbug_registry_values())
     return tuple(entries)
 
 
 def _jitterbug_registry_values() -> tuple[BoundValue, ...]:
     """Count the Jitterbug entries of the registry by kind, from the registry itself."""
-    entries = [entry for entry in registry_module.CORRESPONDENCES if entry.key.startswith("jitterbug-")]
+    entries = [
+        entry for entry in registry_module.CORRESPONDENCES if entry.key.startswith("jitterbug-")
+    ]
     source = "analysis/registry.py: the entries whose keys begin with jitterbug-"
     return (
         BoundValue("jitterbug.registry_entries", len(entries), source),
-        BoundValue("jitterbug.registry_identifications",
-                   sum(entry.kind == registry_module.ISOMORPHISM for entry in entries), source),
-        BoundValue("jitterbug.registry_obstructions",
-                   sum(entry.kind == registry_module.DISAGREEMENT for entry in entries), source),
+        BoundValue(
+            "jitterbug.registry_identifications",
+            sum(entry.kind == registry_module.ISOMORPHISM for entry in entries),
+            source,
+        ),
+        BoundValue(
+            "jitterbug.registry_obstructions",
+            sum(entry.kind == registry_module.DISAGREEMENT for entry in entries),
+            source,
+        ),
     )
 
 
 def _reciprocal_values() -> tuple[BoundValue, ...]:
     """Bind the independently computed reciprocal comparisons to their probes."""
     fields = (
-        ("journal-distance-closure", (
-            ("small_seal", "level0_seal"),
-            ("large_seal", "level1_seal"),
-        )),
-        ("fresh-pair-reader-risk", (
-            ("link_risk", "link_risk"),
-            ("phase_risk", "phase_risk"),
-            ("phase_posterior", "phase_posterior_yes"),
-            ("phase_threshold", "phase_threshold"),
-        )),
-        ("reciprocal-field-gaussian", (
-            ("displaced_kl", "displaced_kl"),
-            ("field_step", "step"),
-        )),
-        ("cuboctahedral-field-stability", (
-            ("face_eigenvalue", "alternating_eigenvalue"),
-            ("control_step", "step"),
-            ("mode_trace", "mode_trace"),
-        )),
-        ("fcc-heat-mass-obstruction", (
-            ("fcc_sites", "sites"),
-            ("fcc_seams", "seams"),
-            ("heat_alpha", "alpha"),
-            ("symmetric_mass", "symmetric_mass"),
-        )),
-        ("bridge-reader-obstruction", (
-            ("bridge_local", "bridge_local_change"),
-            ("face_first", "same_face_first"),
-        )),
+        (
+            "journal-distance-closure",
+            (
+                ("small_seal", "level0_seal"),
+                ("large_seal", "level1_seal"),
+            ),
+        ),
+        (
+            "fresh-pair-reader-risk",
+            (
+                ("link_risk", "link_risk"),
+                ("phase_risk", "phase_risk"),
+                ("phase_posterior", "phase_posterior_yes"),
+                ("phase_threshold", "phase_threshold"),
+            ),
+        ),
+        (
+            "reciprocal-field-gaussian",
+            (
+                ("displaced_kl", "displaced_kl"),
+                ("field_step", "step"),
+            ),
+        ),
+        (
+            "cuboctahedral-field-stability",
+            (
+                ("face_eigenvalue", "alternating_eigenvalue"),
+                ("control_step", "step"),
+                ("mode_trace", "mode_trace"),
+            ),
+        ),
+        (
+            "fcc-heat-mass-obstruction",
+            (
+                ("fcc_sites", "sites"),
+                ("fcc_seams", "seams"),
+                ("heat_alpha", "alpha"),
+                ("symmetric_mass", "symmetric_mass"),
+            ),
+        ),
+        (
+            "bridge-reader-obstruction",
+            (
+                ("bridge_local", "bridge_local_change"),
+                ("face_first", "same_face_first"),
+            ),
+        ),
     )
     entries: list[BoundValue] = []
     for probe, readings in fields:
         evidence = _probe_values(probe)
         for key, field in readings:
-            entries.append(BoundValue(f"reciprocal.{key}", evidence[field], f"probe:{probe}:{field}"))
+            entries.append(
+                BoundValue(f"reciprocal.{key}", evidence[field], f"probe:{probe}:{field}")
+            )
     return tuple(entries)
 
 
@@ -559,12 +741,36 @@ def _fair_coin_values() -> tuple[BoundValue, ...]:
     """Bind the fair-coin binary control to its retained probe."""
     kernel = _probe_values("comparison-native-kernel")
     rows = (
-        ("candidate.kernel_entries", kernel["kernel_entries"], "comparison-native-kernel:kernel_entries"),
-        ("candidate.stay_adjacent", _series(kernel["stay_adjacent"])[0], "comparison-native-kernel:stay_adjacent:0"),
-        ("candidate.stay_separated", _series(kernel["stay_separated"])[0], "comparison-native-kernel:stay_separated:0"),
-        ("candidate.move_probability", _series(kernel["move_probabilities"])[0], "comparison-native-kernel:move_probabilities:0"),
-        ("candidate.doubled_rows", kernel["full_shell_rows_differing"], "comparison-native-kernel:full_shell_rows_differing"),
-        ("candidate.one_load_multiplicities", kernel["one_load_multiplicity_sequence"], "comparison-native-kernel:one_load_multiplicity_sequence"),
+        (
+            "candidate.kernel_entries",
+            kernel["kernel_entries"],
+            "comparison-native-kernel:kernel_entries",
+        ),
+        (
+            "candidate.stay_adjacent",
+            _series(kernel["stay_adjacent"])[0],
+            "comparison-native-kernel:stay_adjacent:0",
+        ),
+        (
+            "candidate.stay_separated",
+            _series(kernel["stay_separated"])[0],
+            "comparison-native-kernel:stay_separated:0",
+        ),
+        (
+            "candidate.move_probability",
+            _series(kernel["move_probabilities"])[0],
+            "comparison-native-kernel:move_probabilities:0",
+        ),
+        (
+            "candidate.doubled_rows",
+            kernel["full_shell_rows_differing"],
+            "comparison-native-kernel:full_shell_rows_differing",
+        ),
+        (
+            "candidate.one_load_multiplicities",
+            kernel["one_load_multiplicity_sequence"],
+            "comparison-native-kernel:one_load_multiplicity_sequence",
+        ),
     )
     return tuple(BoundValue(key, value, f"probe:{source}") for key, value, source in rows)
 
@@ -607,15 +813,31 @@ def _federation_values() -> tuple[BoundValue, ...]:
             "federation-cell-blanket:blanket_sizes_seen:0",
         ),
         ("federation.blanket_cells", blanket["cells"], "federation-cell-blanket:cells"),
-        ("federation.tree_numbers", trees["cell_graph_tree_numbers"], "federation-dual-tree-number:cell_graph_tree_numbers"),
-        ("federation.tree_ratio", gateway["tree_ratio"], "gateway-labelling-obstruction:tree_ratio"),
+        (
+            "federation.tree_numbers",
+            trees["cell_graph_tree_numbers"],
+            "federation-dual-tree-number:cell_graph_tree_numbers",
+        ),
+        (
+            "federation.tree_ratio",
+            gateway["tree_ratio"],
+            "gateway-labelling-obstruction:tree_ratio",
+        ),
         (
             "federation.tree_digits",
             _first_federation_count(gateway["tree_number_digits"]),
             "gateway-labelling-obstruction:tree_number_digits:0",
         ),
-        ("federation.kron_conductances", gateway["kron_conductances"], "gateway-labelling-obstruction:kron_conductances"),
-        ("federation.link_orbits", orbits["cell_link_orbit_sizes"], "federation-seam-orbits:cell_link_orbit_sizes"),
+        (
+            "federation.kron_conductances",
+            gateway["kron_conductances"],
+            "gateway-labelling-obstruction:kron_conductances",
+        ),
+        (
+            "federation.link_orbits",
+            orbits["cell_link_orbit_sizes"],
+            "federation-seam-orbits:cell_link_orbit_sizes",
+        ),
     )
     return tuple(BoundValue(key, value, f"probe:{source}") for key, value, source in rows)
 
@@ -649,7 +871,10 @@ MANUSCRIPT_VALUES: tuple[BoundValue, ...] = (
         "C(13, 11)",
     ),
     BoundValue(
-        "shell.binary", 66, "OPH model/candidate_laws/contrast_memory_spherical_v1/replay.py:48-53 (cell)", None
+        "shell.binary",
+        66,
+        "OPH model/candidate_laws/contrast_memory_spherical_v1/replay.py:48-53 (cell)",
+        None,
     ),
     BoundValue(
         "shell.transitions",
@@ -1229,7 +1454,11 @@ MANUSCRIPT_VALUES: tuple[BoundValue, ...] = (
     ),
     BoundValue(
         "families.tree_ratio",
-        str(Fraction(invariant_module.spanning_tree_number(), _count(_CUBOCTAHEDRON["spanning_trees"]))),
+        str(
+            Fraction(
+                invariant_module.spanning_tree_number(), _count(_CUBOCTAHEDRON["spanning_trees"])
+            )
+        ),
         "core/invariants.py: the icosahedron's spanning-tree number over the cuboctahedron's, exactly",
         "125/8",
     ),
@@ -1509,7 +1738,9 @@ MANUSCRIPT_VALUES: tuple[BoundValue, ...] = (
     ),
     BoundValue(
         "d_stability.imag_unstable",
-        float(abs(max((_measurement(x) for x in _series(_DSTAB["eigenvalue_imag_parts"])), key=abs))),
+        float(
+            abs(max((_measurement(x) for x in _series(_DSTAB["eigenvalue_imag_parts"])), key=abs))
+        ),
         "probe:d-stability:eigenvalue_imag_parts:absmax",
         None,
     ),
