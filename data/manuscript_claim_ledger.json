@@ -1,0 +1,666 @@
+{
+  "claims": [
+    {
+      "claim_id": "carrier.order",
+      "kind": "number",
+      "value": "12",
+      "artifact_path": "src/oph_fep_synergetics/core/carrier.py",
+      "source": "icosahedral_carrier().port_count gives the Gaussian denominator, occupied-port choices and Kirchhoff normalization.",
+      "manuscript_occurrences": [
+        {"path": "docs/manuscript/00_00_graphical_abstract.md", "line_sha256": "cecb8af531e932f72258ffedc39609fdf4b6e4663a5965a2abbf8882d89c15e9", "count": 1},
+        {"path": "docs/manuscript/04_correspondences.md", "line_sha256": "5014d835fc5198c3068e8c728b0dbe7ce297011fc88c49448ec2350ce64dd11b", "count": 1},
+        {"path": "docs/manuscript/04_correspondences.md", "line_sha256": "3c7f932ee1addf973a343acb46893f5803088f1c5c8b8e4d62efe3658bc28260", "count": 1}
+      ]
+    },
+    {
+      "claim_id": "chart.port-6",
+      "kind": "number",
+      "value": "6",
+      "artifact_path": "src/oph_fep_synergetics/core/carrier.py",
+      "source": "The zero-based port index selects the CARRIER_CHART_6 row computed from neighbours_from_faces.",
+      "manuscript_occurrences": [
+        {"path": "docs/manuscript/02_framework.md", "line_sha256": "79e4260914b5455d80c245e56fc6d1933a9d1205185801a32fef97b423970c0e", "count": 1}
+      ]
+    },
+    {
+      "claim_id": "chart.port-7",
+      "kind": "number",
+      "value": "7",
+      "artifact_path": "src/oph_fep_synergetics/core/carrier.py",
+      "source": "The zero-based port index selects the CARRIER_CHART_7 row computed from neighbours_from_faces.",
+      "manuscript_occurrences": [
+        {"path": "docs/manuscript/02_framework.md", "line_sha256": "1030085035b485a1fe31757474ccf4797c5918d672a6b1e98dd1f6d264f2fc2d", "count": 1}
+      ]
+    },
+    {
+      "claim_id": "chart.port-8",
+      "kind": "number",
+      "value": "8",
+      "artifact_path": "src/oph_fep_synergetics/core/carrier.py",
+      "source": "The zero-based port index selects the CARRIER_CHART_8 row computed from neighbours_from_faces.",
+      "manuscript_occurrences": [
+        {"path": "docs/manuscript/02_framework.md", "line_sha256": "a9a7a53f8ad5002a1c7bf70d428f54effd546980bb788b100a38e29846370803", "count": 1}
+      ]
+    },
+    {
+      "claim_id": "chart.port-9",
+      "kind": "number",
+      "value": "9",
+      "artifact_path": "src/oph_fep_synergetics/core/carrier.py",
+      "source": "The zero-based port index selects the CARRIER_CHART_9 row computed from neighbours_from_faces.",
+      "manuscript_occurrences": [
+        {"path": "docs/manuscript/02_framework.md", "line_sha256": "d39924b0c3f4138c898d4afb7f499a896e837f3e68176a97d08961e78a0669f5", "count": 1}
+      ]
+    },
+    {
+      "claim_id": "chart.port-11",
+      "kind": "number",
+      "value": "11",
+      "artifact_path": "src/oph_fep_synergetics/core/carrier.py",
+      "source": "The zero-based port index selects the CARRIER_CHART_11 row computed from neighbours_from_faces.",
+      "manuscript_occurrences": [
+        {"path": "docs/manuscript/02_framework.md", "line_sha256": "1e56a62f56e407490244605cd57b8dc7fcfee026bc4025100df57fffaf6c38cc", "count": 1}
+      ]
+    },
+    {
+      "claim_id": "carrier.last-index",
+      "kind": "number",
+      "value": "11",
+      "artifact_path": "src/oph_fep_synergetics/core/carrier.py",
+      "source": "Twelve vertices give a last index of eleven and an eleven-dimensional reduced Laplacian.",
+      "manuscript_occurrences": [
+        {"path": "docs/manuscript/02_framework.md", "line_sha256": "d67959133a96676b4d82265d538df66996dbae95cc8763a09fa4289f803298c2", "count": 1},
+        {"path": "docs/manuscript/04_correspondences.md", "line_sha256": "62ccc463dc35522323fdc92ca8b9d45b4827655be7a3dfa0b9b271e4f2c4171c", "count": 2},
+        {"path": "docs/manuscript/04_correspondences.md", "line_sha256": "3c7f932ee1addf973a343acb46893f5803088f1c5c8b8e4d62efe3658bc28260", "count": 1}
+      ]
+    },
+    {
+      "claim_id": "carrier.spectrum",
+      "kind": "number",
+      "value": "6",
+      "artifact_path": "src/oph_fep_synergetics/core/network.py",
+      "source": "For the icosahedral adjacency, the degree five minus the adjacency eigenvalue of negative one gives six.",
+      "manuscript_occurrences": [
+        {"path": "docs/manuscript/02_framework.md", "line_sha256": "125b9189972cc8e100b0033acd955e54673b69403bb63b4964ec5cb4202e2ee5", "count": 1}
+      ]
+    },
+    {
+      "claim_id": "shell.slots",
+      "kind": "number",
+      "value": "13",
+      "artifact_path": "src/oph_fep_synergetics/core/carrier.py",
+      "source": "Stars and bars places two units among twelve ports with eleven dividers. Two units plus eleven dividers give thirteen slots.",
+      "manuscript_occurrences": [
+        {"path": "docs/manuscript/02_framework.md", "line_sha256": "af3c7fb6c6680c416c9a8a35ea52b0df6781780c375cc5576f816687ebca68ac", "count": 1},
+        {"path": "docs/manuscript/04_correspondences.md", "line_sha256": "89aea145605bcc539cef25c23fd04cfe348dcc29b9c75a7636110babc948d297", "count": 1},
+        {"path": "docs/manuscript/04_correspondences.md", "line_sha256": "1fd03d33dd28b071f7f0fddadf7bf31b12f098f1836937c81691cbea05426918", "count": 1}
+      ]
+    },
+    {
+      "claim_id": "shell.dividers",
+      "kind": "number",
+      "value": "11",
+      "artifact_path": "src/oph_fep_synergetics/core/carrier.py",
+      "source": "The ordered weak compositions of total load two use one fewer divider than ports.",
+      "manuscript_occurrences": [
+        {"path": "docs/manuscript/02_framework.md", "line_sha256": "af3c7fb6c6680c416c9a8a35ea52b0df6781780c375cc5576f816687ebca68ac", "count": 1},
+        {"path": "docs/manuscript/04_correspondences.md", "line_sha256": "89aea145605bcc539cef25c23fd04cfe348dcc29b9c75a7636110babc948d297", "count": 1},
+        {"path": "docs/manuscript/04_correspondences.md", "line_sha256": "1fd03d33dd28b071f7f0fddadf7bf31b12f098f1836937c81691cbea05426918", "count": 1}
+      ]
+    },
+    {
+      "claim_id": "close-packing.cell",
+      "kind": "number",
+      "value": "6",
+      "artifact_path": "src/oph_fep_synergetics/geometry/lattice.py",
+      "source": "The FCC conventional cell holds four spheres of radius a divided by twice the square root of two. Dividing the sphere volume by the cell volume gives pi times the square root of two over six.",
+      "manuscript_occurrences": [
+        {"path": "docs/manuscript/06_complementarities.md", "line_sha256": "fb4b3780fa32a1d1b9332802a0a29ccbccd1210c5ae6c917e14c7f7383071084", "count": 1}
+      ]
+    },
+    {
+      "claim_id": "signed-current",
+      "kind": "number",
+      "value": "-1",
+      "artifact_path": "src/oph_fep_synergetics/core/repair.py",
+      "source": "The reverse unit mismatch subtracts a load of one from zero.",
+      "manuscript_occurrences": [
+        {"path": "docs/manuscript/05_disagreements.md", "line_sha256": "402503b3aa76e1607409ace9107a1b4d9b3b18cddf849ec7c751931e80eca61c", "count": 1}
+      ]
+    },
+    {
+      "claim_id": "antisymmetric.rotation",
+      "kind": "number",
+      "value": "-1",
+      "artifact_path": "src/oph_fep_synergetics/core/controls.py",
+      "source": "The skew generator pairs the upper unit coefficient with its negative. Unit damping contributes the real part of each conjugate eigenvalue.",
+      "manuscript_occurrences": [
+        {"path": "docs/manuscript/05_disagreements.md", "line_sha256": "e4b9f0861f820689036bfca9a855bd04a73d3b46633072214347fb887655f9ec", "count": 1},
+        {"path": "docs/manuscript/05_disagreements.md", "line_sha256": "c4e1f191baab13d9053acd8ef9e99b35043754d1e253b9e3141cd5108321af0d", "count": 1}
+      ]
+    },
+    {
+      "claim_id": "gain.diagonal",
+      "kind": "number",
+      "value": "-1",
+      "artifact_path": "src/oph_fep_synergetics/core/controls.py",
+      "source": "At unit gain the three diagonal entries of d_stability_exact_matrix are all negative one.",
+      "manuscript_occurrences": [
+        {"path": "docs/manuscript/05_disagreements.md", "line_sha256": "be0d6a7d5ab47057ab1fdbf7b09eb62799150802c7d3647050b9f29014d92fd8", "count": 3}
+      ]
+    },
+    {
+      "claim_id": "gain.off-diagonal",
+      "kind": "number",
+      "value": "-3",
+      "artifact_path": "src/oph_fep_synergetics/core/controls.py",
+      "source": "The third row of d_stability_exact_matrix at unit gain couples to the second component with coefficient minus three.",
+      "manuscript_occurrences": [
+        {"path": "docs/manuscript/05_disagreements.md", "line_sha256": "be0d6a7d5ab47057ab1fdbf7b09eb62799150802c7d3647050b9f29014d92fd8", "count": 1}
+      ]
+    },
+    {
+      "claim_id": "inverse.interior",
+      "kind": "number",
+      "value": "-1",
+      "artifact_path": "src/oph_fep_synergetics/core/free_energy.py",
+      "source": "harmonic_extension, schur_complement and bayesian_surprise solve against the interior precision L_xx for the harmonic extension, record correction and residual quadratic form.",
+      "manuscript_occurrences": [
+        {"path": "docs/manuscript/04_correspondences.md", "line_sha256": "1a1c76fb13dfab9fd8d9bee71eeaa5a6891dd7bf76e21bed99378cf523efabec", "count": 1},
+        {"path": "docs/manuscript/04_correspondences.md", "line_sha256": "86181b9d68f4d6d0f7637a38cd2b9c7a1a13e24cff5bffd213d24bfea348cc72", "count": 1},
+        {"path": "docs/manuscript/04_correspondences.md", "line_sha256": "f15b647840095d2bfabf6e8a587ab93525a74750ef78276008b739c669336645", "count": 1}
+      ]
+    },
+    {
+      "claim_id": "inverse.shifted-laplacian",
+      "kind": "number",
+      "value": "-1",
+      "artifact_path": "src/oph_fep_synergetics/core/invariants.py",
+      "source": "reciprocal_spectrum_sum inverts the carrier Laplacian shifted by the constant-mode projector J/n, then removes the unit contribution from its trace.",
+      "manuscript_occurrences": [
+        {"path": "docs/manuscript/04_correspondences.md", "line_sha256": "4140fccb85a4364bcd6cac668d9078e94dfe3d2a5ce659ffaf6956ae57c1c166", "count": 1}
+      ]
+    },
+    {
+      "claim_id": "inverse.blanket-precision",
+      "kind": "number",
+      "value": "-1",
+      "artifact_path": "src/oph_fep_synergetics/core/controls.py",
+      "source": "The blanket example uses the inverse stationary precision H for its covariance. blanket_dynamics_check reconstructs that precision by inverting the exact stationary covariance from the dynamics.",
+      "manuscript_occurrences": [
+        {"path": "docs/manuscript/05_disagreements.md", "line_sha256": "083c7f0d6f79ee1a34a6d382992e77760681edb56133a6a8edd97b652f998e20", "count": 1}
+      ]
+    },
+    {
+      "claim_id": "inverse.stationary-precision",
+      "kind": "number",
+      "value": "-1",
+      "artifact_path": "src/oph_fep_synergetics/core/controls.py",
+      "source": "solenoidal_check uses the inverse precision H as the stationary covariance in the two-dimensional identity case and checks its Lyapunov residual.",
+      "manuscript_occurrences": [
+        {"path": "docs/manuscript/05_disagreements.md", "line_sha256": "1dfaa04ab8a6cdf2d7bb14eb02724f4d8482f19d7d918802c9ef4a9b83aa889e", "count": 1}
+      ]
+    },
+    {
+      "claim_id": "inverse.diffusion",
+      "kind": "number",
+      "value": "-1",
+      "artifact_path": "src/oph_fep_synergetics/core/controls.py",
+      "source": "solenoidal_check weights the entropy-production trace by the inverse diffusion matrix Gamma in the two-dimensional identity case.",
+      "manuscript_occurrences": [
+        {"path": "docs/manuscript/05_disagreements.md", "line_sha256": "572e03ba7638c4edab6381b5bbdaa012c76913f3bbc7b31771e9736df2d005a0", "count": 1}
+      ]
+    },
+    {
+      "claim_id": "inverse.lyapunov-covariance",
+      "kind": "number",
+      "value": "-1",
+      "artifact_path": "src/oph_fep_synergetics/core/controls.py",
+      "source": "lyapunov_form solves the stationary Lyapunov equation and inverts the resulting covariance P to recover the precision H.",
+      "manuscript_occurrences": [
+        {"path": "docs/manuscript/05_disagreements.md", "line_sha256": "3304a948df595074727a5b14fd7ef1c80bdc3614a590842eb2f212df7a267cb3", "count": 1}
+      ]
+    },
+    {
+      "claim_id": "inverse.state-jacobian",
+      "kind": "number",
+      "value": "-1",
+      "artifact_path": "src/oph_fep_synergetics/core/controls.py",
+      "source": "directed_gradient_control solves against the nonsymmetric state Jacobian J for the negated solve in the forward response, separately from the transposed adjoint solve.",
+      "manuscript_occurrences": [
+        {"path": "docs/manuscript/05_disagreements.md", "line_sha256": "13228bf6300abcc4733be89f842bac31d95ec7c5ae00531d5dfe5ce81f0a9f68", "count": 1}
+      ]
+    },
+    {
+      "claim_id": "inverse.middle-covariance",
+      "kind": "number",
+      "value": "-1",
+      "artifact_path": "src/oph_fep_synergetics/core/readout_motion.py",
+      "source": "_residual uses the inverse middle observation covariance C_jj in the conditional covariance residual.",
+      "manuscript_occurrences": [
+        {"path": "docs/manuscript/07_01_transfer_criteria.md", "line_sha256": "05469f2cdd10a328b2b4fa861449c253f751e1c16f5235e72abb3dcbfc591957", "count": 1}
+      ]
+    },
+    {
+      "claim_id": "inverse.readout-gram",
+      "kind": "number",
+      "value": "-1",
+      "artifact_path": "src/oph_fep_synergetics/core/readout_motion.py",
+      "source": "_hidden_components inverts the Gram matrix of the middle readout frame to form the visible projector and subtracts that projector from the identity.",
+      "manuscript_occurrences": [
+        {"path": "docs/manuscript/07_01_transfer_criteria.md", "line_sha256": "4e3f4576caed8df0a1d6eb6d24a9c0f25b18681453386e1b298b06e66aa4f048", "count": 1}
+      ]
+    },
+    {
+      "claim_id": "inverse.pair-contrast",
+      "kind": "number",
+      "value": "-1",
+      "artifact_path": "src/oph_fep_synergetics/core/pair_projection_transfer.py",
+      "source": "_pair_projection_case inverts the hidden contrast block H in the Schur correction B^T H^(-1) B to the visible precision in pair-mean coordinates.",
+      "manuscript_occurrences": [
+        {"path": "docs/manuscript/07_01_transfer_criteria.md", "line_sha256": "d675b0c2a2c7246cd490e22db64b9b5f09c0d143ce80da3c56589685777d1223", "count": 1},
+        {"path": "docs/manuscript/07_01_transfer_criteria.md", "line_sha256": "b492c163668448d5c7e5b76d495ffd2bfcff888aa89dea8e0228721d4ac377e8", "count": 1},
+        {"path": "docs/manuscript/91_supplement_jitterbug.md", "line_sha256": "4d039333171eb3cad13b54799fc8f861679e1bf58db449aa2005893e7e6a20c8", "count": 1}
+      ]
+    },
+    {
+      "claim_id": "inverse.grounded-blocks",
+      "kind": "number",
+      "value": "-1",
+      "artifact_path": "src/oph_fep_synergetics/core/constraint_screening.py",
+      "source": "separated_sum_constraint inverts each grounded precision block separately. Summing the covariance rows applies each inverse to the all-ones vector on its side.",
+      "manuscript_occurrences": [
+        {"path": "docs/manuscript/07_01_transfer_criteria.md", "line_sha256": "8a84b6155c16176687bfc678fb6f055496b3afe49d9c6fa85afde9ba85b85755", "count": 2}
+      ]
+    },
+    {
+      "claim_id": "inverse.jitterbug-covariance",
+      "kind": "number",
+      "value": "-1",
+      "artifact_path": "src/oph_fep_synergetics/core/jitterbug_motion.py",
+      "source": "_motion_sample (lines 80\u2013105) specialises the covariance residual in readout_motion.py (lines 53\u201357) to isotropic coordinates. The inverse middle covariance acts by division by the middle variance.",
+      "manuscript_occurrences": [
+        {"path": "docs/manuscript/91_supplement_jitterbug.md", "line_sha256": "bfe8d6e6dd8dbab73bfde0b2ab487a2cf9faa6dc875a9b5142b4e399d66536a3", "count": 1}
+      ]
+    },
+    {
+      "claim_id": "inverse.reciprocal",
+      "kind": "number",
+      "value": "-1",
+      "artifact_path": "src/oph_fep_synergetics/core/candidate_laws.py",
+      "source": "The displayed updates invert the mass matrix, the Gaussian precision and the seam count. The Gaussian determinant contributes the reciprocal square root.",
+      "manuscript_occurrences": [
+        {"path": "docs/manuscript/07_03_candidate_laws.md", "line_sha256": "6a5650f6f32d66e58d2973f8e5a78bf013d99fa033ef5a2ca0bbc22477aefea2", "count": 1},
+        {"path": "docs/manuscript/07_03_candidate_laws.md", "line_sha256": "37a5cdb0f24e5723d43e98901d72370fdd1c8464284a91a8eb21aa64d2b4f349", "count": 2},
+        {"path": "docs/manuscript/07_03_candidate_laws.md", "line_sha256": "cbb9ab28640f2de054685de336ade48ba3b9f278695b740f707910680875fd82", "count": 1},
+        {"path": "docs/manuscript/07_03_candidate_laws.md", "line_sha256": "7799f0a668a11668856253b9aaea9d7b81e8e32f232bc507e223726787d5a202", "count": 1},
+        {"path": "docs/manuscript/07_03_candidate_laws.md", "line_sha256": "2322ab9904eaa501b0d986544c3e9618d6aeb314ff1de3a176d3cd03edab4944", "count": 1},
+        {"path": "docs/manuscript/07_03_candidate_laws.md", "line_sha256": "f33dfdd3a028a97d2ebbe034034a6d168c11ea53b6d4c557f15f133e6aa3709c", "count": 1}
+      ]
+    },
+    {
+      "claim_id": "inverse.rate",
+      "kind": "number",
+      "value": "-1",
+      "artifact_path": "src/oph_fep_synergetics/core/jitterbug_projection.py",
+      "source": "The reciprocal of total attempt weight sets the normalized transition scale.",
+      "manuscript_occurrences": [
+        {"path": "docs/manuscript/91_supplement_jitterbug.md", "line_sha256": "56791f3bf64da8466fe64411709be8df790fe22977ad091c7b7fbd7b6816a9ef", "count": 1},
+        {"path": "docs/manuscript/91_supplement_jitterbug.md", "line_sha256": "c6a5dbea8ce754c732a3c6f41d67f812ff580601278c2b7c3829d19875d45d2d", "count": 1}
+      ]
+    },
+    {
+      "claim_id": "rank.loss",
+      "kind": "number",
+      "value": "-1",
+      "artifact_path": "src/oph_fep_synergetics/core/network.py",
+      "source": "Subtract one constant mode from the complete bipartite, primal and dual connected graph counts.",
+      "manuscript_occurrences": [
+        {"path": "docs/manuscript/07_01_transfer_criteria.md", "line_sha256": "f3605ba1f9813c590ee6f30d546cb43bc57c6c024a2c913bc0f47d7647d45461", "count": 1},
+        {"path": "docs/manuscript/07_01_transfer_criteria.md", "line_sha256": "8ac03dfe6f0c485380c28c0874f7bdefc4208a1d6db4afe34de581342fd8f4a9", "count": 2}
+      ]
+    },
+    {
+      "claim_id": "root.mixed-precision",
+      "kind": "number",
+      "value": "8",
+      "artifact_path": "src/oph_fep_synergetics/core/root_shells.py",
+      "source": "The off-diagonal root-shell precision combines the mixed Laplacian eigenvalue with the squared norm of the mixed observations.",
+      "manuscript_occurrences": [
+        {"path": "docs/manuscript/07_01_transfer_criteria.md", "line_sha256": "86a95809b9e83c8bcc122937bf87c5b9ef4398eb5719e7e4108e280f0d041163", "count": 1}
+      ]
+    },
+    {
+      "claim_id": "lumping.diagonal-0",
+      "kind": "number",
+      "value": "50",
+      "artifact_path": "src/oph_fep_synergetics/core/native_dynamics.py",
+      "source": "Entry (0, 0) of the attempt_count_matrix in repair_distance_lumping_census counts attempts that preserve this distance.",
+      "manuscript_occurrences": [
+        {"path": "docs/manuscript/06_finite_extensions.md", "line_sha256": "084861a3df8f7dc5f0f13c85d052d27042ce6e83777c336215acdffeb70c81d3", "count": 1}
+      ]
+    },
+    {
+      "claim_id": "lumping.diagonal-1",
+      "kind": "number",
+      "value": "56",
+      "artifact_path": "src/oph_fep_synergetics/core/native_dynamics.py",
+      "source": "Entry (1, 1) of the attempt_count_matrix in repair_distance_lumping_census counts attempts that preserve this distance.",
+      "manuscript_occurrences": [
+        {"path": "docs/manuscript/06_finite_extensions.md", "line_sha256": "20805ae2547159c871e0a5bf2afac0fa60fda31faebe857e600972fd990afa25", "count": 1}
+      ]
+    },
+    {
+      "claim_id": "lumping.diagonal-2",
+      "kind": "number",
+      "value": "54",
+      "artifact_path": "src/oph_fep_synergetics/core/native_dynamics.py",
+      "source": "Entry (2, 2) of the attempt_count_matrix in repair_distance_lumping_census counts attempts that preserve this distance.",
+      "manuscript_occurrences": [
+        {"path": "docs/manuscript/06_finite_extensions.md", "line_sha256": "bf428ba58637656cd03a10e5a40bca476f979a85600125925d07be57d45e205b", "count": 1}
+      ]
+    },
+    {
+      "claim_id": "lumping.diagonal-3",
+      "kind": "number",
+      "value": "50",
+      "artifact_path": "src/oph_fep_synergetics/core/native_dynamics.py",
+      "source": "Entry (3, 3) of the attempt_count_matrix in repair_distance_lumping_census counts attempts that preserve this distance.",
+      "manuscript_occurrences": [
+        {"path": "docs/manuscript/06_finite_extensions.md", "line_sha256": "868c51a4e64bb73a8109d97ed3105300cb587ab91c919be979cf10f6b9d25292", "count": 1}
+      ]
+    },
+    {
+      "claim_id": "lumping.centre",
+      "kind": "number",
+      "value": "25",
+      "artifact_path": "src/oph_fep_synergetics/core/native_dynamics.py",
+      "source": "Half the binary nonstationary eigenvalue sum gives the centre of the roots when expressed over thirty.",
+      "manuscript_occurrences": [
+        {"path": "docs/manuscript/06_finite_extensions.md", "line_sha256": "df53a1eb45f991f73ffd10f8ed8a116a8321e2b8cd72242aedba6a19ee58bdb0", "count": 1}
+      ]
+    },
+    {
+      "claim_id": "lumping.denominator",
+      "kind": "number",
+      "value": "30",
+      "artifact_path": "src/oph_fep_synergetics/core/native_dynamics.py",
+      "source": "The binary eigenvalue discriminant in repair_distance_lumping_census gives the half-gap squared as three over thirty squared.",
+      "manuscript_occurrences": [
+        {"path": "docs/manuscript/06_finite_extensions.md", "line_sha256": "df53a1eb45f991f73ffd10f8ed8a116a8321e2b8cd72242aedba6a19ee58bdb0", "count": 1},
+        {"path": "docs/manuscript/06_finite_extensions.md", "line_sha256": "3ede451632b2b137c924754ff79246d5cd577c18ee1632622d094dbe9d35d4ed", "count": 1}
+      ]
+    },
+    {
+      "claim_id": "jitterbug.rods",
+      "kind": "number",
+      "value": "24",
+      "artifact_path": "src/oph_fep_synergetics/geometry/jitterbug.py",
+      "source": "jitterbug_rigid_edges enumerates the unit-conductance bars. Matching edges contribute the weight-dependent part separately.",
+      "manuscript_occurrences": [
+        {"path": "docs/manuscript/91_supplement_jitterbug.md", "line_sha256": "642dc060c22f9ebce6222bcc21bf3cb8f997d65818c6f67504716e8ac402a9e7", "count": 1},
+        {"path": "docs/manuscript/91_supplement_jitterbug.md", "line_sha256": "e326bca280c989bd1f54a76203bf397050e4f46379e35625ed527fff3a4dfcb6", "count": 1},
+        {"path": "docs/manuscript/91_supplement_jitterbug.md", "line_sha256": "2b52c8ea1116b70818422fd217739a974df1512f76742cf89122d9fd90cc5ff3", "count": 1},
+        {"path": "docs/manuscript/91_supplement_jitterbug.md", "line_sha256": "dbc814557388c3cdbd0ea1e2a71ee95023945ff3fe59b747b8f645290559e7ce", "count": 1}
+      ]
+    },
+    {
+      "claim_id": "jitterbug.odd-coupling",
+      "kind": "number",
+      "value": "-2",
+      "artifact_path": "src/oph_fep_synergetics/core/jitterbug_inference.py",
+      "source": "Each symmetric off-diagonal entry in the odd-sector precision accounts for two negative unit couplings in weighted_matching_inference.",
+      "manuscript_occurrences": [
+        {"path": "docs/manuscript/91_supplement_jitterbug.md", "line_sha256": "34bc5d44a5add171b72e73c5362357ce23aa500c49f6547992da9d46bb93e12b", "count": 2}
+      ]
+    },
+    {
+      "claim_id": "jitterbug.even-product",
+      "kind": "number",
+      "value": "36",
+      "artifact_path": "src/oph_fep_synergetics/core/jitterbug_inference.py",
+      "source": "The two diagonal even modes each have precision six. Their product supplies the constant multiplier of the pseudodeterminant.",
+      "manuscript_occurrences": [
+        {"path": "docs/manuscript/91_supplement_jitterbug.md", "line_sha256": "57ebfcd9f756d9f2982fd636f11d2df22f9d58189851a382284f918813cc27eb", "count": 1}
+      ]
+    },
+    {
+      "claim_id": "jitterbug.odd-determinant",
+      "kind": "number",
+      "value": "12",
+      "artifact_path": "src/oph_fep_synergetics/core/jitterbug_inference.py",
+      "source": "The odd precision determinant at zero matching weight is the product of two fours minus the square of the coupling.",
+      "manuscript_occurrences": [
+        {"path": "docs/manuscript/91_supplement_jitterbug.md", "line_sha256": "57ebfcd9f756d9f2982fd636f11d2df22f9d58189851a382284f918813cc27eb", "count": 1},
+        {"path": "docs/manuscript/91_supplement_jitterbug.md", "line_sha256": "a2f2559271749b7724e1c3b422a558d5d8fe9687fc6a673deebc9540b300a63a", "count": 1},
+        {"path": "docs/manuscript/91_supplement_jitterbug.md", "line_sha256": "1b73a1b9b0c38e2c86bc80df52524a2440611e73a08b622666790ff293cacb63", "count": 1},
+        {"path": "docs/manuscript/91_supplement_jitterbug.md", "line_sha256": "ab96859c8c1fd5e37127ef1404be85364a13d1d8648f089bfba0b87e978e7e6e", "count": 1}
+      ]
+    },
+    {
+      "claim_id": "jitterbug.coordinate-norm",
+      "kind": "number",
+      "value": "8",
+      "artifact_path": "src/oph_fep_synergetics/core/jitterbug_inference.py",
+      "source": "The squared column norm factor four times the squared bar rescaling factor two gives the numerator multiplier.",
+      "manuscript_occurrences": [
+        {"path": "docs/manuscript/91_supplement_jitterbug.md", "line_sha256": "52397af09510f8015d2b35b3b1c1d6833f517b61fab8c5933c52d13b1b2cde66", "count": 1}
+      ]
+    },
+    {
+      "claim_id": "jitterbug.fixed-sites",
+      "kind": "number",
+      "value": "12",
+      "artifact_path": "src/oph_fep_synergetics/geometry/jitterbug.py",
+      "source": "The labelled count of jitterbug_vertices is the size of the fixed-population sample space.",
+      "manuscript_occurrences": [
+        {"path": "docs/manuscript/91_supplement_jitterbug.md", "line_sha256": "8866e19768d5b23832003cc8c5a78654eef069e6be7aa36b4099d61ddcf07432", "count": 1}
+      ]
+    },
+    {
+      "claim_id": "jitterbug.softening",
+      "kind": "number",
+      "value": "8",
+      "artifact_path": "src/oph_fep_synergetics/core/jitterbug_projection.py",
+      "source": "In jitterbug_pair_projection the odd precision softening is eight divided by the difference precision.",
+      "manuscript_occurrences": [
+        {"path": "docs/manuscript/91_supplement_jitterbug.md", "line_sha256": "123a29c8ea0c599c75015c4585531e85f23bcb0ca8742c92559bb51bc27cd864", "count": 1}
+      ]
+    },
+    {
+      "claim_id": "licence.version",
+      "kind": "number",
+      "value": "4.0",
+      "artifact_path": "data/sources.json",
+      "source": "The SPDX terms CC-BY-NC-SA-4.0 and CC-BY-4.0 identify the recorded OPH and FEP_Formal licences.",
+      "manuscript_occurrences": [
+        {"path": "docs/manuscript/03_method.md", "line_sha256": "170735eeb1128f3e32b6a16f031c43465b41e24ae0209492013d5b05237ab258", "count": 1},
+        {"path": "docs/manuscript/03_method.md", "line_sha256": "edd45b24bb97146f4e6a715055781d5e5883014858c1837dca6c7644f8b6711b", "count": 1},
+        {"path": "docs/manuscript/08_reproducibility.md", "line_sha256": "96b446f4e716c00b196cd835e4d0a25f8bbb101fd2cfab83b2d1811815c80490", "count": 1},
+        {"path": "docs/manuscript/08_reproducibility.md", "line_sha256": "ec435ed5a2f4e79128add90107cb9758bb3e378447b3792e6bc4259cbd82aff1", "count": 1}
+      ]
+    },
+    {
+      "claim_id": "layout.last-panel",
+      "kind": "number",
+      "value": "6",
+      "artifact_path": "scripts/check_render.py",
+      "source": "The final member of PANEL_PAGES is the Jitterbug poster page.",
+      "manuscript_occurrences": [
+        {"path": "docs/manuscript/MANUSCRIPT_STATUS.md", "line_sha256": "a4e00c1c6c31f76933f2eea5b0f8491c55950281fd36cb03f8deb760b473faf6", "count": 1},
+        {"path": "docs/manuscript/MANUSCRIPT_STATUS.md", "line_sha256": "c7fad913911be924878c515a60fa5e960cecec0294e6448bfb7ed8e10d74c177", "count": 1}
+      ]
+    },
+    {
+      "claim_id": "layout.contents",
+      "kind": "number",
+      "value": "7",
+      "artifact_path": "scripts/check_render.py",
+      "source": "The contents page follows the last page in PANEL_PAGES.",
+      "manuscript_occurrences": [
+        {"path": "docs/manuscript/MANUSCRIPT_STATUS.md", "line_sha256": "b1887f371e3a0ad68ab25caa00f25de2013f1cf312442127a4b0a326e4df612a", "count": 1}
+      ]
+    },
+    {
+      "claim_id": "mueller2026agreement.7",
+      "kind": "number",
+      "value": "7",
+      "artifact_path": "docs/manuscript/references.bib",
+      "source": "Bibliographic locator for @mueller2026agreement, theorem and table 7.",
+      "manuscript_occurrences": [
+        {"path": "docs/manuscript/01_introduction.md", "line_sha256": "6ae60e32fac286236ba1da77e8a742e7675b6adbdf1d49275c7bc8514e10c96e", "count": 1},
+        {"path": "docs/manuscript/02_framework.md", "line_sha256": "911d35d259e49a49d724d5e139c86f3e4e9911f368945fd46b21ef90ba63347f", "count": 1},
+        {"path": "docs/manuscript/04_correspondences.md", "line_sha256": "55f4d99415adce1f4c0292e1f4c0b991e927b46bae5460eb9b2c2a44d0cfc793", "count": 1},
+        {"path": "docs/manuscript/04_correspondences.md", "line_sha256": "7a07253a9d23d7a8ff57e5e142963e4d09ec3366529f5134e11453f710f99d0f", "count": 1},
+        {"path": "docs/manuscript/04_correspondences.md", "line_sha256": "32ce9dc0cc43476b89fb0b798fabeec0a53fd3dd0185d593bbf7bf48213e4a95", "count": 1},
+        {"path": "docs/manuscript/05_disagreements.md", "line_sha256": "3fc7541011dfa64b3c1d2109f98e4d319d7fbdac99b8cb51e59de63f65b15353", "count": 1}
+      ]
+    },
+    {
+      "claim_id": "mueller2026agreement.8",
+      "kind": "number",
+      "value": "8",
+      "artifact_path": "docs/manuscript/references.bib",
+      "source": "Bibliographic locator for @mueller2026agreement, proposition range start 8.",
+      "manuscript_occurrences": [
+        {"path": "docs/manuscript/01_introduction.md", "line_sha256": "24f050831f31b8c3a5907b4f6e3ba84325fd78531a6e0dd158be64e120075e60", "count": 1},
+        {"path": "docs/manuscript/05_disagreements.md", "line_sha256": "3c46a12c87bd22f9518398c6c52e21386c143ca988a8d434d606e3ee121b60ed", "count": 1}
+      ]
+    },
+    {
+      "claim_id": "mueller2026agreement.9",
+      "kind": "number",
+      "value": "9",
+      "artifact_path": "docs/manuscript/references.bib",
+      "source": "Bibliographic locator for @mueller2026agreement, proposition 9.",
+      "manuscript_occurrences": [
+        {"path": "docs/manuscript/05_disagreements.md", "line_sha256": "82a3eb4fe144b7b64d3a152818a1bfce5ca12a44c54ccfdb56288653a062227a", "count": 1}
+      ]
+    },
+    {
+      "claim_id": "mueller2026agreement.11",
+      "kind": "number",
+      "value": "11",
+      "artifact_path": "docs/manuscript/references.bib",
+      "source": "Bibliographic locator for @mueller2026agreement, proposition 11.",
+      "manuscript_occurrences": [
+        {"path": "docs/manuscript/05_disagreements.md", "line_sha256": "0a93939050b60e50bf9ac55164221269e14f43bc67fabd6a99246d5f469957e1", "count": 1}
+      ]
+    },
+    {
+      "claim_id": "mueller2026agreement.15",
+      "kind": "number",
+      "value": "15",
+      "artifact_path": "docs/manuscript/references.bib",
+      "source": "Bibliographic locator for @mueller2026agreement, proposition 15.",
+      "manuscript_occurrences": [
+        {"path": "docs/manuscript/01_introduction.md", "line_sha256": "24f050831f31b8c3a5907b4f6e3ba84325fd78531a6e0dd158be64e120075e60", "count": 1},
+        {"path": "docs/manuscript/05_disagreements.md", "line_sha256": "70702b5841ebe05342a55056444134cc1fc9504f5b5bbb926e84c32efcd53add", "count": 1},
+        {"path": "docs/manuscript/05_disagreements.md", "line_sha256": "ca5be7e3055f14c3a8c6e0876d90263a2ac04656bdf0f005e694fd879dab2127", "count": 1}
+      ]
+    },
+    {
+      "claim_id": "dacosta2021bayesian.2.2",
+      "kind": "number",
+      "value": "2.2",
+      "artifact_path": "docs/manuscript/references.bib",
+      "source": "Bibliographic locator for @dacosta2021bayesian, example 2.2.",
+      "manuscript_occurrences": [
+        {"path": "docs/manuscript/05_disagreements.md", "line_sha256": "0a93939050b60e50bf9ac55164221269e14f43bc67fabd6a99246d5f469957e1", "count": 1}
+      ]
+    },
+    {
+      "claim_id": "dacosta2021bayesian.3.2",
+      "kind": "number",
+      "value": "3.2",
+      "artifact_path": "docs/manuscript/references.bib",
+      "source": "Bibliographic locator for @dacosta2021bayesian, remark 3.2.",
+      "manuscript_occurrences": [
+        {"path": "docs/manuscript/05_disagreements.md", "line_sha256": "0a93939050b60e50bf9ac55164221269e14f43bc67fabd6a99246d5f469957e1", "count": 1},
+        {"path": "docs/manuscript/05_disagreements.md", "line_sha256": "852473ea53779a97690980382ecbde3888e094797e232d26f9be5a264ba2b6f4", "count": 1}
+      ]
+    },
+    {
+      "claim_id": "oph.19",
+      "kind": "number",
+      "value": "19",
+      "artifact_path": "docs/manuscript/references.bib",
+      "source": "Bibliographic locator for @oph, book chapter 19.",
+      "manuscript_occurrences": [
+        {"path": "docs/manuscript/05_disagreements.md", "line_sha256": "d2a89be14b7adad75c04583fdf6337cf35ee3910150be9694bbe9343d266a32d", "count": 1}
+      ]
+    },
+    {
+      "claim_id": "ophconsensus.3.9",
+      "kind": "number",
+      "value": "3.9",
+      "artifact_path": "docs/manuscript/references.bib",
+      "source": "Bibliographic locator for @ophconsensus, theorem 3.9.",
+      "manuscript_occurrences": [
+        {"path": "docs/manuscript/07_03_candidate_laws.md", "line_sha256": "5bfb52a4048d8f9a521079cbabbcfd206b9e338da73fcbc9309b52ba5a607392", "count": 1}
+      ]
+    },
+    {
+      "claim_id": "fuller1975synergetics.460.01",
+      "kind": "number",
+      "value": "460.01",
+      "artifact_path": "docs/manuscript/references.bib",
+      "source": "Bibliographic locator for @fuller1975synergetics, section range start 460.01.",
+      "manuscript_occurrences": [
+        {"path": "docs/manuscript/91_supplement_jitterbug.md", "line_sha256": "cbae773b767cf1cc5153f482895f0dbd294aeb342107b29f9c486502b8896f38", "count": 1}
+      ]
+    },
+    {
+      "claim_id": "fuller1975synergetics.460.08",
+      "kind": "number",
+      "value": "460.08",
+      "artifact_path": "docs/manuscript/references.bib",
+      "source": "Bibliographic locator for @fuller1975synergetics, section range end 460.08.",
+      "manuscript_occurrences": [
+        {"path": "docs/manuscript/91_supplement_jitterbug.md", "line_sha256": "cbae773b767cf1cc5153f482895f0dbd294aeb342107b29f9c486502b8896f38", "count": 1}
+      ]
+    },
+    {
+      "claim_id": "fuller1979synergetics2.938.14",
+      "kind": "number",
+      "value": "938.14",
+      "artifact_path": "docs/manuscript/references.bib",
+      "source": "Bibliographic locator for @fuller1979synergetics2, section 938.14.",
+      "manuscript_occurrences": [
+        {"path": "docs/manuscript/91_supplement_jitterbug.md", "line_sha256": "0740257a39ec62456a23490e61d38414470ae1ffa7d89a215e66e4ae2b5c1b16", "count": 1},
+        {"path": "docs/manuscript/91_supplement_jitterbug.md", "line_sha256": "b95ca41b75808a4b947ff3e40b4b8fd922eeb02eb4a89c878562d2a576f833e5", "count": 1}
+      ]
+    },
+    {
+      "claim_id": "fuller1979synergetics2.938.13",
+      "kind": "number",
+      "value": "938.13",
+      "artifact_path": "docs/manuscript/references.bib",
+      "source": "Bibliographic locator for @fuller1979synergetics2, section 938.13.",
+      "manuscript_occurrences": [
+        {"path": "docs/manuscript/91_supplement_jitterbug.md", "line_sha256": "c067573b9def677d25d7cd25ec7d692f50754e18364f3215716db7b58981aa02", "count": 1}
+      ]
+    },
+    {
+      "claim_id": "kusner2018spheres.5.5",
+      "kind": "number",
+      "value": "5.5",
+      "artifact_path": "docs/manuscript/references.bib",
+      "source": "Bibliographic locator for @kusner2018spheres, section 5.5.",
+      "manuscript_occurrences": [
+        {"path": "docs/manuscript/91_supplement_jitterbug.md", "line_sha256": "42271bfd9f5f9f83aba097dd25a345d371431514de760f01bb139af15709ceaa", "count": 1},
+        {"path": "docs/manuscript/91_supplement_jitterbug.md", "line_sha256": "ea3f6910a05f9b64c36f9a7520a226286459ac4cda265e692a2d9eba4780469b", "count": 1}
+      ]
+    },
+    {
+      "claim_id": "giardina2009duality.3.2",
+      "kind": "number",
+      "value": "3.2",
+      "artifact_path": "docs/manuscript/references.bib",
+      "source": "Bibliographic locator for @giardina2009duality, section 3.2.",
+      "manuscript_occurrences": [
+        {"path": "docs/manuscript/91_supplement_jitterbug.md", "line_sha256": "9de9f3e2c801df90a872a7bbbff1ecb620d1fcd57bc5cedd0a020bc321e4d850", "count": 1}
+      ]
+    }
+  ]
+}
