@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from fractions import Fraction
 from functools import cache
+from typing import NotRequired, TypedDict
 
 import numpy as np
 
@@ -41,9 +42,9 @@ def _square_torus() -> tuple[tuple[Edge, ...], tuple[Edge, ...], np.ndarray, np.
             boundary[index, edge] = sign
     dual = []
     for column in boundary.T:
-        (tail,) = np.flatnonzero(column == -1)
-        (head,) = np.flatnonzero(column == 1)
-        dual.append((int(tail), int(head)))
+        (dual_tail,) = np.flatnonzero(column == -1)
+        (dual_head,) = np.flatnonzero(column == 1)
+        dual.append((int(dual_tail), int(dual_head)))
     return edges, tuple(dual), incidence, boundary
 
 
@@ -86,8 +87,37 @@ def _harmonic_from_periods(
     return representatives @ inverse_gram @ representatives.T, gram
 
 
+class _TorusBase(TypedDict):
+    cells: tuple[int, int, int]
+    genus: int
+    entries_checked: int
+    changed_edge: Edge
+    changed_weight: Fraction
+    boundary_of_boundary_zero: bool
+
+
+class _TorusRow(TypedDict):
+    primal_diagonal: Fraction
+    dual_diagonal: Fraction
+    remainder_diagonal: Fraction
+    remainder_trace: Fraction
+    remainder_rank: int
+    cross_pairing_rank: int
+    is_projector: bool
+    harmonic_periods_match: NotRequired[bool]
+    uniform_direction_blocks_match: NotRequired[bool]
+    period_gram: NotRequired[tuple[tuple[Fraction, ...], ...]]
+
+
+class _TorusCensus(_TorusBase):
+    unit: _TorusRow
+    reciprocal: _TorusRow
+    rescaled_reciprocal: _TorusRow
+    copied: _TorusRow
+
+
 @cache
-def _toroidal_census() -> tuple[dict[str, object], dict[str, dict[str, object]]]:
+def _toroidal_census() -> tuple[_TorusBase, dict[str, _TorusRow]]:
     primal_edges, dual_edges, incidence, boundary = _square_torus()
     vertices, edges = incidence.shape
     faces = len(boundary)
@@ -95,7 +125,7 @@ def _toroidal_census() -> tuple[dict[str, object], dict[str, dict[str, object]]]
     strengthened = (Fraction(2), *unit[1:])
     reciprocal = tuple(1 / value for value in strengthened)
     rescaled = tuple(3 * value for value in reciprocal)
-    metadata = {
+    metadata: _TorusBase = {
         "cells": (vertices, edges, faces),
         "genus": (2 - vertices + edges - faces) // 2,
         "changed_edge": primal_edges[0],
@@ -104,7 +134,7 @@ def _toroidal_census() -> tuple[dict[str, object], dict[str, dict[str, object]]]
         "boundary_of_boundary_zero": not np.any(incidence @ boundary.T),
     }
     identity = np.eye(edges, dtype=int)
-    results = {}
+    results: dict[str, _TorusRow] = {}
     for name, primal_roots, dual_roots in (
         ("unit", unit, unit),
         ("reciprocal", strengthened, reciprocal),
@@ -117,7 +147,7 @@ def _toroidal_census() -> tuple[dict[str, object], dict[str, dict[str, object]]]
         weighted_incidence = incidence * np.asarray(primal_roots, dtype=object)
         weighted_boundary = boundary * np.asarray(dual_roots, dtype=object)
         cross_rank = _rank_fraction(weighted_incidence @ weighted_boundary.T)
-        row = {
+        row: _TorusRow = {
             "primal_diagonal": primal[0][0],
             "dual_diagonal": dual[0][0],
             "remainder_diagonal": remainder[0, 0],
@@ -138,7 +168,7 @@ def _toroidal_census() -> tuple[dict[str, object], dict[str, dict[str, object]]]
     return metadata, results
 
 
-def toroidal_duality_census() -> dict[str, object]:
+def toroidal_duality_census() -> _TorusCensus:
     """Return exact torus tests for reciprocal and copied seam conductances.
 
     The first horizontal edge has conductance four in the weighted trials.
@@ -146,4 +176,10 @@ def toroidal_duality_census() -> dict[str, object]:
     Gram projector of independent harmonic representatives with unit periods.
     """
     metadata, results = _toroidal_census()
-    return {**metadata, **{name: row.copy() for name, row in results.items()}}
+    return {
+        **metadata,
+        "unit": results["unit"].copy(),
+        "reciprocal": results["reciprocal"].copy(),
+        "rescaled_reciprocal": results["rescaled_reciprocal"].copy(),
+        "copied": results["copied"].copy(),
+    }

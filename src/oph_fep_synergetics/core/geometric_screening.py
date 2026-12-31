@@ -6,6 +6,7 @@ from collections import Counter
 from fractions import Fraction
 from functools import cache
 from itertools import combinations
+from typing import TypedDict
 
 from ..geometry.exact import (
     Point,
@@ -65,7 +66,19 @@ def _crossing_seams(
     return tuple((port, other) for port in positive for other in negative if adjacency[port][other])
 
 
-def _plane_census(vertices: tuple[Point, ...], adjacency: Adjacency) -> dict[str, object]:
+class _PlaneCensus(TypedDict):
+    plane_classes: tuple[tuple[int, int, int, int, str, int], ...]
+    vertex_spanned_planes: int
+    screening_planes: int
+    minimum_separator_size: int
+    minimum_separator_component_counts: tuple[tuple[tuple[int, ...], int], ...]
+    inverse_matches_seams: bool
+    axis_plane_partition: tuple[tuple[int, ...], tuple[int, ...], tuple[int, ...]]
+    axis_plane_crossing_seams: tuple[tuple[int, int], ...]
+    axis_plane_precision_determinants: tuple[int, int, int]
+
+
+def _plane_census(vertices: tuple[Point, ...], adjacency: Adjacency) -> _PlaneCensus:
     # A plane containing independent vertex directions is uniquely determined
     # by the set of vertices in it. Cross products enumerate all such planes.
     signs_by_records = {}
@@ -127,7 +140,7 @@ def _plane_census(vertices: tuple[Point, ...], adjacency: Adjacency) -> dict[str
 
 
 @cache
-def _central_plane_summary() -> tuple[bool, dict[str, object], dict[str, object]]:
+def _central_plane_summary() -> tuple[bool, _PlaneCensus, _PlaneCensus]:
     ico_vertices = exact_icosahedron_vertices()
     ico_adjacency = []
     for first in ico_vertices:
@@ -144,7 +157,13 @@ def _central_plane_summary() -> tuple[bool, dict[str, object], dict[str, object]
     )
 
 
-def central_plane_blanket_census() -> dict[str, object]:
+class _CentralPlanes(TypedDict):
+    oph_isomorphism: bool
+    icosahedron: _PlaneCensus
+    cuboctahedron: _PlaneCensus
+
+
+def central_plane_blanket_census() -> _CentralPlanes:
     """Classify central planes by Gaussian screening for both geometries.
 
     Each plane-class row gives records, positive and negative side sizes,

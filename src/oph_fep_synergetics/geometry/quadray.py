@@ -178,7 +178,7 @@ def from_xyz(
     ]
     _solve_in_place(gram, rhs)
     rounded = (
-        _round_half_up(sum(value * weight for value, weight in zip(column, rhs)))
+        _round_half_up(sum((value * weight for value, weight in zip(column, rhs)), Fraction(0)))
         for column in zip(*rows)
     )
     return Quadray(*rounded).normalize()
@@ -293,7 +293,7 @@ def is_octahedron_site(point: Quadray | Sequence[int]) -> bool:
 
 def neighbor_moves() -> tuple[tuple[int, int, int, int], ...]:
     """The 12 distinct permutations of ``(2, 1, 1, 0)``, sorted."""
-    return tuple(sorted(set(permutations((2, 1, 1, 0)))))
+    return tuple(sorted({(a, b, c, d) for a, b, c, d in permutations((2, 1, 1, 0))}))
 
 
 def neighbor_sites() -> tuple[Quadray, ...]:

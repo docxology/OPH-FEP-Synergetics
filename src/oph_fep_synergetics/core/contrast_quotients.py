@@ -6,7 +6,7 @@ from collections import Counter
 from fractions import Fraction
 from functools import cache, lru_cache
 from itertools import combinations, product
-from typing import Sequence
+from typing import Sequence, TypedDict
 
 import numpy as np
 
@@ -164,32 +164,48 @@ def _fcc_fourier_resistances(
     def real_character(character: Site, displacement: Site) -> int:
         return cosine[sum(a * b for a, b in zip(character, displacement, strict=True)) % 4]
 
-    characters = tuple(product(range(4), repeat=3))
+    characters = tuple(product(range(4), range(4), range(4)))
     eigenvalues = {
         k: len(steps) - sum(real_character(k, step) for step in steps) for k in characters
     }
     # Characters k and k+(2,2,2) agree on the even-parity subgroup. Using both
     # accounts for the factor two in |1 - chi(d)|² = 2(1 - Re chi(d)).
     return {
-        displacement: sum(
+        displacement: sum((
             Fraction(1 - real_character(k, displacement), eigenvalue)
             for k, eigenvalue in eigenvalues.items() if eigenvalue
-        ) / len(sites)
+        ), Fraction(0)) / len(sites)
         for displacement in sites
     }
 
 
-def periodic_fcc_contrast_census() -> dict[str, object]:
+class _PeriodicContrast(TypedDict):
+    period: int
+    vertices: int
+    degree: int
+    attempts_per_state: int
+    target_variance: str
+    stationary_next_target_given_collision: str
+    stationary_next_target_given_previous_target_and_collision: str
+    fourier_matches_grounded: bool
+    native_matches_geometry: bool
+    witnesses: tuple[tuple[Site, int, int, str, str], ...]
+    collision_displacement_attempt_counts: tuple[tuple[int, int], ...]
+
+
+def periodic_fcc_contrast_census() -> _PeriodicContrast:
     """Find a resistance collision on the degree-twelve periodic FCC lattice mod four."""
     return _periodic_fcc_contrast_census().copy()
 
 
 @cache
-def _periodic_fcc_contrast_census() -> dict[str, object]:
+def _periodic_fcc_contrast_census() -> _PeriodicContrast:
     period = 4
     origin = (0, 0, 0)
-    sites = tuple(site for site in product(range(period), repeat=3) if sum(site) % 2 == 0)
-    steps = tuple(step for step in product(range(-1, 2), repeat=3) if sum(x * x for x in step) == 2)
+    positions = range(period)
+    sites = tuple(site for site in product(positions, positions, positions) if sum(site) % 2 == 0)
+    offsets = range(-1, 2)
+    steps = tuple(step for step in product(offsets, offsets, offsets) if sum(x * x for x in step) == 2)
     modular_steps = {_fcc_displacement(step, origin) for step in steps}
     adjacency = tuple(
         tuple(int(_fcc_displacement(left, right) in modular_steps) for right in sites)

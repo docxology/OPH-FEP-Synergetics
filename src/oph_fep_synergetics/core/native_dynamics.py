@@ -5,7 +5,7 @@ from __future__ import annotations
 from collections import Counter, defaultdict
 from fractions import Fraction
 from functools import lru_cache
-from typing import Callable
+from typing import Callable, TypedDict
 
 import numpy as np
 
@@ -36,8 +36,21 @@ def _reachable(start: State, relation: dict[State, set[State]]) -> set[State]:
     return reached
 
 
+class _RewriteCensus(TypedDict):
+    ungated_normal_forms: int
+    gated_normal_forms: int
+    gated_normal_forms_per_doubled_state: int
+    ungated_has_cycle: bool
+    binary_is_closed_connected_class: bool
+    all_reach_binary_class: bool
+    ungated_confluent: bool
+    gated_strict_descent: bool
+    gated_normal_forms_are_binary: bool
+    gated_normal_form_count_is_uniform: bool
+
+
 @lru_cache(maxsize=1)
-def _rewrite_census() -> dict[str, int | bool]:
+def _rewrite_census() -> _RewriteCensus:
     carrier = icosahedral_carrier()
     states = carrier.shell_configurations()
     binary = set(carrier.binary_shell_configurations())
@@ -77,13 +90,13 @@ def _rewrite_census() -> dict[str, int | bool]:
     }
 
 
-def native_rewrite_census() -> dict[str, int | bool]:
+def native_rewrite_census() -> _RewriteCensus:
     """Exhaust the actual state-changing moves with and without the broken-seam gate.
 
     Reachability includes the state itself. Waits are attempts but are excluded
     from the rewrite relation, so they neither create cycles nor hide normal forms.
     """
-    return dict(_rewrite_census())
+    return _rewrite_census().copy()
 
 
 def _attempt_counts(states: tuple[State, ...], seams: tuple[tuple[int, int], ...]) -> np.ndarray:
@@ -189,12 +202,12 @@ def repair_distance_lumping_census() -> dict[str, object]:
     A move into the other occupied port leaves the state unchanged.
     """
     carrier = icosahedral_carrier()
-    adjacency = carrier.adjacency_matrix().astype(int)
+    adjacency: Adjacency = carrier.adjacency_matrix().astype(int).tolist()
     distances = graph_distances(adjacency)
     outward, inward = intersection_array(adjacency)
     states, counts = _full_shell_attempt_counts()
     positions = [tuple(port for port, load in enumerate(state) for _ in range(load)) for state in states]
-    classes = np.asarray([distances[a][b] for a, b in positions])
+    classes = np.asarray([distances[a][b] for a, b in positions], dtype=np.intp)
     class_count = len(outward) + 1
     membership = np.eye(class_count, dtype=np.int64)[classes]
     sizes = membership.sum(axis=0)
@@ -244,10 +257,28 @@ def repair_distance_lumping_census() -> dict[str, object]:
     }
 
 
+_DistanceWitness = tuple[tuple[int, int], str, str, int, str]
+
+
+class _ContrastLumping(TypedDict):
+    attempts_per_state: int
+    classes: tuple[tuple[int, str, str, int], ...]
+    attempt_count_matrix: tuple[tuple[int, ...], ...]
+    contrast_lumpable: bool
+    distance_lumpable: bool
+    chord_partition_matches: bool
+    all_rows_match_token_moves: bool
+    class_uniform_lift: bool
+    stationarity_verified: bool
+    distance_two_adjacency_counts_match: bool
+    stationary_class_masses: tuple[str, ...]
+    distance_two_witnesses: tuple[_DistanceWitness, ...]
+
+
 def _contrast_lumping_case(
     adjacency: Adjacency,
     squared_chord: Callable[[int, int], Fraction | Surd5],
-) -> dict[str, object]:
+) -> _ContrastLumping:
     """Compare the distance and Gaussian contrast-variance partitions."""
     pairs_and_variances = pair_resistances(adjacency)
     pairs = tuple((left, right) for left, right, _ in pairs_and_variances)
@@ -261,7 +292,7 @@ def _contrast_lumping_case(
     draws = 2 * len(seams)
 
     variance_classes = sorted(set(variances))
-    class_indices = np.asarray([variance_classes.index(value) for value in variances])
+    class_indices = np.asarray([variance_classes.index(value) for value in variances], dtype=np.intp)
     membership = np.eye(len(variance_classes), dtype=np.int64)[class_indices]
     sizes = membership.sum(axis=0)
     projected = counts @ membership
@@ -284,11 +315,12 @@ def _contrast_lumping_case(
         for mover, fixed in ((left, right), (right, left)):
             for destination, edge in enumerate(adjacency[mover]):
                 if edge and destination != fixed:
-                    target = tuple(sorted((fixed, destination)))
+                    first, second = sorted((fixed, destination))
+                    target = (first, second)
                     move_counts[row, variance_index[target]] += 1
         move_counts[row, class_indices[row]] += draws - int(move_counts[row].sum())
 
-    witnesses = {}
+    witnesses: dict[Fraction, _DistanceWitness] = {}
     adjacency_counts_match = True
     for row, (left, right) in enumerate(pairs):
         if pair_distances[row] != 2:
@@ -328,7 +360,7 @@ def _contrast_lumping_case(
     }
 
 
-def repair_contrast_lumping_census() -> dict[str, dict[str, object]]:
+def repair_contrast_lumping_census() -> dict[str, _ContrastLumping]:
     """Test exact binary repair quotients on the carrier and the FCC first shell.
 
     The same fair, uniform local rule is run on each graph. The shell is the
@@ -421,7 +453,7 @@ def _binary_ensemble_census() -> dict[str, int | bool]:
     mean_step = draws * np.eye(carrier.port_count, dtype=np.int64) - carrier.laplacian()
     p = np.eye(1, len(states))[0]
     previous = np.log(len(states))
-    chi_squared = len(states) - 1
+    chi_squared: float = len(states) - 1
     kl_monotone = chi_squared_bounded = True
     for _ in range(32):
         p = p @ transition

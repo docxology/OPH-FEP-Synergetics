@@ -27,7 +27,9 @@ from __future__ import annotations
 import itertools
 from collections import Counter
 from fractions import Fraction
-from typing import Callable, Iterator, Mapping, Sequence
+from typing import Callable, Iterator, Mapping, Sequence, TypedDict
+
+from ..geometry.exact import Surd5
 
 import numpy as np
 
@@ -208,7 +210,18 @@ def kirchhoff_index(adjacency: Adjacency) -> Fraction:
     return total
 
 
-def carrier_resistance_geometry() -> dict[str, object]:
+class _CarrierResistance(TypedDict):
+    shells: tuple[tuple[int, Fraction, Surd5, int], ...]
+    ranks: tuple[int, int]
+    lowest_multiplicity: int
+    lowest_eigenvalue: Surd5
+    coordinate_norm_squared: Surd5
+    chord_to_lowest_variance_factor: Surd5
+    lowest_mode_variances: tuple[Surd5, ...]
+    full_variance_proportional: bool
+
+
+def carrier_resistance_geometry() -> _CarrierResistance:
     """Compare edge-two icosahedral chords with intrinsic Gaussian variances.
 
     The chord configuration spans the first positive eigenspace of the unit
@@ -217,7 +230,7 @@ def carrier_resistance_geometry() -> dict[str, object]:
     embeds the square root of resistance in dimension n-1 because the
     grounded inverse is the positive definite Gram matrix relative to port 0.
     """
-    from ..geometry.exact import Surd5, exact_icosahedron_vertices
+    from ..geometry.exact import exact_icosahedron_vertices
     from .carrier import icosahedral_carrier
 
     vertices = exact_icosahedron_vertices()
@@ -253,7 +266,7 @@ def carrier_resistance_geometry() -> dict[str, object]:
     lowest_multiplicity = (6 * positive_rank - int(np.trace(laplacian))) // 2
 
     coordinates = np.asarray(vertices, dtype=object)
-    lowest_eigenvalue = Surd5(5, -1)
+    lowest_eigenvalue = Surd5(Fraction(5), Fraction(-1))
     if not np.array_equal(laplacian @ coordinates, coordinates * lowest_eigenvalue):
         raise AssertionError("the exact coordinate columns must be lowest positive eigenvectors")
     column_gram = coordinates.T @ coordinates
@@ -283,7 +296,15 @@ def carrier_resistance_geometry() -> dict[str, object]:
     }
 
 
-def cuboctahedral_resistance_geometry() -> dict[str, object]:
+class _CuboctahedralResistance(TypedDict):
+    spectrum: tuple[tuple[int, int], ...]
+    chord_to_lowest_variance_factor: Fraction
+    kirchhoff_index: Fraction
+    ranks: tuple[int, int]
+    pair_classes: tuple[tuple[int, Fraction, Fraction, Fraction, int], ...]
+
+
+def cuboctahedral_resistance_geometry() -> _CuboctahedralResistance:
     """Compare chords and intrinsic contrast variances on the first IVM shell.
 
     Use the exact integer embedding, with squared edge eight. The reported
@@ -329,7 +350,7 @@ def cuboctahedral_resistance_geometry() -> dict[str, object]:
 
     grounded = _grounded_inverse(adjacency)
     graph_distance = graph_distances(adjacency)
-    classes = Counter()
+    classes: Counter[tuple[int, Fraction, Fraction, Fraction]] = Counter()
     for left, right, resistance in _pair_resistances(adjacency, grounded):
         delta = xyz[left] - xyz[right]
         squared_chord = Fraction(int(delta @ delta), 2)
@@ -344,7 +365,7 @@ def cuboctahedral_resistance_geometry() -> dict[str, object]:
         "chord_to_lowest_variance_factor": factor,
         "ranks": (len(grounded), xyz.shape[1]),
         "pair_classes": tuple((*group, count) for group, count in sorted(classes.items())),
-        "kirchhoff_index": sum(group[2] * count for group, count in classes.items()),
+        "kirchhoff_index": sum((group[2] * count for group, count in classes.items()), Fraction(0)),
     }
 
 

@@ -40,7 +40,7 @@ import itertools
 import math
 from fractions import Fraction
 from numbers import Integral
-from typing import Iterator, Sequence
+from typing import Callable, Hashable, Iterator, Sequence, TypedDict
 
 import numpy as np
 
@@ -264,7 +264,7 @@ def _exact_determinant(matrix: Sequence[Sequence[Fraction]]) -> Fraction:
     for column in range(size):
         if matrix[0][column] == 0:
             continue
-        minor = [row[:column] + row[column + 1 :] for row in matrix[1:]]
+        minor = [list(row[:column]) + list(row[column + 1 :]) for row in matrix[1:]]
         total += (-1) ** column * matrix[0][column] * _exact_determinant(minor)
     return total
 
@@ -438,12 +438,12 @@ def reduction_control() -> dict[str, float]:
     )
     distance = abs(observed_after[0] - observed_after[1])
 
-    def minimax_error(summary: object) -> float:
+    def minimax_error(summary: Callable[[tuple[float, float]], Hashable]) -> float:
         # The best predictor of the response from a summary is the midpoint of
         # the responses sharing that summary; its worst error is half their range.
         groups: dict[object, list[float]] = {}
         for history in (first, second):
-            groups.setdefault(summary(history), []).append(transition(history, 1)[0])  # type: ignore[operator]
+            groups.setdefault(summary(history), []).append(transition(history, 1)[0])
         return max((max(group) - min(group)) / 2.0 for group in groups.values())
 
     return {
@@ -568,7 +568,12 @@ def mediator_schur_exact(epsilon: Fraction | int) -> ExactMatrix:
     return tuple(tuple(matrix[i][2:]) for i in range(2, size))
 
 
-def mediator_pairwise_certificate(epsilon: Fraction | int) -> dict[str, object]:
+class _MediatorCertificate(TypedDict):
+    pairing: Fraction
+    certificate_blocks_psd: bool
+
+
+def mediator_pairwise_certificate(epsilon: Fraction | int) -> _MediatorCertificate:
     """A separating functional that rules out a pairwise representation.
 
     ``Y = 2 I - v v^T`` with ``v = (1, 1, -1)`` has nonnegative diagonal and
@@ -603,13 +608,19 @@ def mediator_threshold_from_certificate() -> Fraction:
     below which no pairwise representation exists.
     """
     at_zero = mediator_pairwise_certificate(0)["pairing"]
-    slope = mediator_pairwise_certificate(1)["pairing"] - at_zero  # type: ignore[operator]
+    slope = mediator_pairwise_certificate(1)["pairing"] - at_zero
     if slope <= 0:  # pragma: no cover - the prior raises the pairing
         raise AssertionError("the pairing must increase with the record prior")
-    return -at_zero / slope  # type: ignore[operator]
+    return -at_zero / slope
 
 
-def mediator_pairwise_decomposition_exact(epsilon: Fraction | int) -> dict[str, object] | None:
+class _MediatorDecomposition(TypedDict):
+    unary: tuple[Fraction, ...]
+    blocks_psd: bool
+    reconstructs: bool
+
+
+def mediator_pairwise_decomposition_exact(epsilon: Fraction | int) -> _MediatorDecomposition | None:
     """An exact pairwise decomposition of the reduced precision, if one exists.
 
     Each pair of records receives the rank-one block carrying that pair's
@@ -662,13 +673,13 @@ def _clip(value: np.ndarray) -> np.ndarray:
     return np.clip(value, -1.0, 1.0)
 
 
-def two_node_map(state: Sequence[float]) -> np.ndarray:
+def two_node_map(state: Sequence[float] | np.ndarray[tuple[int, ...], np.dtype[np.float64]]) -> np.ndarray:
     """The clipped two-node repair map from the review's Proposition 15."""
     x, y = (float(v) for v in state)
     return _clip(np.array([2.0 * x - 2.0 * y, 2.0 * x + 2.0 * y]))
 
 
-def two_node_fixed_points() -> tuple[tuple[Fraction, Fraction], ...]:
+def two_node_fixed_points() -> tuple[tuple[int, int] | tuple[Fraction, Fraction], ...]:
     """Every fixed point of the clipped two-node map, found by exact case analysis.
 
     ``R(x, y) = clip(2x - 2y, 2x + 2y)`` is piecewise linear: each coordinate is
@@ -717,7 +728,10 @@ def two_node_fixed_points() -> tuple[tuple[Fraction, Fraction], ...]:
                 consistent &= sign * linear[i] >= 1 and candidate[i] == sign
         if consistent:
             found.add(candidate)
-    return tuple(sorted((int(x), int(y)) if x.denominator == y.denominator == 1 else (x, y) for x, y in found))  # type: ignore[misc]
+    return tuple(sorted(
+        (int(x), int(y)) if x.denominator == y.denominator == 1 else (x, y)
+        for x, y in found
+    ))
 
 
 def two_node_sync_orbit(
@@ -834,13 +848,21 @@ def _hermite_root(
     return t0 + 0.5 * (low + high) * h
 
 
+class _RelaxationOrbit(TypedDict):
+    section_crossings: int
+    min_radius: float
+    max_radius: float
+    period: float
+    period_spread: float
+
+
 def two_node_relaxation_orbit(
     *,
     start: tuple[float, float] = (0.1, 0.2),
     dt: float = RELAXATION_DT,
     steps: int = RELAXATION_STEPS,
     skip: int = RELAXATION_SKIP,
-) -> dict[str, float]:
+) -> _RelaxationOrbit:
     """The periodic orbit of the two-node relaxation ``xdot = R(x) - x``, measured.
 
     Proposition 15's clipped map has the origin as its only equilibrium, and the
@@ -1037,7 +1059,14 @@ def _relaxation_quarter(
     raise AssertionError("the closed-form flow switched regimes too often")  # pragma: no cover
 
 
-def _relaxation_turn(radius: float, *, scan: float) -> dict[str, object]:
+class _RelaxationTurn(TypedDict):
+    times: tuple[float, ...]
+    radius: float
+    min_radius: float
+    max_radius: float
+
+
+def _relaxation_turn(radius: float, *, scan: float) -> _RelaxationTurn:
     """One counter-clockwise turn of the exact flow from ``(radius, 0)``."""
     point = (radius, 0.0)
     times: list[float] = []
@@ -1049,7 +1078,7 @@ def _relaxation_turn(radius: float, *, scan: float) -> dict[str, object]:
     return {"radius": point[0], "times": tuple(times), "min_radius": least, "max_radius": greatest}
 
 
-def two_node_relaxation_cycle(*, scan: float = 1e-3) -> dict[str, object]:
+def two_node_relaxation_cycle(*, scan: float = 1e-3) -> dict[str, float]:
     """The relaxation limit cycle by exact piecewise-affine flow, without RK4.
 
     Each clipping regime of ``xdot = R(x) - x`` is affine, so its flow is a
@@ -1092,8 +1121,8 @@ def two_node_relaxation_cycle(*, scan: float = 1e-3) -> dict[str, object]:
     return {
         "section_radius": current,
         "closure_residual": abs(float(turn["radius"]) - current),
-        "period": sum(times),  # type: ignore[arg-type]
-        "quarter_time_spread": max(times) - min(times),  # type: ignore[arg-type]
+        "period": sum(times),
+        "quarter_time_spread": max(times) - min(times),
         "min_radius": turn["min_radius"],
         "max_radius": turn["max_radius"],
         "return_map_slope": slope,
@@ -1180,7 +1209,16 @@ FEEDBACK_FIRST_SEAM: tuple[int, int] = (0, 1)
 FEEDBACK_SECOND_SEAM: tuple[int, int] = (0, 5)
 
 
-def record_feedback_occupation() -> dict[str, object]:
+class _FeedbackOccupation(TypedDict):
+    paths: int
+    case_analysis: Fraction
+    occupation: Fraction
+    second_seam_mass: Fraction
+    selector_disconnected: Fraction
+    selector_independent: Fraction
+
+
+def record_feedback_occupation() -> _FeedbackOccupation:
     """Port-zero occupation of OPH's two-event record-controlled observer.
 
     The protocol is the one the OPH book and 'Agreement and Surprise' state;
@@ -1375,7 +1413,25 @@ D_STABILITY_SOURCE_P = ((11, 4, -8), (4, 5, -2), (-8, -2, 9))
 D_STABILITY_SOURCE_Q = ((0, 6, 4), (-6, 0, 13), (-4, -13, 0))
 
 
-def d_stability_free_energy_form() -> dict[str, object]:
+class _StabilityForm(TypedDict):
+    P: np.ndarray[tuple[int, ...], np.dtype[np.float64]]
+    Q: np.ndarray[tuple[int, ...], np.dtype[np.float64]]
+    P_matches_source: bool
+    Q_is_antisymmetric: bool
+    Q_matches_source: bool
+    exact_P_matches_source: bool
+    exact_Q_matches_source: bool
+    scaled_is_unstable: bool
+    determinant: float
+    residual: float
+    leading_minors: tuple[float, ...]
+    exact_P: ExactMatrix
+    exact_Q: ExactMatrix
+    exact_determinant: Fraction
+    exact_leading_minors: tuple[Fraction, ...]
+
+
+def d_stability_free_energy_form() -> _StabilityForm:
     """Proposition 10's displayed ``P`` and ``Q`` for the three-node control.
 
     With ``Gamma = I`` the stable ``A`` admits the Helmholtz form with
@@ -1509,11 +1565,18 @@ def equilibrium_propagation_identity(
     }
 
 
+class _SurpriseSandwich(TypedDict):
+    lower_bound: float
+    upper_bound: float
+    bayesian_surprise: float
+    inside: bool
+
+
 def surprise_sandwich(
     interior_block: np.ndarray,
     residual: np.ndarray,
     bayesian_surprise: float,
-) -> dict[str, float | bool]:
+) -> _SurpriseSandwich:
     """Theorem 7 item 5: the Bayesian surprise is pinned by the update residual.
 
     With ``g`` the update residual at the old rest and ``L_xx`` the interior
@@ -1610,10 +1673,18 @@ def replicator_asymmetric_control(points: int = 25, seed: int = 7) -> dict[str, 
     }
 
 
+class _ReplicatorPotential(TypedDict):
+    field_equals_mobility_gradient: bool
+    rates_agree: bool
+    field_norm: float
+    potential_rate_direct: float
+    potential_rate_via_mobility: float
+
+
 def replicator_potential_check(
     payoff: np.ndarray | None = None,
     frequencies: tuple[float, float, float] = (0.5, 0.3, 0.2),
-) -> dict[str, float | bool]:
+) -> _ReplicatorPotential:
     """Selection as a potential flow on the frequency simplex.
 
     For ``xdot_i = x_i ((A x)_i - x^T A x)`` with symmetric payoffs and
@@ -1713,7 +1784,20 @@ def fibre_free_energy(weights: Sequence[float], reference_size: int) -> float:
     return float(sum(weight * (math.log(weight) + normalizer) for weight in weights if weight > 0))
 
 
-def repair_conditioning_census() -> dict[str, object]:
+class _RepairConditioning(TypedDict):
+    asymmetric: int
+    binary_states: int
+    cases: int
+    mismatches: int
+    non_idempotent: int
+    off_shell_binary_reference_holds: int
+    off_shell_cases: int
+    off_shell_failures: int
+    off_shell_null_datum: int
+    fibre_sizes: dict[int, int]
+
+
+def repair_conditioning_census() -> _RepairConditioning:
     """Every native repair on the binary shell against exact conditioning.
 
     For each of the 66 binary configurations and each oriented seam, the law of
@@ -1775,7 +1859,14 @@ def repair_conditioning_census() -> dict[str, object]:
     }
 
 
-def repair_entropy_identity() -> dict[str, object]:
+class _RepairEntropy(TypedDict):
+    largest_drop: float
+    max_residual: float
+    smallest_drop: float
+    seams: int
+
+
+def repair_entropy_identity() -> _RepairEntropy:
     """Relative entropy to the reference under one repair, for a mixed state.
 
     A repair ``K`` is a conditional expectation of the uniform reference ``u``,

@@ -46,7 +46,7 @@ from collections import Counter
 from copy import deepcopy
 from fractions import Fraction
 from functools import lru_cache
-from typing import Callable, Sequence, TypeVar
+from typing import Callable, Mapping, Sequence, TypeVar, overload
 
 import numpy as np
 
@@ -143,12 +143,23 @@ def _integer_rank(matrix: Sequence[Sequence[int]]) -> int:
     return rank
 
 
-def _matmul(left: Sequence[Sequence[object]], right: Sequence[Sequence[object]]) -> list[list[object]]:
+_Entry = TypeVar("_Entry", int, Surd5)
+
+
+def _matmul(left: Sequence[Sequence[_Entry]], right: Sequence[Sequence[_Entry]]) -> list[list[_Entry]]:
     columns = list(zip(*right))
     return [[sum((a * b for a, b in zip(row, column)), start=0 * row[0]) for column in columns] for row in left]
 
 
-def _identity(size: int, one: object = 1) -> list[list[object]]:
+@overload
+def _identity(size: int, one: int = 1) -> list[list[int]]: ...
+
+
+@overload
+def _identity(size: int, one: Surd5) -> list[list[Surd5]]: ...
+
+
+def _identity(size: int, one: int | Surd5 = 1) -> Sequence[Sequence[int | Surd5]]:
     zero = one - one
     return [[one if i == j else zero for j in range(size)] for i in range(size)]
 
@@ -196,10 +207,10 @@ def _graph_distances(carrier: IcosahedralCarrier) -> list[list[int]]:
 
 #: The carrier's four Laplacian eigenvalues in Q(sqrt 5), with multiplicities.
 _LAPLACIAN_EIGENVALUES: tuple[tuple[Surd5, int], ...] = (
-    (Surd5(0), 1),
-    (Surd5(5, -1), 3),
-    (Surd5(6), 5),
-    (Surd5(5, 1), 3),
+    (Surd5.of(0), 1),
+    (Surd5(Fraction(5), Fraction(-1)), 3),
+    (Surd5.of(6), 5),
+    (Surd5(Fraction(5), Fraction(1)), 3),
 )
 
 
@@ -208,7 +219,7 @@ def _exact_multiplicities(
 ) -> dict[str, int]:
     """Nullity of ``M - lambda I`` over Q(sqrt 5) for each proposed eigenvalue."""
     size = len(matrix)
-    shifted_base = [[Surd5(entry) for entry in row] for row in matrix]
+    shifted_base = [[Surd5.of(entry) for entry in row] for row in matrix]
     result = {}
     for value in eigenvalues:
         shifted = [
@@ -302,7 +313,7 @@ def _comparison_native_kernel_census() -> dict[str, object]:
     expected = [
         [(1 if i == j else 0) - Fraction(laplacian[i][j], 60) for j in range(12)] for i in range(12)
     ]
-    eigenvalues = (Surd5(1), Surd5(Fraction(11, 12), Fraction(1, 60)), Surd5(Fraction(9, 10)),
+    eigenvalues = (Surd5.of(1), Surd5(Fraction(11, 12), Fraction(1, 60)), Surd5(Fraction(9, 10)),
                    Surd5(Fraction(11, 12), Fraction(-1, 60)))
     multiplicities = _exact_multiplicities(restriction, eigenvalues)
     measured = np.sort(np.linalg.eigvalsh(np.array(restriction, dtype=float)))
@@ -516,14 +527,14 @@ def _free_exchange_census() -> dict[str, object]:
         for a, b in _seams(carrier)
         if sum(x * x for x in _swap(state, a, b)) == sum(x * x for x in state)
     )
-    branch_changes = Counter()
+    branch_changes: Counter[Fraction] = Counter()
     for state in states:
         for seam in _seams(carrier):
             for coin in (0, 1):
                 step = native_repair(state, seam, coin)
                 branch_changes[step.energy_after - step.energy_before] += 1
     laplacian = carrier.laplacian()
-    agreement = Counter()
+    agreement: Counter[int] = Counter()
     quadratic_matches = 0
     for state in states:
         direct = sum((state[a] - state[b]) ** 2 for a, b in _seams(carrier))
@@ -621,7 +632,7 @@ def _one_load_role_spectra() -> dict[str, tuple[tuple[Surd5, int], ...]]:
     maps = {
         "precision": lambda value: value,
         "hamiltonian": lambda value: value * Fraction(1, 2),
-        "repair": lambda value: Surd5(1) - value * Fraction(1, 60),
+        "repair": lambda value: Surd5.of(1) - value * Fraction(1, 60),
     }
     spectra = {}
     for role, matrix in matrices.items():
@@ -725,7 +736,7 @@ def _labelled_golden_vertices() -> tuple[tuple[Surd5, Surd5, Surd5], ...]:
     carrier = icosahedral_carrier()
     vertices = exact_icosahedron_vertices()
     squared = [
-        [sum(((x - y) * (x - y) for x, y in zip(p, q)), start=Surd5(0)) for q in vertices]
+        [sum(((x - y) * (x - y) for x, y in zip(p, q)), start=Surd5.of(0)) for q in vertices]
         for p in vertices
     ]
     nonzero = {value for row in squared for value in row if value != 0}
@@ -737,23 +748,26 @@ def _labelled_golden_vertices() -> tuple[tuple[Surd5, Surd5, Surd5], ...]:
     def signature_ok(source: int, target: int) -> bool:
         return len(ports[source]) == len(geometric[target])
 
-    def mapped_ok(source: int, target: int, mapping: dict[int, int]) -> bool:
+    def mapped_ok(source: int, target: int, mapping: Mapping[int, int]) -> bool:
         return all((other in ports[source]) == (image in geometric[target]) for other, image in mapping.items())
 
     mapping = _isomorphism_backtrack(12, order, signature_ok, mapped_ok)
     if mapping is None:  # pragma: no cover - the carrier is the icosahedron
         raise AssertionError("the carrier is not the coordinate icosahedron")
-    return tuple(tuple(Surd5.of(c) for c in vertices[mapping[port]]) for port in range(12))
+    return tuple(
+        (Surd5.of(x), Surd5.of(y), Surd5.of(z))
+        for x, y, z in (vertices[mapping[port]] for port in range(12))
+    )
 
 
 def _hat(vector: Sequence[Surd5]) -> list[list[Surd5]]:
     x, y, z = (Surd5.of(c) * Fraction(1, 2) for c in vector)
-    zero = Surd5(0)
+    zero = Surd5.of(0)
     return [[zero, -z, y], [z, zero, -x], [-y, x, zero]]
 
 
 def _block_diagonal(first: list[list[Surd5]], second: list[list[Surd5]]) -> list[list[Surd5]]:
-    zero = Surd5(0)
+    zero = Surd5.of(0)
     top = [row + [zero] * 3 for row in first]
     bottom = [[zero] * 3 + row for row in second]
     return top + bottom
@@ -796,7 +810,7 @@ def sector_service_census() -> dict[str, object]:
 def _sector_service_census() -> dict[str, object]:
     carrier = icosahedral_carrier()
     generators = _service_generators()
-    zero = Surd5(0)
+    zero = Surd5.of(0)
     exact_block_diagonal = 0
     both_blocks_active = 0
     floats = []
@@ -830,9 +844,9 @@ def _sector_service_census() -> dict[str, object]:
     joint = np.kron(np.outer(in_first, in_first.conj()), np.outer(in_second, in_second.conj()))
     survival = []
     movement = []
-    for gamma, commutator in floats:
+    for numeric_gamma, numeric_commutator in floats:
         for contrast in (0.25, 0.5, 1.0, math.sqrt(2.0)):
-            unitary = _seam_unitary(gamma, commutator, contrast)
+            unitary = _seam_unitary(numeric_gamma, numeric_commutator, contrast)
             kraus = (unitary @ first, unitary @ second)
             after = sum(
                 np.kron(k1, k2) @ joint @ np.kron(k1, k2).conj().T for k1 in kraus for k2 in kraus
@@ -867,8 +881,8 @@ def _pair_sector(carrier: IcosahedralCarrier) -> tuple[tuple[tuple[int, int], ..
         for a, b in seams:
             if (a in occupied) != (b in occupied):
                 doubled[i][i] += 1
-                moved = tuple(sorted(occupied ^ {a, b}))
-                doubled[index[moved]][i] -= 1
+                first, second = sorted(occupied ^ {a, b})
+                doubled[index[first, second]][i] -= 1
     adjacent = [int(pair in seams) for pair in pairs]
     return pairs, doubled, adjacent
 
@@ -906,7 +920,7 @@ _PAIR_FACTORS: tuple[tuple[tuple[int, ...], int], ...] = (
 )
 
 
-def _certified_first_read(kappa: int, terms: int) -> dict[str, object]:
+def _certified_first_read(kappa: int, terms: int) -> dict[str, Fraction]:
     """Exact Taylor enclosure of the separated-pair first read at time one."""
     carrier = icosahedral_carrier()
     pairs, doubled, adjacent = _pair_sector(carrier)
@@ -936,7 +950,7 @@ def _certified_first_read(kappa: int, terms: int) -> dict[str, object]:
     tail = norm_bound ** (terms + 1) / math.factorial(terms + 1)
     tail /= 1 - norm_bound / (terms + 2)
     seam_states = [i for i, flag in enumerate(adjacent) if flag]
-    on_seams = sum(real[i] * real[i] + imaginary[i] * imaginary[i] for i in seam_states)
+    on_seams = sum((real[i] * real[i] + imaginary[i] * imaginary[i] for i in seam_states), Fraction(0))
     error = (2 + tail) * tail
     separated = 1 - on_seams
     return {"separated": separated, "error_bound": error, "norm_bound": norm_bound}
@@ -1068,6 +1082,10 @@ def _wedges(carrier: IcosahedralCarrier) -> tuple[tuple[int, int, int], ...]:
     )
 
 
+def _ordered_pair(left: int, right: int) -> tuple[int, int]:
+    return (left, right) if left <= right else (right, left)
+
+
 def _incidences(carrier: IcosahedralCarrier) -> tuple[list[list[int]], list[list[int]]]:
     """Signed seam-by-wedge ``C`` and unsigned port-by-seam ``Q``."""
     seams = _seams(carrier)
@@ -1075,8 +1093,8 @@ def _incidences(carrier: IcosahedralCarrier) -> tuple[list[list[int]], list[list
     wedges = _wedges(carrier)
     signed = [[0] * len(wedges) for _ in seams]
     for w, (a, b, c) in enumerate(wedges):
-        signed[index[tuple(sorted((a, b)))]][w] += 1
-        signed[index[tuple(sorted((b, c)))]][w] -= 1
+        signed[index[_ordered_pair(a, b)]][w] += 1
+        signed[index[_ordered_pair(b, c)]][w] -= 1
     unsigned = [[0] * len(seams) for _ in range(carrier.port_count)]
     for s, (a, b) in enumerate(seams):
         unsigned[a][s] = unsigned[b][s] = 1
@@ -1095,7 +1113,8 @@ def _rings(carrier: IcosahedralCarrier) -> tuple[tuple[int, int, int, int], ...]
                         continue
                     cycle = (a, b, c, d)
                     k = cycle.index(min(cycle))
-                    ring = (cycle * 2)[k:k + 4]
+                    first, second, third, fourth = (cycle * 2)[k:k + 4]
+                    ring = (first, second, third, fourth)
                     seen.add(ring if ring[1] < ring[3] else (ring[0], ring[3], ring[2], ring[1]))
     return tuple(sorted(seen))
 
@@ -1104,7 +1123,7 @@ def _ring_profile(carrier: IcosahedralCarrier, ring: Sequence[int]) -> list[int]
     index = {seam: i for i, seam in enumerate(_seams(carrier))}
     profile = [0] * carrier.seam_count
     for k in range(4):
-        profile[index[tuple(sorted((ring[k], ring[(k + 1) % 4])))]] = (-1) ** k
+        profile[index[_ordered_pair(ring[k], ring[(k + 1) % 4])]] = (-1) ** k
     return profile
 
 
@@ -1145,7 +1164,7 @@ def _cage_flat_band_census() -> dict[str, object]:
     diamonds = 0
     for ring in rings:
         diagonals = [
-            (ring[k], ring[k + 2]) for k in range(2) if tuple(sorted((ring[k], ring[k + 2]))) in set(seams)
+            (ring[k], ring[k + 2]) for k in range(2) if _ordered_pair(ring[k], ring[k + 2]) in set(seams)
         ]
         if len(diagonals) == 1:
             x, y = diagonals[0]
@@ -1163,7 +1182,7 @@ def _cage_flat_band_census() -> dict[str, object]:
     profile_rank = _integer_rank(profiles)
     incidence_rank = _integer_rank(unsigned)
     gram_fractions = [[Fraction(x) for x in row] for row in gram]
-    seam_eigenvalues = (Surd5(0), Surd5(5, -1), Surd5(6), Surd5(5, 1), Surd5(10))
+    seam_eigenvalues = (Surd5.of(0), Surd5(Fraction(5), Fraction(-1)), Surd5.of(6), Surd5(Fraction(5), Fraction(1)), Surd5.of(10))
     multiplicities = _exact_multiplicities(gram_fractions, seam_eigenvalues)
     mass, hop_squared = Fraction(1), Fraction(1, 2)
     flat_level_squared = mass * mass + hop_squared * 10
@@ -1219,7 +1238,7 @@ def cage_seam_levels(
     """
     signed, _ = _incidences(icosahedral_carrier())
     gram = [[Fraction(sum(x * y for x, y in zip(r1, r2))) for r2 in signed] for r1 in signed]
-    eigenvalues = [value for value, _ in _LAPLACIAN_EIGENVALUES] + [Surd5(10)]
+    eigenvalues = [value for value, _ in _LAPLACIAN_EIGENVALUES] + [Surd5.of(10)]
     nullities = _exact_multiplicities(gram, eigenvalues)
     return tuple(
         (value, Surd5(mass_squared) + value * hop_squared, nullities[str(value)])
@@ -1255,13 +1274,13 @@ def _pseudo_inverse_by_shift(laplacian: Sequence[Sequence[int]]) -> list[list[Fr
 def _pseudo_inverse_by_projectors(laplacian: Sequence[Sequence[int]]) -> list[list[Surd5]]:
     """``L^+ = sum_{lambda != 0} P_lambda / lambda`` with Lagrange projectors over Q(sqrt 5)."""
     size = len(laplacian)
-    matrix = [[Surd5(entry) for entry in row] for row in laplacian]
+    matrix = [[Surd5.of(entry) for entry in row] for row in laplacian]
     eigenvalues = [value for value, _ in _LAPLACIAN_EIGENVALUES]
-    total = [[Surd5(0)] * size for _ in range(size)]
+    total = [[Surd5.of(0)] * size for _ in range(size)]
     for value in eigenvalues:
         if value == 0:
             continue
-        projector = _identity(size, Surd5(1))
+        projector = _identity(size, Surd5.of(1))
         for other in eigenvalues:
             if other == value:
                 continue

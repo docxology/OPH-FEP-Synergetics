@@ -182,7 +182,7 @@ def _defect_readings() -> dict[str, object]:
     }
 
 
-def _cuboctahedron_readings() -> dict[str, object]:
+def _cuboctahedron_readings() -> dict[str, int]:
     """Read the counts that separate the cuboctahedron from the carrier."""
     adjacency = [list(row) for row in cuboctahedron_adjacency()]
     faces = cuboctahedron_faces()
@@ -222,6 +222,34 @@ _SHELLS = _shell_readings()
 _DEFECTS = _defect_readings()
 _CUBOCTAHEDRON = _cuboctahedron_readings()
 _CENSUS = network_module.subgraph_census(_network_adjacency())
+
+
+def _measurement(value: object) -> float:
+    """Read a numeric probe field without admitting flags or numeric strings."""
+    if isinstance(value, bool) or not isinstance(value, (int, float, Fraction)):
+        raise TypeError(f"expected a numeric measurement, got {type(value).__name__}")
+    return float(value)
+
+
+def _count(value: object) -> int:
+    """An exact count must not be truncated from a floating measurement."""
+    if type(value) is not int:
+        raise TypeError(f"expected an integer count, got {type(value).__name__}")
+    return value
+
+
+def _series(value: object) -> tuple[object, ...] | list[object]:
+    """Rows and ordered readings are returned as tuples or lists by the probes."""
+    if not isinstance(value, (tuple, list)):
+        raise TypeError(f"expected a probe series, got {type(value).__name__}")
+    return value
+
+
+def _table(value: object) -> dict[object, object]:
+    """A keyed probe result must remain a table, including integer-indexed shells."""
+    if not isinstance(value, dict):
+        raise TypeError(f"expected a probe table, got {type(value).__name__}")
+    return value
 
 
 def _probe_values(key: str) -> dict[str, object]:
@@ -271,7 +299,7 @@ _SHEAF_COHOMOLOGY = _probe_values("sheaf-cohomology")
 _CONDITIONING = _probe_values("repair-is-conditioning")
 _REPAIR_VARIANCE = _probe_values("binary-conditional-variance")
 _CHORDS = _probe_values("carrier-spectral-chords")
-_IVM_COSETS = _probe_values("quadray-ivm")["quadray_cosets"]
+_IVM_COSETS = _table(_probe_values("quadray-ivm")["quadray_cosets"])
 _SHELL_ENERGY = _probe_values("shell-vs-free-energy")
 _KISSING = _probe_values("kissing-twelve")
 _ICOSA = _probe_values("icosahedron-tetravolume")
@@ -345,7 +373,7 @@ def _three_way_values() -> tuple[BoundValue, ...]:
         )),
         ("repair-centroid-memory", ("carrier_centroid_probs", "fcc_centroid_probs")),
     )
-    entries = []
+    entries: list[BoundValue] = []
     for probe, fields in groups:
         evidence = _probe_values(probe)
         entries.extend(BoundValue(f"three.{field}", evidence[field], f"probe:{probe}:{field}")
@@ -371,7 +399,7 @@ def _transfer_values() -> tuple[BoundValue, ...]:
         ("fcc-plane-screen-transfer", ("fcc_second_plane_records",)),
         ("centered-gaussian-screen-obstruction", ("fcc_second_sum_ratios",)),
     )
-    entries = []
+    entries: list[BoundValue] = []
     for probe, fields in groups:
         evidence = _probe_values(probe)
         entries.extend(BoundValue(f"transfer.{field}", evidence[field], f"probe:{probe}:{field}")
@@ -388,7 +416,7 @@ def _readout_transfer_values() -> tuple[BoundValue, ...]:
         ("pair-count-lumpability-obstruction", ("cycle4_history",)),
         ("switching-pair-obstruction", ("switch_lag_defect", "switch_history")),
     )
-    entries = []
+    entries: list[BoundValue] = []
     for probe, fields in groups:
         evidence = _probe_values(probe)
         entries.extend(BoundValue(f"readout.{field}", evidence[field], f"probe:{probe}:{field}")
@@ -443,7 +471,7 @@ def _jitterbug_values() -> tuple[BoundValue, ...]:
         ("jitterbug-pair-projection-defect", "pair_projection_weights", "sample_weights", None),
         ("jitterbug-pair-projection-defect", "lag_defect_rank", "lag_defect_rank", None),
     )
-    entries = []
+    entries: list[BoundValue] = []
     for probe, fields in groups:
         evidence = _probe_values(probe)
         entries.extend(BoundValue(f"jitterbug.{field}", evidence[field], f"probe:{probe}:{field}")
@@ -453,7 +481,7 @@ def _jitterbug_values() -> tuple[BoundValue, ...]:
         if row is None:
             entries.append(BoundValue(f"jitterbug.{key}", evidence[field], f"probe:{probe}:{field}"))
         else:
-            entries.append(BoundValue(f"jitterbug.{key}", tuple(evidence[field][row]),
+            entries.append(BoundValue(f"jitterbug.{key}", tuple(_series(_series(evidence[field])[row])),
                                       f"probe:{probe}:{field}:{row}",
                                       note="bars, hull edges, nearest pairs and outer sphere contacts"))
     entries.extend(_jitterbug_registry_values())
@@ -506,7 +534,7 @@ def _reciprocal_values() -> tuple[BoundValue, ...]:
             ("face_first", "same_face_first"),
         )),
     )
-    entries = []
+    entries: list[BoundValue] = []
     for probe, readings in fields:
         evidence = _probe_values(probe)
         for key, field in readings:
@@ -532,13 +560,20 @@ def _fair_coin_values() -> tuple[BoundValue, ...]:
     kernel = _probe_values("comparison-native-kernel")
     rows = (
         ("candidate.kernel_entries", kernel["kernel_entries"], "comparison-native-kernel:kernel_entries"),
-        ("candidate.stay_adjacent", kernel["stay_adjacent"][0], "comparison-native-kernel:stay_adjacent:0"),
-        ("candidate.stay_separated", kernel["stay_separated"][0], "comparison-native-kernel:stay_separated:0"),
-        ("candidate.move_probability", kernel["move_probabilities"][0], "comparison-native-kernel:move_probabilities:0"),
+        ("candidate.stay_adjacent", _series(kernel["stay_adjacent"])[0], "comparison-native-kernel:stay_adjacent:0"),
+        ("candidate.stay_separated", _series(kernel["stay_separated"])[0], "comparison-native-kernel:stay_separated:0"),
+        ("candidate.move_probability", _series(kernel["move_probabilities"])[0], "comparison-native-kernel:move_probabilities:0"),
         ("candidate.doubled_rows", kernel["full_shell_rows_differing"], "comparison-native-kernel:full_shell_rows_differing"),
         ("candidate.one_load_multiplicities", kernel["one_load_multiplicity_sequence"], "comparison-native-kernel:one_load_multiplicity_sequence"),
     )
     return tuple(BoundValue(key, value, f"probe:{source}") for key, value, source in rows)
+
+
+def _first_federation_count(reading: object) -> int:
+    """Read a count from a successful registry probe, rejecting a malformed series."""
+    if not isinstance(reading, tuple) or not reading or type(reading[0]) is not int:
+        raise ValueError("expected a nonempty tuple starting with an integer federation count")
+    return reading[0]
 
 
 def _federation_values() -> tuple[BoundValue, ...]:
@@ -553,16 +588,32 @@ def _federation_values() -> tuple[BoundValue, ...]:
         ("federation.links", dual["cell_links"], "federation-geodesic-dual:cell_links"),
         ("federation.faces", dual["goldberg_faces"], "federation-geodesic-dual:goldberg_faces"),
         ("federation.hexagons", dual["hexagons"], "federation-geodesic-dual:hexagons"),
-        ("federation.pentagons", dual["pentagons"][0], "federation-geodesic-dual:pentagons:0"),
-        ("federation.automorphisms", dual["cell_graph_automorphisms"][0], "federation-geodesic-dual:cell_graph_automorphisms:0"),
+        (
+            "federation.pentagons",
+            _first_federation_count(dual["pentagons"]),
+            "federation-geodesic-dual:pentagons:0",
+        ),
+        (
+            "federation.automorphisms",
+            _first_federation_count(dual["cell_graph_automorphisms"]),
+            "federation-geodesic-dual:cell_graph_automorphisms:0",
+        ),
         ("federation.ports", dual["ports"], "federation-geodesic-dual:ports"),
         ("federation.seams", dual["seams"], "federation-geodesic-dual:seams"),
         ("federation.port_faces", dual["faces"], "federation-geodesic-dual:faces"),
-        ("federation.blanket_size", blanket["blanket_sizes_seen"][0], "federation-cell-blanket:blanket_sizes_seen:0"),
+        (
+            "federation.blanket_size",
+            _first_federation_count(blanket["blanket_sizes_seen"]),
+            "federation-cell-blanket:blanket_sizes_seen:0",
+        ),
         ("federation.blanket_cells", blanket["cells"], "federation-cell-blanket:cells"),
         ("federation.tree_numbers", trees["cell_graph_tree_numbers"], "federation-dual-tree-number:cell_graph_tree_numbers"),
         ("federation.tree_ratio", gateway["tree_ratio"], "gateway-labelling-obstruction:tree_ratio"),
-        ("federation.tree_digits", gateway["tree_number_digits"][0], "gateway-labelling-obstruction:tree_number_digits:0"),
+        (
+            "federation.tree_digits",
+            _first_federation_count(gateway["tree_number_digits"]),
+            "gateway-labelling-obstruction:tree_number_digits:0",
+        ),
         ("federation.kron_conductances", gateway["kron_conductances"], "gateway-labelling-obstruction:kron_conductances"),
         ("federation.link_orbits", orbits["cell_link_orbit_sizes"], "federation-seam-orbits:cell_link_orbit_sizes"),
     )
@@ -669,7 +720,7 @@ MANUSCRIPT_VALUES: tuple[BoundValue, ...] = (
     ),
     BoundValue(
         "two_node.sync_min_radius",
-        float(_EX["sync_map_min_radius"]),
+        _measurement(_EX["sync_map_min_radius"]),
         "two_node_orbit_min_radius",
         None,
         note="minimum over the synchronous sample after the discarded transient",
@@ -753,21 +804,21 @@ MANUSCRIPT_VALUES: tuple[BoundValue, ...] = (
     ),
     BoundValue(
         "two_node.relaxation_min_radius_measured",
-        float(_EX["relaxation_min_radius"]),
+        _measurement(_EX["relaxation_min_radius"]),
         "two_node_relaxation_orbit, measured in this package",
         None,
         note="minimum over the finite post-transient relaxation sample",
     ),
     BoundValue(
         "two_node.relaxation_max_radius",
-        float(_EX["relaxation_max_radius"]),
+        _measurement(_EX["relaxation_max_radius"]),
         "two_node_relaxation_orbit, measured in this package",
         None,
         note="maximum over the finite post-transient relaxation sample",
     ),
     BoundValue(
         "two_node.relaxation_period_measured",
-        float(_EX["relaxation_period"]),
+        _measurement(_EX["relaxation_period"]),
         "two_node_relaxation_orbit, measured in this package by RK4 at dt = 5e-4",
         None,
         note=(
@@ -874,27 +925,27 @@ MANUSCRIPT_VALUES: tuple[BoundValue, ...] = (
     ),
     BoundValue(
         "sheaf.surface_betti",
-        tuple(int(value) for value in _SHEAF_COHOMOLOGY["surface_betti"]),
+        tuple(_count(value) for value in _series(_SHEAF_COHOMOLOGY["surface_betti"])),
         "probe:sheaf-cohomology:surface_betti",
         "(1, 0, 1)",
         note="the constant sheaf on the two-complex: ports, seams and faces",
     ),
     BoundValue(
         "sheaf.surface_euler_characteristic",
-        int(_SHEAF_COHOMOLOGY["surface_euler_characteristic"]),
+        _count(_SHEAF_COHOMOLOGY["surface_euler_characteristic"]),
         "probe:sheaf-cohomology:surface_euler_characteristic",
         "12 - 30 + 20",
     ),
     BoundValue(
         "sheaf.face_coboundary_rank",
-        int(_SHEAF_COHOMOLOGY["face_coboundary_rank"]),
+        _count(_SHEAF_COHOMOLOGY["face_coboundary_rank"]),
         "probe:sheaf-cohomology:face_coboundary_rank",
         None,
         note="the rank of the face-seam incidence, equal to the graph's cycle rank",
     ),
     BoundValue(
         "shell.gauge_checked_through",
-        int(_SHELL_ENERGY["gauge_checked_through_shell"]),
+        _count(_SHELL_ENERGY["gauge_checked_through_shell"]),
         "probe:shell-vs-free-energy:gauge_checked_through_shell",
         None,
         note="the closed-form gauge is checked against every breadth-first shell up to this index",
@@ -907,7 +958,7 @@ MANUSCRIPT_VALUES: tuple[BoundValue, ...] = (
     ),
     BoundValue(
         "kissing.icosahedron_edge_ratio_squared",
-        float(_KISSING["icosahedron_edge_over_radius_squared_float"]),
+        _measurement(_KISSING["icosahedron_edge_over_radius_squared_float"]),
         "probe:kissing-twelve:icosahedron_edge_over_radius_squared_float",
         "2 - 2 sqrt(5) / 5",
     ),
@@ -986,7 +1037,7 @@ MANUSCRIPT_VALUES: tuple[BoundValue, ...] = (
     ),
     BoundValue(
         "cuboctahedron.tetravolume",
-        float(_IVM_VOLUMES["cuboctahedron"]),
+        _measurement(_IVM_VOLUMES["cuboctahedron"]),
         "geometry/exact.py derived_volume_ratios: cuboctahedron",
         "20",
     ),
@@ -1046,37 +1097,37 @@ MANUSCRIPT_VALUES: tuple[BoundValue, ...] = (
     ),
     BoundValue(
         "kl.one_step",
-        float(_KL["one_step_kl"]),
+        _measurement(_KL["one_step_kl"]),
         "probe:kl-lattice-metric:one_step_kl",
         None,
     ),
     BoundValue(
         "kl.step_squared_distance",
-        float(_KL["one_step_squared_distance"]),
+        _measurement(_KL["one_step_squared_distance"]),
         "probe:kl-lattice-metric:one_step_squared_distance",
         None,
     ),
     BoundValue(
         "kl.norm_sphere_1",
-        float(_KL["norm_sphere_kl"][1]),
+        _measurement(_table(_KL["norm_sphere_kl"])[1]),
         "probe:kl-lattice-metric:norm_sphere_kl:1",
         None,
     ),
     BoundValue(
         "kl.norm_sphere_2",
-        float(_KL["norm_sphere_kl"][2]),
+        _measurement(_table(_KL["norm_sphere_kl"])[2]),
         "probe:kl-lattice-metric:norm_sphere_kl:2",
         None,
     ),
     BoundValue(
         "kl.norm_sphere_3",
-        float(_KL["norm_sphere_kl"][3]),
+        _measurement(_table(_KL["norm_sphere_kl"])[3]),
         "probe:kl-lattice-metric:norm_sphere_kl:3",
         None,
     ),
     BoundValue(
         "kl.norm_sphere_4",
-        float(_KL["norm_sphere_kl"][4]),
+        _measurement(_table(_KL["norm_sphere_kl"])[4]),
         "probe:kl-lattice-metric:norm_sphere_kl:4",
         None,
     ),
@@ -1178,13 +1229,13 @@ MANUSCRIPT_VALUES: tuple[BoundValue, ...] = (
     ),
     BoundValue(
         "families.tree_ratio",
-        str(Fraction(invariant_module.spanning_tree_number(), int(_CUBOCTAHEDRON["spanning_trees"]))),
+        str(Fraction(invariant_module.spanning_tree_number(), _count(_CUBOCTAHEDRON["spanning_trees"]))),
         "core/invariants.py: the icosahedron's spanning-tree number over the cuboctahedron's, exactly",
         "125/8",
     ),
     BoundValue(
         "cuboctahedron.spanning_trees_root",
-        math.isqrt(int(_CUBOCTAHEDRON["spanning_trees"])),
+        math.isqrt(_count(_CUBOCTAHEDRON["spanning_trees"])),
         "core/invariants.py: the square root of the cuboctahedron's spanning-tree count",
         None,
     ),
@@ -1244,123 +1295,123 @@ MANUSCRIPT_VALUES: tuple[BoundValue, ...] = (
     ),
     BoundValue(
         "cuboctahedron.faces",
-        int(_CUBOCTAHEDRON["triangles"]) + int(_CUBOCTAHEDRON["squares"]),
+        _count(_CUBOCTAHEDRON["triangles"]) + _count(_CUBOCTAHEDRON["squares"]),
         "geometry/lattice.py cuboctahedron_faces: eight triangles and six squares",
         "fourteen",
     ),
     # --- probe-derived values: the prose quotes what the probes report ---
     BoundValue(
         "spectral.lambda_max",
-        float(_SPECTRUM["spectrum"][-1]),
+        _measurement(_series(_SPECTRUM["spectrum"])[-1]),
         "probe:spectral-gap:spectrum:max",
         "5 + sqrt(5)",
     ),
     BoundValue(
         "certificate.second_eigenvalue",
-        float(_CERT["second_eigenvalue"]),
+        _measurement(_CERT["second_eigenvalue"]),
         "probe:certificate-species:second_eigenvalue",
         "1 - (5 - sqrt(5)) / 60",
     ),
     BoundValue(
         "certificate.infinity_norm",
-        float(_CERT["induced_infinity_norm"]),
+        _measurement(_CERT["induced_infinity_norm"]),
         "probe:certificate-species:induced_infinity_norm",
         "1",
     ),
     BoundValue(
         "ve.iterations",
-        int(_VE["iterations"]),
+        _count(_VE["iterations"]),
         "probe:variational-equivalence:iterations",
         None,
         note="the perceive fixed-point iteration's steps to the harmonic extension",
     ),
     BoundValue(
         "ve.residual",
-        float(_VE["residual"]),
+        _measurement(_VE["residual"]),
         "probe:variational-equivalence:residual",
         None,
     ),
     BoundValue(
         "ve.excess_residual",
-        float(_VE["excess_free_energy_at_posterior_residual"]),
+        _measurement(_VE["excess_free_energy_at_posterior_residual"]),
         "probe:variational-equivalence:excess_free_energy_at_posterior_residual",
         "0",
     ),
     BoundValue(
         "fe.numerical",
-        float(_FE["numerical_surprise"]),
+        _measurement(_FE["numerical_surprise"]),
         "probe:free-energy-dictionary:numerical_surprise",
         None,
     ),
     BoundValue(
         "fe.bayesian",
-        float(_FE["bayesian_surprise"]),
+        _measurement(_FE["bayesian_surprise"]),
         "probe:free-energy-dictionary:bayesian_surprise",
         None,
     ),
     BoundValue(
         "fe.surprisal",
-        float(_FE["surprisal"]),
+        _measurement(_FE["surprisal"]),
         "probe:free-energy-dictionary:surprisal",
         None,
     ),
     BoundValue(
         "fe.variational",
-        float(_FE["variational_free_energy"]),
+        _measurement(_FE["variational_free_energy"]),
         "probe:free-energy-dictionary:variational_free_energy",
         None,
     ),
     BoundValue(
         "fe.sandwich_lower",
-        float(_FE["sandwich_lower"]),
+        _measurement(_FE["sandwich_lower"]),
         "probe:free-energy-dictionary:sandwich_lower",
         None,
     ),
     BoundValue(
         "fe.sandwich_upper",
-        float(_FE["sandwich_upper"]),
+        _measurement(_FE["sandwich_upper"]),
         "probe:free-energy-dictionary:sandwich_upper",
         None,
     ),
     BoundValue(
         "fe.interface",
-        float(_COLLISION["interface_energy_minimised_over_interior"]),
+        _measurement(_COLLISION["interface_energy_minimised_over_interior"]),
         "probe:free-energy-name-collision:interface_energy_minimised_over_interior",
         None,
     ),
     BoundValue(
         "fe.variational_at_posterior",
-        float(_COLLISION["variational_free_energy_at_posterior"]),
+        _measurement(_COLLISION["variational_free_energy_at_posterior"]),
         "probe:free-energy-name-collision:variational_free_energy_at_posterior",
         None,
     ),
     BoundValue(
         "fe.record_potential",
-        float(_COLLISION["unnormalised_record_potential"]),
+        _measurement(_COLLISION["unnormalised_record_potential"]),
         "probe:free-energy-name-collision:unnormalised_record_potential",
         None,
     ),
     BoundValue(
         "fe.record_prior_precision",
-        float(_COLLISION["record_prior_precision"]),
+        _measurement(_COLLISION["record_prior_precision"]),
         "probe:free-energy-name-collision:record_prior_precision",
         "1/2",
     ),
     BoundValue(
         "fe.normalised_record_offset",
-        float(_COLLISION["normalised_record_offset"]),
+        _measurement(_COLLISION["normalised_record_offset"]),
         "probe:free-energy-name-collision:normalised_record_offset",
         None,
     ),
     BoundValue(
         "fe.difference",
-        float(_COLLISION["difference"]),
+        _measurement(_COLLISION["difference"]),
         "probe:free-energy-name-collision:difference",
         None,
     ),
     BoundValue(
         "fe.model_constant",
-        float(_COLLISION["expected_model_constant"]),
+        _measurement(_COLLISION["expected_model_constant"]),
         "probe:free-energy-name-collision:expected_model_constant",
         None,
     ),
@@ -1376,46 +1427,46 @@ MANUSCRIPT_VALUES: tuple[BoundValue, ...] = (
     ),
     BoundValue(
         "pr01.coin_zero_current",
-        float(_PR01["coin_zero_current"]),
+        _measurement(_PR01["coin_zero_current"]),
         "probe:pr01-obstruction:coin_zero_current",
         None,
     ),
     BoundValue(
         "pr01.coin_one_current",
-        float(_PR01["coin_one_current"]),
+        _measurement(_PR01["coin_one_current"]),
         "probe:pr01-obstruction:coin_one_current",
         None,
     ),
     BoundValue(
         "pr01.coin_zero_decrease",
-        float(_PR01["coin_zero_decrease"]),
+        _measurement(_PR01["coin_zero_decrease"]),
         "probe:pr01-obstruction:coin_zero_decrease",
         "0",
     ),
     BoundValue(
         "pr01.coin_one_decrease",
-        float(_PR01["coin_one_decrease"]),
+        _measurement(_PR01["coin_one_decrease"]),
         "probe:pr01-obstruction:coin_one_decrease",
         "0",
     ),
     BoundValue(
         "pr01.walk_energy",
-        float(_PR01["excursion_energy"]),
+        _measurement(_PR01["excursion_energy"]),
         "probe:pr01-obstruction:excursion_energy",
         "1/2",
     ),
     BoundValue(
         "blanket.q",
-        float(_BLANKET["q"]),
+        _measurement(_BLANKET["q"]),
         "probe:stationary-blanket:q",
         None,
     ),
     BoundValue(
         "blanket.drift",
         (
-            float(_BLANKET["mu_drift_external"]),
-            float(_BLANKET["mu_drift_blanket"]),
-            float(_BLANKET["mu_drift_internal"]),
+            _measurement(_BLANKET["mu_drift_external"]),
+            _measurement(_BLANKET["mu_drift_blanket"]),
+            _measurement(_BLANKET["mu_drift_internal"]),
         ),
         "probe:stationary-blanket:mu_drift:row",
         None,
@@ -1428,55 +1479,55 @@ MANUSCRIPT_VALUES: tuple[BoundValue, ...] = (
     ),
     BoundValue(
         "blanket.cross_drift",
-        float(_BLANKET["cross_drift_difference"]),
+        _measurement(_BLANKET["cross_drift_difference"]),
         "probe:stationary-blanket:cross_drift_difference",
         None,
     ),
     BoundValue(
         "solenoidal.q_grid",
-        tuple(float(q) for q in _SOLENODIAL["q_grid"]),
+        tuple(_measurement(q) for q in _series(_SOLENODIAL["q_grid"])),
         "probe:solenoidal-freedom:q_grid",
         None,
     ),
     BoundValue(
         "solenoidal.entropy_production",
-        tuple(float(value) for value in _SOLENODIAL["entropy_production"]),
+        tuple(_measurement(value) for value in _series(_SOLENODIAL["entropy_production"])),
         "probe:solenoidal-freedom:entropy_production",
         None,
     ),
     BoundValue(
         "d_stability.real_stable",
-        float(min(_DSTAB["eigenvalue_real_parts"])),
+        min(_measurement(x) for x in _series(_DSTAB["eigenvalue_real_parts"])),
         "probe:d-stability:eigenvalue_real_parts:min",
         None,
     ),
     BoundValue(
         "d_stability.real_unstable",
-        float(max(_DSTAB["eigenvalue_real_parts"])),
+        max(_measurement(x) for x in _series(_DSTAB["eigenvalue_real_parts"])),
         "probe:d-stability:eigenvalue_real_parts:max",
         None,
     ),
     BoundValue(
         "d_stability.imag_unstable",
-        float(abs(max(_DSTAB["eigenvalue_imag_parts"], key=abs))),
+        float(abs(max((_measurement(x) for x in _series(_DSTAB["eigenvalue_imag_parts"])), key=abs))),
         "probe:d-stability:eigenvalue_imag_parts:absmax",
         None,
     ),
     BoundValue(
         "d_stability.lyapunov_residual",
-        float(_DSTAB["lyapunov_residual"]),
+        _measurement(_DSTAB["lyapunov_residual"]),
         "probe:d-stability:lyapunov_residual",
         None,
     ),
     BoundValue(
         "d_stability.right_half_plane_count",
-        int(_DSTAB["right_half_plane_count"]),
+        _count(_DSTAB["right_half_plane_count"]),
         "probe:d-stability:right_half_plane_count",
         None,
     ),
     BoundValue(
         "d_stability.routh_k4_third",
-        float(_DSTAB["routh_first_column_at_k4"][2]),
+        _measurement(_series(_DSTAB["routh_first_column_at_k4"])[2]),
         "probe:d-stability:routh_first_column_at_k4:2",
         "-2",
     ),
@@ -1488,55 +1539,55 @@ MANUSCRIPT_VALUES: tuple[BoundValue, ...] = (
     ),
     BoundValue(
         "mediator.epsilon_below",
-        float(_MEDIATOR["below_threshold_epsilon"]),
+        _measurement(_MEDIATOR["below_threshold_epsilon"]),
         "probe:mediator-obstruction:below_threshold_epsilon",
         None,
     ),
     BoundValue(
         "mediator.margin_below",
-        float(_MEDIATOR["margin_below_threshold"]),
+        _measurement(_MEDIATOR["margin_below_threshold"]),
         "probe:mediator-obstruction:margin_below_threshold",
         None,
     ),
     BoundValue(
         "mediator.margin_at",
-        float(_MEDIATOR["margin_at_threshold"]),
+        _measurement(_MEDIATOR["margin_at_threshold"]),
         "probe:mediator-obstruction:margin_at_threshold",
         "0",
     ),
     BoundValue(
         "reduction.same_observation",
-        float(_REDUCTION["same_observation"]),
+        _measurement(_REDUCTION["same_observation"]),
         "probe:reduction-criterion:same_observation",
         "1",
     ),
     BoundValue(
         "reduction.first_after",
-        float(_REDUCTION["first_after"]),
+        _measurement(_REDUCTION["first_after"]),
         "probe:reduction-criterion:first_after",
         None,
     ),
     BoundValue(
         "reduction.second_after",
-        float(_REDUCTION["second_after"]),
+        _measurement(_REDUCTION["second_after"]),
         "probe:reduction-criterion:second_after",
         None,
     ),
     BoundValue(
         "reduction.response_distance",
-        float(_REDUCTION["response_distance"]),
+        _measurement(_REDUCTION["response_distance"]),
         "probe:reduction-criterion:response_distance",
         "2",
     ),
     BoundValue(
         "reduction.worst_case",
-        float(_REDUCTION["worst_case_error_lower_bound"]),
+        _measurement(_REDUCTION["worst_case_error_lower_bound"]),
         "probe:reduction-criterion:worst_case_error_lower_bound",
         "1",
     ),
     BoundValue(
         "four_cycle.violations",
-        int(_FOURCYCLE["trap_violations"]),
+        _count(_FOURCYCLE["trap_violations"]),
         "probe:four-cycle-local-minimum:trap_violations",
         "2",
     ),
@@ -1556,43 +1607,43 @@ MANUSCRIPT_VALUES: tuple[BoundValue, ...] = (
     ),
     BoundValue(
         "ep.exact_gradient",
-        float(_EP["exact_gradient"]),
+        _measurement(_EP["exact_gradient"]),
         "probe:equilibrium-propagation:exact_gradient",
         "-1.25",
     ),
     BoundValue(
         "ep.closed_form_error",
-        float(_EP["closed_form_error"]),
+        _measurement(_EP["closed_form_error"]),
         "probe:equilibrium-propagation:closed_form_error",
         None,
     ),
     BoundValue(
         "ep.gradient_distance",
-        float(_EP["distance_to_gradient"]),
+        _measurement(_EP["distance_to_gradient"]),
         "probe:equilibrium-propagation:distance_to_gradient",
         None,
     ),
     BoundValue(
         "replicator.rate",
-        float(_REPLICATOR["potential_rate_direct"]),
+        _measurement(_REPLICATOR["potential_rate_direct"]),
         "probe:replicator-potential:potential_rate_direct",
         None,
     ),
     BoundValue(
         "replicator.field_norm",
-        float(_REPLICATOR["field_norm"]),
+        _measurement(_REPLICATOR["field_norm"]),
         "probe:replicator-potential:field_norm",
         None,
     ),
     BoundValue(
         "gmrf.ordered_pairs",
-        int(_GMRF["pairwise_precision_entries"]),
+        _count(_GMRF["pairwise_precision_entries"]),
         "probe:gmrf-independence:pairwise_precision_entries",
         None,
     ),
     BoundValue(
         "symmetry.eigenspace_dimensions",
-        tuple(sorted(int(value) for value in _EIGEN["dimensions"])[1:]),
+        tuple(sorted(_count(value) for value in _series(_EIGEN["dimensions"]))[1:]),
         "probe:eigenspace-irreducibility:dimensions:sortedtail",
         None,
         note="the non-trivial eigenspace dimensions beside the trivial one",
@@ -1613,25 +1664,25 @@ MANUSCRIPT_VALUES: tuple[BoundValue, ...] = (
     ),
     BoundValue(
         "pr01.ungated_normal_forms",
-        int(_PR01["ungated_normal_forms"]),
+        _count(_PR01["ungated_normal_forms"]),
         "probe:pr01-obstruction:ungated_normal_forms",
         None,
     ),
     BoundValue(
         "pr01.gated_normal_forms",
-        int(_PR01["gated_normal_forms"]),
+        _count(_PR01["gated_normal_forms"]),
         "probe:pr01-obstruction:gated_normal_forms",
         None,
     ),
     BoundValue(
         "pr01.gated_normal_forms_per_doubled_state",
-        int(_PR01["gated_normal_forms_per_doubled_state"]),
+        _count(_PR01["gated_normal_forms_per_doubled_state"]),
         "probe:pr01-obstruction:gated_normal_forms_per_doubled_state",
         None,
     ),
     BoundValue(
         "pr01.hop_targets",
-        int(_PR01["hop_targets"]),
+        _count(_PR01["hop_targets"]),
         "probe:pr01-obstruction:hop_targets",
         None,
     ),
@@ -1651,20 +1702,20 @@ MANUSCRIPT_VALUES: tuple[BoundValue, ...] = (
     ),
     BoundValue(
         "feedback.paths",
-        int(_REDUCTION["record_feedback_paths"]),
+        _count(_REDUCTION["record_feedback_paths"]),
         "probe:reduction-criterion:record_feedback_paths",
         None,
     ),
     BoundValue(
         "conditioning.cases",
-        int(_CONDITIONING["cases"]),
+        _count(_CONDITIONING["cases"]),
         "probe:repair-is-conditioning:cases",
         None,
         note="66 binary configurations, both orientations of thirty seams",
     ),
     BoundValue(
         "conditioning.one_unit_cases",
-        int(_CONDITIONING["one_unit_cases"]),
+        _count(_CONDITIONING["one_unit_cases"]),
         "probe:repair-is-conditioning:one_unit_cases",
         None,
     ),
@@ -1689,13 +1740,13 @@ MANUSCRIPT_VALUES: tuple[BoundValue, ...] = (
     ),
     BoundValue(
         "conditioning.off_shell_cases",
-        int(_CONDITIONING["off_shell_cases"]),
+        _count(_CONDITIONING["off_shell_cases"]),
         "probe:repair-is-conditioning:off_shell_cases",
         None,
     ),
     BoundValue(
         "conditioning.off_shell_failures",
-        int(_CONDITIONING["off_shell_failures"]),
+        _count(_CONDITIONING["off_shell_failures"]),
         "probe:repair-is-conditioning:off_shell_failures",
         None,
     ),
@@ -1716,12 +1767,12 @@ MANUSCRIPT_VALUES: tuple[BoundValue, ...] = (
     ),
     BoundValue(
         "chord.full_rank",
-        _CHORDS["ranks"][0],
+        _count(_series(_CHORDS["ranks"])[0]),
         "probe:carrier-spectral-chords:ranks",
     ),
     BoundValue(
         "chord.embedding_rank",
-        _CHORDS["ranks"][1],
+        _count(_series(_CHORDS["ranks"])[1]),
         "probe:carrier-spectral-chords:ranks",
     ),
     BoundValue(

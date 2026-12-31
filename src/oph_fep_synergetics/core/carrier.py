@@ -66,7 +66,7 @@ def neighbours_from_faces(
     faces: tuple[tuple[int, int, int], ...], *, port_count: int = 12
 ) -> tuple[tuple[int, ...], ...]:
     """Derive sorted port adjacency from an oriented face list."""
-    adjacency = [set() for _ in range(port_count)]
+    adjacency: list[set[int]] = [set() for _ in range(port_count)]
     for face in faces:
         if len(face) != 3 or len(set(face)) != 3 or any(
             not 0 <= port < port_count for port in face
@@ -267,7 +267,7 @@ def geometric_carrier() -> IcosahedralCarrier:
             if abs(distance - edge_length) <= 1e-9
         )
     )
-    adjacency = {vertex: set() for vertex in range(len(vertices))}
+    adjacency: dict[int, set[int]] = {vertex: set() for vertex in range(len(vertices))}
     for a, b in edges:
         adjacency[a].add(b)
         adjacency[b].add(a)

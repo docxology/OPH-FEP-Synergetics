@@ -34,7 +34,8 @@ import functools
 import itertools
 from dataclasses import dataclass
 from fractions import Fraction
-from typing import Iterable, Sequence, Union
+from numbers import Rational as _RationalNumber
+from typing import Iterable, Sequence, TypedDict, Union
 
 __all__ = [
     "IVM_TETRA_UNIT",
@@ -188,7 +189,7 @@ def _centroid(points: Sequence[Sequence[Scalar]]) -> Point:
 
 
 def _as_exact(point: Iterable[object]) -> Point:
-    values = []
+    values: list[Scalar] = []
     for value in point:
         if isinstance(value, Surd5):
             values.append(value)
@@ -196,8 +197,10 @@ def _as_exact(point: Iterable[object]) -> Point:
             if value != int(value):
                 raise ValueError("an exact vertex needs integer, rational or Q(sqrt 5) coordinates")
             values.append(Fraction(int(value)))
+        elif isinstance(value, (int, str, _RationalNumber)) or hasattr(value, "as_integer_ratio"):
+            values.append(Fraction(value))
         else:
-            values.append(Fraction(value))  # type: ignore[arg-type]
+            raise TypeError("an exact vertex needs rational coordinates or an integer ratio")
     if len(values) != 3:
         raise ValueError("a vertex has three coordinates")
     return (values[0], values[1], values[2])
@@ -295,15 +298,16 @@ def convex_volume(vertices: Sequence[Sequence[object]]) -> Scalar:
     return total * Fraction(1, 6)
 
 
-def _xyz(point: Sequence[int]) -> Point:
+def _xyz(point: Sequence[int]) -> tuple[Fraction, Fraction, Fraction]:
     """The default quadray embedding, in exact integers."""
     from .quadray import EMBEDDING
 
     shift = min(point)
     values = [value - shift for value in point]
-    return tuple(  # type: ignore[return-value]
+    x, y, z = (
         Fraction(sum(weight * value for weight, value in zip(row, values))) for row in EMBEDDING
     )
+    return x, y, z
 
 
 def ivm_solid_vertices() -> dict[str, tuple[Point, ...]]:
@@ -328,32 +332,37 @@ def ivm_solid_vertices() -> dict[str, tuple[Point, ...]]:
     )
     neighbours = tuple(_xyz(site.as_tuple()) for site in cuboctahedron_neighbors())
     faces = cuboctahedron_faces()
-    cell = tuple(
-        tuple(
+
+    def face_point(face: Sequence[int]) -> Point:
+        x, y, z = (
             sum((neighbours[index][axis] for index in face), Fraction(0)) * Fraction(1, 4)
             for axis in range(3)
         )
-        for key in ("triangles", "squares")
-        for face in faces[key]
-    )
+        return x, y, z
+
+    cell = tuple(face_point(face) for key in ("triangles", "squares") for face in faces[key])
     large = [tuple(3 * value for value in vertex) for vertex in octahedron]
     truncated: set[Point] = set()
     for first, second in itertools.permutations(large, 2):
         squared = sum((x - y) ** 2 for x, y in zip(first, second))
         if squared == 9 * 8:
-            truncated.add(
-                tuple(  # type: ignore[arg-type]
-                    x + (y - x) * Fraction(1, 3) for x, y in zip(first, second)
-                )
-            )
+            a, b, c = (x + (y - x) * Fraction(1, 3) for x, y in zip(first, second))
+            truncated.add((a, b, c))
     return {
         "tetrahedron": tetrahedron,
         "cube": tetrahedron + negatives,
         "octahedron": octahedron,
-        "rhombic_dodecahedron": cell,  # type: ignore[dict-item]
+        "rhombic_dodecahedron": cell,
         "cuboctahedron": neighbours,
         "truncated_octahedron": tuple(sorted(truncated)),
     }
+
+
+def _ivm_fraction(value: Scalar) -> Fraction:
+    """The IVM constructions stay in the rationals throughout."""
+    if not isinstance(value, Fraction):
+        raise TypeError("expected an exact rational for the IVM construction")
+    return value
 
 
 def derived_volume_ratios() -> dict[str, Fraction]:
@@ -369,15 +378,15 @@ def derived_volume_ratios() -> dict[str, Fraction]:
 @functools.cache
 def _derived_volume_entries() -> tuple[tuple[str, Fraction], ...]:
     return tuple(
-        (name, Fraction(convex_volume(vertices)) / IVM_TETRA_UNIT)  # type: ignore[arg-type]
+        (name, _ivm_fraction(convex_volume(vertices)) / IVM_TETRA_UNIT)
         for name, vertices in ivm_solid_vertices().items()
     )
 
 
 def exact_icosahedron_vertices() -> tuple[Point, ...]:
     """The regular icosahedron of edge ``2`` in ``Q(sqrt 5)``, in the float module's order."""
-    one = Surd5(1)
-    zero = Surd5(0)
+    one = Surd5.of(1)
+    zero = Surd5.of(0)
     vertices: list[Point] = []
     for first in (-1, 1):
         for second in (-1, 1):
@@ -387,7 +396,27 @@ def exact_icosahedron_vertices() -> tuple[Point, ...]:
     return tuple(vertices)
 
 
-def icosahedron_tetravolume_exact() -> dict[str, object]:
+class _ExactTetravolume(TypedDict):
+    edge_squared: Scalar
+    edges: int
+    facets: int
+    facet_sizes: tuple[int, ...]
+    volume: Surd5
+    sqrt2_coefficient: Surd5
+    square: Surd5
+    conjugate_sqrt2_coefficient: Surd5
+    tetravolume: float
+    conjugate_tetravolume: float
+    norm: Fraction
+    square_norm: Fraction
+
+
+def _compare_scalars(left: Scalar, right: Scalar) -> int:
+    """Order rational and quadratic values by the exact sign of their difference."""
+    return _sign(left - right)
+
+
+def icosahedron_tetravolume_exact() -> _ExactTetravolume:
     """Return the icosahedron's tetravolume as ``sqrt 2`` times an exact element.
 
     With edge ``2`` the volume ``V`` lies in ``Q(sqrt 5)`` and the unit
@@ -401,7 +430,7 @@ def icosahedron_tetravolume_exact() -> dict[str, object]:
         _dot(_sub(first, second), _sub(first, second))
         for first, second in itertools.combinations(vertices, 2)
     ]
-    edge_squared = min(squared_lengths, key=functools.cmp_to_key(lambda left, right: _sign(left - right)))
+    edge_squared = min(squared_lengths, key=functools.cmp_to_key(_compare_scalars))
     edges = sum(1 for value in squared_lengths if value == edge_squared)
     facets = convex_facets(vertices)
     volume = Surd5.of(convex_volume(vertices))
@@ -424,7 +453,16 @@ def icosahedron_tetravolume_exact() -> dict[str, object]:
     }
 
 
-def kissing_arrangements() -> dict[str, object]:
+class _KissingArrangements(TypedDict):
+    cuboctahedron_edge_over_radius_squared: Fraction
+    icosahedron_edge_over_radius_squared: Surd5
+    icosahedron_ratio_float: float
+    icosahedron_has_slack: bool
+    cuboctahedron_neighbours_touch: bool
+    cuboctahedron_is_rigid: bool
+
+
+def kissing_arrangements() -> _KissingArrangements:
     """Compare the two twelve-sphere kissing arrangements exactly.
 
     Put the twelve sphere centres on the sphere of radius ``2r`` around a
@@ -444,13 +482,13 @@ def kissing_arrangements() -> dict[str, object]:
             Surd5.of(_dot(_sub(first, second), _sub(first, second)))
             for first, second in itertools.combinations(icosahedron, 2)
         ),
-        key=functools.cmp_to_key(lambda left, right: (left - right).sign()),
+        key=functools.cmp_to_key(_compare_scalars),
     )
     ico_ratio = ico_edge / ico_radius
     neighbours = ivm_solid_vertices()["cuboctahedron"]
-    cubo_radius = Fraction(_dot(neighbours[0], neighbours[0]))  # type: ignore[arg-type]
+    cubo_radius = _ivm_fraction(_dot(neighbours[0], neighbours[0]))
     cubo_edge = min(
-        Fraction(_dot(_sub(first, second), _sub(first, second)))  # type: ignore[arg-type]
+        _ivm_fraction(_dot(_sub(first, second), _sub(first, second)))
         for first, second in itertools.combinations(neighbours, 2)
     )
     neighbours_touch = cubo_edge == cubo_radius

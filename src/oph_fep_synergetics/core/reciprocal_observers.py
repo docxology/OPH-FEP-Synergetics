@@ -118,6 +118,9 @@ def journal_census() -> dict[str, int | tuple[int, ...]]:
     disconnected = ((1, 2), (0, 3), (0, 3), (2, 1), ())
     control = _journal_check(disconnected)
     restricted = _exchange(disconnected, tuple(range(len(disconnected))))
+    tie_side = restricted[3][-1][0][2]
+    if tie_side is None:
+        raise ValueError("the record from owner 0 must have an arrival side at owner 3")
     return {
         "level0_origin_counts": small["home_zero_origin_counts"],
         "level0_homes": small["homes"], "level1_homes": large["homes"],
@@ -128,7 +131,7 @@ def journal_census() -> dict[str, int | tuple[int, ...]]:
         "bfs_defects": sum(run["bfs_defects"] for run in (small, large, control)),
         "schedule_defects": sum(run["schedule_defects"] for run in (small, large, control)),
         "isolated_records": len(restricted[4][-1]), "isolated_seal": len(restricted[4]) - 1,
-        "connected_records": len(restricted[0][-1]), "diamond_tie_side": restricted[3][-1][0][2],
+        "connected_records": len(restricted[0][-1]), "diamond_tie_side": tie_side,
     }
 
 
@@ -141,13 +144,16 @@ def _reader_risk(prior: Fraction, yes: tuple[Fraction, Fraction]) -> Fraction:
     )
 
 
-def _phase_coordinates(matrix: tuple, signs: tuple[int, int]) -> tuple:
+_ReaderMatrix = tuple[tuple[int | Fraction, ...], ...]
+
+
+def _phase_coordinates(matrix: _ReaderMatrix, signs: tuple[int, int]) -> _ReaderMatrix:
     """Conjugate a two-word density or effect by the signed basis change."""
     return tuple(tuple(signs[i] * matrix[i][j] * signs[j] for j in range(2)) for i in range(2))
 
 
-def _born_hit(state: tuple, effect: tuple) -> Fraction:
-    return sum(state[i][j] * effect[j][i] for i, j in product(range(2), repeat=2))
+def _born_hit(state: _ReaderMatrix, effect: _ReaderMatrix) -> Fraction:
+    return Fraction(sum(state[i][j] * effect[j][i] for i, j in product(range(2), repeat=2)))
 
 
 def _charge_residual(left: int, right: int, outgoing: int) -> tuple[int, int]:
@@ -166,16 +172,18 @@ def reader_census() -> dict:
     dephased = ((half, 0), (0, half))
     link_zero = ((1, 0), (0, 0))
     events = {"link": link_zero, "phase": phase_hit}
-    result = {}
+    result: dict[str, Fraction | tuple[int, int] | tuple[tuple[int, int], ...]
+                 | tuple[tuple[Fraction, Fraction, Fraction], ...]] = {}
     result["native_phase_hit"] = _born_hit(native_density, native_hit)
     result["single_basis_flip_hit"] = _born_hit(coherent, native_hit)
     # A double carries charge -3 on the left. A transfer raises the left
     # charge by three, balanced by +3 in its signed outgoing reading.
-    result["word_flux_changes"] = (0, 3)
+    flux_changes = (0, 3)
+    result["word_flux_changes"] = flux_changes
     # Subtract the initial balances: an arbitrary background flux cancels at both ends.
     result["word_balance_changes"] = tuple(
         _charge_residual(left + 3, right, change)
-        for (left, right), change in zip(((-3, 0), (0, -3)), result["word_flux_changes"], strict=True)
+        for (left, right), change in zip(((-3, 0), (0, -3)), flux_changes, strict=True)
     )
     positive = {}
     breakpoints = {Fraction(0), Fraction(1)}
@@ -195,7 +203,7 @@ def reader_census() -> dict:
             if total:
                 breakpoints.add(dephased_likelihood / total)
         result[f"{name}_enumerated_risk"] = min(
-            sum(joint[state][y] for state, y in product(range(2), repeat=2) if rule[y] != state)
+            sum((joint[state][y] for state, y in product(range(2), repeat=2) if rule[y] != state), Fraction(0))
             for rule in product(range(2), repeat=2)
         )
         result[f"{name}_posterior_yes"] = joint[0][0] / (joint[0][0] + joint[1][0])
@@ -207,9 +215,8 @@ def reader_census() -> dict:
     )
     # A reader-independent fair coin discards the phase outcome. Both
     # preparations must then produce the same two link probabilities.
-    for state in ("coherent", "dephased"):
-        yes = result[f"phase_{state}"]
-        result[f"postprocessed_{state}"] = yes * half + (1 - yes) * half
+    for label, yes in zip(("coherent", "dephased"), positive["phase"], strict=True):
+        result[f"postprocessed_{label}"] = yes * half + (1 - yes) * half
     return result
 
 

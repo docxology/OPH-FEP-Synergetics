@@ -10,6 +10,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from fractions import Fraction
 from functools import cache
+from typing import TypedDict
 
 import numpy as np
 
@@ -72,8 +73,8 @@ def _paired_covariances(
         incidence[head, index] = 1
     for face_index, face in enumerate(oriented_faces):
         for a, b in zip(face, face[1:] + face[:1]):
-            column = edge_index[min(a, b), max(a, b)]
-            boundary[face_index, column] = 1 if a < b else -1
+            position = edge_index[min(a, b), max(a, b)]
+            boundary[face_index, position] = 1 if a < b else -1
 
     dual_edges = []
     for column in boundary.T:
@@ -110,9 +111,19 @@ def ivm_planar_duality() -> PlanarDuality:
     return _paired_covariances(len(vertices), cuboctahedron_edges(), convex_facets(vertices))
 
 
-def planar_duality_census() -> dict[str, dict[str, object]]:
+class _PlanarFamily(TypedDict):
+    edge_count: int
+    matrix_entries_checked: int
+    cut_ranks: tuple[int, int]
+    tree_counts: tuple[int, int]
+    primal_resistances: tuple[Fraction, ...]
+    dual_resistances: tuple[Fraction, ...]
+    covariances_sum_to_identity: bool
+
+
+def planar_duality_census() -> dict[str, _PlanarFamily]:
     """Compare every covariance entry and both exact tree counts in each pair."""
-    results = {}
+    results: dict[str, _PlanarFamily] = {}
     for name, pair in (("carrier", carrier_planar_duality()), ("ivm", ivm_planar_duality())):
         primal, dual = pair.primal_covariance, pair.dual_covariance
         count = len(pair.primal_edges)
